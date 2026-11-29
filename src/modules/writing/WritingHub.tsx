@@ -417,7 +417,15 @@ export const WritingHub: React.FC = () => {
         evaluationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
     } catch (err) {
-      setGradeError(err instanceof Error ? err.message : 'Có lỗi xảy ra khi gọi Gemini AI.');
+      const rawMsg = err instanceof Error ? err.message : '';
+      const isRawJsonSyntax =
+        !rawMsg ||
+        /unexpected token|expected double-quoted|json at position|unterminated string/i.test(rawMsg);
+      setGradeError(
+        isRawJsonSyntax
+          ? 'Gemini AI trả về định dạng chấm bài chưa chuẩn. Vui lòng bấm "Thử chấm lại" để hệ thống xử lý lại.'
+          : rawMsg
+      );
     } finally {
       setGrading(false);
     }
@@ -1083,18 +1091,34 @@ export const WritingHub: React.FC = () => {
           {gradeError && (
             <div className="rounded-2xl border border-rose-500/45 bg-rose-950/35 p-3.5 flex items-start gap-2.5 text-xs text-rose-200 leading-relaxed">
               <AlertCircle className="h-4 w-4 shrink-0 text-rose-400 mt-0.5" />
-              <div className="flex-1 space-y-1.5">
+              <div className="flex-1 space-y-2">
                 <p>{gradeError}</p>
-                {gradeError.includes('429') || gradeError.includes('API Key') ? (
-                  <button
-                    type="button"
-                    onClick={() => setSettingsOpen(true)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/35 px-2.5 py-1 text-[11px] font-bold text-white"
-                  >
-                    <Settings className="h-3 w-3" />
-                    Mở Cài đặt Gemini API
-                  </button>
-                ) : null}
+                <div className="flex flex-wrap items-center gap-2">
+                  {keyStatus.key && wordCount >= 5 && (
+                    <button
+                      type="button"
+                      disabled={grading}
+                      onClick={handleGrade}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition active:scale-95"
+                    >
+                      <RotateCcw className={`h-3 w-3 ${grading ? 'animate-spin' : ''}`} />
+                      Thử chấm lại
+                    </button>
+                  )}
+                  {gradeError.includes('429') ||
+                  gradeError.includes('API Key') ||
+                  gradeError.includes('model') ||
+                  gradeError.includes('Cài đặt') ? (
+                    <button
+                      type="button"
+                      onClick={() => setSettingsOpen(true)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/35 px-2.5 py-1.5 text-[11px] font-bold text-white transition"
+                    >
+                      <Settings className="h-3 w-3" />
+                      Mở Cài đặt Gemini API
+                    </button>
+                  ) : null}
+                </div>
               </div>
             </div>
           )}

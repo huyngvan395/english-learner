@@ -81,20 +81,230 @@ export function saveGeminiModel(model: GeminiModelId): void {
   }
 }
 
-function extractCleanJson(rawText: string): unknown {
-  let cleaned = rawText.trim();
-  // Remove markdown fences if model wrapped output despite responseMimeType
-  cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-  try {
-    return JSON.parse(cleaned);
-  } catch {
-    const firstBrace = cleaned.indexOf('{');
-    const lastBrace = cleaned.lastIndexOf('}');
-    if (firstBrace !== -1 && lastBrace > firstBrace) {
-      const sliced = cleaned.slice(firstBrace, lastBrace + 1);
-      return JSON.parse(sliced);
+export class GeminiJsonParseError extends Error {
+  constructor(message = 'Phản hồi từ Gemini AI chưa đúng định dạng dữ liệu chấm bài. Vui lòng bấm "Thử chấm lại".') {
+    super(message);
+    this.name = 'GeminiJsonParseError';
+  }
+}
+
+/**
+ * Strict Gemini responseSchema matching WritingEvaluationResult so Gemini
+ * is constrained at decode time to emit valid, schema-compliant JSON.
+ */
+const WRITING_EVALUATION_RESPONSE_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    overallScore: { type: 'NUMBER' },
+    cefrLevel: { type: 'STRING', enum: ['A2', 'B1', 'B2', 'C1', 'C2'] },
+    toeicWritingEstimate: { type: 'INTEGER' },
+    verdictLabel: { type: 'STRING', enum: ['Chưa đạt', 'Khá ổn', 'Tốt', 'Xuất sắc'] },
+    summaryFeedbackVi: { type: 'STRING' },
+    criteriaScores: {
+      type: 'OBJECT',
+      properties: {
+        grammar: { type: 'NUMBER' },
+        vocabulary: { type: 'NUMBER' },
+        coherenceNaturalness: { type: 'NUMBER' },
+        taskAccuracy: { type: 'NUMBER' },
+      },
+      required: ['grammar', 'vocabulary', 'coherenceNaturalness', 'taskAccuracy'],
+    },
+    inlineCorrections: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          original: { type: 'STRING' },
+          corrected: { type: 'STRING' },
+          errorType: { type: 'STRING' },
+          explanationVi: { type: 'STRING' },
+        },
+        required: ['original', 'corrected', 'errorType', 'explanationVi'],
+      },
+    },
+    checklistEvaluation: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          requirement: { type: 'STRING' },
+          status: { type: 'STRING', enum: ['met', 'partial', 'missed'] },
+          noteVi: { type: 'STRING' },
+        },
+        required: ['requirement', 'status', 'noteVi'],
+      },
+    },
+    faithfulnessSummaryVi: { type: 'STRING' },
+    smoothRevision: { type: 'STRING' },
+    upgradedVersion: { type: 'STRING' },
+    vocabTakeaways: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          word: { type: 'STRING' },
+          pos: { type: 'STRING', enum: ['n', 'v', 'adj', 'adv', 'phrase'] },
+          ipa: { type: 'STRING' },
+          meaningVi: { type: 'STRING' },
+          exampleEn: { type: 'STRING' },
+          exampleVi: { type: 'STRING' },
+        },
+        required: ['word', 'pos', 'ipa', 'meaningVi', 'exampleEn', 'exampleVi'],
+      },
+    },
+  },
+  required: [
+    'overallScore',
+    'cefrLevel',
+    'toeicWritingEstimate',
+    'verdictLabel',
+    'summaryFeedbackVi',
+    'criteriaScores',
+    'inlineCorrections',
+    'checklistEvaluation',
+    'faithfulnessSummaryVi',
+    'smoothRevision',
+    'upgradedVersion',
+    'vocabTakeaways',
+  ],
+} as const;
+
+/**
+ * Walk JSON text char-by-char so we safely:
+ *  - escape raw newlines / carriage returns / tabs / control chars INSIDE string literals
+ *  - strip JS-style comments (`// ...`, `/* ... *\/`) OUTSIDE string literals
+ */
+function escapeStringsAndStripComments(input: string): string {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+  const len = input.length;
+
+  for (let i = 0; i < len; i += 1) {
+    const ch = input[i];
+
+    if (inString) {
+      if (escaped) {
+        out += ch;
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        out += ch;
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        inString = false;
+        out += ch;
+        continue;
+      }
+      if (ch === '\n') {
+        out += '\\n';
+        continue;
+      }
+      if (ch === '\r') {
+        out += '\\r';
+        continue;
+      }
+      if (ch === '\t') {
+        out += '\\t';
+        continue;
+      }
+      if (ch.charCodeAt(0) < 0x20) {
+        continue;
+      }
+      out += ch;
+      continue;
     }
-    throw new Error('Phản hồi từ Gemini không đúng định dạng JSON chuẩn. Vui lòng thử chấm lại.');
+
+    // Outside string literals
+    if (ch === '"') {
+      inString = true;
+      out += ch;
+      continue;
+    }
+    if (ch === '/' && i + 1 < len && input[i + 1] === '/') {
+      // Skip single-line comment until newline
+      i += 2;
+      while (i < len && input[i] !== '\n') i += 1;
+      out += '\n';
+      continue;
+    }
+    if (ch === '/' && i + 1 < len && input[i + 1] === '*') {
+      // Skip block comment
+      i += 2;
+      while (i + 1 < len && !(input[i] === '*' && input[i + 1] === '/')) i += 1;
+      i += 1;
+      continue;
+    }
+
+    out += ch;
+  }
+
+  return out;
+}
+
+/**
+ * Safely parse JSON returned by Gemini / LLMs:
+ *  1. Strip BOM & markdown fences (```json ... ```)
+ *  2. Slice strictly from first '{' to last '}'
+ *  3. Clean common LLM JSON issues: unescaped newlines/tabs in strings, comments,
+ *     trailing commas (`,}` / `,]`), and unquoted/single-quoted property keys.
+ * Throws GeminiJsonParseError (never raw JSON.parse SyntaxError) if unrecoverable.
+ */
+export function safeParseGeminiJson<T = Record<string, unknown>>(rawText: string): T {
+  let cleaned = (rawText || '')
+    .replace(/^\uFEFF/, '')
+    .trim();
+
+  // Strip fenced markdown code blocks anywhere wrapping the payload
+  const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  if (fenceMatch && fenceMatch[1] && fenceMatch[1].includes('{')) {
+    cleaned = fenceMatch[1].trim();
+  } else {
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  }
+
+  // Extract strictly from first '{' to last '}'
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace === -1 || lastBrace <= firstBrace) {
+    throw new GeminiJsonParseError();
+  }
+  const sliced = cleaned.slice(firstBrace, lastBrace + 1);
+
+  // Fast path: already valid JSON
+  try {
+    return JSON.parse(sliced) as T;
+  } catch {
+    // Proceed to progressive sanitization
+  }
+
+  // Pass 1: escape raw newlines/tabs inside string literals + strip comments + remove trailing commas
+  let sanitized = escapeStringsAndStripComments(sliced);
+  let prev = '';
+  while (sanitized !== prev) {
+    prev = sanitized;
+    sanitized = sanitized.replace(/,\s*([}\]])/g, '$1');
+  }
+
+  try {
+    return JSON.parse(sanitized) as T;
+  } catch {
+    // Proceed to Pass 2
+  }
+
+  // Pass 2: fix unquoted or single-quoted object keys (e.g. { grammar: 7.5 } or { 'grammar': 7.5 })
+  const quotedKeys = sanitized
+    .replace(/([{,]\s*)'([A-Za-z_][A-Za-z0-9_]*)'\s*:/g, '$1"$2":')
+    .replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":');
+
+  try {
+    return JSON.parse(quotedKeys) as T;
+  } catch {
+    throw new GeminiJsonParseError();
   }
 }
 
@@ -395,39 +605,88 @@ QUY TẮC CHẤM BẮT BUỘC:
     key
   )}`;
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: systemPrompt }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.3,
-      },
-    }),
-  });
+  const MAX_ATTEMPTS = 2;
+  let lastParseFailure = false;
 
-  if (!res.ok) {
-    const errBody = await res.text();
-    throw new Error(parseFriendlyHttpError(res.status, errBody, params.model));
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    const promptForAttempt =
+      attempt === 1
+        ? systemPrompt
+        : `${systemPrompt}\n\nLƯU Ý QUAN TRỌNG: Chỉ trả về duy nhất 1 JSON object hợp lệ chuẩn RFC-8259 (không trailing comma, mọi chuỗi xuống dòng đều escape thành \\n, không thêm text hay markdown bên ngoài).`;
+
+    let res: Response;
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptForAttempt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: WRITING_EVALUATION_RESPONSE_SCHEMA,
+            temperature: attempt === 1 ? 0.25 : 0.15,
+            maxOutputTokens: 8192,
+          },
+        }),
+      });
+    } catch {
+      throw new Error(
+        'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng rồi bấm "Thử chấm lại".'
+      );
+    }
+
+    if (!res.ok) {
+      const errBody = await res.text();
+      throw new Error(parseFriendlyHttpError(res.status, errBody, params.model));
+    }
+
+    const payload = (await res.json()) as {
+      candidates?: {
+        content?: { parts?: { text?: string }[] };
+        finishReason?: string;
+      }[];
+    };
+
+    const candidate = payload.candidates?.[0];
+    const text = candidate?.content?.parts?.map((p) => p.text || '').join('') || '';
+
+    if (!text.trim()) {
+      lastParseFailure = true;
+      if (attempt < MAX_ATTEMPTS) {
+        await new Promise((r) => setTimeout(r, 350));
+        continue;
+      }
+      throw new Error(
+        'Gemini AI không trả về nội dung đánh giá. Vui lòng bấm "Thử chấm lại" hoặc kiểm tra lại độ dài bài viết.'
+      );
+    }
+
+    try {
+      const parsed = safeParseGeminiJson<Record<string, unknown>>(text);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new GeminiJsonParseError();
+      }
+      return normalizeEvaluation(parsed, params.checklist);
+    } catch (err) {
+      if (err instanceof GeminiJsonParseError) {
+        lastParseFailure = true;
+        if (attempt < MAX_ATTEMPTS) {
+          await new Promise((r) => setTimeout(r, 350));
+          continue;
+        }
+        throw new Error(
+          candidate?.finishReason === 'MAX_TOKENS'
+            ? 'Phản hồi chấm bài từ Gemini bị ngắt giữa chừng do quá dài. Vui lòng bấm "Thử chấm lại" hoặc rút gọn nhẹ bài viết.'
+            : 'Gemini AI trả về định dạng chấm bài chưa chuẩn sau 2 lần thử. Vui lòng bấm "Thử chấm lại" hoặc chuyển sang model dự phòng trong Cài đặt.'
+        );
+      }
+      throw err;
+    }
   }
 
-  const payload = (await res.json()) as {
-    candidates?: {
-      content?: { parts?: { text?: string }[] };
-      finishReason?: string;
-    }[];
-  };
-
-  const text = payload.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-  if (!text.trim()) {
-    throw new Error('Gemini không trả về nội dung đánh giá. Vui lòng thử lại hoặc rút gọn bài viết.');
-  }
-
-  const parsed = extractCleanJson(text);
-  if (!parsed || typeof parsed !== 'object') {
-    throw new Error('Dữ liệu chấm bài từ Gemini không hợp lệ. Vui lòng thử chấm lại.');
-  }
-
-  return normalizeEvaluation(parsed as Record<string, unknown>, params.checklist);
+  throw new Error(
+    lastParseFailure
+      ? 'Gemini AI trả về định dạng chấm bài chưa chuẩn. Vui lòng bấm "Thử chấm lại".'
+      : 'Có lỗi xảy ra khi chấm bài bằng Gemini AI. Vui lòng thử lại.'
+  );
 }

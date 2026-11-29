@@ -1,5 +1,9 @@
 import { SearchIndexEntry, VocabWord, WordPOS } from '../types';
-import { getEffectiveGeminiKey, getSavedGeminiModel } from './geminiWritingService';
+import {
+  getEffectiveGeminiKey,
+  getSavedGeminiModel,
+  safeParseGeminiJson,
+} from './geminiWritingService';
 import { buildLemmaCandidates } from './lemmatizer';
 import { RelationDetailEntry } from './vocabLoader';
 
@@ -568,8 +572,17 @@ export async function generateAiBilingualExample(params: {
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: {
-        temperature: 0.4,
+        temperature: 0.3,
+        maxOutputTokens: 512,
         responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            en: { type: 'STRING' },
+            vi: { type: 'STRING' },
+          },
+          required: ['en', 'vi'],
+        },
       },
     }),
   });
@@ -585,8 +598,7 @@ export async function generateAiBilingualExample(params: {
       .join('')
       .trim() || '';
 
-  const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-  const parsed = JSON.parse(cleaned) as { en?: string; vi?: string };
+  const parsed = safeParseGeminiJson<{ en?: string; vi?: string }>(rawText);
   if (parsed?.en?.trim() && parsed?.vi?.trim()) {
     return { en: parsed.en.trim(), vi: parsed.vi.trim() };
   }
