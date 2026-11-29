@@ -1,0 +1,532 @@
+{
+  "id": "yt-VQMGznOs0Us",
+  "youtubeId": "VQMGznOs0Us",
+  "titleEn": "How Owning Your Own AI Can Unlock Smarter, More Precise Agents",
+  "titleVi": "Làm thế nào sở hữu AI của riêng bạn có thể mở khóa các agent thông minh và chính xác hơn",
+  "channel": "Business Insider",
+  "channelSlug": "business-insider",
+  "durationSec": 199,
+  "level": "B2",
+  "topic": "Khoa học & Công nghệ",
+  "sentenceCount": 44,
+  "wpm": 166,
+  "thumbnail": "https://i.ytimg.com/vi/VQMGznOs0Us/hqdefault.jpg",
+  "featured": false,
+  "createdAt": "2026-11-29T04:27:27Z",
+  "isManualCaption": true,
+  "cefrMetrics": {
+    "finalScore": 3.88,
+    "wpmScore": 3.94,
+    "vocabScore": 3.97,
+    "priorScore": 3.75,
+    "hardRatio": 0.214
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "start": 0.1,
+      "end": 4.46,
+      "textEn": "- The smartest path to better tokenomics isn't haggling over the price of a token.",
+      "textVi": "- Con đường thông minh nhất để có tokenomics tốt hơn không phải là mặc cả về giá của một token.",
+      "wordCount": 14
+    },
+    {
+      "index": 1,
+      "start": 4.46,
+      "end": 6.68,
+      "textEn": "It's building smarter, smaller models.",
+      "textVi": "Đó là xây dựng các mô hình thông minh hơn, nhỏ hơn.",
+      "wordCount": 5
+    },
+    {
+      "index": 2,
+      "start": 11.2,
+      "end": 17.66,
+      "textEn": "Lightning AI is the AI-native cloud built to allow organizations to own their own AI.",
+      "textVi": "Lightning AI là đám mây gốc AI được xây dựng để cho phép các tổ chức sở hữu AI của riêng mình.",
+      "wordCount": 16
+    },
+    {
+      "index": 3,
+      "start": 17.66,
+      "end": 23.48,
+      "textEn": "There's been this evolution where initially we had Gen-AI models and you went.",
+      "textVi": "Đã có một sự tiến hóa khi ban đầu chúng ta có các mô hình Gen-AI và bạn sẽ đi theo.",
+      "wordCount": 14
+    },
+    {
+      "index": 4,
+      "start": 23.48,
+      "end": 27.2,
+      "textEn": "To whichever was the best Gen-AI frontier provider.",
+      "textVi": "Gửi đến nhà cung cấp Gen-AI frontier tốt nhất.",
+      "wordCount": 9
+    },
+    {
+      "index": 5,
+      "start": 27.2,
+      "end": 32.84,
+      "textEn": "But what we're realizing now is that that can be expensive, you're locked into a particular system,",
+      "textVi": "Nhưng điều chúng ta nhận ra bây giờ là điều đó có thể rất tốn kém, bạn bị ràng buộc trong một hệ thống nhất định,",
+      "wordCount": 17
+    },
+    {
+      "index": 6,
+      "start": 32.84,
+      "end": 34.74,
+      "textEn": "And they can change things on you.",
+      "textVi": "Và họ có thể thay đổi mọi thứ trên bạn.",
+      "wordCount": 7
+    },
+    {
+      "index": 7,
+      "start": 34.74,
+      "end": 40.88,
+      "textEn": "So the shift now, very recently, is a shift to enterprises owning their own AI.",
+      "textVi": "Vì vậy, sự chuyển dịch hiện nay, rất gần đây, là chuyển sang các doanh nghiệp sở hữu AI riêng.",
+      "wordCount": 15
+    },
+    {
+      "index": 8,
+      "start": 40.88,
+      "end": 45.04,
+      "textEn": "It's historically been hard in a pre-Lightning world to be able to train your own AI models.",
+      "textVi": "Trước đây, việc huấn luyện mô hình AI của riêng mình là điều khó khăn trong một thế giới trước Lightning.",
+      "wordCount": 18
+    },
+    {
+      "index": 9,
+      "start": 45.04,
+      "end": 49.34,
+      "textEn": "The companies in the lead on training AI models are doing three things differently.",
+      "textVi": "Các công ty dẫn đầu trong việc đào tạo mô hình AI đang làm ba việc khác biệt.",
+      "wordCount": 14
+    },
+    {
+      "index": 10,
+      "start": 49.34,
+      "end": 50.92,
+      "textEn": "The first thing is evaluation.",
+      "textVi": "Điều đầu tiên là đánh giá.",
+      "wordCount": 5
+    },
+    {
+      "index": 11,
+      "start": 50.92,
+      "end": 54.9,
+      "textEn": "So even before they start training a model, they have a good sense of.",
+      "textVi": "Vì vậy, ngay cả trước khi bắt đầu huấn luyện một mô hình, họ đã có cảm nhận tốt về.",
+      "wordCount": 14
+    },
+    {
+      "index": 12,
+      "start": 54.91,
+      "end": 57.48,
+      "textEn": "What the workflow is that they want to impact.",
+      "textVi": "Quy trình làm việc mà họ muốn tác động là gì.",
+      "wordCount": 9
+    },
+    {
+      "index": 13,
+      "start": 57.48,
+      "end": 61.66,
+      "textEn": "The second thing is that they treat training as a loop.",
+      "textVi": "Điều thứ hai là họ coi việc huấn luyện như một vòng lặp.",
+      "wordCount": 11
+    },
+    {
+      "index": 14,
+      "start": 61.66,
+      "end": 65.67,
+      "textEn": "The third thing is owning the AI infrastructure themselves.",
+      "textVi": "Điều thứ ba là sở hữu chính hạ tầng AI.",
+      "wordCount": 9
+    },
+    {
+      "index": 15,
+      "start": 65.67,
+      "end": 71.05,
+      "textEn": "As an enterprise buyer, it's always a concern to derive the best value for every dollar you spend.",
+      "textVi": "Là người mua doanh nghiệp, luôn là mối quan tâm để tìm ra giá trị tốt nhất cho từng đồng tiền bạn bỏ ra.",
+      "wordCount": 18
+    },
+    {
+      "index": 16,
+      "start": 71.05,
+      "end": 73.55,
+      "textEn": "You have limited budgets and you have to get the most out of it.",
+      "textVi": "Bạn có ngân sách hạn chế và phải tận dụng tối đa.",
+      "wordCount": 14
+    },
+    {
+      "index": 17,
+      "start": 73.55,
+      "end": 80.25,
+      "textEn": "With traditional hyperscale cloud providers, you are paying for a large amount of equipment,",
+      "textVi": "Với các nhà cung cấp đám mây siêu quy mô truyền thống, bạn phải trả tiền cho một lượng lớn thiết bị,",
+      "wordCount": 14
+    },
+    {
+      "index": 18,
+      "start": 80.25,
+      "end": 85.13,
+      "textEn": "Or a large amount of instances can be very expensive if they're sitting there and running.",
+      "textVi": "Hoặc số lượng lớn các phiên bản có thể rất tốn kém nếu chúng cứ để đó và chạy.",
+      "wordCount": 16
+    },
+    {
+      "index": 19,
+      "start": 85.13,
+      "end": 86.53,
+      "textEn": "When you're not using them.",
+      "textVi": "Khi bạn không sử dụng chúng.",
+      "wordCount": 5
+    },
+    {
+      "index": 20,
+      "start": 86.53,
+      "end": 91.41,
+      "textEn": "As one of the first providers to deploy Dell's GB300 rack-scale systems,",
+      "textVi": "Là một trong những nhà cung cấp đầu tiên triển khai hệ thống rack-scale GB300 của Dell,",
+      "wordCount": 13
+    },
+    {
+      "index": 21,
+      "start": 91.41,
+      "end": 99.07,
+      "textEn": "This gives us an advantage in the marketplace for our scale-out larger customers that need large amounts.",
+      "textVi": "Điều này mang lại cho chúng tôi lợi thế trên thị trường cho các khách hàng lớn cần số lượng lớn.",
+      "wordCount": 18
+    },
+    {
+      "index": 22,
+      "start": 99.09,
+      "end": 106.81,
+      "textEn": "Of high-performance super-pod capacity on demand or in a dedicated function for either training.",
+      "textVi": "Có khả năng siêu pod hiệu suất cao theo yêu cầu hoặc trong một chức năng chuyên dụng cho cả hai khóa đào tạo.",
+      "wordCount": 16
+    },
+    {
+      "index": 23,
+      "start": 106.81,
+      "end": 108.55,
+      "textEn": "Or other AI workloads.",
+      "textVi": "Hoặc các khối lượng công việc AI khác.",
+      "wordCount": 4
+    },
+    {
+      "index": 24,
+      "start": 108.55,
+      "end": 110.95,
+      "textEn": "Generic models make generic agents.",
+      "textVi": "Các mô hình generic tạo ra các tác nhân generic.",
+      "wordCount": 5
+    },
+    {
+      "index": 25,
+      "start": 110.95,
+      "end": 115.51,
+      "textEn": "When you have an agent fine-tuned to your own data, it doesn't need to spend a whole bunch.",
+      "textVi": "Khi bạn có một agent được tinh chỉnh cho dữ liệu của mình, bạn không cần phải tốn quá nhiều tiền.",
+      "wordCount": 19
+    },
+    {
+      "index": 26,
+      "start": 115.51,
+      "end": 120.31,
+      "textEn": "Of time in the background thinking, which takes time, which uses tokens, which costs money.",
+      "textVi": "Suy nghĩ về thời gian ở phía sau, điều đó cần thời gian, việc sử dụng token, điều đó tốn tiền.",
+      "wordCount": 15
+    },
+    {
+      "index": 27,
+      "start": 120.31,
+      "end": 123.83,
+      "textEn": "Instead, it can quickly get to the answer because it doesn't need to reason through it.",
+      "textVi": "Thay vào đó, nó có thể nhanh chóng tìm ra câu trả lời vì không cần phải lý luận qua nó.",
+      "wordCount": 16
+    },
+    {
+      "index": 28,
+      "start": 123.83,
+      "end": 129.37,
+      "textEn": "The economic wins are usually orders of magnitude as opposed to a few percentage points, and that's.",
+      "textVi": "Những chiến thắng kinh tế thường là hàng bậc so với chỉ vài phần trăm, và đó là.",
+      "wordCount": 17
+    },
+    {
+      "index": 29,
+      "start": 129.37,
+      "end": 133.05,
+      "textEn": "Because we get to stack a bunch of positive effects together.",
+      "textVi": "Bởi vì chúng ta được cộng dồn nhiều hiệu ứng tích cực lại với nhau.",
+      "wordCount": 11
+    },
+    {
+      "index": 30,
+      "start": 133.05,
+      "end": 140.09,
+      "textEn": "We're getting better accuracy on our models, which means that we need fewer human interactions downstream.",
+      "textVi": "Chúng tôi đang có độ chính xác tốt hơn trên các mô hình, điều này có nghĩa là chúng tôi cần ít tương tác với con người hơn ở phía sau.",
+      "wordCount": 16
+    },
+    {
+      "index": 31,
+      "start": 140.09,
+      "end": 145.39,
+      "textEn": "We have a smaller model, which means that we're saving on those per-token costs,",
+      "textVi": "Chúng tôi có mô hình nhỏ hơn, nghĩa là chúng tôi tiết kiệm chi phí trên mỗi token,",
+      "wordCount": 15
+    },
+    {
+      "index": 32,
+      "start": 145.39,
+      "end": 149.71,
+      "textEn": "And we're getting our utilization up because smaller models make better use.",
+      "textVi": "Và chúng tôi tăng tỷ lệ sử dụng vì mô hình nhỏ hơn được sử dụng tốt hơn.",
+      "wordCount": 12
+    },
+    {
+      "index": 33,
+      "start": 149.71,
+      "end": 151.75,
+      "textEn": "Of the GPUs that we have available.",
+      "textVi": "Trong số các GPU mà chúng tôi có.",
+      "wordCount": 7
+    },
+    {
+      "index": 34,
+      "start": 151.75,
+      "end": 154.65,
+      "textEn": "Enterprises don't just want access to AI.",
+      "textVi": "Doanh nghiệp không chỉ muốn truy cập vào AI.",
+      "wordCount": 7
+    },
+    {
+      "index": 35,
+      "start": 154.65,
+      "end": 156.89,
+      "textEn": "They want predictability and performance.",
+      "textVi": "Họ muốn sự dự đoán và hiệu suất.",
+      "wordCount": 5
+    },
+    {
+      "index": 36,
+      "start": 156.89,
+      "end": 161.0,
+      "textEn": "They want to own their own data, and they want the best value for every dollar spent.",
+      "textVi": "Họ muốn sở hữu dữ liệu của riêng mình, và họ muốn có giá trị tốt nhất cho từng đồng tiền đã chi ra.",
+      "wordCount": 17
+    },
+    {
+      "index": 37,
+      "start": 161.0,
+      "end": 163.88,
+      "textEn": "The Dell AI Factory with NVIDIA makes it so easy.",
+      "textVi": "Nhà máy AI của Dell với NVIDIA giúp việc này trở nên rất dễ dàng.",
+      "wordCount": 10
+    },
+    {
+      "index": 38,
+      "start": 163.88,
+      "end": 170.5,
+      "textEn": "For Lightning AI to get hardware deployed for ourselves, which has downstream benefits for our customers.",
+      "textVi": "Để Lightning AI triển khai phần cứng cho chính mình, điều này mang lại lợi ích cho khách hàng về sau.",
+      "wordCount": 16
+    },
+    {
+      "index": 39,
+      "start": 170.5,
+      "end": 173.58,
+      "textEn": "So by providing us with all of the pieces.",
+      "textVi": "Vì vậy, bằng cách cung cấp cho chúng tôi tất cả các mảnh ghép.",
+      "wordCount": 9
+    },
+    {
+      "index": 40,
+      "start": 173.58,
+      "end": 180.76,
+      "textEn": "As one working kit - the liquid cooling, the GPUs, the storage, the networking - all.",
+      "textVi": "Như một bộ dụng cụ hoạt động - làm mát bằng chất lỏng, GPU, bộ lưu trữ, mạng - tất cả.",
+      "wordCount": 14
+    },
+    {
+      "index": 41,
+      "start": 180.76,
+      "end": 184.06,
+      "textEn": "Of these things being available as one package, as opposed.",
+      "textVi": "Những thứ này có thể được cung cấp dưới dạng một gói, thay vì như vậy.",
+      "wordCount": 10
+    },
+    {
+      "index": 42,
+      "start": 184.06,
+      "end": 186.4,
+      "textEn": "To something that we have to figure out piece by piece,",
+      "textVi": "Đến một điều mà chúng ta phải tìm cách giải quyết từng chút một,",
+      "wordCount": 11
+    },
+    {
+      "index": 43,
+      "start": 186.4,
+      "end": 189.82,
+      "textEn": "Allows us to serve our customers faster: Lightning faster.",
+      "textVi": "Cho phép chúng ta phục vụ khách hàng nhanh hơn: Nhanh như chớp.",
+      "wordCount": 9
+    }
+  ],
+  "quizItems": [
+    {
+      "id": "q1",
+      "sentenceIndex": 4,
+      "start": 23.48,
+      "end": 27.2,
+      "prompt": "To whichever was the best Gen-AI frontier ____.",
+      "sentenceVi": "Gửi đến nhà cung cấp Gen-AI frontier tốt nhất.",
+      "answer": "provider",
+      "options": [
+        "historian",
+        "animation",
+        "provider",
+        "periodical"
+      ],
+      "meaningVi": "Nhà cung cấp",
+      "cefr": "B1",
+      "ipa": "/prəvˈaɪdɚ/",
+      "pos": "n"
+    },
+    {
+      "id": "q2",
+      "sentenceIndex": 12,
+      "start": 54.91,
+      "end": 57.48,
+      "prompt": "What the workflow is that they want to ____.",
+      "sentenceVi": "Quy trình làm việc mà họ muốn tác động là gì.",
+      "answer": "impact",
+      "options": [
+        "seaside",
+        "impact",
+        "humidity",
+        "region"
+      ],
+      "meaningVi": "tác động, ảnh hưởng mạnh",
+      "cefr": "B1",
+      "ipa": "/ˈɪm.pækt/",
+      "pos": "n"
+    },
+    {
+      "id": "q3",
+      "sentenceIndex": 15,
+      "start": 65.67,
+      "end": 71.05,
+      "prompt": "As an ____ buyer, it's always a concern to derive the best value for every dollar you spend.",
+      "sentenceVi": "Là người mua doanh nghiệp, luôn là mối quan tâm để tìm ra giá trị tốt nhất cho từng đồng tiền bạn bỏ ra.",
+      "answer": "enterprise",
+      "options": [
+        "citizen",
+        "treasure",
+        "historian",
+        "enterprise"
+      ],
+      "meaningVi": "doanh nghiệp",
+      "cefr": "C1",
+      "ipa": "/ˈentərpraɪz/",
+      "pos": "n"
+    },
+    {
+      "id": "q4",
+      "sentenceIndex": 22,
+      "start": 99.09,
+      "end": 106.81,
+      "prompt": "Of high-performance super-pod ____ on demand or in a dedicated function for either training.",
+      "sentenceVi": "Có khả năng siêu pod hiệu suất cao theo yêu cầu hoặc trong một chức năng chuyên dụng cho cả hai khóa đào tạo.",
+      "answer": "capacity",
+      "options": [
+        "lease",
+        "clinic",
+        "capacity",
+        "counselling"
+      ],
+      "meaningVi": "công suất",
+      "cefr": "B2",
+      "ipa": "/kəˈpæsəti/",
+      "pos": "n"
+    },
+    {
+      "id": "q5",
+      "sentenceIndex": 24,
+      "start": 108.55,
+      "end": 110.95,
+      "prompt": "____ models make generic agents.",
+      "sentenceVi": "Các mô hình generic tạo ra các tác nhân generic.",
+      "answer": "Generic",
+      "options": [
+        "Pointed",
+        "Editorial",
+        "Intensive",
+        "Generic"
+      ],
+      "meaningVi": "chung chung",
+      "cefr": "C1",
+      "ipa": "/dʒəˈnerɪk/",
+      "pos": "adj"
+    },
+    {
+      "id": "q6",
+      "sentenceIndex": 30,
+      "start": 133.05,
+      "end": 140.09,
+      "prompt": "We're getting better ____ on our models, which means that we need fewer human interactions downstream.",
+      "sentenceVi": "Chúng tôi đang có độ chính xác tốt hơn trên các mô hình, điều này có nghĩa là chúng tôi cần ít tương tác với con người hơn ở phía sau.",
+      "answer": "accuracy",
+      "options": [
+        "accuracy",
+        "crown",
+        "plenty",
+        "diagram"
+      ],
+      "meaningVi": "độ chính xác",
+      "cefr": "B2",
+      "ipa": "/ˈækjərəsi/",
+      "pos": "n"
+    },
+    {
+      "id": "q7",
+      "sentenceIndex": 34,
+      "start": 151.75,
+      "end": 154.65,
+      "prompt": "Enterprises don't just want ____ to AI.",
+      "sentenceVi": "Doanh nghiệp không chỉ muốn truy cập vào AI.",
+      "answer": "access",
+      "options": [
+        "approach",
+        "divorce",
+        "access",
+        "argument"
+      ],
+      "meaningVi": "quyền truy cập, lối vào (đi với giới từ to)",
+      "cefr": "B1",
+      "ipa": "/ˈæksɛs/",
+      "pos": "n"
+    },
+    {
+      "id": "q8",
+      "sentenceIndex": 38,
+      "start": 163.88,
+      "end": 170.5,
+      "prompt": "For Lightning AI to get ____ deployed for ourselves, which has downstream benefits for our customers.",
+      "sentenceVi": "Để Lightning AI triển khai phần cứng cho chính mình, điều này mang lại lợi ích cho khách hàng về sau.",
+      "answer": "hardware",
+      "options": [
+        "rebellion",
+        "hardware",
+        "composition",
+        "inspection"
+      ],
+      "meaningVi": "phần cứng",
+      "cefr": "C1",
+      "ipa": "/ˈhɑːrdwer/",
+      "pos": "n"
+    }
+  ]
+}

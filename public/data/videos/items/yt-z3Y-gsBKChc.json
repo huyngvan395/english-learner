@@ -1,0 +1,684 @@
+{
+  "id": "yt-z3Y-gsBKChc",
+  "youtubeId": "z3Y-gsBKChc",
+  "titleEn": "Why are AI data centers using so much electricity? - Sajan Saini",
+  "titleVi": "Tại sao các trung tâm dữ liệu AI lại sử dụng nhiều điện như vậy? - Sajan Saini",
+  "channel": "TED-Ed",
+  "channelSlug": "ted-ed",
+  "durationSec": 397,
+  "level": "B1",
+  "topic": "Khoa học & Công nghệ",
+  "sentenceCount": 63,
+  "wpm": 118,
+  "thumbnail": "https://i.ytimg.com/vi/z3Y-gsBKChc/hqdefault.jpg",
+  "featured": false,
+  "createdAt": "2026-11-29T07:51:05Z",
+  "isManualCaption": true,
+  "cefrMetrics": {
+    "finalScore": 3.31,
+    "wpmScore": 2.01,
+    "vocabScore": 3.83,
+    "priorScore": 3.9,
+    "hardRatio": 0.204
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "start": 6.84,
+      "end": 14.84,
+      "textEn": "Since 2019, over a thousand imposing warehouse campuses have popped up around the world.",
+      "textVi": "Kể từ năm 2019, hơn một nghìn khuôn viên kho hàng đồ sộ đã mọc lên trên khắp thế giới.",
+      "wordCount": 14
+    },
+    {
+      "index": 1,
+      "start": 15.01,
+      "end": 19.39,
+      "textEn": "Each complex covers nearly 100,000 square meters,",
+      "textVi": "Mỗi khu phức hợp có diện tích gần 100.000 mét vuông,",
+      "wordCount": 8
+    },
+    {
+      "index": 2,
+      "start": 19.52,
+      "end": 26.02,
+      "textEn": "Uses as much water as a small town, and as much electricity as a small city.",
+      "textVi": "Sử dụng lượng nước bằng một thị trấn nhỏ, và lượng điện bằng một thành phố nhỏ.",
+      "wordCount": 16
+    },
+    {
+      "index": 3,
+      "start": 26.52,
+      "end": 33.53,
+      "textEn": "These are AI data centers— facilities for running and training Large Language Models.",
+      "textVi": "Đây là các trung tâm dữ liệu AI — các cơ sở để chạy và huấn luyện các Mô hình Ngôn ngữ Lớn.",
+      "wordCount": 13
+    },
+    {
+      "index": 4,
+      "start": 33.57,
+      "end": 35.86,
+      "textEn": "Like Claude and ChatGPT.",
+      "textVi": "Như Claude và ChatGPT.",
+      "wordCount": 4
+    },
+    {
+      "index": 5,
+      "start": 36.57,
+      "end": 42.25,
+      "textEn": "We’ve had similar data centers dedicated to operating the internet since the 2000s,",
+      "textVi": "Chúng tôi đã có các trung tâm dữ liệu tương tự chuyên vận hành internet từ những năm 2000,",
+      "wordCount": 14
+    },
+    {
+      "index": 6,
+      "start": 42.37,
+      "end": 49.54,
+      "textEn": "But these customized complexes come with a whole new suite of challenges and possibilities.",
+      "textVi": "Nhưng những khu phức hợp tùy chỉnh này lại mang đến một loạt thách thức và khả năng hoàn toàn mới.",
+      "wordCount": 14
+    },
+    {
+      "index": 7,
+      "start": 49.75,
+      "end": 54.22,
+      "textEn": "AI data centers are generally organized into several zones.",
+      "textVi": "Trung tâm dữ liệu AI thường được tổ chức thành nhiều khu vực khác nhau.",
+      "wordCount": 9
+    },
+    {
+      "index": 8,
+      "start": 54.38,
+      "end": 59.81,
+      "textEn": "The Network Operations Center manages data traffic and power consumption.",
+      "textVi": "Trung tâm Vận hành Mạng quản lý lưu lượng dữ liệu và mức tiêu thụ điện năng.",
+      "wordCount": 10
+    },
+    {
+      "index": 9,
+      "start": 60.14,
+      "end": 66.19,
+      "textEn": "Power systems including transformers, gas generators, and battery-powered backups.",
+      "textVi": "Hệ thống điện bao gồm máy biến áp, máy phát khí và hệ thống dự phòng chạy bằng pin.",
+      "wordCount": 10
+    },
+    {
+      "index": 10,
+      "start": 66.35,
+      "end": 69.52,
+      "textEn": "Ensure uninterrupted electricity flow.",
+      "textVi": "Đảm bảo dòng điện không bị gián đoạn.",
+      "wordCount": 4
+    },
+    {
+      "index": 11,
+      "start": 69.82,
+      "end": 77.07,
+      "textEn": "And a connectivity hub called the Meet-Me-Room directs incoming data into the heart of the data center:",
+      "textVi": "Và một trung tâm kết nối gọi là Meet-Me-Room dẫn dữ liệu đến vào trung tâm trung tâm dữ liệu:",
+      "wordCount": 19
+    },
+    {
+      "index": 12,
+      "start": 77.16,
+      "end": 78.53,
+      "textEn": "The server room.",
+      "textVi": "Phòng máy chủ.",
+      "wordCount": 3
+    },
+    {
+      "index": 13,
+      "start": 79.08,
+      "end": 84.87,
+      "textEn": "When you ask an LLM a question, your prompt enters one of these server rooms.",
+      "textVi": "Khi bạn hỏi một LLM một câu hỏi, lời nhắc của bạn sẽ vào một trong các phòng máy chủ này.",
+      "wordCount": 15
+    },
+    {
+      "index": 14,
+      "start": 85.12,
+      "end": 92.55,
+      "textEn": "It's too complicated to explore how that model responds right now, but it involves doing tons of math.",
+      "textVi": "Hiện tại quá phức tạp để khám phá cách mô hình đó phản hồi, nhưng nó đòi hỏi phải làm rất nhiều toán học.",
+      "wordCount": 18
+    },
+    {
+      "index": 15,
+      "start": 93.26,
+      "end": 98.89,
+      "textEn": "To manage these calculations, a data center relies on thousands of server racks,",
+      "textVi": "Để quản lý các phép tính này, một trung tâm dữ liệu dựa vào hàng ngàn giá máy chủ,",
+      "wordCount": 13
+    },
+    {
+      "index": 16,
+      "start": 98.93,
+      "end": 105.69,
+      "textEn": "Each stacked with trays containing server boards that house memory chips and GPUs.",
+      "textVi": "Mỗi giá chứa các khay chứa bo mạch chủ chứa chip bộ nhớ và GPU.",
+      "wordCount": 13
+    },
+    {
+      "index": 17,
+      "start": 106.1,
+      "end": 111.36,
+      "textEn": "These powerhouse microchips use thousands of tiny computing cores.",
+      "textVi": "Những vi mạch mạnh mẽ này sử dụng hàng ngàn lõi máy tính nhỏ xíu.",
+      "wordCount": 9
+    },
+    {
+      "index": 18,
+      "start": 111.36,
+      "end": 117.57,
+      "textEn": "Working in parallel to do trillions of mathematical operations per second.",
+      "textVi": "Làm việc song song để thực hiện hàng nghìn tỷ phép toán học mỗi giây.",
+      "wordCount": 11
+    },
+    {
+      "index": 19,
+      "start": 118.03,
+      "end": 122.41,
+      "textEn": "While most prompts only require a few GPUs to answer,",
+      "textVi": "Trong khi hầu hết các câu hỏi chỉ cần vài GPU để trả lời,",
+      "wordCount": 10
+    },
+    {
+      "index": 20,
+      "start": 122.58,
+      "end": 127.54,
+      "textEn": "Data centers already field tens of thousands of prompts a second.",
+      "textVi": "Trung tâm dữ liệu hiện đã xử lý hàng chục nghìn câu hỏi mỗi giây.",
+      "wordCount": 11
+    },
+    {
+      "index": 21,
+      "start": 127.71,
+      "end": 130.46,
+      "textEn": "And that rate is growing fast.",
+      "textVi": "Và tốc độ đó đang tăng nhanh.",
+      "wordCount": 6
+    },
+    {
+      "index": 22,
+      "start": 131.34,
+      "end": 138.18,
+      "textEn": "Plus, training LLMS requires hundreds of thousands of GPUs working together,",
+      "textVi": "Thêm vào đó, việc huấn luyện LLMS đòi hỏi hàng trăm nghìn GPU phối hợp với nhau,",
+      "wordCount": 11
+    },
+    {
+      "index": 23,
+      "start": 138.38,
+      "end": 144.06,
+      "textEn": "Making server grids like these essential to get an AI up and running.",
+      "textVi": "Làm cho các lưới máy chủ như thế này trở nên thiết yếu để AI hoạt động.",
+      "wordCount": 13
+    },
+    {
+      "index": 24,
+      "start": 145.02,
+      "end": 150.48,
+      "textEn": "However, all this energy-intensive work leads to a major problem: heat.",
+      "textVi": "Tuy nhiên, tất cả công việc tiêu tốn nhiều năng lượng này dẫn đến một vấn đề lớn: nhiệt.",
+      "wordCount": 12
+    },
+    {
+      "index": 25,
+      "start": 150.69,
+      "end": 157.28,
+      "textEn": "Even in climate-controlled server rooms, GPUs get hot enough to melt server boards.",
+      "textVi": "Ngay cả trong các phòng máy chủ được kiểm soát nhiệt độ, GPU cũng nóng đến mức làm tan chảy bo mạch máy chủ.",
+      "wordCount": 14
+    },
+    {
+      "index": 26,
+      "start": 157.53,
+      "end": 162.49,
+      "textEn": "And the copper wires connecting these chips constantly dissipate energy,",
+      "textVi": "Và các dây đồng nối các chip này liên tục tiêu tán năng lượng,",
+      "wordCount": 10
+    },
+    {
+      "index": 27,
+      "start": 162.66,
+      "end": 166.7,
+      "textEn": "Using more electricity and generating additional heat.",
+      "textVi": "Sử dụng nhiều điện hơn và tạo ra thêm nhiệt.",
+      "wordCount": 7
+    },
+    {
+      "index": 28,
+      "start": 167.46,
+      "end": 170.58,
+      "textEn": "Fortunately, engineers are on the job.",
+      "textVi": "May mắn thay, các kỹ sư đang làm việc.",
+      "wordCount": 6
+    },
+    {
+      "index": 29,
+      "start": 170.96,
+      "end": 178.05,
+      "textEn": "To cool chips, they’re using tried-and-true solutions like water towers that absorb and evaporate heat.",
+      "textVi": "Để làm mát chip, họ sử dụng các giải pháp đã được kiểm chứng như tháp nước hấp thụ và bay hơi nhiệt.",
+      "wordCount": 18
+    },
+    {
+      "index": 30,
+      "start": 178.17,
+      "end": 183.35,
+      "textEn": "Alongside new approaches like piping chilled water behind server boards,",
+      "textVi": "Bên cạnh các phương pháp mới như bơm nước lạnh phía sau các bảng máy chủ,",
+      "wordCount": 10
+    },
+    {
+      "index": 31,
+      "start": 183.55,
+      "end": 188.52,
+      "textEn": "Or dunking entire trays into non-conductive cooling liquids.",
+      "textVi": "Hoặc nhúng cả khay vào các chất lỏng làm mát không dẫn điện.",
+      "wordCount": 9
+    },
+    {
+      "index": 32,
+      "start": 189.31,
+      "end": 195.98,
+      "textEn": "At the same time, they're replacing inefficient copper wires that transmit data through electricity.",
+      "textVi": "Đồng thời, họ đang thay thế các dây đồng kém hiệu quả truyền dữ liệu qua điện.",
+      "wordCount": 14
+    },
+    {
+      "index": 33,
+      "start": 195.98,
+      "end": 200.03,
+      "textEn": "With optical fibers that transmit data through light.",
+      "textVi": "Với các sợi quang truyền dữ liệu qua ánh sáng.",
+      "wordCount": 8
+    },
+    {
+      "index": 34,
+      "start": 201.2,
+      "end": 207.7,
+      "textEn": "At the top of many racks, optical transceivers convert electrical data to light signals,",
+      "textVi": "Ở phía trên của nhiều giá đỡ, các bộ thu phát quang chuyển đổi dữ liệu điện thành tín hiệu ánh sáng,",
+      "wordCount": 14
+    },
+    {
+      "index": 35,
+      "start": 207.87,
+      "end": 215.34,
+      "textEn": "Which travel through optical fibers with higher data fidelity than copper and near-zero power loss.",
+      "textVi": "Chúng đi qua cáp quang với độ trung thực dữ liệu cao hơn đồng và gần như mất điện năng.",
+      "wordCount": 16
+    },
+    {
+      "index": 36,
+      "start": 215.75,
+      "end": 223.97,
+      "textEn": "And as photonics technology gets further integrated inside servers, it can solve another major problem.",
+      "textVi": "Và khi công nghệ quang tử được tích hợp sâu hơn trong các máy chủ, nó có thể giải quyết một vấn đề lớn khác.",
+      "wordCount": 15
+    },
+    {
+      "index": 37,
+      "start": 224.26,
+      "end": 231.85,
+      "textEn": "GPUs only have so much space for copper connections, limiting how much data they transmit at once.",
+      "textVi": "GPU chỉ có một lượng không gian nhất định cho kết nối đồng, giới hạn lượng dữ liệu truyền cùng lúc.",
+      "wordCount": 17
+    },
+    {
+      "index": 38,
+      "start": 232.56,
+      "end": 237.61,
+      "textEn": "But integrated photonic chips can use different wavelengths of light.",
+      "textVi": "Nhưng các chip quang tử tích hợp có thể sử dụng các bước sóng ánh sáng khác nhau.",
+      "wordCount": 10
+    },
+    {
+      "index": 39,
+      "start": 237.65,
+      "end": 242.2,
+      "textEn": "To send multiple streams of data over a few optical lines.",
+      "textVi": "Để gửi nhiều luồng dữ liệu qua vài đường quang học.",
+      "wordCount": 11
+    },
+    {
+      "index": 40,
+      "start": 242.7,
+      "end": 250.37,
+      "textEn": "This same tech could even let GPUs interact with memory chips on neighboring trays and racks—",
+      "textVi": "Công nghệ này thậm chí có thể cho phép GPU tương tác với các chip bộ nhớ trên khay và giá đỡ lân cận—",
+      "wordCount": 16
+    },
+    {
+      "index": 41,
+      "start": 250.5,
+      "end": 255.88,
+      "textEn": "Spreading out their heat load and allowing bigger LLMs to use less power.",
+      "textVi": "Phân tán tải nhiệt và cho phép các LLM lớn hơn sử dụng ít điện hơn.",
+      "wordCount": 13
+    },
+    {
+      "index": 42,
+      "start": 256.58,
+      "end": 263.76,
+      "textEn": "While some experts believe integrated photonics will reduce data center power use by nearly 50%,",
+      "textVi": "Mặc dù một số chuyên gia tin rằng quang tử tích hợp sẽ giảm gần 50% lượng điện trung tâm dữ liệu,",
+      "wordCount": 15
+    },
+    {
+      "index": 43,
+      "start": 263.76,
+      "end": 266.14,
+      "textEn": "This still might not be enough.",
+      "textVi": "Điều này vẫn có thể chưa đủ.",
+      "wordCount": 6
+    },
+    {
+      "index": 44,
+      "start": 266.51,
+      "end": 271.31,
+      "textEn": "GPUs run at roughly 16 light bulbs worth of energy.",
+      "textVi": "GPU tiêu thụ khoảng 16 bóng đèn.",
+      "wordCount": 10
+    },
+    {
+      "index": 45,
+      "start": 271.6,
+      "end": 274.94,
+      "textEn": "Multiply that by every GPU in a data center,",
+      "textVi": "Nhân với mỗi GPU trong một trung tâm dữ liệu,",
+      "wordCount": 9
+    },
+    {
+      "index": 46,
+      "start": 275.1,
+      "end": 279.82,
+      "textEn": "And you're looking at enough energy to power 300,000 homes.",
+      "textVi": "Và bạn đang nhìn thấy đủ năng lượng để cung cấp cho 300.000 ngôi nhà.",
+      "wordCount": 11
+    },
+    {
+      "index": 47,
+      "start": 280.4,
+      "end": 287.91,
+      "textEn": "Companies are also pursuing ever-smarter AI, which, so far, has meant ever-larger AI.",
+      "textVi": "Các công ty cũng đang theo đuổi AI ngày càng thông minh hơn, điều này cho đến nay đã đồng nghĩa với việc AI ngày càng lớn hơn.",
+      "wordCount": 15
+    },
+    {
+      "index": 48,
+      "start": 288.41,
+      "end": 295.79,
+      "textEn": "Even with increasing efficiencies, larger models require bigger data centers and more electricity.",
+      "textVi": "Ngay cả khi hiệu quả ngày càng tăng, các mô hình lớn hơn đòi hỏi trung tâm dữ liệu lớn hơn và nhiều điện hơn.",
+      "wordCount": 13
+    },
+    {
+      "index": 49,
+      "start": 296.38,
+      "end": 299.55,
+      "textEn": "Some estimates predict that by 2028,",
+      "textVi": "Một số ước tính dự đoán rằng đến năm 2028,",
+      "wordCount": 6
+    },
+    {
+      "index": 50,
+      "start": 299.71,
+      "end": 306.26,
+      "textEn": "US data centers alone could be using as much energy as eight New York Citys.",
+      "textVi": "Chỉ riêng các trung tâm dữ liệu của Mỹ có thể đã sử dụng lượng năng lượng tương đương tám thành phố New York.",
+      "wordCount": 15
+    },
+    {
+      "index": 51,
+      "start": 306.76,
+      "end": 313.43,
+      "textEn": "In fact, some AI companies have already proposed pairing next-gen data centers.",
+      "textVi": "Thực tế, một số công ty AI đã đề xuất kết hợp các trung tâm dữ liệu thế hệ mới.",
+      "wordCount": 13
+    },
+    {
+      "index": 52,
+      "start": 313.43,
+      "end": 316.65,
+      "textEn": "With their own personal nuclear power plant.",
+      "textVi": "Với nhà máy điện hạt nhân riêng của họ.",
+      "wordCount": 7
+    },
+    {
+      "index": 53,
+      "start": 317.27,
+      "end": 322.49,
+      "textEn": "Clearly, we don’t have enough energy to support this rapid expansion,",
+      "textVi": "Rõ ràng, chúng ta không có đủ năng lượng để hỗ trợ sự mở rộng nhanh chóng này,",
+      "wordCount": 12
+    },
+    {
+      "index": 54,
+      "start": 322.82,
+      "end": 327.57,
+      "textEn": "So we either need to hit the brakes or find ways to compute smarter.",
+      "textVi": "Vì vậy, chúng ta hoặc phải dừng lại hoặc tìm cách tính toán thông minh hơn.",
+      "wordCount": 14
+    },
+    {
+      "index": 55,
+      "start": 327.99,
+      "end": 333.66,
+      "textEn": "For example, while current LLMs are designed to answer every possible question,",
+      "textVi": "Ví dụ, trong khi các LLM hiện tại được thiết kế để trả lời mọi câu hỏi có thể,",
+      "wordCount": 12
+    },
+    {
+      "index": 56,
+      "start": 334.0,
+      "end": 338.75,
+      "textEn": "You don’t need a model that knows Shakespeare to help you fix your dishwasher.",
+      "textVi": "Bạn không cần một mô hình biết Shakespeare để giúp bạn sửa máy rửa chén.",
+      "wordCount": 15
+    },
+    {
+      "index": 57,
+      "start": 339.0,
+      "end": 345.72,
+      "textEn": "We could design topic-specific “small language models” stored in micro-data centers.",
+      "textVi": "Chúng ta có thể thiết kế các \"mô hình ngôn ngữ nhỏ\" theo chủ đề được lưu trữ trong các trung tâm dữ liệu vi mô.",
+      "wordCount": 13
+    },
+    {
+      "index": 58,
+      "start": 346.38,
+      "end": 352.22,
+      "textEn": "Alternately, tomorrow’s LLMs might employ new forms of optical computing.",
+      "textVi": "Ngoài ra, các LLM ngày mai có thể áp dụng các hình thức tính toán quang học mới.",
+      "wordCount": 11
+    },
+    {
+      "index": 59,
+      "start": 352.22,
+      "end": 356.89,
+      "textEn": "That cut energy costs by using light itself to do the math.",
+      "textVi": "Điều đó đã giảm chi phí năng lượng bằng cách sử dụng chính ánh sáng để tính toán.",
+      "wordCount": 12
+    },
+    {
+      "index": 60,
+      "start": 357.19,
+      "end": 363.98,
+      "textEn": "But it won’t matter how efficient these systems get if our hunger for AI keeps increasing.",
+      "textVi": "Nhưng việc các hệ thống này hiệu quả đến đâu cũng không quan trọng nếu nhu cầu AI của chúng ta tiếp tục tăng.",
+      "wordCount": 17
+    },
+    {
+      "index": 61,
+      "start": 364.36,
+      "end": 368.45,
+      "textEn": "Ultimately, this isn’t a technical problem, it’s a social one:",
+      "textVi": "Cuối cùng, đây không phải là vấn đề kỹ thuật, mà là vấn đề xã hội:",
+      "wordCount": 12
+    },
+    {
+      "index": 62,
+      "start": 368.74,
+      "end": 374.41,
+      "textEn": "Just how many resources are we willing to spend to build smarter machines?",
+      "textVi": "Chúng ta sẵn sàng chi bao nhiêu nguồn lực để xây dựng máy móc thông minh hơn?",
+      "wordCount": 13
+    }
+  ],
+  "quizItems": [
+    {
+      "id": "q1",
+      "sentenceIndex": 0,
+      "start": 6.84,
+      "end": 14.84,
+      "prompt": "Since 2019, over a thousand imposing ____ campuses have popped up around the world.",
+      "sentenceVi": "Kể từ năm 2019, hơn một nghìn khuôn viên kho hàng đồ sộ đã mọc lên trên khắp thế giới.",
+      "answer": "warehouse",
+      "options": [
+        "integrity",
+        "suburb",
+        "warehouse",
+        "silence"
+      ],
+      "meaningVi": "kho",
+      "cefr": "C1",
+      "ipa": "/ˈwerhaʊs/",
+      "pos": "n"
+    },
+    {
+      "id": "q2",
+      "sentenceIndex": 6,
+      "start": 42.37,
+      "end": 49.54,
+      "prompt": "But these customized complexes come with a whole new ____ of challenges and possibilities.",
+      "sentenceVi": "Nhưng những khu phức hợp tùy chỉnh này lại mang đến một loạt thách thức và khả năng hoàn toàn mới.",
+      "answer": "suite",
+      "options": [
+        "composer",
+        "atrocity",
+        "suite",
+        "loan"
+      ],
+      "meaningVi": "bộ",
+      "cefr": "C1",
+      "ipa": "/swiːt/",
+      "pos": "n"
+    },
+    {
+      "id": "q3",
+      "sentenceIndex": 8,
+      "start": 54.38,
+      "end": 59.81,
+      "prompt": "The Network Operations Center manages data traffic and power ____.",
+      "sentenceVi": "Trung tâm Vận hành Mạng quản lý lưu lượng dữ liệu và mức tiêu thụ điện năng.",
+      "answer": "consumption",
+      "options": [
+        "pregnancy",
+        "investment",
+        "consumption",
+        "companion"
+      ],
+      "meaningVi": "tiêu thụ",
+      "cefr": "B2",
+      "ipa": "/kənˈsʌmpʃn/",
+      "pos": "n"
+    },
+    {
+      "id": "q4",
+      "sentenceIndex": 26,
+      "start": 157.53,
+      "end": 162.49,
+      "prompt": "And the copper wires connecting these chips ____ dissipate energy,",
+      "sentenceVi": "Và các dây đồng nối các chip này liên tục tiêu tán năng lượng,",
+      "answer": "constantly",
+      "options": [
+        "presumably",
+        "embrace",
+        "constantly",
+        "undoubtedly"
+      ],
+      "meaningVi": "liên tục",
+      "cefr": "B2",
+      "ipa": "/ˈkɑːnstəntli/",
+      "pos": "v"
+    },
+    {
+      "id": "q5",
+      "sentenceIndex": 29,
+      "start": 170.96,
+      "end": 178.05,
+      "prompt": "To cool chips, they’re using tried-and-true solutions like water towers that ____ and evaporate heat.",
+      "sentenceVi": "Để làm mát chip, họ sử dụng các giải pháp đã được kiểm chứng như tháp nước hấp thụ và bay hơi nhiệt.",
+      "answer": "absorb",
+      "options": [
+        "possibly",
+        "fundraise",
+        "stumble",
+        "absorb"
+      ],
+      "meaningVi": "hấp thụ",
+      "cefr": "B2",
+      "ipa": "/əbˈzɔːrb/",
+      "pos": "v"
+    },
+    {
+      "id": "q6",
+      "sentenceIndex": 32,
+      "start": 189.31,
+      "end": 195.98,
+      "prompt": "At the same time, they're replacing inefficient copper wires that ____ data through electricity.",
+      "sentenceVi": "Đồng thời, họ đang thay thế các dây đồng kém hiệu quả truyền dữ liệu qua điện.",
+      "answer": "transmit",
+      "options": [
+        "dominate",
+        "consist",
+        "intensify",
+        "transmit"
+      ],
+      "meaningVi": "truyền tải",
+      "cefr": "B2",
+      "ipa": "/trænzˈmɪt/",
+      "pos": "v"
+    },
+    {
+      "id": "q7",
+      "sentenceIndex": 39,
+      "start": 237.65,
+      "end": 242.2,
+      "prompt": "To send ____ streams of data over a few optical lines.",
+      "sentenceVi": "Để gửi nhiều luồng dữ liệu qua vài đường quang học.",
+      "answer": "multiple",
+      "options": [
+        "pointed",
+        "multiple",
+        "athletic",
+        "smooth"
+      ],
+      "meaningVi": "nhiều",
+      "cefr": "B2",
+      "ipa": "/ˈmʌltɪpl/",
+      "pos": "adj"
+    },
+    {
+      "id": "q8",
+      "sentenceIndex": 45,
+      "start": 271.6,
+      "end": 274.94,
+      "prompt": "____ that by every GPU in a data center,",
+      "sentenceVi": "Nhân với mỗi GPU trong một trung tâm dữ liệu,",
+      "answer": "Multiply",
+      "options": [
+        "Decline",
+        "Relate",
+        "Accordingly",
+        "Multiply"
+      ],
+      "meaningVi": "nhân lên",
+      "cefr": "B2",
+      "ipa": "/ˈmʌltɪplaɪ/",
+      "pos": "v"
+    }
+  ]
+}

@@ -1,26 +1,5 @@
 [
   {
-    "slug": "ted-ed",
-    "name": "TED-Ed",
-    "tier": "famous",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "B2–C1",
-    "targetCount": 110,
-    "videoCount": 6,
-    "avgDurationSec": 328,
-    "avgWpm": 132,
-    "dominantLevel": "B2",
-    "levels": [
-      "B2"
-    ],
-    "topics": [
-      "Khoa học & Công nghệ",
-      "Tin tức & Văn hóa"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/1IVlILdETAw/hqdefault.jpg"
-  },
-  {
     "slug": "bbc-learning-english",
     "name": "BBC Learning English",
     "tier": "famous",
@@ -28,40 +7,49 @@
     "accentCode": "UK",
     "levelRange": "A2–B2",
     "targetCount": 110,
-    "videoCount": 4,
-    "avgDurationSec": 376,
-    "avgWpm": 156,
+    "videoCount": 110,
+    "avgDurationSec": 385,
+    "avgWpm": 147,
     "dominantLevel": "B1",
     "levels": [
-      "B1"
+      "A2",
+      "B1",
+      "B2"
     ],
     "topics": [
+      "Công sở & Kinh doanh",
       "Giao tiếp hàng ngày",
       "Khoa học & Công nghệ",
+      "Kỹ năng & Phát triển",
       "Tin tức & Văn hóa"
     ],
     "sampleThumbnail": "https://i.ytimg.com/vi/2lxvNnGkdTo/hqdefault.jpg"
   },
   {
-    "slug": "english-with-lucy",
-    "name": "English with Lucy",
+    "slug": "ted-ed",
+    "name": "TED-Ed",
     "tier": "famous",
-    "accent": "Anh (UK)",
-    "accentCode": "UK",
-    "levelRange": "A2–B2",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "B2–C1",
     "targetCount": 110,
-    "videoCount": 4,
-    "avgDurationSec": 454,
-    "avgWpm": 109,
-    "dominantLevel": "A2",
+    "videoCount": 110,
+    "avgDurationSec": 353,
+    "avgWpm": 137,
+    "dominantLevel": "B2",
     "levels": [
-      "A2",
-      "B1"
+      "B1",
+      "B2",
+      "C1"
     ],
     "topics": [
-      "Kỹ năng & Phát triển"
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Khoa học & Công nghệ",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
     ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/R5NC9yyTeZ8/hqdefault.jpg"
+    "sampleThumbnail": "https://i.ytimg.com/vi/1IVlILdETAw/hqdefault.jpg"
   },
   {
     "slug": "kurzgesagt",
@@ -71,59 +59,119 @@
     "accentCode": "UK",
     "levelRange": "B2–C1",
     "targetCount": 50,
-    "videoCount": 4,
-    "avgDurationSec": 651,
-    "avgWpm": 160,
+    "videoCount": 50,
+    "avgDurationSec": 702,
+    "avgWpm": 164,
     "dominantLevel": "B2",
     "levels": [
       "B2",
       "C1"
     ],
     "topics": [
-      "Khoa học & Công nghệ"
+      "Giao tiếp hàng ngày",
+      "Khoa học & Công nghệ",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
     ],
     "sampleThumbnail": "https://i.ytimg.com/vi/ZSch_NgZpQs/hqdefault.jpg"
   },
   {
-    "slug": "speak-english-with-vanessa",
-    "name": "Speak English With Vanessa",
+    "slug": "business-english-pod",
+    "name": "Business English Pod",
     "tier": "standard",
-    "accent": "Mỹ (US)",
+    "accent": "Mỹ/Quốc tế",
     "accentCode": "US",
-    "levelRange": "A2–B1",
+    "levelRange": "B1–B2",
     "targetCount": 40,
-    "videoCount": 2,
-    "avgDurationSec": 492,
-    "avgWpm": 139,
+    "videoCount": 40,
+    "avgDurationSec": 519,
+    "avgWpm": 94,
     "dominantLevel": "A2",
     "levels": [
-      "A2"
+      "A1",
+      "A2",
+      "B1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Khoa học & Công nghệ",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/fhR7fPQjRdA/hqdefault.jpg"
+  },
+  {
+    "slug": "the-school-of-life",
+    "name": "The School of Life",
+    "tier": "standard",
+    "accent": "Anh (UK)",
+    "accentCode": "UK",
+    "levelRange": "B2–C1",
+    "targetCount": 40,
+    "videoCount": 40,
+    "avgDurationSec": 260,
+    "avgWpm": 163,
+    "dominantLevel": "B2",
+    "levels": [
+      "B2",
+      "C1"
     ],
     "topics": [
       "Giao tiếp hàng ngày",
-      "Kỹ năng & Phát triển"
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
     ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/EJQMxdPNHDk/hqdefault.jpg"
+    "sampleThumbnail": "https://i.ytimg.com/vi/G0FJbB-tCSU/hqdefault.jpg"
   },
   {
-    "slug": "english-speaking-course",
-    "name": "English Speaking Course",
+    "slug": "mmmenglish",
+    "name": "mmmEnglish",
     "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "A1–A2",
-    "targetCount": 30,
-    "videoCount": 1,
-    "avgDurationSec": 535,
-    "avgWpm": 105,
-    "dominantLevel": "A1",
+    "accent": "Úc (AU)",
+    "accentCode": "AU",
+    "levelRange": "A2–B1",
+    "targetCount": 40,
+    "videoCount": 40,
+    "avgDurationSec": 675,
+    "avgWpm": 129,
+    "dominantLevel": "A2",
     "levels": [
-      "A1"
+      "A1",
+      "A2",
+      "B1"
     ],
     "topics": [
-      "Giao tiếp hàng ngày"
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển"
     ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/s2EYIDY8wSM/hqdefault.jpg"
+    "sampleThumbnail": "https://i.ytimg.com/vi/m5hP4f_Kpzg/hqdefault.jpg"
+  },
+  {
+    "slug": "asapscience",
+    "name": "AsapSCIENCE",
+    "tier": "standard",
+    "accent": "Canada (CA)",
+    "accentCode": "CA",
+    "levelRange": "B1–B2",
+    "targetCount": 35,
+    "videoCount": 35,
+    "avgDurationSec": 407,
+    "avgWpm": 184,
+    "dominantLevel": "B2",
+    "levels": [
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+    ],
+    "topics": [
+      "Khoa học & Công nghệ",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/gMur01WsXZU/hqdefault.jpg"
   },
   {
     "slug": "ted",
@@ -133,17 +181,293 @@
     "accentCode": "INTL",
     "levelRange": "B2–C1",
     "targetCount": 110,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
+    "videoCount": 33,
+    "avgDurationSec": 517,
+    "avgWpm": 138,
+    "dominantLevel": "B2",
+    "levels": [
+      "B1",
+      "B2",
+      "C1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Khoa học & Công nghệ",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/Zsc9B3-1kTI/hqdefault.jpg"
+  },
+  {
+    "slug": "englishclass101",
+    "name": "EnglishClass101",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "A1–B1",
+    "targetCount": 40,
+    "videoCount": 33,
+    "avgDurationSec": 525,
+    "avgWpm": 163,
+    "dominantLevel": "B1",
+    "levels": [
+      "A1",
+      "A2",
+      "B1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/ialTcRTsB2o/hqdefault.jpg"
+  },
+  {
+    "slug": "english-with-lucy",
+    "name": "English with Lucy",
+    "tier": "famous",
+    "accent": "Anh (UK)",
+    "accentCode": "UK",
+    "levelRange": "A2–B2",
+    "targetCount": 110,
+    "videoCount": 31,
+    "avgDurationSec": 697,
+    "avgWpm": 130,
+    "dominantLevel": "A2",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "topics": [
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/R5NC9yyTeZ8/hqdefault.jpg"
+  },
+  {
+    "slug": "linguamarina",
+    "name": "Linguamarina",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "B1–B2",
+    "targetCount": 30,
+    "videoCount": 30,
+    "avgDurationSec": 633,
+    "avgWpm": 170,
+    "dominantLevel": "B1",
+    "levels": [
+      "B1",
+      "B2"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/qMUJBlTjTXg/hqdefault.jpg"
+  },
+  {
+    "slug": "bob-the-canadian",
+    "name": "Bob the Canadian",
+    "tier": "standard",
+    "accent": "Canada (CA)",
+    "accentCode": "CA",
+    "levelRange": "A2–B1",
+    "targetCount": 40,
+    "videoCount": 26,
+    "avgDurationSec": 466,
+    "avgWpm": 190,
+    "dominantLevel": "B1",
+    "levels": [
+      "B1"
+    ],
+    "topics": [
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/a2jG1tYUnvk/hqdefault.jpg"
+  },
+  {
+    "slug": "easy-english",
+    "name": "Easy English",
+    "tier": "standard",
+    "accent": "Mỹ/Anh",
+    "accentCode": "US",
+    "levelRange": "A1–A2",
+    "targetCount": 35,
+    "videoCount": 20,
+    "avgDurationSec": 833,
+    "avgWpm": 104,
+    "dominantLevel": "A1",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/RHVm7muq_4c/hqdefault.jpg"
+  },
+  {
+    "slug": "business-insider",
+    "name": "Business Insider",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "B2",
+    "targetCount": 35,
+    "videoCount": 19,
+    "avgDurationSec": 575,
+    "avgWpm": 157,
+    "dominantLevel": "B2",
+    "levels": [
+      "B1",
+      "B2",
+      "C1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Giao tiếp hàng ngày",
+      "Khoa học & Công nghệ",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/3tzsuxfHeAU/hqdefault.jpg"
+  },
+  {
+    "slug": "vox",
+    "name": "Vox",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "B2–C1",
+    "targetCount": 40,
+    "videoCount": 15,
+    "avgDurationSec": 492,
+    "avgWpm": 166,
+    "dominantLevel": "B2",
+    "levels": [
+      "B2",
+      "C1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Khoa học & Công nghệ",
+      "Tin tức & Văn hóa"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/X9hUgEy__ZE/hqdefault.jpg"
+  },
+  {
+    "slug": "rachels-english",
+    "name": "Rachel's English",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "B1–B2",
+    "targetCount": 35,
+    "videoCount": 13,
+    "avgDurationSec": 629,
+    "avgWpm": 135,
+    "dominantLevel": "B1",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh",
+      "Kỹ năng & Phát triển"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/tMMkScMKtsQ/hqdefault.jpg"
+  },
+  {
+    "slug": "english-speaking-course",
+    "name": "English Speaking Course",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "A1–A2",
+    "targetCount": 30,
+    "videoCount": 9,
+    "avgDurationSec": 705,
+    "avgWpm": 109,
+    "dominantLevel": "A1",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "topics": [
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/s2EYIDY8wSM/hqdefault.jpg"
+  },
+  {
+    "slug": "harvard-business-review",
+    "name": "Harvard Business Review",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "B2–C1",
+    "targetCount": 35,
+    "videoCount": 8,
+    "avgDurationSec": 227,
+    "avgWpm": 171,
     "dominantLevel": "C1",
     "levels": [
+      "B2",
       "C1"
+    ],
+    "topics": [
+      "Công sở & Kinh doanh"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/KCCA22ngoPU/hqdefault.jpg"
+  },
+  {
+    "slug": "speak-english-with-vanessa",
+    "name": "Speak English With Vanessa",
+    "tier": "standard",
+    "accent": "Mỹ (US)",
+    "accentCode": "US",
+    "levelRange": "A2–B1",
+    "targetCount": 40,
+    "videoCount": 7,
+    "avgDurationSec": 703,
+    "avgWpm": 153,
+    "dominantLevel": "A2",
+    "levels": [
+      "A2",
+      "B1"
+    ],
+    "topics": [
+      "Giao tiếp hàng ngày",
+      "Kỹ năng & Phát triển"
+    ],
+    "sampleThumbnail": "https://i.ytimg.com/vi/EJQMxdPNHDk/hqdefault.jpg"
+  },
+  {
+    "slug": "reallife-english",
+    "name": "RealLife English",
+    "tier": "standard",
+    "accent": "Mỹ/Quốc tế",
+    "accentCode": "US",
+    "levelRange": "B1–B2",
+    "targetCount": 30,
+    "videoCount": 3,
+    "avgDurationSec": 838,
+    "avgWpm": 184,
+    "dominantLevel": "B2",
+    "levels": [
+      "B1",
+      "B2"
     ],
     "topics": [
       "Kỹ năng & Phát triển"
     ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/Zsc9B3-1kTI/hqdefault.jpg"
+    "sampleThumbnail": "https://i.ytimg.com/vi/kqEWuxDyvQQ/hqdefault.jpg"
   },
   {
     "slug": "voa-learning-english",
@@ -166,86 +490,6 @@
     "sampleThumbnail": "https://i.ytimg.com/vi/q4PkX8_xUYk/hqdefault.jpg"
   },
   {
-    "slug": "asapscience",
-    "name": "AsapSCIENCE",
-    "tier": "standard",
-    "accent": "Canada (CA)",
-    "accentCode": "CA",
-    "levelRange": "B1–B2",
-    "targetCount": 35,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B2",
-    "levels": [
-      "B2"
-    ],
-    "topics": [
-      "Khoa học & Công nghệ"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/gMur01WsXZU/hqdefault.jpg"
-  },
-  {
-    "slug": "bob-the-canadian",
-    "name": "Bob the Canadian",
-    "tier": "standard",
-    "accent": "Canada (CA)",
-    "accentCode": "CA",
-    "levelRange": "A2–B1",
-    "targetCount": 40,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "A2",
-    "levels": [
-      "A2"
-    ],
-    "topics": [
-      "Giao tiếp hàng ngày"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/a2jG1tYUnvk/hqdefault.jpg"
-  },
-  {
-    "slug": "business-english-pod",
-    "name": "Business English Pod",
-    "tier": "standard",
-    "accent": "Mỹ/Quốc tế",
-    "accentCode": "US",
-    "levelRange": "B1–B2",
-    "targetCount": 40,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B1",
-    "levels": [
-      "B1"
-    ],
-    "topics": [
-      "Công sở & Kinh doanh"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/fhR7fPQjRdA/hqdefault.jpg"
-  },
-  {
-    "slug": "business-insider",
-    "name": "Business Insider",
-    "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "B2",
-    "targetCount": 35,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B2",
-    "levels": [
-      "B2"
-    ],
-    "topics": [
-      "Công sở & Kinh doanh"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/3tzsuxfHeAU/hqdefault.jpg"
-  },
-  {
     "slug": "crashcourse",
     "name": "CrashCourse",
     "tier": "standard",
@@ -264,66 +508,6 @@
       "Khoa học & Công nghệ"
     ],
     "sampleThumbnail": "https://i.ytimg.com/vi/TMTLNFv5MQE/hqdefault.jpg"
-  },
-  {
-    "slug": "easy-english",
-    "name": "Easy English",
-    "tier": "standard",
-    "accent": "Mỹ/Anh",
-    "accentCode": "US",
-    "levelRange": "A1–A2",
-    "targetCount": 35,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "A1",
-    "levels": [
-      "A1"
-    ],
-    "topics": [
-      "Giao tiếp hàng ngày"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/RHVm7muq_4c/hqdefault.jpg"
-  },
-  {
-    "slug": "englishclass101",
-    "name": "EnglishClass101",
-    "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "A1–B1",
-    "targetCount": 40,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "A2",
-    "levels": [
-      "A2"
-    ],
-    "topics": [
-      "Giao tiếp hàng ngày"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/ialTcRTsB2o/hqdefault.jpg"
-  },
-  {
-    "slug": "harvard-business-review",
-    "name": "Harvard Business Review",
-    "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "B2–C1",
-    "targetCount": 35,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "C1",
-    "levels": [
-      "C1"
-    ],
-    "topics": [
-      "Công sở & Kinh doanh"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/KCCA22ngoPU/hqdefault.jpg"
   },
   {
     "slug": "inside-edition",
@@ -346,26 +530,6 @@
     "sampleThumbnail": "https://i.ytimg.com/vi/Ou4VHpkvYJ8/hqdefault.jpg"
   },
   {
-    "slug": "linguamarina",
-    "name": "Linguamarina",
-    "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "B1–B2",
-    "targetCount": 30,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B1",
-    "levels": [
-      "B1"
-    ],
-    "topics": [
-      "Kỹ năng & Phát triển"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/qMUJBlTjTXg/hqdefault.jpg"
-  },
-  {
     "slug": "national-geographic",
     "name": "National Geographic",
     "tier": "standard",
@@ -384,105 +548,5 @@
       "Khoa học & Công nghệ"
     ],
     "sampleThumbnail": "https://i.ytimg.com/vi/pXhcmmWMFf4/hqdefault.jpg"
-  },
-  {
-    "slug": "rachels-english",
-    "name": "Rachel's English",
-    "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "B1–B2",
-    "targetCount": 35,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B1",
-    "levels": [
-      "B1"
-    ],
-    "topics": [
-      "Kỹ năng & Phát triển"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/tMMkScMKtsQ/hqdefault.jpg"
-  },
-  {
-    "slug": "reallife-english",
-    "name": "RealLife English",
-    "tier": "standard",
-    "accent": "Mỹ/Quốc tế",
-    "accentCode": "US",
-    "levelRange": "B1–B2",
-    "targetCount": 30,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B1",
-    "levels": [
-      "B1"
-    ],
-    "topics": [
-      "Giao tiếp hàng ngày"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/kqEWuxDyvQQ/hqdefault.jpg"
-  },
-  {
-    "slug": "the-school-of-life",
-    "name": "The School of Life",
-    "tier": "standard",
-    "accent": "Anh (UK)",
-    "accentCode": "UK",
-    "levelRange": "B2–C1",
-    "targetCount": 40,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B2",
-    "levels": [
-      "B2"
-    ],
-    "topics": [
-      "Kỹ năng & Phát triển"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/G0FJbB-tCSU/hqdefault.jpg"
-  },
-  {
-    "slug": "vox",
-    "name": "Vox",
-    "tier": "standard",
-    "accent": "Mỹ (US)",
-    "accentCode": "US",
-    "levelRange": "B2–C1",
-    "targetCount": 40,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "B2",
-    "levels": [
-      "B2"
-    ],
-    "topics": [
-      "Tin tức & Văn hóa"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/X9hUgEy__ZE/hqdefault.jpg"
-  },
-  {
-    "slug": "mmmenglish",
-    "name": "mmmEnglish",
-    "tier": "standard",
-    "accent": "Úc (AU)",
-    "accentCode": "AU",
-    "levelRange": "A2–B1",
-    "targetCount": 40,
-    "videoCount": 0,
-    "avgDurationSec": 0,
-    "avgWpm": 0,
-    "dominantLevel": "A2",
-    "levels": [
-      "A2"
-    ],
-    "topics": [
-      "Giao tiếp hàng ngày"
-    ],
-    "sampleThumbnail": "https://i.ytimg.com/vi/m5hP4f_Kpzg/hqdefault.jpg"
   }
 ]

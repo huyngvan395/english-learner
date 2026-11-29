@@ -1,0 +1,588 @@
+{
+  "id": "yt-7dm2AsJ3-E8",
+  "youtubeId": "7dm2AsJ3-E8",
+  "titleEn": "Your phone’s camera isn’t as good as you think - Rachel Yang",
+  "titleVi": "Camera điện thoại của bạn không tốt như bạn nghĩ đâu - Rachel Yang",
+  "channel": "TED-Ed",
+  "channelSlug": "ted-ed",
+  "durationSec": 260,
+  "level": "B2",
+  "topic": "Khoa học & Công nghệ",
+  "sentenceCount": 51,
+  "wpm": 168,
+  "thumbnail": "https://i.ytimg.com/vi/7dm2AsJ3-E8/hqdefault.jpg",
+  "featured": false,
+  "createdAt": "2026-11-29T09:39:00Z",
+  "isManualCaption": true,
+  "cefrMetrics": {
+    "finalScore": 4.01,
+    "wpmScore": 4.02,
+    "vocabScore": 4.12,
+    "priorScore": 3.9,
+    "hardRatio": 0.227
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "start": 7.04,
+      "end": 14.93,
+      "textEn": "When the Visualphone VP210 hit the market in 1999, it advertised a never-before-seen feature: a camera.",
+      "textVi": "Khi Visualphone VP210 ra mắt thị trường năm 1999, nó quảng bá một tính năng chưa từng có: một chiếc camera.",
+      "wordCount": 18
+    },
+    {
+      "index": 1,
+      "start": 14.97,
+      "end": 21.93,
+      "textEn": "With only 0.11 megapixels and storage for 20 photos, the Visualphone is a relic compared to modern devices.",
+      "textVi": "Với chỉ 0,11 megapixel và dung lượng lưu trữ 20 ảnh, Visualphone là một món đồ cổ so với các thiết bị hiện đại.",
+      "wordCount": 19
+    },
+    {
+      "index": 2,
+      "start": 21.93,
+      "end": 26.61,
+      "textEn": "Sporting three distinct cameras, each with up to 100 times more resolution.",
+      "textVi": "Trang bị ba camera riêng biệt, mỗi camera có độ phân giải cao gấp 100 lần.",
+      "wordCount": 12
+    },
+    {
+      "index": 3,
+      "start": 27.19,
+      "end": 30.78,
+      "textEn": "But while this technology has improved dramatically in the 21st century,",
+      "textVi": "Nhưng mặc dù công nghệ này đã cải thiện đáng kể trong thế kỷ 21,",
+      "wordCount": 11
+    },
+    {
+      "index": 4,
+      "start": 30.78,
+      "end": 34.57,
+      "textEn": "Engineers are rapidly approaching a hard limit on phone camera quality.",
+      "textVi": "Các kỹ sư đang nhanh chóng tiến gần đến giới hạn cứng về chất lượng camera điện thoại.",
+      "wordCount": 11
+    },
+    {
+      "index": 5,
+      "start": 34.91,
+      "end": 38.7,
+      "textEn": "To understand this limit, we first need to know how phone cameras work.",
+      "textVi": "Để hiểu giới hạn này, trước tiên chúng ta cần biết cách hoạt động của camera điện thoại.",
+      "wordCount": 13
+    },
+    {
+      "index": 6,
+      "start": 38.99,
+      "end": 44.08,
+      "textEn": "Just like any other digital camera, when your phone takes a picture, light enters through its lens.",
+      "textVi": "Giống như bất kỳ máy ảnh kỹ thuật số nào khác, khi điện thoại chụp ảnh, ánh sáng sẽ đi qua ống kính của nó.",
+      "wordCount": 17
+    },
+    {
+      "index": 7,
+      "start": 44.46,
+      "end": 49.46,
+      "textEn": "This lens focuses the light onto an image sensor covered in a grid of photosites—",
+      "textVi": "Thấu kính này tập trung ánh sáng vào cảm biến hình ảnh được phủ bởi lưới các photosite—",
+      "wordCount": 15
+    },
+    {
+      "index": 8,
+      "start": 49.75,
+      "end": 53.72,
+      "textEn": "Microscopic light sensors roughly 100 times smaller than a grain of sand.",
+      "textVi": "Cảm biến ánh sáng vi mô nhỏ hơn khoảng 100 lần một hạt cát.",
+      "wordCount": 12
+    },
+    {
+      "index": 9,
+      "start": 53.92,
+      "end": 59.1,
+      "textEn": "There are millions of these sensors, and each one is covered by a red, green, or blue filter,",
+      "textVi": "Có hàng triệu cảm biến như vậy, và mỗi cảm biến đều được phủ bởi bộ lọc đỏ, xanh lá hoặc xanh dương,",
+      "wordCount": 18
+    },
+    {
+      "index": 10,
+      "start": 59.1,
+      "end": 63.43,
+      "textEn": "Allowing it to measure how much of that color is in the light hitting its location.",
+      "textVi": "Cho phép nó đo được lượng màu đó có trong ánh sáng chiếu vào vị trí của nó.",
+      "wordCount": 16
+    },
+    {
+      "index": 11,
+      "start": 63.68,
+      "end": 67.81,
+      "textEn": "Then these measurements are simplified, rounding them to less detailed numbers.",
+      "textVi": "Sau đó, các phép đo này được đơn giản hóa, làm tròn thành các con số ít chi tiết hơn.",
+      "wordCount": 11
+    },
+    {
+      "index": 12,
+      "start": 67.9,
+      "end": 74.32,
+      "textEn": "This step sacrifices some data, thus lowering the final images’ quality, but it’s essential for the camera’s processor.",
+      "textVi": "Bước này hy sinh một phần dữ liệu, làm giảm chất lượng hình ảnh cuối cùng, nhưng nó rất quan trọng đối với bộ xử lý của máy ảnh.",
+      "wordCount": 20
+    },
+    {
+      "index": 13,
+      "start": 74.44,
+      "end": 79.37,
+      "textEn": "This computer can only handle so much information as it decrypts the three sets of color data.",
+      "textVi": "Máy tính này chỉ xử lý được một lượng thông tin nhất định khi nó giải mã ba bộ dữ liệu màu.",
+      "wordCount": 17
+    },
+    {
+      "index": 14,
+      "start": 79.37,
+      "end": 82.04,
+      "textEn": "To assemble a digital recreation of the image.",
+      "textVi": "Để lắp ráp một bản tái tạo kỹ thuật số của hình ảnh.",
+      "wordCount": 8
+    },
+    {
+      "index": 15,
+      "start": 82.29,
+      "end": 86.08,
+      "textEn": "While the quality of this final photo depends on every part of the camera,",
+      "textVi": "Mặc dù chất lượng của bức ảnh cuối cùng này phụ thuộc vào từng bộ phận của máy ảnh,",
+      "wordCount": 14
+    },
+    {
+      "index": 16,
+      "start": 86.12,
+      "end": 89.96,
+      "textEn": "Nothing determines the look of a digital picture more than the image sensor.",
+      "textVi": "Không có gì quyết định hình ảnh kỹ thuật số hơn cảm biến hình ảnh.",
+      "wordCount": 13
+    },
+    {
+      "index": 17,
+      "start": 89.96,
+      "end": 95.22,
+      "textEn": "And engineers judge the quality of image sensors based on their performance in three areas.",
+      "textVi": "Và các kỹ sư đánh giá chất lượng cảm biến hình ảnh dựa trên hiệu suất của chúng ở ba lĩnh vực.",
+      "wordCount": 15
+    },
+    {
+      "index": 18,
+      "start": 95.26,
+      "end": 98.05,
+      "textEn": "The first is resolution, or level of detail.",
+      "textVi": "Yếu tố đầu tiên là độ phân giải, tức là mức độ chi tiết.",
+      "wordCount": 8
+    },
+    {
+      "index": 19,
+      "start": 98.22,
+      "end": 104.68,
+      "textEn": "Sensors with higher numbers of photosites offer better resolution, as the camera can collect more granular light data.",
+      "textVi": "Các cảm biến có số lượng photosite cao hơn cung cấp độ phân giải tốt hơn, vì camera có thể thu thập dữ liệu ánh sáng chi tiết hơn.",
+      "wordCount": 18
+    },
+    {
+      "index": 20,
+      "start": 104.68,
+      "end": 107.19,
+      "textEn": "Second and third are dynamic range and noise.",
+      "textVi": "Thứ hai và thứ ba là dải động và nhiễu.",
+      "wordCount": 8
+    },
+    {
+      "index": 21,
+      "start": 107.19,
+      "end": 110.82,
+      "textEn": "Dynamic range is the span from light to dark within a single photo,",
+      "textVi": "Dải động là khoảng thời gian từ sáng đến tối trong một bức ảnh,",
+      "wordCount": 13
+    },
+    {
+      "index": 22,
+      "start": 110.81,
+      "end": 116.53,
+      "textEn": "And noise is the graininess that can come from poor lighting, long exposure times, or an overheating camera.",
+      "textVi": "Còn nhiễu là độ hạt có thể xuất hiện từ ánh sáng kém, thời gian phơi sáng lâu hoặc máy ảnh quá nhiệt.",
+      "wordCount": 18
+    },
+    {
+      "index": 23,
+      "start": 116.82,
+      "end": 122.24,
+      "textEn": "Both these factors can be improved by using larger photosites, which can capture more light overall.",
+      "textVi": "Cả hai yếu tố này đều có thể được cải thiện bằng cách sử dụng photosite lớn hơn, giúp thu nhận nhiều ánh sáng hơn tổng thể.",
+      "wordCount": 16
+    },
+    {
+      "index": 24,
+      "start": 122.45,
+      "end": 127.37,
+      "textEn": "This wider range of data helps processors better measure the intensity of the incoming light,",
+      "textVi": "Dải dữ liệu rộng hơn này giúp bộ xử lý đo lường tốt hơn cường độ ánh sáng chiếu vào,",
+      "wordCount": 15
+    },
+    {
+      "index": 25,
+      "start": 127.37,
+      "end": 129.54,
+      "textEn": "Adding contrast and reducing noise.",
+      "textVi": "Tăng độ tương phản và giảm nhiễu.",
+      "wordCount": 5
+    },
+    {
+      "index": 26,
+      "start": 130.08,
+      "end": 136.59,
+      "textEn": "Simply put, to make better digital cameras, you need image sensors with higher numbers of larger photosites.",
+      "textVi": "Nói một cách đơn giản, để tạo ra máy ảnh kỹ thuật số tốt hơn, bạn cần cảm biến hình ảnh với số lượng photosite lớn hơn.",
+      "wordCount": 17
+    },
+    {
+      "index": 27,
+      "start": 136.72,
+      "end": 138.05,
+      "textEn": "Engineers know this.",
+      "textVi": "Các kỹ sư đều biết điều này.",
+      "wordCount": 3
+    },
+    {
+      "index": 28,
+      "start": 138.22,
+      "end": 142.18,
+      "textEn": "In fact, it’s basically how they’ve made the best cameras humanity have:",
+      "textVi": "Thực ra, đó là cách họ tạo ra những chiếc máy ảnh tốt nhất mà nhân loại có:",
+      "wordCount": 14
+    },
+    {
+      "index": 29,
+      "start": 142.26,
+      "end": 144.97,
+      "textEn": "Giant telescopes that take photos of deep space.",
+      "textVi": "Những kính thiên văn khổng lồ chụp ảnh không gian sâu thẳm.",
+      "wordCount": 8
+    },
+    {
+      "index": 30,
+      "start": 145.27,
+      "end": 149.6,
+      "textEn": "But phones don't even have as much sensor space as a standard DSLR camera,",
+      "textVi": "Nhưng điện thoại thậm chí không có nhiều không gian cảm biến như máy ảnh DSLR tiêu chuẩn,",
+      "wordCount": 14
+    },
+    {
+      "index": 31,
+      "start": 149.73,
+      "end": 152.4,
+      "textEn": "Let alone the surface area of a massive telescope.",
+      "textVi": "Chưa kể diện tích bề mặt của một kính thiên văn khổng lồ.",
+      "wordCount": 9
+    },
+    {
+      "index": 32,
+      "start": 152.69,
+      "end": 156.28,
+      "textEn": "In fact, most phone camera sensors are no larger than a pea.",
+      "textVi": "Thực tế, hầu hết cảm biến camera điện thoại đều không lớn hơn một hạt đậu.",
+      "wordCount": 12
+    },
+    {
+      "index": 33,
+      "start": 156.9,
+      "end": 163.41,
+      "textEn": "Fortunately, these devices have a technological trick to compensate for their cameras’ tiny size: powerful processors.",
+      "textVi": "May mắn thay, những thiết bị này có một mẹo công nghệ để bù đắp cho kích thước nhỏ của camera: bộ xử lý mạnh mẽ.",
+      "wordCount": 16
+    },
+    {
+      "index": 34,
+      "start": 163.62,
+      "end": 168.54,
+      "textEn": "When you snap a picture on your phone, this pocket-computer starts running complex algorithms,",
+      "textVi": "Khi bạn chụp ảnh bằng điện thoại, chiếc máy tính bỏ túi này bắt đầu chạy các thuật toán phức tạp,",
+      "wordCount": 15
+    },
+    {
+      "index": 35,
+      "start": 168.75,
+      "end": 172.88,
+      "textEn": "Which often begin by secretly taking a string of photos in rapid succession.",
+      "textVi": "Thường bắt đầu bằng việc lén chụp một chuỗi ảnh liên tiếp rất nhanh.",
+      "wordCount": 13
+    },
+    {
+      "index": 36,
+      "start": 173.04,
+      "end": 179.26,
+      "textEn": "The algorithms then manipulate these pictures, using math to perfectly align them and identify their best parts.",
+      "textVi": "Sau đó, các thuật toán sẽ thao tác các hình ảnh này, sử dụng toán học để căn chỉnh chúng hoàn hảo và xác định những phần tốt nhất.",
+      "wordCount": 17
+    },
+    {
+      "index": 37,
+      "start": 179.34,
+      "end": 182.72,
+      "textEn": "Before combining the images into one high-quality photo.",
+      "textVi": "Trước khi kết hợp các hình ảnh thành một bức ảnh chất lượng cao.",
+      "wordCount": 9
+    },
+    {
+      "index": 38,
+      "start": 182.93,
+      "end": 186.77,
+      "textEn": "The end result is an image with less noise, wider dynamic range,",
+      "textVi": "Kết quả cuối cùng là hình ảnh có ít nhiễu hơn, dải động rộng hơn,",
+      "wordCount": 12
+    },
+    {
+      "index": 39,
+      "start": 186.89,
+      "end": 190.19,
+      "textEn": "And higher resolution than its sensors should be able to achieve.",
+      "textVi": "Và độ phân giải cao hơn so với những gì cảm biến của nó có thể đạt được.",
+      "wordCount": 11
+    },
+    {
+      "index": 40,
+      "start": 190.31,
+      "end": 193.06,
+      "textEn": "This approach is known as computational photography,",
+      "textVi": "Cách tiếp cận này được gọi là nhiếp ảnh tính toán,",
+      "wordCount": 7
+    },
+    {
+      "index": 41,
+      "start": 193.06,
+      "end": 196.73,
+      "textEn": "And advances here are likely how phone companies will continue to advertise.",
+      "textVi": "Và những tiến bộ ở đây có thể là cách các công ty điện thoại tiếp tục quảng cáo.",
+      "wordCount": 12
+    },
+    {
+      "index": 42,
+      "start": 196.73,
+      "end": 200.4,
+      "textEn": "Increasingly better cameras without improving their image sensors.",
+      "textVi": "Máy ảnh ngày càng tốt hơn mà không cải thiện cảm biến hình ảnh.",
+      "wordCount": 8
+    },
+    {
+      "index": 43,
+      "start": 200.7,
+      "end": 206.83,
+      "textEn": "Today, these algorithms often leverage machine learning, where phones learn to improve your shots based on patterns.",
+      "textVi": "Ngày nay, các thuật toán này thường tận dụng học máy, nơi điện thoại học cách cải thiện cú ném dựa trên các mẫu hình.",
+      "wordCount": 17
+    },
+    {
+      "index": 44,
+      "start": 206.83,
+      "end": 208.66,
+      "textEn": "Found in massive photo databases.",
+      "textVi": "Tìm thấy trong các cơ sở dữ liệu ảnh khổng lồ.",
+      "wordCount": 5
+    },
+    {
+      "index": 45,
+      "start": 208.91,
+      "end": 213.25,
+      "textEn": "For example, night mode prioritizes dynamic range and noise reduction,",
+      "textVi": "Ví dụ, chế độ ban đêm ưu tiên dải động và giảm nhiễu,",
+      "wordCount": 10
+    },
+    {
+      "index": 46,
+      "start": 213.54,
+      "end": 218.13,
+      "textEn": "While portrait mode tells your phone to focus on a central subject and blur the background.",
+      "textVi": "Chế độ chân dung sẽ yêu cầu điện thoại bạn lấy nét vào một chủ thể trung tâm và làm mờ nền.",
+      "wordCount": 16
+    },
+    {
+      "index": 47,
+      "start": 218.13,
+      "end": 223.8,
+      "textEn": "Machine learning also allows our phones to do the opposite, unblurring faces to grab quick candid shots.",
+      "textVi": "Học máy cũng cho phép điện thoại của chúng ta làm điều ngược lại, không làm mờ khuôn mặt để chụp những bức ảnh tự nhiên nhanh.",
+      "wordCount": 17
+    },
+    {
+      "index": 48,
+      "start": 224.05,
+      "end": 227.97,
+      "textEn": "And newer programs can even help you remove unwanted elements altogether.",
+      "textVi": "Và các chương trình mới hơn thậm chí có thể giúp bạn loại bỏ hoàn toàn các yếu tố không mong muốn.",
+      "wordCount": 11
+    },
+    {
+      "index": 49,
+      "start": 228.1,
+      "end": 232.19,
+      "textEn": "So, with the help of software, even phones with the smallest cameras can snap.",
+      "textVi": "Vì vậy, với sự trợ giúp của phần mềm, ngay cả những chiếc điện thoại có camera nhỏ nhất cũng có thể chụp ảnh.",
+      "wordCount": 14
+    },
+    {
+      "index": 50,
+      "start": 232.19,
+      "end": 237.36,
+      "textEn": "Crisp, detailed photos of loved ones, spectacular views, and of course, lots and lots of food.",
+      "textVi": "Những bức ảnh sắc nét, chi tiết của người thân, cảnh quan ngoạn mục, và tất nhiên, rất nhiều đồ ăn.",
+      "wordCount": 16
+    }
+  ],
+  "quizItems": [
+    {
+      "id": "q1",
+      "sentenceIndex": 4,
+      "start": 30.78,
+      "end": 34.57,
+      "prompt": "Engineers are rapidly approaching a hard ____ on phone camera quality.",
+      "sentenceVi": "Các kỹ sư đang nhanh chóng tiến gần đến giới hạn cứng về chất lượng camera điện thoại.",
+      "answer": "limit",
+      "options": [
+        "election",
+        "limit",
+        "cancer",
+        "monster"
+      ],
+      "meaningVi": "giới hạn",
+      "cefr": "B1",
+      "ipa": "/ˈlɪmɪt/",
+      "pos": "n"
+    },
+    {
+      "id": "q2",
+      "sentenceIndex": 10,
+      "start": 59.1,
+      "end": 63.43,
+      "prompt": "Allowing it to measure how much of that color is in the light hitting its ____.",
+      "sentenceVi": "Cho phép nó đo được lượng màu đó có trong ánh sáng chiếu vào vị trí của nó.",
+      "answer": "location",
+      "options": [
+        "corporation",
+        "operation",
+        "location",
+        "valley"
+      ],
+      "meaningVi": "địa điểm, vị trí",
+      "cefr": "B1",
+      "ipa": "/loʊˈkeɪ.ʃən/",
+      "pos": "n"
+    },
+    {
+      "id": "q3",
+      "sentenceIndex": 14,
+      "start": 79.37,
+      "end": 82.04,
+      "prompt": "To ____ a digital recreation of the image.",
+      "sentenceVi": "Để lắp ráp một bản tái tạo kỹ thuật số của hình ảnh.",
+      "answer": "assemble",
+      "options": [
+        "convict",
+        "assemble",
+        "dismiss",
+        "regain"
+      ],
+      "meaningVi": "tập hợp",
+      "cefr": "C1",
+      "ipa": "/əˈsembl/",
+      "pos": "v"
+    },
+    {
+      "id": "q4",
+      "sentenceIndex": 20,
+      "start": 104.68,
+      "end": 107.19,
+      "prompt": "Second and third are ____ range and noise.",
+      "sentenceVi": "Thứ hai và thứ ba là dải động và nhiễu.",
+      "answer": "dynamic",
+      "options": [
+        "reasonable",
+        "smart",
+        "functional",
+        "dynamic"
+      ],
+      "meaningVi": "năng động",
+      "cefr": "B2",
+      "ipa": "/daɪˈnæmɪk/",
+      "pos": "adj"
+    },
+    {
+      "id": "q5",
+      "sentenceIndex": 23,
+      "start": 116.82,
+      "end": 122.24,
+      "prompt": "Both these factors can be improved by using larger photosites, which can capture more light ____.",
+      "sentenceVi": "Cả hai yếu tố này đều có thể được cải thiện bằng cách sử dụng photosite lớn hơn, giúp thu nhận nhiều ánh sáng hơn tổng thể.",
+      "answer": "overall",
+      "options": [
+        "adjacent",
+        "overall",
+        "diplomatic",
+        "illegal"
+      ],
+      "meaningVi": "tổng thể",
+      "cefr": "B2",
+      "ipa": "/ˌəʊvərˈɔːl/",
+      "pos": "adj"
+    },
+    {
+      "id": "q6",
+      "sentenceIndex": 33,
+      "start": 156.9,
+      "end": 163.41,
+      "prompt": "Fortunately, these devices have a technological trick to ____ for their cameras’ tiny size: powerful processors.",
+      "sentenceVi": "May mắn thay, những thiết bị này có một mẹo công nghệ để bù đắp cho kích thước nhỏ của camera: bộ xử lý mạnh mẽ.",
+      "answer": "compensate",
+      "options": [
+        "utilize",
+        "compensate",
+        "deplete",
+        "presently"
+      ],
+      "meaningVi": "bù đắp",
+      "cefr": "C1",
+      "ipa": "/ˈkɑːmpenseɪt/",
+      "pos": "v"
+    },
+    {
+      "id": "q7",
+      "sentenceIndex": 40,
+      "start": 190.31,
+      "end": 193.06,
+      "prompt": "This ____ is known as computational photography,",
+      "sentenceVi": "Cách tiếp cận này được gọi là nhiếp ảnh tính toán,",
+      "answer": "approach",
+      "options": [
+        "formation",
+        "approach",
+        "inspiration",
+        "venue"
+      ],
+      "meaningVi": "cách tiếp cận",
+      "cefr": "B2",
+      "ipa": "/əˈprəʊtʃ/",
+      "pos": "n"
+    },
+    {
+      "id": "q8",
+      "sentenceIndex": 43,
+      "start": 200.7,
+      "end": 206.83,
+      "prompt": "Today, these algorithms often ____ machine learning, where phones learn to improve your shots based on patterns.",
+      "sentenceVi": "Ngày nay, các thuật toán này thường tận dụng học máy, nơi điện thoại học cách cải thiện cú ném dựa trên các mẫu hình.",
+      "answer": "leverage",
+      "options": [
+        "leverage",
+        "relatively",
+        "incur",
+        "confine"
+      ],
+      "meaningVi": "tận dụng tối đa (lợi thế, công nghệ)",
+      "cefr": "C1",
+      "ipa": "/ˈlev.ɚ.ɪdʒ/",
+      "pos": "v"
+    }
+  ]
+}

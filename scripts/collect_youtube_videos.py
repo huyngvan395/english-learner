@@ -25,10 +25,12 @@ import os
 import random
 import re
 import sys
+import tempfile
 import threading
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -680,84 +682,503 @@ def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, An
     return sentences
 
 
+def _parse_vtt_timestamp(raw: str) -> float:
+    clean = raw.strip().replace(",", ".")
+    parts = clean.split(":")
+    try:
+        if len(parts) == 3:
+            return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+        if len(parts) == 2:
+            return int(parts[0]) * 60 + float(parts[1])
+        return float(parts[0])
+    except Exception:
+        return 0.0
+
+
+def parse_json3_subtitles(raw_text: str) -> List[Dict[str, Any]]:
+    """Parse YouTube json3 subtitle file into normalized raw snippets [{text, start, duration}]."""
+    stripped = (raw_text or "").strip()
+    if not stripped or not stripped.startswith("{"):
+        return []
+    try:
+        data = json.loads(stripped)
+    except (json.JSONDecodeError, ValueError):
+        return []
+    if not isinstance(data, dict):
+        return []
+    events = data.get("events") or []
+    snippets: List[Dict[str, Any]] = []
+    for idx, ev in enumerate(events):
+        segs = ev.get("segs")
+        if not segs:
+            continue
+        text = "".join(str(s.get("utf8", "")) for s in segs)
+        text = re.sub(r"\s+", " ", text.replace("\n", " ")).strip()
+        if not text:
+            continue
+        start_ms = float(ev.get("tStartMs", 0))
+        dur_ms = ev.get("dDurationMs")
+        if dur_ms is None:
+            if idx + 1 < len(events) and events[idx + 1].get("tStartMs") is not None:
+                dur_ms = max(400.0, float(events[idx + 1]["tStartMs"]) - start_ms)
+            else:
+                dur_ms = 2000.0
+        # Deduplicate exact repeat lines produced by YouTube rolling captions
+        if snippets and snippets[-1]["text"] == text and abs(snippets[-1]["start"] - start_ms / 1000.0) < 0.8:
+            continue
+        snippets.append({
+            "text": text,
+            "start": round(max(0.0, start_ms / 1000.0), 3),
+            "duration": round(max(0.3, float(dur_ms) / 1000.0), 3),
+        })
+    return snippets
+
+
+def parse_xml_srv3_subtitles(raw_text: str) -> List[Dict[str, Any]]:
+    """
+    Parse YouTube XML subtitle formats (srv3 <p t="" d=""><s>...</s></p>,
+    srv1/srv2 <text start="" dur="">...</text>, and TTML <p begin="" end="">...</p>)
+    into normalized raw snippets [{text, start, duration}].
+    """
+    stripped = (raw_text or "").strip()
+    if not stripped or "<" not in stripped:
+        return []
+    try:
+        root = ET.fromstring(stripped)
+    except ET.ParseError:
+        return []
+
+    def local_tag(el: ET.Element) -> str:
+        return el.tag.rsplit("}", 1)[-1].lower() if "}" in el.tag else el.tag.lower()
+
+    snippets: List[Dict[str, Any]] = []
+    candidates = [el for el in root.iter() if local_tag(el) in ("p", "text")]
+
+    for idx, el in enumerate(candidates):
+        raw_chunk = "".join(el.itertext())
+        text = html.unescape(raw_chunk)
+        text = re.sub(r"\s+", " ", text.replace("\n", " ")).strip()
+        if not text:
+            continue
+
+        start: Optional[float] = None
+        dur: Optional[float] = None
+
+        if "t" in el.attrib:
+            # srv3 milliseconds
+            try:
+                start = float(el.attrib["t"]) / 1000.0
+                if "d" in el.attrib:
+                    dur = float(el.attrib["d"]) / 1000.0
+            except ValueError:
+                start = None
+        elif "start" in el.attrib:
+            # srv1 / classic timedtext XML seconds
+            try:
+                start = float(el.attrib["start"])
+                if "dur" in el.attrib:
+                    dur = float(el.attrib["dur"])
+            except ValueError:
+                start = None
+        elif "begin" in el.attrib:
+            # TTML HH:MM:SS.mmm
+            start = _parse_vtt_timestamp(el.attrib["begin"])
+            if "end" in el.attrib:
+                end_ts = _parse_vtt_timestamp(el.attrib["end"])
+                dur = max(0.3, end_ts - start)
+            elif "dur" in el.attrib:
+                dur = _parse_vtt_timestamp(el.attrib["dur"])
+
+        if start is None:
+            continue
+        if dur is None or dur <= 0:
+            # Infer duration from next element if available
+            if idx + 1 < len(candidates):
+                nxt = candidates[idx + 1]
+                nxt_start: Optional[float] = None
+                if "t" in nxt.attrib:
+                    try:
+                        nxt_start = float(nxt.attrib["t"]) / 1000.0
+                    except ValueError:
+                        nxt_start = None
+                elif "start" in nxt.attrib:
+                    try:
+                        nxt_start = float(nxt.attrib["start"])
+                    except ValueError:
+                        nxt_start = None
+                elif "begin" in nxt.attrib:
+                    nxt_start = _parse_vtt_timestamp(nxt.attrib["begin"])
+                if nxt_start is not None and nxt_start > start:
+                    dur = max(0.3, nxt_start - start)
+            if dur is None or dur <= 0:
+                dur = 2.0
+
+        if snippets and snippets[-1]["text"] == text and abs(snippets[-1]["start"] - start) < 0.8:
+            continue
+        snippets.append({
+            "text": text,
+            "start": round(max(0.0, start), 3),
+            "duration": round(max(0.3, dur), 3),
+        })
+    return snippets
+
+
+def _parse_subtitle_payload(raw_text: str, ext: str = "") -> List[Dict[str, Any]]:
+    """Safely parse json3, vtt, or srv3/srv1/ttml XML subtitle payload without raising on empty/invalid JSON."""
+    stripped = (raw_text or "").strip()
+    if not stripped:
+        return []
+    ext_low = (ext or "").lower()
+
+    if ext_low == "json3" or stripped.startswith("{"):
+        snips = parse_json3_subtitles(stripped)
+        if snips:
+            return snips
+    if ext_low == "vtt" or stripped.startswith("WEBVTT") or "-->" in stripped:
+        snips = parse_vtt_subtitles(stripped)
+        if snips:
+            return snips
+    if ext_low in ("srv3", "srv2", "srv1", "ttml", "xml") or stripped.startswith("<"):
+        snips = parse_xml_srv3_subtitles(stripped)
+        if snips:
+            return snips
+    return []
+
+
+def parse_vtt_subtitles(raw_text: str) -> List[Dict[str, Any]]:
+    """Parse WebVTT subtitle file (including rolling YouTube auto-subs) into [{text, start, duration}]."""
+    normalized = (raw_text or "").replace("\r\n", "\n").replace("\r", "\n")
+    blocks = re.split(r"\n{2,}", normalized)
+    snippets: List[Dict[str, Any]] = []
+    prev_line_clean = ""
+
+    for block in blocks:
+        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+        if not lines:
+            continue
+        time_idx = next((i for i, ln in enumerate(lines) if "-->" in ln), -1)
+        if time_idx == -1:
+            continue
+        time_line = lines[time_idx]
+        left_raw, right_raw = [p.strip() for p in time_line.split("-->", 1)]
+        start = _parse_vtt_timestamp(left_raw.split()[0])
+        end = _parse_vtt_timestamp(right_raw.split()[0])
+        dur = max(0.3, end - start)
+
+        cue_lines: List[str] = []
+        for cl in lines[time_idx + 1:]:
+            # Strip inline VTT word timestamps (<00:00:01.200>) and <c> styling tags
+            cl = re.sub(r"<\d{1,2}:\d{2}(?::\d{2})?[.,]\d+>", "", cl)
+            cl = re.sub(r"</?[^>]+>", "", cl)
+            cl = html.unescape(cl)
+            cl = re.sub(r"\s+", " ", cl).strip()
+            if cl:
+                cue_lines.append(cl)
+        if not cue_lines:
+            continue
+
+        # Handle YouTube 2-line rolling auto-caption overlap (line 1 repeats previous cue's bottom line)
+        if len(cue_lines) >= 2 and prev_line_clean and cue_lines[0].lower() == prev_line_clean.lower():
+            text = " ".join(cue_lines[1:]).strip()
+        else:
+            text = " ".join(cue_lines).strip()
+
+        prev_line_clean = cue_lines[-1]
+        if not text:
+            continue
+        if snippets and snippets[-1]["text"].lower() == text.lower():
+            continue
+        snippets.append({
+            "text": text,
+            "start": round(max(0.0, start), 3),
+            "duration": round(dur, 3),
+        })
+    return snippets
+
+
+def _pick_best_english_sub_key(track_map: Dict[str, Any]) -> Optional[str]:
+    if not track_map:
+        return None
+    for preferred in ("en", "en-US", "en-GB", "en-CA", "en-AU", "en-orig"):
+        if preferred in track_map:
+            return preferred
+    # Prefer pure English tags like en-IE over translated en-XX-en
+    en_keys = [k for k in track_map.keys() if k.lower() == "en" or k.lower().startswith("en-")]
+    if not en_keys:
+        return None
+    en_keys.sort(key=lambda k: (len(k), k))
+    return en_keys[0]
+
+
+def _build_ytdlp_base_opts(
+    player_clients: List[str],
+    cookies_from_browser: str = "",
+    cookie_file: str = "",
+    proxy_url: str = "",
+) -> Dict[str, Any]:
+    opts: Dict[str, Any] = {
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+        "ignore_no_formats_error": True,
+        "check_formats": False,
+        "writesubtitles": True,
+        "writeautomaticsub": True,
+        "ignoreerrors": False,
+    }
+    if player_clients:
+        opts["extractor_args"] = {"youtube": {"player_client": player_clients}}
+    if cookies_from_browser:
+        parts = [p.strip() for p in cookies_from_browser.split(":") if p.strip()]
+        opts["cookiesfrombrowser"] = tuple(parts)
+    if cookie_file:
+        opts["cookiefile"] = cookie_file
+    if proxy_url:
+        opts["proxy"] = proxy_url
+    return opts
+
+
+def fetch_transcript_via_ytdlp(
+    youtube_id: str,
+    player_clients: List[str],
+    cookies_from_browser: str = "",
+    cookie_file: str = "",
+    proxy_url: str = "",
+) -> Tuple[Optional[List[Dict[str, Any]]], bool, str]:
+    """
+    Download 1 best English subtitle track (manual preferred, then auto-sub) in json3 or vtt
+    into a temporary directory via yt-dlp (single YoutubeDL session = minimal requests) and
+    parse into [{text, start, duration}].
+    Returns (snippets, is_manual, status) where status in {'ok', 'none', 'rate_limited', 'error'}.
+    """
+    video_url = f"https://www.youtube.com/watch?v={youtube_id}"
+    base_opts = _build_ytdlp_base_opts(player_clients, cookies_from_browser, cookie_file, proxy_url)
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="tmh_yt_sub_") as tmp_dir:
+            # Try requested client order first; if subtitles are stripped (e.g. PO-token quirk on web,tv),
+            # automatically retry with single ["web"] client (still preserves cookies, never uses android).
+            client_attempts: List[List[str]] = [player_clients]
+            if player_clients != ["web"]:
+                client_attempts.append(["web"])
+
+            chosen_key: Optional[str] = None
+            is_manual = False
+            for clients_try in client_attempts:
+                try_opts = _build_ytdlp_base_opts(clients_try, cookies_from_browser, cookie_file, proxy_url)
+                with yt_dlp.YoutubeDL(try_opts) as ydl:
+                    info = ydl.extract_info(video_url, download=False)
+                    if not info:
+                        continue
+
+                    subs_map = info.get("subtitles") or {}
+                    auto_map = info.get("automatic_captions") or {}
+                    manual_key = _pick_best_english_sub_key(subs_map)
+                    auto_key = None if manual_key else _pick_best_english_sub_key(auto_map)
+                    chosen_key = manual_key or auto_key
+                    if not chosen_key:
+                        continue
+
+                    is_manual = bool(manual_key)
+                    # Build ordered candidate track list: manual English first, then auto English fallback
+                    track_groups: List[Tuple[str, bool, List[Dict[str, Any]]]] = []
+                    if manual_key:
+                        track_groups.append((manual_key, True, subs_map.get(manual_key) or []))
+                    fallback_auto_key = _pick_best_english_sub_key(auto_map)
+                    if fallback_auto_key and (not manual_key or fallback_auto_key in auto_map):
+                        track_groups.append((fallback_auto_key, False, auto_map.get(fallback_auto_key) or []))
+
+                    preferred_exts = ("json3", "vtt", "srv3", "srv2", "srv1", "ttml")
+                    for grp_key, grp_manual, grp_tracks in track_groups:
+                        ordered_tracks: List[Dict[str, Any]] = []
+                        seen_urls: Set[str] = set()
+                        for wanted_ext in preferred_exts:
+                            for t in grp_tracks:
+                                u = t.get("url")
+                                if t.get("ext") == wanted_ext and u and u not in seen_urls:
+                                    ordered_tracks.append(t)
+                                    seen_urls.add(u)
+                        for t in grp_tracks:
+                            u = t.get("url")
+                            if u and u not in seen_urls:
+                                ordered_tracks.append(t)
+                                seen_urls.add(u)
+
+                        for track in ordered_tracks:
+                            ext = (track.get("ext") or "vtt").lower()
+                            try:
+                                resp = ydl.urlopen(track["url"])
+                                raw_bytes = resp.read()
+                            except Exception as sub_ex:
+                                sub_msg = str(sub_ex)
+                                if "429" in sub_msg or "Too Many Requests" in sub_msg:
+                                    return None, False, "rate_limited"
+                                continue
+
+                            if not raw_bytes or not raw_bytes.strip():
+                                # Empty body on this format (e.g. json3 without PO token) -> try next format (vtt/srv3)
+                                continue
+
+                            sub_path = Path(tmp_dir) / f"{youtube_id}.{grp_key}.{ext}"
+                            sub_path.write_bytes(raw_bytes)
+                            raw_text = sub_path.read_text(encoding="utf-8", errors="replace")
+                            snippets = _parse_subtitle_payload(raw_text, ext)
+                            if snippets:
+                                return snippets, grp_manual, "ok"
+
+            if not chosen_key:
+                return None, False, "none"
+
+            # Fallback to yt-dlp file writer if direct urlopen yielded empty payloads across all formats
+            dl_opts = {
+                **base_opts,
+                "writesubtitles": is_manual,
+                "writeautomaticsub": not is_manual,
+                "subtitleslangs": [chosen_key],
+                "subtitlesformat": "vtt/srv3/json3/best",
+                "outtmpl": str(Path(tmp_dir) / "%(id)s.%(ext)s"),
+            }
+            with yt_dlp.YoutubeDL(dl_opts) as ydl:
+                ydl.download([video_url])
+
+            for ext_glob in ("json3", "vtt", "srv3", "srv2", "srv1", "ttml"):
+                for fp in sorted(Path(tmp_dir).glob(f"*.{ext_glob}")):
+                    snippets = _parse_subtitle_payload(fp.read_text(encoding="utf-8", errors="replace"), ext_glob)
+                    if snippets:
+                        return snippets, is_manual, "ok"
+            return None, is_manual, "none"
+    except Exception as ex:
+        emsg = str(ex)
+        if "429" in emsg or "Too Many Requests" in emsg or "Sign in to confirm" in emsg:
+            return None, False, "rate_limited"
+        if "DPAPI" in emsg or "could not find" in emsg.lower() or "cookie" in emsg.lower():
+            print(f"      [COOKIES-WARN] {emsg[:140]}")
+        else:
+            print(f"      [YTDLP-WARN] {youtube_id}: {emsg[:140]}")
+        return None, False, "error"
+
+
+def _fetch_transcript_via_api_once(
+    api: YouTubeTranscriptApi,
+    youtube_id: str,
+) -> Tuple[Optional[List[Dict[str, Any]]], bool, str]:
+    try:
+        tlist = api.list(youtube_id)
+        chosen = None
+        is_manual = False
+
+        for t in tlist:
+            code = (t.language_code or "").lower()
+            if (code == "en" or code.startswith("en-")) and not t.is_generated:
+                chosen = t
+                is_manual = True
+                break
+
+        if chosen is None:
+            for t in tlist:
+                code = (t.language_code or "").lower()
+                if (code == "en" or code.startswith("en-")) and t.is_generated:
+                    chosen = t
+                    is_manual = False
+                    break
+
+        if chosen is None:
+            return None, False, "none"
+
+        fetched = chosen.fetch()
+        snippets = [
+            {
+                "text": getattr(s, "text", s["text"] if isinstance(s, dict) else ""),
+                "start": float(getattr(s, "start", s["start"] if isinstance(s, dict) else 0.0)),
+                "duration": float(getattr(s, "duration", s["duration"] if isinstance(s, dict) else 2.0)),
+            }
+            for s in fetched
+        ]
+        return snippets, is_manual, "ok"
+    except Exception as ex:
+        ename = type(ex).__name__
+        emsg = str(ex)
+        if ename in ("TranscriptsDisabled", "NoTranscriptFound", "VideoUnavailable", "AgeRestricted"):
+            return None, False, "none"
+        if ename in ("RequestBlocked", "IpBlocked", "TooManyRequests") or "429" in emsg:
+            return None, False, "rate_limited"
+        return None, False, "error"
+
+
 def fetch_english_transcript(
     api: YouTubeTranscriptApi,
     youtube_id: str,
     transcript_cache: Dict[str, Any],
     rate_limit_state: Dict[str, Any],
-) -> Tuple[Optional[List[Dict[str, Any]]], bool, str]:
+    player_clients: List[str],
+    cookies_from_browser: str = "",
+    cookie_file: str = "",
+    proxy_url: str = "",
+) -> Tuple[Optional[List[Dict[str, Any]]], bool, str, str]:
     """
-    Fetch English transcript (preferring manual over auto-generated).
-    Returns (raw_snippets, is_manual, status) where status in {'ok', 'cached', 'none', 'rate_limited'}.
+    Fetch English transcript using yt-dlp as primary (json3/vtt -> sentences) with
+    youtube-transcript-api fallback, maintaining 2.5-4.0s polite delay between videos.
+    Returns (raw_snippets, is_manual, status, source) where:
+      - status in {'ok', 'cached', 'none', 'rate_limited'}
+      - source in {'YTDLP', 'FALLBACK', 'CACHE', ''}
     """
     if youtube_id in transcript_cache:
         entry = transcript_cache[youtube_id]
         if entry is None:
-            return None, False, "none"
-        return entry.get("snippets"), bool(entry.get("isManual", False)), "cached"
+            return None, False, "none", "CACHE"
+        return entry.get("snippets"), bool(entry.get("isManual", False)), "cached", "CACHE"
 
     if rate_limit_state.get("global_blocked"):
-        return None, False, "rate_limited"
+        return None, False, "rate_limited", ""
 
     for attempt in range(2):
-        # Jittered human-like delay (1.2-2.5s normally; 15-30s backoff after 429)
+        # Polite 2.5-4.0s jitter between videos; 15-26s backoff after 429
         if attempt == 0:
-            time.sleep(random.uniform(1.2, 2.5))
+            time.sleep(random.uniform(2.5, 4.0))
         else:
             backoff = random.uniform(15.0, 26.0)
             print(f"      [BACKOFF] Cooling down {backoff:.1f}s after rate-limit on {youtube_id}...")
             time.sleep(backoff)
 
-        try:
-            tlist = api.list(youtube_id)
-            chosen = None
-            is_manual = False
-
-            for t in tlist:
-                code = (t.language_code or "").lower()
-                if (code == "en" or code.startswith("en-")) and not t.is_generated:
-                    chosen = t
-                    is_manual = True
-                    break
-
-            if chosen is None:
-                for t in tlist:
-                    code = (t.language_code or "").lower()
-                    if (code == "en" or code.startswith("en-")) and t.is_generated:
-                        chosen = t
-                        is_manual = False
-                        break
-
-            if chosen is None:
-                transcript_cache[youtube_id] = None
-                return None, False, "none"
-
-            fetched = chosen.fetch()
-            snippets = [
-                {
-                    "text": getattr(s, "text", s["text"] if isinstance(s, dict) else ""),
-                    "start": float(getattr(s, "start", s["start"] if isinstance(s, dict) else 0.0)),
-                    "duration": float(getattr(s, "duration", s["duration"] if isinstance(s, dict) else 2.0)),
-                }
-                for s in fetched
-            ]
+        # Primary: yt-dlp subtitle downloader (supports --cookies / --cookies-from-browser & --player-client)
+        snippets, is_manual, st = fetch_transcript_via_ytdlp(
+            youtube_id=youtube_id,
+            player_clients=player_clients,
+            cookies_from_browser=cookies_from_browser,
+            cookie_file=cookie_file,
+            proxy_url=proxy_url,
+        )
+        if st == "ok" and snippets:
             transcript_cache[youtube_id] = {"isManual": is_manual, "snippets": snippets}
             rate_limit_state["consecutive_blocks"] = 0
-            return snippets, is_manual, "ok"
-        except Exception as ex:
-            ename = type(ex).__name__
-            emsg = str(ex)
-            if ename in ("TranscriptsDisabled", "NoTranscriptFound", "VideoUnavailable", "AgeRestricted"):
+            return snippets, is_manual, "ok", "YTDLP"
+
+        # Secondary fallback: youtube-transcript-api (if yt-dlp hit error/rate-limit)
+        if st in ("rate_limited", "error"):
+            api_snips, api_manual, api_st = _fetch_transcript_via_api_once(api, youtube_id)
+            if api_st == "ok" and api_snips:
+                transcript_cache[youtube_id] = {"isManual": api_manual, "snippets": api_snips}
+                rate_limit_state["consecutive_blocks"] = 0
+                return api_snips, api_manual, "ok", "FALLBACK"
+            if api_st == "none" and st == "error":
                 transcript_cache[youtube_id] = None
-                return None, False, "none"
-            if ename in ("RequestBlocked", "IpBlocked", "TooManyRequests") or "429" in emsg:
+                return None, False, "none", "FALLBACK"
+            if st == "rate_limited" or api_st == "rate_limited":
                 rate_limit_state["consecutive_blocks"] = rate_limit_state.get("consecutive_blocks", 0) + 1
-                print(f"      [RATE-LIMIT] {ename} on {youtube_id} (attempt {attempt + 1}/2, streak={rate_limit_state['consecutive_blocks']})")
+                print(
+                    f"      [RATE-LIMIT] 429/IpBlocked on {youtube_id} "
+                    f"(yt-dlp={st}, fallback={api_st}, attempt {attempt + 1}/2, streak={rate_limit_state['consecutive_blocks']})"
+                )
                 if attempt == 0:
                     continue
-                return None, False, "rate_limited"
-            return None, False, "none"
-    return None, False, "rate_limited"
+                return None, False, "rate_limited", ""
+            return None, False, "none", ""
+
+        if st == "none":
+            transcript_cache[youtube_id] = None
+            return None, False, "none", "YTDLP"
+
+    return None, False, "rate_limited", ""
 
 
 # ---------------------------------------------------------------------------
@@ -1215,10 +1636,26 @@ def main():
     parser.add_argument("--channel", type=str, default="", help="Only collect specific channel slug(s), comma-separated")
     parser.add_argument("--tier", choices=["famous", "standard", "all"], default="all", help="Channel tier filter")
     parser.add_argument("--max-per-channel", type=int, default=0, help="Override per-channel target count (0 = config default)")
-    parser.add_argument("--max-videos", type=int, default=0, help="Optional cap on NEW videos added in this run (0 = unlimited)")
+    parser.add_argument("--max-videos", "--limit", dest="max_videos", type=int, default=0, help="Cap on NEW videos added in this run (0 = unlimited)")
+    parser.add_argument("--cookies-from-browser", type=str, default="", help="Browser name for yt-dlp cookies (e.g. chrome, edge, firefox, or chrome:Default)")
+    parser.add_argument("--cookies", type=str, default="", help="Optional path to Netscape cookies.txt file for yt-dlp")
+    parser.add_argument("--player-client", type=str, default="", help="YouTube player_client list for yt-dlp (default: web,tv with cookies; android,web without cookies)")
     parser.add_argument("--cache-only", action="store_true", help="Rebuild catalog/channels without remote YouTube fetches")
     parser.add_argument("--verify-channels", action="store_true", help="Verify all selected channel URLs & refresh preview thumbnails without fetching transcripts")
     args = parser.parse_args()
+
+    cookies_browser = args.cookies_from_browser.strip()
+    cookie_file = args.cookies.strip()
+    using_cookies = bool(cookies_browser or cookie_file)
+
+    if args.player_client.strip():
+        player_clients = [c.strip() for c in args.player_client.split(",") if c.strip()]
+        if using_cookies and any(c.lower() == "android" for c in player_clients):
+            filtered = [c for c in player_clients if c.lower() != "android"]
+            player_clients = filtered if filtered else ["web", "tv"]
+            print(f"      [INFO] Removed 'android' from --player-client because Android client ignores cookies -> using {','.join(player_clients)}")
+    else:
+        player_clients = ["web", "tv"] if using_cookies else ["android", "web"]
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     ITEMS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1239,10 +1676,16 @@ def main():
 
     proxy_url = os.environ.get("YT_PROXY_URL", "").strip()
     if proxy_url:
-        print("      Using YT_PROXY_URL for YouTubeTranscriptApi.")
+        print("      Using YT_PROXY_URL for YouTube subtitle fetches.")
         yt_api = YouTubeTranscriptApi(proxy_config=GenericProxyConfig(http_url=proxy_url, https_url=proxy_url))
     else:
         yt_api = YouTubeTranscriptApi()
+
+    print(
+        f"      Subtitle engine: yt-dlp primary (player_client={','.join(player_clients)}"
+        f"{f', cookies-from-browser={cookies_browser}' if cookies_browser else ''}"
+        f"{f', cookies={cookie_file}' if cookie_file else ''}) -> youtube-transcript-api fallback | delay=2.5-4.0s"
+    )
 
     catalog_by_id = load_existing_catalog()
     seen_yt_ids: Set[str] = {r["youtubeId"] for r in catalog_by_id.values()}
@@ -1374,8 +1817,15 @@ def main():
                         break
 
                     yt_id = cand["youtubeId"]
-                    raw_snippets, is_manual, status = fetch_english_transcript(
-                        yt_api, yt_id, transcript_cache, rate_limit_state
+                    raw_snippets, is_manual, status, sub_source = fetch_english_transcript(
+                        api=yt_api,
+                        youtube_id=yt_id,
+                        transcript_cache=transcript_cache,
+                        rate_limit_state=rate_limit_state,
+                        player_clients=player_clients,
+                        cookies_from_browser=cookies_browser,
+                        cookie_file=cookie_file,
+                        proxy_url=proxy_url,
                     )
                     if status == "rate_limited":
                         ch_rate_limit_hits += 1
@@ -1407,9 +1857,11 @@ def main():
                     new_added_total += 1
                     since_checkpoint += 1
                     cap_tag = "MANUAL" if is_manual else "AUTO"
+                    src_tag = sub_source or "YTDLP"
                     print(
                         f"    + [{len(catalog_by_id):03d}] {meta_row['id']} | {meta_row['level']} | "
-                        f"{meta_row['wpm']:3d} WPM | {meta_row['sentenceCount']:3d} sents | {cap_tag} | {cand['titleEn'][:48]}"
+                        f"{meta_row['wpm']:3d} WPM | {meta_row['sentenceCount']:3d} sents | "
+                        f"{cap_tag:<6} | {src_tag:<8} | {cand['titleEn'][:44]}"
                     )
 
                     if since_checkpoint >= CHECKPOINT_EVERY:
