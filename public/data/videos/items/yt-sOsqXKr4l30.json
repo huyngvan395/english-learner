@@ -33,13 +33,21 @@
     {
       "index": 1,
       "start": 5.44,
-      "end": 12.56,
-      "textEn": "Yes, organ. While it is often falsely described as a mere expression of laziness or gluttony,",
-      "textVi": "Đúng vậy, cơ quan. Mặc dù thường bị mô tả sai là biểu hiện của sự lười biếng hoặc tham ăn,",
-      "wordCount": 16
+      "end": 6.55,
+      "textEn": "Yes, organ.",
+      "textVi": "Vâng, đàn organ.",
+      "wordCount": 2
     },
     {
       "index": 2,
+      "start": 7.6,
+      "end": 12.56,
+      "textEn": "While it is often falsely described as a mere expression of laziness or gluttony,",
+      "textVi": "Mặc dù thường bị mô tả sai là biểu hiện của sự lười biếng hoặc tham ăn,",
+      "wordCount": 14
+    },
+    {
+      "index": 3,
       "start": 12.56,
       "end": 18.48,
       "textEn": "Fat is essential for health, controlling and guiding crucial processes in your body.",
@@ -47,7 +55,7 @@
       "wordCount": 13
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 18.48,
       "end": 22.8,
       "textEn": "But if you have too much fat, it starts to disrupt your metabolism becoming.",
@@ -55,7 +63,7 @@
       "wordCount": 14
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 22.8,
       "end": 26.48,
       "textEn": "One of the most deadly things that can happen to your body.",
@@ -63,7 +71,7 @@
       "wordCount": 12
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 26.48,
       "end": 31.2,
       "textEn": "Today more people are obese than starving, which is a huge victory.",
@@ -71,7 +79,7 @@
       "wordCount": 12
     },
     {
-      "index": 6,
+      "index": 7,
       "start": 31.2,
       "end": 33.2,
       "textEn": "There are all sorts of ideas about the cause.",
@@ -79,7 +87,7 @@
       "wordCount": 9
     },
     {
-      "index": 7,
+      "index": 8,
       "start": 33.2,
       "end": 36.56,
       "textEn": "Of the obesity epidemic but it really comes down to one thing:",
@@ -87,7 +95,7 @@
       "wordCount": 12
     },
     {
-      "index": 8,
+      "index": 9,
       "start": 36.56,
       "end": 42.88,
       "textEn": "For millions of years, humans had to expend a lot of effort to get food and often faced hunger.",
@@ -95,7 +103,7 @@
       "wordCount": 19
     },
     {
-      "index": 9,
+      "index": 10,
       "start": 42.88,
       "end": 46.4,
       "textEn": "Our bodies evolved to hold on to every bit of energy.",
@@ -103,7 +111,7 @@
       "wordCount": 11
     },
     {
-      "index": 10,
+      "index": 11,
       "start": 46.4,
       "end": 51.76,
       "textEn": "And then suddenly we had an overabundance of food we didn't need to move much for.",
@@ -111,7 +119,7 @@
       "wordCount": 16
     },
     {
-      "index": 11,
+      "index": 12,
       "start": 51.76,
       "end": 58.88,
       "textEn": "We made food hyperpalatable and ultra processed, with loads of unhealthy fats, salt and sugar.",
@@ -119,7 +127,7 @@
       "wordCount": 15
     },
     {
-      "index": 12,
+      "index": 13,
       "start": 58.88,
       "end": 65.2,
       "textEn": "Our brains love this, so our food is extremely hard to resist, to the point of being addictive.",
@@ -127,20 +135,12 @@
       "wordCount": 18
     },
     {
-      "index": 13,
-      "start": 65.2,
-      "end": 70.8,
-      "textEn": "It is also extremely convenient, cheap and you get a lot of energy per volume –",
-      "textVi": "Nó cũng cực kỳ tiện lợi, rẻ và bạn nhận được rất nhiều năng lượng trên mỗi thể tích –",
-      "wordCount": 15
-    },
-    {
       "index": 14,
-      "start": 70.8,
+      "start": 65.2,
       "end": 72.72,
-      "textEn": "So it’s not very satiating.",
-      "textVi": "Vì vậy, nó không thực sự thỏa mãn.",
-      "wordCount": 6
+      "textEn": "It is also extremely convenient, cheap and you get a lot of energy per volume – so it’s not very satiating.",
+      "textVi": "Nó cũng cực kỳ tiện lợi, rẻ và bạn nhận được nhiều năng lượng trên mỗi thể tích – nên không thực sự thỏa mãn.",
+      "wordCount": 21
     },
     {
       "index": 15,
@@ -425,14 +425,14 @@
     {
       "index": 50,
       "start": 232.16,
-      "end": 232.86,
+      "end": 232.61,
       "textEn": "This is bad.",
       "textVi": "-Thật tệ .",
       "wordCount": 3
     },
     {
       "index": 51,
-      "start": 232.86,
+      "start": 232.61,
       "end": 236.48,
       "textEn": "If you are overweight or obese your fat is basically a wounded.",
       "textVi": "Nếu bạn thừa cân hoặc béo phì, mỡ của bạn về cơ bản là một vết thương.",
@@ -505,21 +505,13 @@
     {
       "index": 60,
       "start": 268.48,
-      "end": 273.34,
-      "textEn": "In a lean person’s fat, immune cells make up about 5% of cells.",
-      "textVi": "Trong mỡ của người gầy, các tế bào miễn dịch chiếm khoảng 5% tổng số tế bào.",
-      "wordCount": 14
+      "end": 276.32,
+      "textEn": "In a lean person’s fat, immune cells make up about 5% of cells – in an obese person's fat, up to 40%!",
+      "textVi": "Ở mỡ của người gầy, tế bào miễn dịch chiếm khoảng 5% tổng số tế bào – còn ở người béo phì thì lên tới 40%!",
+      "wordCount": 22
     },
     {
       "index": 61,
-      "start": 273.34,
-      "end": 276.32,
-      "textEn": "– in an obese person's fat, up to 40%!",
-      "textVi": "– trong mỡ của người béo phì, lên đến 40%!",
-      "wordCount": 8
-    },
-    {
-      "index": 62,
       "start": 276.32,
       "end": 281.76,
       "textEn": "Active immune cells cause inflammation, bloating up your tissue and releasing even more alarm signals.",
@@ -527,7 +519,7 @@
       "wordCount": 15
     },
     {
-      "index": 63,
+      "index": 62,
       "start": 281.76,
       "end": 284.32,
       "textEn": "Which is good for a short amount of time when you are sick.",
@@ -535,7 +527,7 @@
       "wordCount": 13
     },
     {
-      "index": 64,
+      "index": 63,
       "start": 284.32,
       "end": 289.12,
       "textEn": "But if it becomes chronic, it’s like your entire body is under friendly fire.",
@@ -543,7 +535,7 @@
       "wordCount": 15
     },
     {
-      "index": 65,
+      "index": 64,
       "start": 289.12,
       "end": 293.12,
       "textEn": "The inflammation molecules and fatty acids rip countless tiny wounds into.",
@@ -551,7 +543,7 @@
       "wordCount": 11
     },
     {
-      "index": 66,
+      "index": 65,
       "start": 293.12,
       "end": 297.92,
       "textEn": "The insides of your blood vessels, which leads to plaques that desperately try to close them.",
@@ -559,7 +551,7 @@
       "wordCount": 16
     },
     {
-      "index": 67,
+      "index": 66,
       "start": 297.92,
       "end": 302.8,
       "textEn": "This narrows your blood vessels and reduces the flow of oxygen-rich blood.",
@@ -567,7 +559,7 @@
       "wordCount": 13
     },
     {
-      "index": 68,
+      "index": 67,
       "start": 302.8,
       "end": 306.48,
       "textEn": "Inflammation also causes your blood pressure to rise, so your heart has.",
@@ -575,7 +567,7 @@
       "wordCount": 12
     },
     {
-      "index": 69,
+      "index": 68,
       "start": 306.48,
       "end": 311.12,
       "textEn": "To work harder and your risk of heart attacks or strokes increases massively.",
@@ -583,7 +575,7 @@
       "wordCount": 13
     },
     {
-      "index": 70,
+      "index": 69,
       "start": 311.12,
       "end": 315.52,
       "textEn": "To make things worse your fat organ’s hormone production gets out of whack.",
@@ -591,7 +583,7 @@
       "wordCount": 14
     },
     {
-      "index": 71,
+      "index": 70,
       "start": 315.52,
       "end": 318.0,
       "textEn": "Like leptin, the satiety hormone.",
@@ -599,7 +591,7 @@
       "wordCount": 5
     },
     {
-      "index": 72,
+      "index": 71,
       "start": 318.0,
       "end": 321.04,
       "textEn": "With a healthy amount of fat, leptin tells your brain when you.",
@@ -607,7 +599,7 @@
       "wordCount": 12
     },
     {
-      "index": 73,
+      "index": 72,
       "start": 321.04,
       "end": 324.4,
       "textEn": "Have enough energy storage, can eat less and spend more energy.",
@@ -615,7 +607,7 @@
       "wordCount": 11
     },
     {
-      "index": 74,
+      "index": 73,
       "start": 324.4,
       "end": 327.68,
       "textEn": "But if you have too much fat, instead of becoming less hungry,",
@@ -623,7 +615,7 @@
       "wordCount": 12
     },
     {
-      "index": 75,
+      "index": 74,
       "start": 327.68,
       "end": 331.36,
       "textEn": "Your brain becomes resistant against the constant flood of leptin.",
@@ -631,7 +623,7 @@
       "wordCount": 10
     },
     {
-      "index": 76,
+      "index": 75,
       "start": 331.36,
       "end": 334.24,
       "textEn": "This breaks your internal food thermostat.",
@@ -639,7 +631,7 @@
       "wordCount": 6
     },
     {
-      "index": 77,
+      "index": 76,
       "start": 334.24,
       "end": 339.52,
       "textEn": "Which is one of the reasons why many people who are overweight feel intense hunger.",
@@ -647,7 +639,7 @@
       "wordCount": 15
     },
     {
-      "index": 78,
+      "index": 77,
       "start": 339.52,
       "end": 342.72,
       "textEn": "Their fat is screaming at their brain that they have enough but.",
@@ -655,7 +647,7 @@
       "wordCount": 12
     },
     {
-      "index": 79,
+      "index": 78,
       "start": 342.72,
       "end": 345.36,
       "textEn": "The brain is not hearing the message anymore.",
@@ -663,7 +655,7 @@
       "wordCount": 8
     },
     {
-      "index": 80,
+      "index": 79,
       "start": 345.36,
       "end": 351.28,
       "textEn": "Your sex hormones also get out of whack, testosterone is lowered while estrogen is over produced.",
@@ -671,7 +663,7 @@
       "wordCount": 16
     },
     {
-      "index": 81,
+      "index": 80,
       "start": 351.28,
       "end": 355.36,
       "textEn": "In women this increases the risk of breast cancer significantly.",
@@ -679,7 +671,7 @@
       "wordCount": 10
     },
     {
-      "index": 82,
+      "index": 81,
       "start": 355.36,
       "end": 359.76,
       "textEn": "Most people are not aware how much the risk of cancer rises with excess fat.",
@@ -687,7 +679,7 @@
       "wordCount": 15
     },
     {
-      "index": 83,
+      "index": 82,
       "start": 359.76,
       "end": 365.84,
       "textEn": "In the US almost 10% of all cancers are directly related to being overweight or obese.",
@@ -695,7 +687,7 @@
       "wordCount": 16
     },
     {
-      "index": 84,
+      "index": 83,
       "start": 365.84,
       "end": 369.68,
       "textEn": "And to top this off, obese cancer patients have much worse outcomes,",
@@ -703,7 +695,7 @@
       "wordCount": 12
     },
     {
-      "index": 85,
+      "index": 84,
       "start": 369.68,
       "end": 372.72,
       "textEn": "Succumbing to the disease more often and sooner.",
@@ -711,7 +703,7 @@
       "wordCount": 8
     },
     {
-      "index": 86,
+      "index": 85,
       "start": 372.72,
       "end": 375.36,
       "textEn": "None of this is great but even worse is what happens.",
@@ -719,7 +711,7 @@
       "wordCount": 11
     },
     {
-      "index": 87,
+      "index": 86,
       "start": 375.36,
       "end": 378.36,
       "textEn": "To one of your most important hormones: Insulin.",
@@ -727,7 +719,7 @@
       "wordCount": 8
     },
     {
-      "index": 88,
+      "index": 87,
       "start": 379.04,
       "end": 385.04,
       "textEn": "When the Hormone World Explodes Insulin is a hormone produced by your pancreas that tells.",
@@ -735,7 +727,7 @@
       "wordCount": 15
     },
     {
-      "index": 89,
+      "index": 88,
       "start": 385.04,
       "end": 389.04,
       "textEn": "Your cells to open their tiny mouths and eat up glucose from your blood.",
@@ -743,7 +735,7 @@
       "wordCount": 14
     },
     {
-      "index": 90,
+      "index": 89,
       "start": 389.04,
       "end": 392.64,
       "textEn": "It is your body’s way of screaming “dinner time”.",
@@ -751,7 +743,7 @@
       "wordCount": 10
     },
     {
-      "index": 91,
+      "index": 90,
       "start": 392.64,
       "end": 395.84,
       "textEn": "Disastrously bombarded by the stress from your excess fat,",
@@ -759,7 +751,7 @@
       "wordCount": 9
     },
     {
-      "index": 92,
+      "index": 91,
       "start": 395.84,
       "end": 402.08,
       "textEn": "Cells all over your body become insulin resistant – worse at eating glucose and taking up energy.",
@@ -767,7 +759,7 @@
       "wordCount": 16
     },
     {
-      "index": 93,
+      "index": 92,
       "start": 402.08,
       "end": 407.12,
       "textEn": "Your body tries to compensate by pumping out more insulin, screaming louder.",
@@ -775,7 +767,7 @@
       "wordCount": 12
     },
     {
-      "index": 94,
+      "index": 93,
       "start": 407.12,
       "end": 412.08,
       "textEn": "This can go on silently for many years and progress to prediabetes – with no.",
@@ -783,7 +775,7 @@
       "wordCount": 14
     },
     {
-      "index": 95,
+      "index": 94,
       "start": 412.08,
       "end": 415.36,
       "textEn": "Or only subtle symptoms like fatigue or hunger.",
@@ -791,7 +783,7 @@
       "wordCount": 8
     },
     {
-      "index": 96,
+      "index": 95,
       "start": 415.36,
       "end": 419.84,
       "textEn": "But as the damage accumulates, eventually your body just can’t keep up anymore.",
@@ -799,7 +791,7 @@
       "wordCount": 14
     },
     {
-      "index": 97,
+      "index": 96,
       "start": 419.84,
       "end": 423.36,
       "textEn": "Something breaks and you get Type 2 diabetes.",
@@ -807,7 +799,7 @@
       "wordCount": 8
     },
     {
-      "index": 98,
+      "index": 97,
       "start": 423.36,
       "end": 430.48,
       "textEn": "The cells responsible for insulin production are so overworked that they stop functioning properly and eventually give in.",
@@ -815,7 +807,7 @@
       "wordCount": 18
     },
     {
-      "index": 99,
+      "index": 98,
       "start": 430.48,
       "end": 436.0,
       "textEn": "Your insulin crashes drastically and your body can’t compensate, while the blood is.",
@@ -823,7 +815,7 @@
       "wordCount": 14
     },
     {
-      "index": 100,
+      "index": 99,
       "start": 436.0,
       "end": 441.52,
       "textEn": "Now saturated with glucose – yet you are starving and feel exhausted and unwell.",
@@ -831,7 +823,7 @@
       "wordCount": 13
     },
     {
-      "index": 101,
+      "index": 100,
       "start": 441.52,
       "end": 445.44,
       "textEn": "Imagine this as trillions of tiny, sharp shards floating through you,",
@@ -839,7 +831,7 @@
       "wordCount": 11
     },
     {
-      "index": 102,
+      "index": 101,
       "start": 445.44,
       "end": 451.28,
       "textEn": "Damaging your blood vessels, nerves and organs, causing slow but constant damage everywhere.",
@@ -847,7 +839,7 @@
       "wordCount": 13
     },
     {
-      "index": 103,
+      "index": 102,
       "start": 451.28,
       "end": 457.04,
       "textEn": "At this point your body is so chronically inflamed that almost all organ systems are affected.",
@@ -855,7 +847,7 @@
       "wordCount": 16
     },
     {
-      "index": 104,
+      "index": 103,
       "start": 457.04,
       "end": 461.68,
       "textEn": "The kidneys are overwhelmed, making you pee way more, your vision gets blurry, your.",
@@ -863,7 +855,7 @@
       "wordCount": 14
     },
     {
-      "index": 105,
+      "index": 104,
       "start": 461.68,
       "end": 468.0,
       "textEn": "Immune system is severely weakened, wounds heal slower, dying nerves lead to numbness and pain.",
@@ -871,7 +863,7 @@
       "wordCount": 15
     },
     {
-      "index": 106,
+      "index": 105,
       "start": 468.0,
       "end": 472.72,
       "textEn": "You may experience shortness of breath, chest discomfort, erectile dysfunction and.",
@@ -879,7 +871,7 @@
       "wordCount": 11
     },
     {
-      "index": 107,
+      "index": 106,
       "start": 472.72,
       "end": 478.24,
       "textEn": "High blood pressure, problems with your memory, focus, mood and even depression.",
@@ -887,7 +879,7 @@
       "wordCount": 12
     },
     {
-      "index": 108,
+      "index": 107,
       "start": 478.24,
       "end": 483.6,
       "textEn": "Your risk of developing just about every possible deadly disease goes through the roof.",
@@ -895,7 +887,7 @@
       "wordCount": 14
     },
     {
-      "index": 109,
+      "index": 108,
       "start": 483.6,
       "end": 488.16,
       "textEn": "On average Type 2 diabetes shaves 10 years off your life and reduces.",
@@ -903,7 +895,7 @@
       "wordCount": 13
     },
     {
-      "index": 110,
+      "index": 109,
       "start": 488.16,
       "end": 492.72,
       "textEn": "Your health span massively – arguably as much as smoking.",
@@ -911,7 +903,7 @@
       "wordCount": 9
     },
     {
-      "index": 111,
+      "index": 110,
       "start": 492.72,
       "end": 498.64,
       "textEn": "If current obesity trends continue up to 1 in 3 Americans will have diabetes by 2050.",
@@ -919,7 +911,7 @@
       "wordCount": 16
     },
     {
-      "index": 112,
+      "index": 111,
       "start": 498.64,
       "end": 504.24,
       "textEn": "There is no nice way to put this: Excessive fat strains nearly every organ system in your body,",
@@ -927,7 +919,7 @@
       "wordCount": 18
     },
     {
-      "index": 113,
+      "index": 112,
       "start": 504.24,
       "end": 508.88,
       "textEn": "Ages you much quicker and often leads to multisystem damage and dysfunction.",
@@ -935,7 +927,7 @@
       "wordCount": 12
     },
     {
-      "index": 114,
+      "index": 113,
       "start": 508.88,
       "end": 515.84,
       "textEn": "And yet, fat is still mostly discussed through the lens of aesthetics first and health second.",
@@ -943,7 +935,7 @@
       "wordCount": 16
     },
     {
-      "index": 115,
+      "index": 114,
       "start": 515.84,
       "end": 519.68,
       "textEn": "Which is kind of baffling considering that most if not all of the toxic effects of your.",
@@ -951,7 +943,7 @@
       "wordCount": 17
     },
     {
-      "index": 116,
+      "index": 115,
       "start": 519.68,
       "end": 524.88,
       "textEn": "Excess fat basically go away as soon as you lose it and start eating a healthy-ish diet.",
@@ -959,7 +951,7 @@
       "wordCount": 18
     },
     {
-      "index": 117,
+      "index": 116,
       "start": 524.88,
       "end": 530.4,
       "textEn": "Once your fat cells contract again they stop being stressed and your immune system calms down.",
@@ -967,7 +959,7 @@
       "wordCount": 16
     },
     {
-      "index": 118,
+      "index": 117,
       "start": 530.4,
       "end": 535.44,
       "textEn": "The excess blood fat and sugar drops to normal levels and your body recovers.",
@@ -975,7 +967,7 @@
       "wordCount": 14
     },
     {
-      "index": 119,
+      "index": 118,
       "start": 535.44,
       "end": 539.68,
       "textEn": "Even if you already have full blown diabetes type 2, by losing weight you.",
@@ -983,7 +975,7 @@
       "wordCount": 14
     },
     {
-      "index": 120,
+      "index": 119,
       "start": 539.68,
       "end": 545.12,
       "textEn": "Can reverse many of the negative effects and drastically improve your health and lifespan.",
@@ -991,7 +983,7 @@
       "wordCount": 14
     },
     {
-      "index": 121,
+      "index": 120,
       "start": 545.12,
       "end": 550.01,
       "textEn": "So if you’ve been waiting for a push to get started – now is the time.",
@@ -999,7 +991,7 @@
       "wordCount": 16
     },
     {
-      "index": 122,
+      "index": 121,
       "start": 553.04,
       "end": 556.4,
       "textEn": "Feeding your body nutritious food keeps it healthy.",
@@ -1007,7 +999,7 @@
       "wordCount": 8
     },
     {
-      "index": 123,
+      "index": 122,
       "start": 556.4,
       "end": 559.04,
       "textEn": "The same goes for what you feed your mind.",
@@ -1015,7 +1007,7 @@
       "wordCount": 9
     },
     {
-      "index": 124,
+      "index": 123,
       "start": 559.04,
       "end": 562.16,
       "textEn": "When you swap mental junk food for a power-packed.",
@@ -1023,7 +1015,7 @@
       "wordCount": 10
     },
     {
-      "index": 125,
+      "index": 124,
       "start": 562.16,
       "end": 567.28,
       "textEn": "Diet of ideas and problem solving — you can finally unlock its potential.",
@@ -1031,7 +1023,7 @@
       "wordCount": 12
     },
     {
-      "index": 126,
+      "index": 125,
       "start": 567.28,
       "end": 570.64,
       "textEn": "That’s where our friends at Brilliant come in.",
@@ -1039,7 +1031,7 @@
       "wordCount": 9
     },
     {
-      "index": 127,
+      "index": 126,
       "start": 570.64,
       "end": 573.44,
       "textEn": "Brilliant is like a superfood for your mind.",
@@ -1047,7 +1039,7 @@
       "wordCount": 8
     },
     {
-      "index": 128,
+      "index": 127,
       "start": 573.44,
       "end": 577.84,
       "textEn": "Its visual, interactive approach helps you unleash your inner math person,",
@@ -1055,7 +1047,7 @@
       "wordCount": 11
     },
     {
-      "index": 129,
+      "index": 128,
       "start": 577.84,
       "end": 582.56,
       "textEn": "Bring your ideas to life with code, and become a better thinker and problem solver.",
@@ -1063,7 +1055,7 @@
       "wordCount": 15
     },
     {
-      "index": 130,
+      "index": 129,
       "start": 582.56,
       "end": 588.56,
       "textEn": "On Brilliant, you learn by doing — experimenting, exploring, and making discoveries for yourself.",
@@ -1071,7 +1063,7 @@
       "wordCount": 13
     },
     {
-      "index": 131,
+      "index": 130,
       "start": 588.56,
       "end": 591.68,
       "textEn": "This isn’t just a lot of fun — it really works.",
@@ -1079,7 +1071,7 @@
       "wordCount": 11
     },
     {
-      "index": 132,
+      "index": 131,
       "start": 591.68,
       "end": 594.96,
       "textEn": "An analysis of over 200 studies showed that active.",
@@ -1087,7 +1079,7 @@
       "wordCount": 9
     },
     {
-      "index": 133,
+      "index": 132,
       "start": 594.96,
       "end": 599.2,
       "textEn": "Learning is far more effective than lectures and other passive methods.",
@@ -1095,7 +1087,7 @@
       "wordCount": 11
     },
     {
-      "index": 134,
+      "index": 133,
       "start": 599.2,
       "end": 603.2,
       "textEn": "Because each learner is different, Brilliant personalizes your experience,",
@@ -1103,7 +1095,7 @@
       "wordCount": 9
     },
     {
-      "index": 135,
+      "index": 134,
       "start": 603.2,
       "end": 607.36,
       "textEn": "Starting you at the right level and ramping you up step-by-step.",
@@ -1111,7 +1103,7 @@
       "wordCount": 13
     },
     {
-      "index": 136,
+      "index": 135,
       "start": 607.36,
       "end": 614.4,
       "textEn": "And with new topics and fresh challenges added constantly, Brilliant keeps your mental metabolism running strong.",
@@ -1119,7 +1111,7 @@
       "wordCount": 16
     },
     {
-      "index": 137,
+      "index": 136,
       "start": 614.4,
       "end": 619.12,
       "textEn": "To learn for free on Brilliant, go to brilliant.org/nutshell,",
@@ -1127,7 +1119,7 @@
       "wordCount": 11
     },
     {
-      "index": 138,
+      "index": 137,
       "start": 619.12,
       "end": 623.04,
       "textEn": "Scan the QR code on screen, or click on the link in the description.",
@@ -1135,7 +1127,7 @@
       "wordCount": 14
     },
     {
-      "index": 139,
+      "index": 138,
       "start": 623.04,
       "end": 627.76,
       "textEn": "Brilliant’s also given our viewers 20% off an annual Premium subscription,",
@@ -1143,7 +1135,7 @@
       "wordCount": 12
     },
     {
-      "index": 140,
+      "index": 139,
       "start": 627.76,
       "end": 632.04,
       "textEn": "Which gives you unlimited daily access to everything on Brilliant.",
@@ -1151,7 +1143,7 @@
       "wordCount": 10
     },
     {
-      "index": 141,
+      "index": 140,
       "start": 633.12,
       "end": 636.72,
       "textEn": "Taking care of your health can feel very overwhelming.",
@@ -1159,7 +1151,7 @@
       "wordCount": 9
     },
     {
-      "index": 142,
+      "index": 141,
       "start": 636.72,
       "end": 639.28,
       "textEn": "We know exactly how this feels.",
@@ -1167,7 +1159,7 @@
       "wordCount": 6
     },
     {
-      "index": 143,
+      "index": 142,
       "start": 639.28,
       "end": 642.0,
       "textEn": "That’s why we created a Health Journal.",
@@ -1175,7 +1167,7 @@
       "wordCount": 8
     },
     {
-      "index": 144,
+      "index": 143,
       "start": 642.0,
       "end": 644.16,
       "textEn": "We’ve developed a framework to help you figure.",
@@ -1183,7 +1175,7 @@
       "wordCount": 9
     },
     {
-      "index": 145,
+      "index": 144,
       "start": 644.16,
       "end": 648.32,
       "textEn": "Out what actually works for your life – without pressure or guilt.",
@@ -1191,7 +1183,7 @@
       "wordCount": 11
     },
     {
-      "index": 146,
+      "index": 145,
       "start": 648.32,
       "end": 650.32,
       "textEn": "Want to focus on your diet?",
@@ -1199,7 +1191,7 @@
       "wordCount": 6
     },
     {
-      "index": 147,
+      "index": 146,
       "start": 650.32,
       "end": 652.48,
       "textEn": "Start with the Food & Nutrition chapter.",
@@ -1207,7 +1199,7 @@
       "wordCount": 6
     },
     {
-      "index": 148,
+      "index": 147,
       "start": 652.48,
       "end": 655.44,
       "textEn": "Or dive into Physical Fitness or Mental Health.",
@@ -1215,7 +1207,7 @@
       "wordCount": 8
     },
     {
-      "index": 149,
+      "index": 148,
       "start": 655.44,
       "end": 660.16,
       "textEn": "Each chapter is packed with real science, lots of examples and inspiration to get you.",
@@ -1223,7 +1215,7 @@
       "wordCount": 15
     },
     {
-      "index": 150,
+      "index": 149,
       "start": 660.16,
       "end": 664.64,
       "textEn": "Started – but you can make it completely your own to fit your individual needs.",
@@ -1231,7 +1223,7 @@
       "wordCount": 14
     },
     {
-      "index": 151,
+      "index": 150,
       "start": 664.64,
       "end": 671.12,
       "textEn": "We also made it as beautiful and fun as possible (as taking care of your health should always be).",
@@ -1239,7 +1231,7 @@
       "wordCount": 19
     },
     {
-      "index": 152,
+      "index": 151,
       "start": 671.12,
       "end": 676.72,
       "textEn": "After the Gratitude Journal and the Habit Journal this is the third part in our bestselling journal series.",
@@ -1247,7 +1239,7 @@
       "wordCount": 18
     },
     {
-      "index": 153,
+      "index": 152,
       "start": 676.72,
       "end": 678.56,
       "textEn": "Just give yourself one month.",
@@ -1255,18 +1247,26 @@
       "wordCount": 5
     },
     {
-      "index": 154,
+      "index": 153,
       "start": 678.56,
+      "end": 678.75,
+      "textEn": "Try it.",
+      "textVi": "Thử đi.",
+      "wordCount": 2
+    },
+    {
+      "index": 154,
+      "start": 678.75,
       "end": 680.45,
-      "textEn": "Try it. See where it takes you.",
-      "textVi": "Thử đi. Xem nó dẫn bạn đến đâu.",
-      "wordCount": 7
+      "textEn": "See where it takes you.",
+      "textVi": "Xem nó dẫn bạn đến đâu.",
+      "wordCount": 5
     }
   ],
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 3,
+      "sentenceIndex": 4,
       "start": 18.48,
       "end": 22.8,
       "prompt": "But if you have too much fat, it starts to ____ your metabolism becoming.",
@@ -1323,7 +1323,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 64,
+      "sentenceIndex": 63,
       "start": 284.32,
       "end": 289.12,
       "prompt": "But if it becomes ____, it’s like your entire body is under friendly fire.",
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 93,
+      "sentenceIndex": 92,
       "start": 402.08,
       "end": 407.12,
       "prompt": "Your body tries to ____ by pumping out more insulin, screaming louder.",
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 128,
+      "sentenceIndex": 127,
       "start": 573.44,
       "end": 577.84,
       "prompt": "Its visual, ____ approach helps you unleash your inner math person,",
@@ -1380,7 +1380,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 139,
+      "sentenceIndex": 138,
       "start": 623.04,
       "end": 627.76,
       "prompt": "Brilliant’s also given our viewers 20% off an annual ____ subscription,",
@@ -1399,7 +1399,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 149,
+      "sentenceIndex": 148,
       "start": 655.44,
       "end": 660.16,
       "prompt": "Each chapter is packed with real science, lots of examples and ____ to get you.",
@@ -1416,5 +1416,6 @@
       "ipa": "/ˌɪn.spəˈreɪ.ʃən/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

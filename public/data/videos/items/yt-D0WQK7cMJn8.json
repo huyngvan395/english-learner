@@ -49,14 +49,14 @@
     {
       "index": 3,
       "start": 13.04,
-      "end": 14.59,
+      "end": 14.34,
       "textEn": "So we finally did it.",
       "textVi": "Vậy là cuối cùng chúng tôi cũng làm được.",
       "wordCount": 5
     },
     {
       "index": 4,
-      "start": 14.59,
+      "start": 14.34,
       "end": 18.14,
       "textEn": "Here are the first 2 minutes of our first video.",
       "textVi": "Dưới đây là 2 phút đầu tiên của video đầu tiên của chúng tôi.",
@@ -73,14 +73,14 @@
     {
       "index": 6,
       "start": 30.4,
-      "end": 33.53,
+      "end": 33.28,
       "textEn": "A fishing village in southern China.",
       "textVi": "Một làng chài ở miền nam Trung Quốc.",
       "wordCount": 6
     },
     {
       "index": 7,
-      "start": 33.53,
+      "start": 33.28,
       "end": 39.52,
       "textEn": "It is 1809. The attackers captain has promised ten silver coins for every villager's head.",
       "textVi": "Năm 1809. Đội trưởng của kẻ tấn công đã hứa tặng mười đồng bạc cho mỗi đầu dân làng.",
@@ -137,14 +137,14 @@
     {
       "index": 14,
       "start": 67.44,
-      "end": 69.67,
+      "end": 69.42,
       "textEn": "The looting lasts three days.",
       "textVi": "Việc cướp bóc kéo dài ba ngày.",
       "wordCount": 5
     },
     {
       "index": 15,
-      "start": 69.67,
+      "start": 69.42,
       "end": 71.36,
       "textEn": "Two thousand are dead.",
       "textVi": "Hai nghìn người đã chết.",
@@ -193,14 +193,14 @@
     {
       "index": 21,
       "start": 105.52,
-      "end": 108.05,
+      "end": 107.8,
       "textEn": "And its economy is the largest on Earth.",
       "textVi": "Và nền kinh tế của nước này là lớn nhất trên Trái Đất.",
       "wordCount": 8
     },
     {
       "index": 22,
-      "start": 108.05,
+      "start": 107.8,
       "end": 110.64,
       "textEn": "While European powers fight over colonies.",
       "textVi": "Trong khi các cường quốc châu Âu tranh giành thuộc địa.",
@@ -241,14 +241,14 @@
     {
       "index": 27,
       "start": 132.88,
-      "end": 135.71,
+      "end": 135.46,
       "textEn": "Them back to China for tea and porcelain.",
       "textVi": "Họ trở về Trung Quốc để uống trà và làm sứ.",
       "wordCount": 8
     },
     {
       "index": 28,
-      "start": 135.71,
+      "start": 135.46,
       "end": 142.88,
       "textEn": "China sees itself as the Middle Kingdom, the center of civilization, while everybody else are barbarians,",
       "textVi": "Trung Quốc xem mình là Trung Quốc, trung tâm của nền văn minh, trong khi tất cả những người khác đều là man rợ,",
@@ -265,14 +265,14 @@
     {
       "index": 30,
       "start": 146.32,
-      "end": 152.39,
+      "end": 152.14,
       "textEn": "The current dynasty running this ancient machine is the Qing, but to most people, they’re still outsiders.",
       "textVi": "Triều đại hiện tại đang điều hành cỗ máy cổ xưa này là nhà Thanh, nhưng với hầu hết mọi người, họ vẫn là người ngoài.",
       "wordCount": 18
     },
     {
       "index": 31,
-      "start": 152.39,
+      "start": 152.14,
       "end": 160.72,
       "textEn": "They’re Manchu, descendants of horse-riding warriors from the north who smashed through the Great Wall in 1644, realized the Chinese system.",
       "textVi": "Họ là người Mãn Châu, hậu duệ của các chiến binh cưỡi ngựa từ phương Bắc đã phá vỡ Vạn Lý Trường Thành năm 1644, nhận ra hệ thống Trung Hoa.",
@@ -289,14 +289,14 @@
     {
       "index": 33,
       "start": 166.8,
-      "end": 169.87,
+      "end": 169.62,
       "textEn": "Imagine this realm as a gravitational field.",
       "textVi": "Hãy tưởng tượng cõi này như một trường hấp dẫn.",
       "wordCount": 7
     },
     {
       "index": 34,
-      "start": 169.87,
+      "start": 169.62,
       "end": 172.8,
       "textEn": "At its center sits the emperor in Beijing,",
       "textVi": "Ở trung tâm là vị hoàng đế ở Bắc Kinh,",
@@ -334,7 +334,7 @@
     {
       "id": "q2",
       "sentenceIndex": 7,
-      "start": 33.53,
+      "start": 33.28,
       "end": 39.52,
       "prompt": "It is 1809. The attackers ____ has promised ten silver coins for every villager's head.",
       "sentenceVi": "Năm 1809. Đội trưởng của kẻ tấn công đã hứa tặng mười đồng bạc cho mỗi đầu dân làng.",
@@ -446,5 +446,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

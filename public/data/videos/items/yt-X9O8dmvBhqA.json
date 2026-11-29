@@ -8,7 +8,7 @@
   "durationSec": 858,
   "level": "A1",
   "topic": "Giao tiếp hàng ngày",
-  "sentenceCount": 206,
+  "sentenceCount": 248,
   "wpm": 85,
   "thumbnail": "https://i.ytimg.com/vi/X9O8dmvBhqA/hqdefault.jpg",
   "featured": false,
@@ -25,7 +25,7 @@
     {
       "index": 0,
       "start": 9.56,
-      "end": 12.76,
+      "end": 11.74,
       "textEn": "The missing wallet.",
       "textVi": "Ví bị mất.",
       "wordCount": 3
@@ -33,13 +33,21 @@
     {
       "index": 1,
       "start": 21.08,
-      "end": 25.24,
-      "textEn": "Excuse me. I think you dropped something.",
-      "textVi": "Xin lỗi. Tôi nghĩ bạn làm rơi gì đó.",
-      "wordCount": 7
+      "end": 22.67,
+      "textEn": "Excuse me.",
+      "textVi": "Xin lỗi.",
+      "wordCount": 2
     },
     {
       "index": 2,
+      "start": 22.84,
+      "end": 25.24,
+      "textEn": "I think you dropped something.",
+      "textVi": "Tôi nghĩ bạn làm rơi thứ gì đó.",
+      "wordCount": 5
+    },
+    {
+      "index": 3,
       "start": 25.24,
       "end": 27.88,
       "textEn": "Oh, what did I drop?",
@@ -47,23 +55,39 @@
       "wordCount": 5
     },
     {
-      "index": 3,
-      "start": 27.88,
-      "end": 31.12,
-      "textEn": "Your wallet. It fell out of your pocket.",
-      "textVi": "Ví của bạn. Nó rơi ra khỏi túi bạn.",
-      "wordCount": 8
-    },
-    {
       "index": 4,
-      "start": 31.12,
-      "end": 34.64,
-      "textEn": "Oh, wow. I didn't even notice.",
-      "textVi": "Ồ, tuyệt quá. Tôi thậm chí còn không để ý.",
-      "wordCount": 6
+      "start": 27.88,
+      "end": 28.63,
+      "textEn": "Your wallet.",
+      "textVi": "Ví của bạn.",
+      "wordCount": 2
     },
     {
       "index": 5,
+      "start": 28.63,
+      "end": 31.12,
+      "textEn": "It fell out of your pocket.",
+      "textVi": "Nó rơi ra khỏi túi bạn.",
+      "wordCount": 6
+    },
+    {
+      "index": 6,
+      "start": 31.12,
+      "end": 31.84,
+      "textEn": "Oh, wow.",
+      "textVi": "Ồ, tuyệt quá.",
+      "wordCount": 2
+    },
+    {
+      "index": 7,
+      "start": 31.84,
+      "end": 34.62,
+      "textEn": "I didn't even notice.",
+      "textVi": "Tôi thậm chí còn không để ý.",
+      "wordCount": 4
+    },
+    {
+      "index": 8,
       "start": 34.64,
       "end": 36.4,
       "textEn": "Thanks a bunch.",
@@ -71,47 +95,55 @@
       "wordCount": 3
     },
     {
-      "index": 6,
+      "index": 9,
       "start": 36.4,
-      "end": 40.52,
-      "textEn": "No problem. I saw it fall a little while ago.",
-      "textVi": "Không vấn đề gì. Tôi vừa thấy nó rơi cách đây không lâu.",
-      "wordCount": 10
+      "end": 36.84,
+      "textEn": "No problem.",
+      "textVi": "Không vấn đề gì.",
+      "wordCount": 2
     },
     {
-      "index": 7,
+      "index": 10,
+      "start": 36.84,
+      "end": 40.52,
+      "textEn": "I saw it fall a little while ago.",
+      "textVi": "Tôi vừa thấy nó rơi cách đây không lâu.",
+      "wordCount": 8
+    },
+    {
+      "index": 11,
       "start": 40.52,
-      "end": 43.3,
+      "end": 41.65,
       "textEn": "You really saved me.",
       "textVi": "Bạn thực sự đã cứu tôi.",
       "wordCount": 4
     },
     {
-      "index": 8,
-      "start": 43.3,
+      "index": 12,
+      "start": 41.65,
       "end": 45.52,
       "textEn": "There's a lot of important stuff in there.",
       "textVi": "Có rất nhiều thứ quan trọng trong đó.",
       "wordCount": 8
     },
     {
-      "index": 9,
+      "index": 13,
       "start": 45.52,
-      "end": 47.41,
+      "end": 46.57,
       "textEn": "I can imagine.",
       "textVi": "Tôi có thể tưởng tượng được.",
       "wordCount": 3
     },
     {
-      "index": 10,
-      "start": 47.41,
+      "index": 14,
+      "start": 46.57,
       "end": 49.04,
       "textEn": "Good thing I noticed it.",
       "textVi": "May mà tôi nhận ra điều đó.",
       "wordCount": 5
     },
     {
-      "index": 11,
+      "index": 15,
       "start": 49.04,
       "end": 54.24,
       "textEn": "Definitely. I would have had a terrible day if I'd lost it.",
@@ -119,7 +151,7 @@
       "wordCount": 12
     },
     {
-      "index": 12,
+      "index": 16,
       "start": 54.24,
       "end": 57.04,
       "textEn": "I know what you mean.",
@@ -127,7 +159,7 @@
       "wordCount": 5
     },
     {
-      "index": 13,
+      "index": 17,
       "start": 57.04,
       "end": 62.28,
       "textEn": "I once lost my wallet on a bus.",
@@ -135,7 +167,7 @@
       "wordCount": 8
     },
     {
-      "index": 14,
+      "index": 18,
       "start": 65.36,
       "end": 68.56,
       "textEn": "Oh, no. Did you get it back?",
@@ -143,15 +175,23 @@
       "wordCount": 7
     },
     {
-      "index": 15,
+      "index": 19,
       "start": 68.56,
-      "end": 75.24,
-      "textEn": "Luckily, yes. Someone found it and turned it in.",
-      "textVi": "May mắn là có. Ai đó tìm thấy và nộp lại.",
-      "wordCount": 9
+      "end": 70.15,
+      "textEn": "Luckily, yes.",
+      "textVi": "May mắn là có.",
+      "wordCount": 2
     },
     {
-      "index": 16,
+      "index": 20,
+      "start": 71.2,
+      "end": 75.24,
+      "textEn": "Someone found it and turned it in.",
+      "textVi": "Ai đó đã tìm thấy và giao nộp nó.",
+      "wordCount": 7
+    },
+    {
+      "index": 21,
       "start": 75.24,
       "end": 77.08,
       "textEn": "I found this wallet left on a seat.",
@@ -159,7 +199,7 @@
       "wordCount": 8
     },
     {
-      "index": 17,
+      "index": 22,
       "start": 77.08,
       "end": 78.8,
       "textEn": "Thank you, I'll take care of it.",
@@ -167,7 +207,7 @@
       "wordCount": 7
     },
     {
-      "index": 18,
+      "index": 23,
       "start": 78.8,
       "end": 81.44,
       "textEn": "What a lucky break.",
@@ -175,7 +215,7 @@
       "wordCount": 4
     },
     {
-      "index": 19,
+      "index": 24,
       "start": 81.44,
       "end": 86.8,
       "textEn": "Absolutely. Anyway, you'd better put your wallet somewhere safe.",
@@ -183,55 +223,63 @@
       "wordCount": 9
     },
     {
-      "index": 20,
+      "index": 25,
       "start": 86.8,
-      "end": 89.83,
-      "textEn": "I will. Thanks again.",
-      "textVi": "Tôi sẽ làm. Cảm ơn lần nữa.",
-      "wordCount": 4
+      "end": 87.09,
+      "textEn": "I will.",
+      "textVi": "Tôi sẽ làm.",
+      "wordCount": 2
     },
     {
-      "index": 21,
-      "start": 89.83,
-      "end": 91.04,
+      "index": 26,
+      "start": 87.09,
+      "end": 88.09,
+      "textEn": "Thanks again.",
+      "textVi": "Cảm ơn bạn lần nữa.",
+      "wordCount": 2
+    },
+    {
+      "index": 27,
+      "start": 88.09,
+      "end": 89.95,
       "textEn": "You're a lifesaver.",
       "textVi": "Cậu là cứu tinh.",
       "wordCount": 3
     },
     {
-      "index": 22,
-      "start": 91.04,
-      "end": 102.04,
-      "textEn": "Anytime. At a train station.",
-      "textVi": "Bất cứ lúc nào. Ở một nhà ga.",
-      "wordCount": 5
+      "index": 28,
+      "start": 98.52,
+      "end": 101.3,
+      "textEn": "At a train station.",
+      "textVi": "Ở một ga tàu.",
+      "wordCount": 4
     },
     {
-      "index": 23,
+      "index": 29,
       "start": 105.16,
-      "end": 109.12,
-      "textEn": "Excuse me. Do you know which platform the train to.",
-      "textVi": "Xin lỗi. Anh có biết tàu đi sân ga nào không.",
-      "wordCount": 10
+      "end": 106.75,
+      "textEn": "Excuse me.",
+      "textVi": "Xin lỗi.",
+      "wordCount": 2
     },
     {
-      "index": 24,
-      "start": 109.12,
+      "index": 30,
+      "start": 106.76,
       "end": 112.04,
-      "textEn": "Manchester leaves from?",
-      "textVi": "Manchester khởi hành từ đâu?",
-      "wordCount": 3
+      "textEn": "Do you know which platform the train to Manchester leaves from?",
+      "textVi": "Bạn có biết tàu đi Manchester xuất phát từ sân ga nào không?",
+      "wordCount": 11
     },
     {
-      "index": 25,
+      "index": 31,
       "start": 112.04,
-      "end": 114.32,
+      "end": 114.22,
       "textEn": "I'm not sure.",
       "textVi": "Tôi không chắc.",
       "wordCount": 3
     },
     {
-      "index": 26,
+      "index": 32,
       "start": 114.32,
       "end": 117.36,
       "textEn": "Let me check the departure board.",
@@ -239,23 +287,15 @@
       "wordCount": 6
     },
     {
-      "index": 27,
+      "index": 33,
       "start": 117.36,
-      "end": 120.56,
-      "textEn": "Thanks. I've been looking everywhere, but I.",
-      "textVi": "Cảm ơn. Tôi đã tìm khắp nơi, nhưng tôi.",
-      "wordCount": 7
-    },
-    {
-      "index": 28,
-      "start": 120.56,
       "end": 122.96,
-      "textEn": "Can't find it.",
-      "textVi": "Không tìm thấy nó.",
-      "wordCount": 3
+      "textEn": "Thanks. I've been looking everywhere, but I can't find it.",
+      "textVi": "Cảm ơn. Tôi đã tìm khắp nơi mà không thấy.",
+      "wordCount": 10
     },
     {
-      "index": 29,
+      "index": 34,
       "start": 122.96,
       "end": 126.36,
       "textEn": "Here it is, platform six.",
@@ -263,15 +303,23 @@
       "wordCount": 5
     },
     {
-      "index": 30,
+      "index": 35,
       "start": 126.36,
-      "end": 130.44,
-      "textEn": "Platform six? Are you sure?",
-      "textVi": "Sân ga số sáu? Bạn chắc chứ?",
-      "wordCount": 5
+      "end": 127.95,
+      "textEn": "Platform six?",
+      "textVi": "Sân ga số sáu?",
+      "wordCount": 2
     },
     {
-      "index": 31,
+      "index": 36,
+      "start": 128.04,
+      "end": 130.22,
+      "textEn": "Are you sure?",
+      "textVi": "Bạn chắc chứ?",
+      "wordCount": 3
+    },
+    {
+      "index": 37,
       "start": 130.44,
       "end": 133.68,
       "textEn": "Yes, it says so right there.",
@@ -279,23 +327,39 @@
       "wordCount": 6
     },
     {
-      "index": 32,
+      "index": 38,
       "start": 133.68,
+      "end": 135.27,
+      "textEn": "Oh, great.",
+      "textVi": "Ôi tuyệt.",
+      "wordCount": 2
+    },
+    {
+      "index": 39,
+      "start": 135.44,
       "end": 138.88,
-      "textEn": "Oh, great. I was looking at the wrong train.",
-      "textVi": "Ồ, tuyệt. Tôi đã nhìn nhầm chuyến tàu.",
-      "wordCount": 9
+      "textEn": "I was looking at the wrong train.",
+      "textVi": "Tôi đã nhìn nhầm chuyến tàu.",
+      "wordCount": 7
     },
     {
-      "index": 33,
+      "index": 40,
       "start": 138.88,
-      "end": 143.04,
-      "textEn": "No worries. It's easy to get confused here.",
-      "textVi": "Không sao đâu. Ở đây rất dễ bị nhầm lẫn.",
-      "wordCount": 8
+      "end": 139.35,
+      "textEn": "No worries.",
+      "textVi": "Không sao đâu.",
+      "wordCount": 2
     },
     {
-      "index": 34,
+      "index": 41,
+      "start": 139.35,
+      "end": 143.04,
+      "textEn": "It's easy to get confused here.",
+      "textVi": "Ở đây rất dễ bị nhầm lẫn.",
+      "wordCount": 6
+    },
+    {
+      "index": 42,
       "start": 143.04,
       "end": 147.32,
       "textEn": "Definitely. What time does it leave?",
@@ -303,31 +367,47 @@
       "wordCount": 6
     },
     {
-      "index": 35,
+      "index": 43,
       "start": 147.32,
-      "end": 154.04,
-      "textEn": "At 10:15. Oh, no. It's already 10:00.",
-      "textVi": "Lúc 10:15. Ôi không. Đã 10:00 rồi.",
-      "wordCount": 9
+      "end": 149.5,
+      "textEn": "At 10:15.",
+      "textVi": "Lúc 10:15.",
+      "wordCount": 3
     },
     {
-      "index": 36,
+      "index": 44,
+      "start": 149.72,
+      "end": 154.04,
+      "textEn": "Oh, no. It's already 10:00.",
+      "textVi": "Ôi không. Đã 10 giờ rồi.",
+      "wordCount": 6
+    },
+    {
+      "index": 45,
       "start": 154.04,
-      "end": 156.24,
+      "end": 156.22,
       "textEn": "You'd better hurry.",
       "textVi": "Anh nên nhanh lên.",
       "wordCount": 3
     },
     {
-      "index": 37,
+      "index": 46,
       "start": 156.24,
-      "end": 160.16,
-      "textEn": "You're right. Thanks a lot.",
-      "textVi": "Bạn nói đúng. Cảm ơn nhiều.",
-      "wordCount": 5
+      "end": 157.6,
+      "textEn": "You're right.",
+      "textVi": "Bạn nói đúng.",
+      "wordCount": 2
     },
     {
-      "index": 38,
+      "index": 47,
+      "start": 157.6,
+      "end": 159.78,
+      "textEn": "Thanks a lot.",
+      "textVi": "Cảm ơn rất nhiều.",
+      "wordCount": 3
+    },
+    {
+      "index": 48,
       "start": 160.16,
       "end": 163.08,
       "textEn": "Anytime. Hope you catch it.",
@@ -335,31 +415,47 @@
       "wordCount": 5
     },
     {
-      "index": 39,
+      "index": 49,
       "start": 163.08,
-      "end": 173.96,
-      "textEn": "Me, too. At the bus stop.",
-      "textVi": "Tôi cũng vậy. Ở trạm xe buýt.",
-      "wordCount": 6
+      "end": 164.67,
+      "textEn": "Me, too.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 40,
+      "index": 50,
+      "start": 170.8,
+      "end": 173.58,
+      "textEn": "At the bus stop.",
+      "textVi": "Ở trạm xe buýt.",
+      "wordCount": 4
+    },
+    {
+      "index": 51,
       "start": 186.36,
-      "end": 190.76,
-      "textEn": "Excuse me. Are you waiting for the number 12 bus?",
-      "textVi": "Xin lỗi. Bạn đang chờ xe buýt số 12 à?",
-      "wordCount": 10
+      "end": 187.56,
+      "textEn": "Excuse me.",
+      "textVi": "Xin lỗi.",
+      "wordCount": 2
     },
     {
-      "index": 41,
+      "index": 52,
+      "start": 187.56,
+      "end": 190.76,
+      "textEn": "Are you waiting for the number 12 bus?",
+      "textVi": "Bạn đang chờ xe buýt số 12 à?",
+      "wordCount": 8
+    },
+    {
+      "index": 53,
       "start": 190.76,
-      "end": 193.64,
+      "end": 193.54,
       "textEn": "Uh yes, I am.",
       "textVi": "Ờ, vâng, tôi đang đợi.",
       "wordCount": 4
     },
     {
-      "index": 42,
+      "index": 54,
       "start": 193.64,
       "end": 197.56,
       "textEn": "It was supposed to be here 10 minutes ago.",
@@ -367,15 +463,23 @@
       "wordCount": 9
     },
     {
-      "index": 43,
+      "index": 55,
       "start": 197.56,
-      "end": 202.04,
-      "textEn": "I know. Do you think it's running late?",
-      "textVi": "Tôi biết. Bạn nghĩ là trễ rồi à?",
-      "wordCount": 8
+      "end": 199.15,
+      "textEn": "I know.",
+      "textVi": "Tôi biết.",
+      "wordCount": 2
     },
     {
-      "index": 44,
+      "index": 56,
+      "start": 199.16,
+      "end": 202.04,
+      "textEn": "Do you think it's running late?",
+      "textVi": "Bạn nghĩ xe buýt đang trễ à?",
+      "wordCount": 6
+    },
+    {
+      "index": 57,
       "start": 202.04,
       "end": 207.32,
       "textEn": "Probably. The traffic is terrible today.",
@@ -383,23 +487,31 @@
       "wordCount": 6
     },
     {
-      "index": 45,
+      "index": 58,
       "start": 207.32,
-      "end": 212.6,
-      "textEn": "Oh, great. I have an appointment in 20 minutes.",
-      "textVi": "Ồ, tuyệt. Tôi có cuộc hẹn trong 20 phút nữa.",
-      "wordCount": 9
+      "end": 208.91,
+      "textEn": "Oh, great.",
+      "textVi": "Ôi tuyệt.",
+      "wordCount": 2
     },
     {
-      "index": 46,
+      "index": 59,
+      "start": 209.08,
+      "end": 212.6,
+      "textEn": "I have an appointment in 20 minutes.",
+      "textVi": "Tôi có hẹn trong 20 phút nữa.",
+      "wordCount": 7
+    },
+    {
+      "index": 60,
       "start": 212.6,
-      "end": 215.56,
+      "end": 215.38,
       "textEn": "Where are you going?",
       "textVi": "Bạn đi đâu vậy?",
       "wordCount": 4
     },
     {
-      "index": 47,
+      "index": 61,
       "start": 215.56,
       "end": 218.32,
       "textEn": "To the city center.",
@@ -407,31 +519,39 @@
       "wordCount": 4
     },
     {
-      "index": 48,
+      "index": 62,
       "start": 218.32,
-      "end": 224.28,
-      "textEn": "Me, too. If the bus doesn't come soon, we could take a taxi.",
-      "textVi": "Tôi cũng vậy. Nếu xe buýt không đến sớm, chúng ta có thể đi taxi.",
-      "wordCount": 13
+      "end": 218.69,
+      "textEn": "Me, too.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 49,
+      "index": 63,
+      "start": 218.69,
+      "end": 224.28,
+      "textEn": "If the bus doesn't come soon, we could take a taxi.",
+      "textVi": "Nếu xe buýt không đến sớm, chúng ta có thể đi taxi.",
+      "wordCount": 11
+    },
+    {
+      "index": 64,
       "start": 224.28,
-      "end": 226.64,
+      "end": 225.23,
       "textEn": "That's a good idea.",
       "textVi": "Ý kiến hay đấy.",
       "wordCount": 4
     },
     {
-      "index": 50,
-      "start": 226.64,
+      "index": 65,
+      "start": 225.23,
       "end": 228.76,
       "textEn": "Would you like to share one?",
       "textVi": "Bạn có muốn chia sẻ một cái không?",
       "wordCount": 6
     },
     {
-      "index": 51,
+      "index": 66,
       "start": 228.76,
       "end": 231.6,
       "textEn": "Sure. It would be cheaper.",
@@ -439,39 +559,39 @@
       "wordCount": 5
     },
     {
-      "index": 52,
+      "index": 67,
       "start": 231.6,
-      "end": 235.32,
+      "end": 234.23,
       "textEn": "Great. Oh, wait.",
       "textVi": "Tuyệt. Ồ, khoan đã.",
       "wordCount": 3
     },
     {
-      "index": 53,
-      "start": 235.32,
+      "index": 68,
+      "start": 234.23,
       "end": 236.6,
       "textEn": "Is that our bus?",
       "textVi": "Đó có phải là xe buýt của chúng ta không?",
       "wordCount": 4
     },
     {
-      "index": 54,
+      "index": 69,
       "start": 236.6,
-      "end": 242.24,
+      "end": 241.14,
       "textEn": "Finally. Just in time.",
       "textVi": "Cuối cùng. Vừa kịp lúc.",
       "wordCount": 4
     },
     {
-      "index": 55,
+      "index": 70,
       "start": 247.52,
-      "end": 252.23,
+      "end": 249.7,
       "textEn": "On the bus.",
       "textVi": "Trên xe buýt.",
       "wordCount": 3
     },
     {
-      "index": 56,
+      "index": 71,
       "start": 252.96,
       "end": 256.6,
       "textEn": "Excuse me, is anyone sitting here?",
@@ -479,15 +599,15 @@
       "wordCount": 6
     },
     {
-      "index": 57,
+      "index": 72,
       "start": 256.6,
-      "end": 259.08,
+      "end": 258.78,
       "textEn": "No, it's free.",
       "textVi": "Không, miễn phí.",
       "wordCount": 3
     },
     {
-      "index": 58,
+      "index": 73,
       "start": 259.08,
       "end": 263.28,
       "textEn": "Thanks. It's really crowded today.",
@@ -495,7 +615,7 @@
       "wordCount": 5
     },
     {
-      "index": 59,
+      "index": 74,
       "start": 263.28,
       "end": 266.88,
       "textEn": "Yeah, I almost didn't get on.",
@@ -503,15 +623,23 @@
       "wordCount": 6
     },
     {
-      "index": 60,
+      "index": 75,
       "start": 266.88,
-      "end": 271.56,
-      "textEn": "Same here. I thought I'd have to wait for the next bus.",
-      "textVi": "Tôi cũng vậy. Tôi tưởng phải đợi chuyến xe buýt tiếp theo.",
-      "wordCount": 12
+      "end": 267.17,
+      "textEn": "Same here.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 61,
+      "index": 76,
+      "start": 267.17,
+      "end": 271.56,
+      "textEn": "I thought I'd have to wait for the next bus.",
+      "textVi": "Tôi tưởng phải đợi chuyến xe buýt tiếp theo.",
+      "wordCount": 10
+    },
+    {
+      "index": 77,
       "start": 271.56,
       "end": 275.76,
       "textEn": "Do you know if this bus stops near the shopping mall?",
@@ -519,47 +647,55 @@
       "wordCount": 11
     },
     {
-      "index": 62,
+      "index": 78,
       "start": 275.76,
-      "end": 277.37,
+      "end": 276.22,
       "textEn": "Yes, it does.",
       "textVi": "Có, có chứ.",
       "wordCount": 3
     },
     {
-      "index": 63,
-      "start": 277.37,
+      "index": 79,
+      "start": 276.22,
       "end": 280.6,
       "textEn": "You need to get off at the fifth stop.",
       "textVi": "Bạn cần xuống ở trạm thứ năm.",
       "wordCount": 9
     },
     {
-      "index": 64,
+      "index": 80,
       "start": 280.6,
-      "end": 283.85,
+      "end": 282.4,
       "textEn": "The fifth stop.",
       "textVi": "Điểm dừng thứ năm.",
       "wordCount": 3
     },
     {
-      "index": 65,
-      "start": 283.85,
-      "end": 284.56,
-      "textEn": "Got it. Thanks.",
-      "textVi": "Hiểu rồi. Cảm ơn.",
+      "index": 81,
+      "start": 282.4,
+      "end": 283.35,
+      "textEn": "Got it.",
+      "textVi": "Hiểu rồi.",
+      "wordCount": 2
+    },
+    {
+      "index": 82,
+      "start": 283.35,
+      "end": 286.15,
+      "textEn": "Thanks. You're welcome.",
+      "textVi": "Cảm ơn. Không có gì.",
       "wordCount": 3
     },
     {
-      "index": 66,
-      "start": 284.56,
+      "index": 83,
+      "start": 286.88,
       "end": 289.88,
-      "textEn": "You're welcome. Do you know what time we'll get there?",
-      "textVi": "Không có gì. Bạn biết mấy giờ chúng ta sẽ đến không?",
-      "wordCount": 10
+      "textEn": "Do you know what time we'll get there?",
+      "textVi": "Bạn biết mấy giờ chúng ta sẽ đến không?",
+      "wordCount": 8
     },
     {
-      "index": 67,
+      "index": 84,
       "start": 289.88,
       "end": 293.16,
       "textEn": "Around 3:30, I think.",
@@ -567,23 +703,23 @@
       "wordCount": 5
     },
     {
-      "index": 68,
+      "index": 85,
       "start": 293.16,
-      "end": 295.62,
+      "end": 294.06,
       "textEn": "Oh, that's perfect.",
       "textVi": "Ồ, tuyệt quá.",
       "wordCount": 3
     },
     {
-      "index": 69,
-      "start": 295.62,
+      "index": 86,
+      "start": 294.06,
       "end": 298.2,
       "textEn": "I'm supposed to meet someone there at 4:00.",
       "textVi": "Tôi hẹn gặp ai đó ở đó lúc 4 giờ.",
       "wordCount": 9
     },
     {
-      "index": 70,
+      "index": 87,
       "start": 298.2,
       "end": 301.8,
       "textEn": "Then you should have plenty of time.",
@@ -591,31 +727,39 @@
       "wordCount": 7
     },
     {
-      "index": 71,
+      "index": 88,
       "start": 301.8,
-      "end": 303.04,
+      "end": 302.22,
       "textEn": "I hope so.",
       "textVi": "Tôi hy vọng vậy.",
       "wordCount": 3
     },
     {
-      "index": 72,
-      "start": 303.04,
+      "index": 89,
+      "start": 302.22,
       "end": 306.28,
       "textEn": "I always worry about being late.",
       "textVi": "Tôi luôn lo lắng về việc bị trễ.",
       "wordCount": 6
     },
     {
-      "index": 73,
+      "index": 90,
       "start": 306.28,
-      "end": 310.24,
-      "textEn": "I understand. I'm the same way.",
-      "textVi": "Tôi hiểu. Tôi cũng vậy.",
-      "wordCount": 6
+      "end": 307.75,
+      "textEn": "I understand.",
+      "textVi": "Tôi hiểu rồi.",
+      "wordCount": 2
     },
     {
-      "index": 74,
+      "index": 91,
+      "start": 307.75,
+      "end": 310.24,
+      "textEn": "I'm the same way.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 4
+    },
+    {
+      "index": 92,
       "start": 310.24,
       "end": 313.6,
       "textEn": "Well, at least we got a seat.",
@@ -623,7 +767,7 @@
       "wordCount": 7
     },
     {
-      "index": 75,
+      "index": 93,
       "start": 313.6,
       "end": 317.36,
       "textEn": "Yeah, I'm glad we did.",
@@ -631,15 +775,15 @@
       "wordCount": 5
     },
     {
-      "index": 76,
+      "index": 94,
       "start": 323.8,
-      "end": 327.56,
+      "end": 326.58,
       "textEn": "Waiting at the airport.",
       "textVi": "Đang chờ ở sân bay.",
       "wordCount": 4
     },
     {
-      "index": 77,
+      "index": 95,
       "start": 328.56,
       "end": 332.08,
       "textEn": "Excuse me, is this seat taken?",
@@ -647,15 +791,15 @@
       "wordCount": 6
     },
     {
-      "index": 78,
+      "index": 96,
       "start": 332.08,
-      "end": 334.28,
+      "end": 334.26,
       "textEn": "No, go ahead.",
       "textVi": "Không, cứ tự nhiên.",
       "wordCount": 3
     },
     {
-      "index": 79,
+      "index": 97,
       "start": 334.28,
       "end": 339.08,
       "textEn": "Thanks. It's so crowded here today.",
@@ -663,7 +807,7 @@
       "wordCount": 6
     },
     {
-      "index": 80,
+      "index": 98,
       "start": 339.08,
       "end": 343.52,
       "textEn": "Yeah, I got here early, but it's already packed.",
@@ -671,71 +815,95 @@
       "wordCount": 9
     },
     {
-      "index": 81,
+      "index": 99,
       "start": 343.52,
-      "end": 348.48,
+      "end": 346.28,
       "textEn": "What time is your flight?",
       "textVi": "Chuyến bay của bạn lúc mấy giờ?",
       "wordCount": 5
     },
     {
-      "index": 82,
-      "start": 348.48,
-      "end": 351.92,
-      "textEn": "Mine, too. Are you flying to London?",
-      "textVi": "Của tôi cũng vậy. Bạn bay đến London à?",
-      "wordCount": 7
+      "index": 100,
+      "start": 346.28,
+      "end": 349.21,
+      "textEn": "3:45. Mine, too.",
+      "textVi": "3:45. Của tôi cũng vậy.",
+      "wordCount": 4
     },
     {
-      "index": 83,
+      "index": 101,
+      "start": 349.21,
+      "end": 351.92,
+      "textEn": "Are you flying to London?",
+      "textVi": "Bạn bay đến London à?",
+      "wordCount": 5
+    },
+    {
+      "index": 102,
       "start": 351.92,
-      "end": 354.6,
+      "end": 353.49,
       "textEn": "Yes. No way.",
       "textVi": "Vâng. Không đời nào.",
       "wordCount": 3
     },
     {
-      "index": 84,
-      "start": 354.6,
+      "index": 103,
+      "start": 353.49,
       "end": 356.44,
       "textEn": "Are you on the same flight?",
       "textVi": "Bạn có đi cùng chuyến bay không?",
       "wordCount": 6
     },
     {
-      "index": 85,
+      "index": 104,
       "start": 356.44,
-      "end": 359.56,
+      "end": 358.27,
       "textEn": "I think so.",
       "textVi": "Tôi nghĩ là có.",
       "wordCount": 3
     },
     {
-      "index": 86,
-      "start": 359.56,
-      "end": 362.16,
-      "textEn": "Flight 247? That's right.",
-      "textVi": "Chuyến bay 247? Đúng vậy.",
-      "wordCount": 4
+      "index": 105,
+      "start": 358.27,
+      "end": 359.86,
+      "textEn": "Flight 247?",
+      "textVi": "Chuyến bay 247?",
+      "wordCount": 2
     },
     {
-      "index": 87,
-      "start": 362.16,
+      "index": 106,
+      "start": 360.6,
+      "end": 361.06,
+      "textEn": "That's right.",
+      "textVi": "Đúng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 107,
+      "start": 361.06,
       "end": 365.16,
       "textEn": "Looks like we're going to London together.",
       "textVi": "Có vẻ như chúng ta sẽ cùng nhau đi London.",
       "wordCount": 7
     },
     {
-      "index": 88,
+      "index": 108,
       "start": 365.16,
-      "end": 370.04,
-      "textEn": "Small world. Have you been to London before?",
-      "textVi": "Thế giới thật nhỏ bé. Bạn đã từng đến London chưa?",
-      "wordCount": 8
+      "end": 366.75,
+      "textEn": "Small world.",
+      "textVi": "Thế giới thật nhỏ bé.",
+      "wordCount": 2
     },
     {
-      "index": 89,
+      "index": 109,
+      "start": 367.36,
+      "end": 370.04,
+      "textEn": "Have you been to London before?",
+      "textVi": "Bạn đã từng đến London chưa?",
+      "wordCount": 6
+    },
+    {
+      "index": 110,
       "start": 370.04,
       "end": 372.84,
       "textEn": "No, it's my first time.",
@@ -743,23 +911,39 @@
       "wordCount": 5
     },
     {
-      "index": 90,
+      "index": 111,
       "start": 372.84,
-      "end": 376.68,
-      "textEn": "Same here. I can't wait.",
-      "textVi": "Tôi cũng vậy. Tôi không thể chờ được.",
-      "wordCount": 5
+      "end": 374.24,
+      "textEn": "Same here.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 91,
+      "index": 112,
+      "start": 374.24,
+      "end": 376.42,
+      "textEn": "I can't wait.",
+      "textVi": "Tôi không thể chờ được.",
+      "wordCount": 3
+    },
+    {
+      "index": 113,
       "start": 376.68,
-      "end": 380.16,
-      "textEn": "Me, neither. I've heard it's beautiful.",
-      "textVi": "Tôi cũng vậy. Tôi nghe nói nó rất đẹp.",
-      "wordCount": 6
+      "end": 377.53,
+      "textEn": "Me, neither.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 92,
+      "index": 114,
+      "start": 377.53,
+      "end": 380.16,
+      "textEn": "I've heard it's beautiful.",
+      "textVi": "Tôi nghe nói nó rất đẹp.",
+      "wordCount": 4
+    },
+    {
+      "index": 115,
       "start": 380.16,
       "end": 384.16,
       "textEn": "Well, hopefully our flight isn't delayed.",
@@ -767,23 +951,39 @@
       "wordCount": 6
     },
     {
-      "index": 93,
+      "index": 116,
       "start": 384.16,
-      "end": 394.32,
-      "textEn": "Fingers crossed. at a crosswalk.",
-      "textVi": "Cầu mong mọi chuyện suôn sẻ. Ở vạch sang đường.",
-      "wordCount": 5
+      "end": 385.75,
+      "textEn": "Fingers crossed.",
+      "textVi": "Hy vọng mọi chuyện suôn sẻ.",
+      "wordCount": 2
     },
     {
-      "index": 94,
+      "index": 117,
+      "start": 391.08,
+      "end": 393.26,
+      "textEn": "At a crosswalk.",
+      "textVi": "Ở vạch sang đường.",
+      "wordCount": 3
+    },
+    {
+      "index": 118,
       "start": 400.2,
-      "end": 405.28,
-      "textEn": "Excuse me. Do you know where Oak Street is?",
-      "textVi": "Xin lỗi. Bạn có biết Oak Street ở đâu không?",
-      "wordCount": 9
+      "end": 400.73,
+      "textEn": "Excuse me.",
+      "textVi": "Xin lỗi.",
+      "wordCount": 2
     },
     {
-      "index": 95,
+      "index": 119,
+      "start": 400.73,
+      "end": 405.28,
+      "textEn": "Do you know where Oak Street is?",
+      "textVi": "Bạn có biết Oak Street ở đâu không?",
+      "wordCount": 7
+    },
+    {
+      "index": 120,
       "start": 405.28,
       "end": 407.84,
       "textEn": "Hmm, I'm not sure.",
@@ -791,39 +991,55 @@
       "wordCount": 4
     },
     {
-      "index": 96,
+      "index": 121,
       "start": 407.84,
-      "end": 410.2,
+      "end": 410.02,
       "textEn": "Let me think.",
       "textVi": "Để tôi nghĩ đã.",
       "wordCount": 3
     },
     {
-      "index": 97,
+      "index": 122,
       "start": 410.2,
-      "end": 414.6,
-      "textEn": "No problem. I'm trying to find a restaurant there.",
-      "textVi": "Không vấn đề gì. Tôi đang cố tìm nhà hàng ở đó.",
-      "wordCount": 9
+      "end": 410.76,
+      "textEn": "No problem.",
+      "textVi": "Không vấn đề gì.",
+      "wordCount": 2
     },
     {
-      "index": 98,
-      "start": 414.6,
-      "end": 418.59,
-      "textEn": "Oh, wait. I know where it is.",
-      "textVi": "Ồ, khoan đã. Tôi biết nó ở đâu.",
+      "index": 123,
+      "start": 410.76,
+      "end": 414.6,
+      "textEn": "I'm trying to find a restaurant there.",
+      "textVi": "Tôi đang cố tìm một nhà hàng ở đó.",
       "wordCount": 7
     },
     {
-      "index": 99,
-      "start": 418.59,
+      "index": 124,
+      "start": 414.6,
+      "end": 415.04,
+      "textEn": "Oh, wait.",
+      "textVi": "Ồ, khoan đã.",
+      "wordCount": 2
+    },
+    {
+      "index": 125,
+      "start": 415.04,
+      "end": 416.49,
+      "textEn": "I know where it is.",
+      "textVi": "Tôi biết nó ở đâu.",
+      "wordCount": 5
+    },
+    {
+      "index": 126,
+      "start": 416.49,
       "end": 421.2,
       "textEn": "As a matter of fact, I walk past it every day.",
       "textVi": "Thực ra, tôi đi ngang qua nó mỗi ngày.",
       "wordCount": 11
     },
     {
-      "index": 100,
+      "index": 127,
       "start": 421.2,
       "end": 425.4,
       "textEn": "Really? How do I get there?",
@@ -831,15 +1047,15 @@
       "wordCount": 6
     },
     {
-      "index": 101,
+      "index": 128,
       "start": 426.36,
-      "end": 429.64,
+      "end": 429.14,
       "textEn": "Cross the street here.",
       "textVi": "Băng qua đường ở đây.",
       "wordCount": 4
     },
     {
-      "index": 102,
+      "index": 129,
       "start": 434.2,
       "end": 438.24,
       "textEn": "Then turn right at the traffic lights.",
@@ -847,55 +1063,55 @@
       "wordCount": 7
     },
     {
-      "index": 103,
+      "index": 130,
       "start": 442.12,
-      "end": 450.14,
+      "end": 446.9,
       "textEn": "Okay. Cross here and turn right.",
       "textVi": "Được rồi. Băng qua đây rồi rẽ phải.",
       "wordCount": 6
     },
     {
-      "index": 104,
-      "start": 450.14,
-      "end": 451.95,
-      "textEn": "Got it. Exactly.",
-      "textVi": "Hiểu rồi. Chính xác.",
-      "wordCount": 3
+      "index": 131,
+      "start": 446.9,
+      "end": 448.28,
+      "textEn": "Got it.",
+      "textVi": "Hiểu rồi.",
+      "wordCount": 2
     },
     {
-      "index": 105,
-      "start": 451.95,
+      "index": 132,
+      "start": 448.28,
       "end": 453.97,
-      "textEn": "It's next to a small boutique.",
-      "textVi": "Nó nằm cạnh một cửa hàng boutique nhỏ.",
-      "wordCount": 6
+      "textEn": "Exactly. It's next to a small boutique.",
+      "textVi": "Chính xác. Nó nằm cạnh một cửa hàng boutique nhỏ.",
+      "wordCount": 7
     },
     {
-      "index": 106,
+      "index": 133,
       "start": 454.16,
-      "end": 459.49,
+      "end": 456.67,
       "textEn": "That sounds easy enough.",
       "textVi": "Nghe có vẻ dễ mà.",
       "wordCount": 4
     },
     {
-      "index": 107,
-      "start": 459.49,
-      "end": 460.68,
+      "index": 134,
+      "start": 456.67,
+      "end": 459.03,
       "textEn": "Thanks. You're welcome.",
       "textVi": "Cảm ơn. Không có gì.",
       "wordCount": 3
     },
     {
-      "index": 108,
-      "start": 460.68,
-      "end": 464.04,
+      "index": 135,
+      "start": 459.03,
+      "end": 461.04,
       "textEn": "Hope you find it.",
       "textVi": "Hy vọng bạn sẽ tìm thấy nó.",
       "wordCount": 4
     },
     {
-      "index": 109,
+      "index": 136,
       "start": 461.04,
       "end": 464.04,
       "textEn": "Thanks. Have a day.",
@@ -903,15 +1119,23 @@
       "wordCount": 4
     },
     {
-      "index": 110,
+      "index": 137,
       "start": 464.04,
-      "end": 475.59,
-      "textEn": "You too. While walking the dog.",
-      "textVi": "Bạn cũng vậy. Khi dắt chó đi dạo.",
-      "wordCount": 6
+      "end": 465.63,
+      "textEn": "You too.",
+      "textVi": "Bạn cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 111,
+      "index": 138,
+      "start": 471.04,
+      "end": 473.82,
+      "textEn": "While walking the dog.",
+      "textVi": "Khi dắt chó đi dạo.",
+      "wordCount": 4
+    },
+    {
+      "index": 139,
       "start": 477.36,
       "end": 481.44,
       "textEn": "Does your dog always stop to say hello to everyone?",
@@ -919,15 +1143,23 @@
       "wordCount": 10
     },
     {
-      "index": 112,
+      "index": 140,
       "start": 481.44,
-      "end": 485.2,
-      "textEn": "Pretty much. He's such a people person.",
-      "textVi": "Gần như vậy. Nó rất hòa đồng.",
-      "wordCount": 7
+      "end": 482.38,
+      "textEn": "Pretty much.",
+      "textVi": "Gần như vậy.",
+      "wordCount": 2
     },
     {
-      "index": 113,
+      "index": 141,
+      "start": 482.38,
+      "end": 485.2,
+      "textEn": "He's such a people person.",
+      "textVi": "Anh ấy rất hòa đồng.",
+      "wordCount": 5
+    },
+    {
+      "index": 142,
       "start": 485.2,
       "end": 488.8,
       "textEn": "He thinks everyone is his best friend.",
@@ -935,15 +1167,23 @@
       "wordCount": 7
     },
     {
-      "index": 114,
+      "index": 143,
       "start": 488.8,
-      "end": 492.72,
-      "textEn": "That's funny. Mine is the complete opposite.",
-      "textVi": "Thật buồn cười. Của tôi thì hoàn toàn ngược lại.",
-      "wordCount": 7
+      "end": 489.46,
+      "textEn": "That's funny.",
+      "textVi": "Thật buồn cười.",
+      "wordCount": 2
     },
     {
-      "index": 115,
+      "index": 144,
+      "start": 489.46,
+      "end": 492.72,
+      "textEn": "Mine is the complete opposite.",
+      "textVi": "Còn tôi thì hoàn toàn ngược lại.",
+      "wordCount": 5
+    },
+    {
+      "index": 145,
       "start": 492.72,
       "end": 495.68,
       "textEn": "Really? What's her name?",
@@ -951,7 +1191,7 @@
       "wordCount": 4
     },
     {
-      "index": 116,
+      "index": 146,
       "start": 495.68,
       "end": 500.84,
       "textEn": "Daisy. She's a little nervous around other dogs.",
@@ -959,7 +1199,7 @@
       "wordCount": 8
     },
     {
-      "index": 117,
+      "index": 147,
       "start": 500.84,
       "end": 505.28,
       "textEn": "Well, she seems pretty comfortable with Max.",
@@ -967,23 +1207,23 @@
       "wordCount": 7
     },
     {
-      "index": 118,
+      "index": 148,
       "start": 505.28,
-      "end": 507.68,
+      "end": 506.57,
       "textEn": "Yeah, she does.",
       "textVi": "Đúng vậy, cô ấy thoải mái.",
       "wordCount": 3
     },
     {
-      "index": 119,
-      "start": 507.68,
+      "index": 149,
+      "start": 506.57,
       "end": 508.76,
       "textEn": "That's a good sign.",
       "textVi": "Đó là dấu hiệu tốt.",
       "wordCount": 4
     },
     {
-      "index": 120,
+      "index": 150,
       "start": 508.76,
       "end": 510.72,
       "textEn": "How old is Max?",
@@ -991,23 +1231,39 @@
       "wordCount": 4
     },
     {
-      "index": 121,
+      "index": 151,
       "start": 510.72,
+      "end": 512.04,
+      "textEn": "He's three.",
+      "textVi": "Nó ba tuổi.",
+      "wordCount": 2
+    },
+    {
+      "index": 152,
+      "start": 512.04,
       "end": 514.04,
-      "textEn": "He's three. How old is your Daisy?",
-      "textVi": "Nó ba tuổi. Daisy của bạn bao nhiêu tuổi?",
-      "wordCount": 7
+      "textEn": "How old is your Daisy?",
+      "textVi": "Daisy của bạn bao nhiêu tuổi rồi?",
+      "wordCount": 5
     },
     {
-      "index": 122,
+      "index": 153,
       "start": 514.04,
-      "end": 518.2,
-      "textEn": "She's four. Oh, they're pretty close in age.",
-      "textVi": "Cô ấy bốn tuổi. Ồ, họ khá gần tuổi nhau.",
-      "wordCount": 8
+      "end": 515.36,
+      "textEn": "She's four.",
+      "textVi": "Nó bốn tuổi.",
+      "wordCount": 2
     },
     {
-      "index": 123,
+      "index": 154,
+      "start": 515.36,
+      "end": 518.2,
+      "textEn": "Oh, they're pretty close in age.",
+      "textVi": "Ồ, họ gần tuổi nhau đấy.",
+      "wordCount": 6
+    },
+    {
+      "index": 155,
       "start": 518.2,
       "end": 522.44,
       "textEn": "Yeah. Maybe they'll become friends.",
@@ -1015,15 +1271,23 @@
       "wordCount": 5
     },
     {
-      "index": 124,
+      "index": 156,
       "start": 522.44,
-      "end": 526.36,
-      "textEn": "Why not? They seem to be getting along just fine.",
-      "textVi": "Tại sao không? Chúng có vẻ rất hòa thuận.",
-      "wordCount": 10
+      "end": 522.61,
+      "textEn": "Why not?",
+      "textVi": "Tại sao không?",
+      "wordCount": 2
     },
     {
-      "index": 125,
+      "index": 157,
+      "start": 522.61,
+      "end": 526.36,
+      "textEn": "They seem to be getting along just fine.",
+      "textVi": "Chúng có vẻ rất hòa thuận.",
+      "wordCount": 8
+    },
+    {
+      "index": 158,
       "start": 526.36,
       "end": 528.96,
       "textEn": "Do you usually walk here?",
@@ -1031,39 +1295,39 @@
       "wordCount": 5
     },
     {
-      "index": 126,
+      "index": 159,
       "start": 528.96,
-      "end": 531.76,
+      "end": 530.28,
       "textEn": "Yes, almost every evening.",
       "textVi": "Vâng, gần như mỗi tối.",
       "wordCount": 4
     },
     {
-      "index": 127,
-      "start": 531.76,
-      "end": 533.16,
+      "index": 160,
+      "start": 530.28,
+      "end": 532.31,
       "textEn": "It's nice and quiet.",
       "textVi": "Yên tĩnh và dễ chịu.",
       "wordCount": 4
     },
     {
-      "index": 128,
+      "index": 161,
       "start": 533.16,
-      "end": 535.82,
+      "end": 534.35,
       "textEn": "I couldn't agree more.",
       "textVi": "Tôi hoàn toàn đồng ý.",
       "wordCount": 4
     },
     {
-      "index": 129,
-      "start": 535.82,
+      "index": 162,
+      "start": 534.35,
       "end": 537.76,
       "textEn": "It's my favorite place to walk.",
       "textVi": "Đó là nơi tôi thích đi bộ nhất.",
       "wordCount": 6
     },
     {
-      "index": 130,
+      "index": 163,
       "start": 537.76,
       "end": 541.36,
       "textEn": "Well, looks like we'll be seeing each other again.",
@@ -1071,31 +1335,39 @@
       "wordCount": 9
     },
     {
-      "index": 131,
+      "index": 164,
       "start": 541.36,
-      "end": 544.57,
+      "end": 542.92,
       "textEn": "I'm sure we will.",
       "textVi": "Tôi chắc chắn là vậy.",
       "wordCount": 4
     },
     {
-      "index": 132,
-      "start": 544.57,
-      "end": 547.4,
+      "index": 165,
+      "start": 542.92,
+      "end": 544.76,
       "textEn": "See you around.",
       "textVi": "Hẹn gặp lại.",
       "wordCount": 3
     },
     {
-      "index": 133,
+      "index": 166,
       "start": 544.76,
-      "end": 560.09,
-      "textEn": "See you. In a long line.",
-      "textVi": "Hẹn gặp lại. Xếp hàng dài.",
-      "wordCount": 6
+      "end": 546.35,
+      "textEn": "See you.",
+      "textVi": "Hẹn gặp lại.",
+      "wordCount": 2
     },
     {
-      "index": 134,
+      "index": 167,
+      "start": 555.6,
+      "end": 558.38,
+      "textEn": "In a long line.",
+      "textVi": "Xếp thành hàng dài.",
+      "wordCount": 4
+    },
+    {
+      "index": 168,
       "start": 560.2,
       "end": 564.52,
       "textEn": "Excuse me, is this the line for the checkout?",
@@ -1103,15 +1375,15 @@
       "wordCount": 9
     },
     {
-      "index": 135,
+      "index": 169,
       "start": 564.52,
-      "end": 567.8,
+      "end": 566.7,
       "textEn": "Yes, it is.",
       "textVi": "Đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 136,
+      "index": 170,
       "start": 567.8,
       "end": 572.2,
       "textEn": "Wow, it's much longer than I expected.",
@@ -1119,47 +1391,71 @@
       "wordCount": 7
     },
     {
-      "index": 137,
+      "index": 171,
       "start": 572.2,
-      "end": 575.91,
+      "end": 573.17,
       "textEn": "Tell me about it.",
       "textVi": "Kể tôi nghe đi.",
       "wordCount": 4
     },
     {
-      "index": 138,
-      "start": 575.91,
+      "index": 172,
+      "start": 573.17,
       "end": 579.84,
       "textEn": "I've been standing here for almost 15 minutes.",
       "textVi": "Tôi đã đứng đây gần 15 phút rồi.",
       "wordCount": 8
     },
     {
-      "index": 139,
+      "index": 173,
       "start": 579.84,
+      "end": 581.43,
+      "textEn": "No kidding.",
+      "textVi": "Không đùa đâu.",
+      "wordCount": 2
+    },
+    {
+      "index": 174,
+      "start": 581.6,
       "end": 584.92,
-      "textEn": "No kidding. I hope it moves soon.",
-      "textVi": "Không đùa đâu. Hy vọng nó sẽ sớm được chuyển đi.",
-      "wordCount": 7
+      "textEn": "I hope it moves soon.",
+      "textVi": "Tôi hy vọng nó sẽ sớm được chuyển đi.",
+      "wordCount": 5
     },
     {
-      "index": 140,
+      "index": 175,
       "start": 584.96,
+      "end": 585.8,
+      "textEn": "Me too.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 176,
+      "start": 585.8,
       "end": 589.96,
-      "textEn": "Me too. I only have a few things.",
-      "textVi": "Tôi cũng vậy. Tôi chỉ có vài thứ.",
-      "wordCount": 8
+      "textEn": "I only have a few things.",
+      "textVi": "Tôi chỉ có vài thứ.",
+      "wordCount": 6
     },
     {
-      "index": 141,
+      "index": 177,
       "start": 589.96,
-      "end": 595.68,
-      "textEn": "Same here. I thought I'd be in and out in 5 minutes.",
-      "textVi": "Tôi cũng vậy. Tôi nghĩ mình sẽ vào rồi ra trong 5 phút.",
-      "wordCount": 12
+      "end": 590.39,
+      "textEn": "Same here.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 142,
+      "index": 178,
+      "start": 590.39,
+      "end": 595.68,
+      "textEn": "I thought I'd be in and out in 5 minutes.",
+      "textVi": "Tôi nghĩ mình sẽ ra vào trong 5 phút thôi.",
+      "wordCount": 10
+    },
+    {
+      "index": 179,
       "start": 595.72,
       "end": 599.8,
       "textEn": "That's what I thought, too.",
@@ -1167,7 +1463,7 @@
       "wordCount": 5
     },
     {
-      "index": 143,
+      "index": 180,
       "start": 599.8,
       "end": 603.48,
       "textEn": "Do you come to this store often?",
@@ -1175,7 +1471,7 @@
       "wordCount": 7
     },
     {
-      "index": 144,
+      "index": 181,
       "start": 603.48,
       "end": 607.88,
       "textEn": "Yeah. I usually shop here on Saturdays.",
@@ -1183,7 +1479,7 @@
       "wordCount": 7
     },
     {
-      "index": 145,
+      "index": 182,
       "start": 607.88,
       "end": 610.84,
       "textEn": "Is it always this busy?",
@@ -1191,15 +1487,23 @@
       "wordCount": 5
     },
     {
-      "index": 146,
+      "index": 183,
       "start": 610.84,
-      "end": 615.96,
-      "textEn": "Not usually. This is crazy.",
-      "textVi": "Không thường xuyên. Thật điên rồ.",
-      "wordCount": 5
+      "end": 612.43,
+      "textEn": "Not usually.",
+      "textVi": "Thường thì không.",
+      "wordCount": 2
     },
     {
-      "index": 147,
+      "index": 184,
+      "start": 613.24,
+      "end": 615.42,
+      "textEn": "This is crazy.",
+      "textVi": "Thật điên rồ.",
+      "wordCount": 3
+    },
+    {
+      "index": 185,
       "start": 615.96,
       "end": 618.8,
       "textEn": "Maybe there's a sale today.",
@@ -1207,15 +1511,23 @@
       "wordCount": 5
     },
     {
-      "index": 148,
+      "index": 186,
       "start": 618.8,
-      "end": 624.92,
-      "textEn": "Could be. Everyone seems to have a full cart.",
-      "textVi": "Có thể lắm. Ai cũng có xe đầy.",
-      "wordCount": 9
+      "end": 620.39,
+      "textEn": "Could be.",
+      "textVi": "Có thể lắm.",
+      "wordCount": 2
     },
     {
-      "index": 149,
+      "index": 187,
+      "start": 620.48,
+      "end": 624.92,
+      "textEn": "Everyone seems to have a full cart.",
+      "textVi": "Mọi người dường như đều có một giỏ đầy.",
+      "wordCount": 7
+    },
+    {
+      "index": 188,
       "start": 626.36,
       "end": 630.88,
       "textEn": "Well, I guess we'll be here for a while.",
@@ -1223,7 +1535,7 @@
       "wordCount": 9
     },
     {
-      "index": 150,
+      "index": 189,
       "start": 630.88,
       "end": 632.44,
       "textEn": "Looks like it.",
@@ -1231,7 +1543,7 @@
       "wordCount": 3
     },
     {
-      "index": 151,
+      "index": 190,
       "start": 632.44,
       "end": 635.96,
       "textEn": "At least we have someone to talk to.",
@@ -1239,7 +1551,7 @@
       "wordCount": 8
     },
     {
-      "index": 152,
+      "index": 191,
       "start": 635.96,
       "end": 639.64,
       "textEn": "That's one way to look at it.",
@@ -1247,15 +1559,15 @@
       "wordCount": 7
     },
     {
-      "index": 153,
+      "index": 192,
       "start": 645.28,
-      "end": 649.82,
+      "end": 647.46,
       "textEn": "At the supermarket.",
       "textVi": "Ở siêu thị.",
       "wordCount": 3
     },
     {
-      "index": 154,
+      "index": 193,
       "start": 653.4,
       "end": 657.24,
       "textEn": "Oh. Sorry, I was reaching for that.",
@@ -1263,7 +1575,7 @@
       "wordCount": 7
     },
     {
-      "index": 155,
+      "index": 194,
       "start": 657.24,
       "end": 659.52,
       "textEn": "No, you go ahead.",
@@ -1271,7 +1583,7 @@
       "wordCount": 4
     },
     {
-      "index": 156,
+      "index": 195,
       "start": 659.52,
       "end": 663.0,
       "textEn": "I was just about to take it, too.",
@@ -1279,7 +1591,7 @@
       "wordCount": 8
     },
     {
-      "index": 157,
+      "index": 196,
       "start": 663.16,
       "end": 666.4,
       "textEn": "I guess we both had the same idea.",
@@ -1287,7 +1599,7 @@
       "wordCount": 8
     },
     {
-      "index": 158,
+      "index": 197,
       "start": 666.4,
       "end": 668.32,
       "textEn": "Looks like it.",
@@ -1295,7 +1607,7 @@
       "wordCount": 3
     },
     {
-      "index": 159,
+      "index": 198,
       "start": 668.32,
       "end": 671.56,
       "textEn": "And it's the last one.",
@@ -1303,7 +1615,7 @@
       "wordCount": 5
     },
     {
-      "index": 160,
+      "index": 199,
       "start": 671.56,
       "end": 677.72,
       "textEn": "Exactly. I really need it for a cake I'm making.",
@@ -1311,7 +1623,7 @@
       "wordCount": 10
     },
     {
-      "index": 161,
+      "index": 200,
       "start": 677.72,
       "end": 680.88,
       "textEn": "Oh, in that case, go for it.",
@@ -1319,7 +1631,7 @@
       "wordCount": 7
     },
     {
-      "index": 162,
+      "index": 201,
       "start": 680.88,
       "end": 682.76,
       "textEn": "Are you sure?",
@@ -1327,39 +1639,39 @@
       "wordCount": 3
     },
     {
-      "index": 163,
+      "index": 202,
       "start": 682.76,
-      "end": 684.7,
+      "end": 683.53,
       "textEn": "Yeah, no big deal.",
       "textVi": "Vâng, không có gì to tát.",
       "wordCount": 4
     },
     {
-      "index": 164,
-      "start": 684.7,
-      "end": 686.64,
+      "index": 203,
+      "start": 683.53,
+      "end": 685.79,
       "textEn": "I'll get something else.",
       "textVi": "Tôi sẽ lấy cái khác.",
       "wordCount": 4
     },
     {
-      "index": 165,
+      "index": 204,
       "start": 686.64,
-      "end": 691.05,
+      "end": 689.32,
       "textEn": "That's really nice of you.",
       "textVi": "Bạn thật tốt bụng.",
       "wordCount": 5
     },
     {
-      "index": 166,
-      "start": 691.05,
+      "index": 205,
+      "start": 689.32,
       "end": 692.24,
       "textEn": "Thanks. Don't mention it.",
       "textVi": "Cảm ơn. Không có gì.",
       "wordCount": 4
     },
     {
-      "index": 167,
+      "index": 206,
       "start": 692.24,
       "end": 697.48,
       "textEn": "Actually, do you know where I can find the pineapple compote?",
@@ -1367,7 +1679,7 @@
       "wordCount": 11
     },
     {
-      "index": 168,
+      "index": 207,
       "start": 697.48,
       "end": 701.44,
       "textEn": "Sure. It's on the next aisle, next to the cereal.",
@@ -1375,7 +1687,7 @@
       "wordCount": 10
     },
     {
-      "index": 169,
+      "index": 208,
       "start": 701.44,
       "end": 704.12,
       "textEn": "Perfect. Thanks a lot.",
@@ -1383,63 +1695,63 @@
       "wordCount": 4
     },
     {
-      "index": 170,
-      "start": 704.12,
-      "end": 714.64,
-      "textEn": "Anytime. At a playground.",
-      "textVi": "Bất cứ lúc nào. Ở sân chơi.",
-      "wordCount": 4
-    },
-    {
-      "index": 171,
-      "start": 721.08,
-      "end": 723.72,
-      "textEn": "Your daughter seems to be having a great.",
-      "textVi": "Con gái bạn có vẻ đang có một cuộc sống tuyệt vời.",
-      "wordCount": 8
-    },
-    {
-      "index": 172,
-      "start": 723.72,
-      "end": 726.72,
-      "textEn": "Time. She is.",
-      "textVi": "Thời gian. Đúng vậy.",
+      "index": 209,
+      "start": 711.52,
+      "end": 713.7,
+      "textEn": "At a playground.",
+      "textVi": "Ở sân chơi.",
       "wordCount": 3
     },
     {
-      "index": 173,
-      "start": 726.72,
+      "index": 210,
+      "start": 721.08,
+      "end": 725.76,
+      "textEn": "Your daughter seems to be having a great time.",
+      "textVi": "Con gái bạn có vẻ đang rất vui.",
+      "wordCount": 9
+    },
+    {
+      "index": 211,
+      "start": 725.76,
+      "end": 726.47,
+      "textEn": "She is.",
+      "textVi": "Đúng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 212,
+      "start": 726.47,
       "end": 730.44,
       "textEn": "She never wants to go home.",
       "textVi": "Cô ấy không bao giờ muốn về nhà.",
       "wordCount": 6
     },
     {
-      "index": 174,
+      "index": 213,
       "start": 730.52,
-      "end": 733.62,
+      "end": 731.94,
       "textEn": "I know the feeling.",
       "textVi": "Tôi hiểu cảm giác đó.",
       "wordCount": 4
     },
     {
-      "index": 175,
-      "start": 733.62,
+      "index": 214,
+      "start": 731.94,
       "end": 736.4,
       "textEn": "My son is exactly the same.",
       "textVi": "Con trai tôi cũng y như vậy.",
       "wordCount": 6
     },
     {
-      "index": 176,
+      "index": 215,
       "start": 736.6,
-      "end": 739.64,
+      "end": 739.38,
       "textEn": "Kids will be kids.",
       "textVi": "Trẻ con thì vẫn là trẻ con.",
       "wordCount": 4
     },
     {
-      "index": 177,
+      "index": 216,
       "start": 739.64,
       "end": 744.08,
       "textEn": "Absolutely. Do you come here often?",
@@ -1447,31 +1759,39 @@
       "wordCount": 6
     },
     {
-      "index": 178,
+      "index": 217,
       "start": 744.08,
-      "end": 746.82,
+      "end": 745.39,
       "textEn": "Usually on weekends.",
       "textVi": "Thường là vào cuối tuần.",
       "wordCount": 3
     },
     {
-      "index": 179,
-      "start": 746.82,
+      "index": 218,
+      "start": 745.39,
       "end": 749.28,
       "textEn": "The kids love this place.",
       "textVi": "Bọn trẻ rất thích nơi này.",
       "wordCount": 5
     },
     {
-      "index": 180,
+      "index": 219,
       "start": 749.28,
-      "end": 755.24,
-      "textEn": "Same here. It's nice to have ground so close to home.",
-      "textVi": "Tôi cũng vậy. Thật tuyệt khi có đất gần nhà như vậy.",
-      "wordCount": 11
+      "end": 749.96,
+      "textEn": "Same here.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 181,
+      "index": 220,
+      "start": 749.96,
+      "end": 755.24,
+      "textEn": "It's nice to have ground so close to home.",
+      "textVi": "Thật tuyệt khi có mặt đất gần nhà như vậy.",
+      "wordCount": 9
+    },
+    {
+      "index": 221,
       "start": 755.24,
       "end": 757.12,
       "textEn": "You're telling me.",
@@ -1479,7 +1799,7 @@
       "wordCount": 3
     },
     {
-      "index": 182,
+      "index": 222,
       "start": 757.12,
       "end": 760.48,
       "textEn": "We only live 5 minutes away.",
@@ -1487,7 +1807,7 @@
       "wordCount": 6
     },
     {
-      "index": 183,
+      "index": 223,
       "start": 760.48,
       "end": 765.16,
       "textEn": "Really? We just moved into the neighborhood.",
@@ -1495,15 +1815,15 @@
       "wordCount": 7
     },
     {
-      "index": 184,
+      "index": 224,
       "start": 765.16,
-      "end": 768.08,
+      "end": 767.94,
       "textEn": "Welcome to the neighborhood.",
       "textVi": "Chào mừng đến khu phố.",
       "wordCount": 4
     },
     {
-      "index": 185,
+      "index": 225,
       "start": 768.08,
       "end": 772.64,
       "textEn": "Thanks. It's nice meeting someone from the area.",
@@ -1511,15 +1831,15 @@
       "wordCount": 8
     },
     {
-      "index": 186,
-      "start": 772.64,
-      "end": 786.36,
-      "textEn": "Likewise. In an elevator.",
-      "textVi": "Tôi cũng vậy. Trong thang máy.",
-      "wordCount": 4
+      "index": 226,
+      "start": 783.24,
+      "end": 785.42,
+      "textEn": "In an elevator.",
+      "textVi": "Trong thang máy.",
+      "wordCount": 3
     },
     {
-      "index": 187,
+      "index": 227,
       "start": 788.2,
       "end": 792.64,
       "textEn": "Oh, no. I think I pressed the wrong button.",
@@ -1527,7 +1847,7 @@
       "wordCount": 9
     },
     {
-      "index": 188,
+      "index": 228,
       "start": 792.64,
       "end": 795.8,
       "textEn": "Which floor are you trying to get to?",
@@ -1535,23 +1855,31 @@
       "wordCount": 8
     },
     {
-      "index": 189,
+      "index": 229,
       "start": 795.8,
-      "end": 800.86,
-      "textEn": "The ninth. Don't worry.",
-      "textVi": "Tầng chín. Đừng lo.",
-      "wordCount": 4
+      "end": 797.39,
+      "textEn": "The ninth.",
+      "textVi": "Lần thứ chín.",
+      "wordCount": 2
     },
     {
-      "index": 190,
-      "start": 800.86,
-      "end": 801.52,
+      "index": 230,
+      "start": 797.96,
+      "end": 799.13,
+      "textEn": "Don't worry.",
+      "textVi": "Đừng lo.",
+      "wordCount": 2
+    },
+    {
+      "index": 231,
+      "start": 799.13,
+      "end": 801.32,
       "textEn": "We're going there.",
       "textVi": "Chúng ta sẽ đến đó.",
       "wordCount": 3
     },
     {
-      "index": 191,
+      "index": 232,
       "start": 801.52,
       "end": 805.2,
       "textEn": "Really? Oh, that's a relief.",
@@ -1559,7 +1887,7 @@
       "wordCount": 5
     },
     {
-      "index": 192,
+      "index": 233,
       "start": 805.2,
       "end": 807.6,
       "textEn": "Do you work in this building?",
@@ -1567,7 +1895,7 @@
       "wordCount": 6
     },
     {
-      "index": 193,
+      "index": 234,
       "start": 807.6,
       "end": 810.84,
       "textEn": "No, I'm here for a job interview.",
@@ -1575,7 +1903,7 @@
       "wordCount": 7
     },
     {
-      "index": 194,
+      "index": 235,
       "start": 810.84,
       "end": 813.8,
       "textEn": "Oh, good luck with that.",
@@ -1583,55 +1911,63 @@
       "wordCount": 5
     },
     {
-      "index": 195,
+      "index": 236,
       "start": 813.8,
-      "end": 817.28,
+      "end": 816.67,
       "textEn": "Thanks. I'm really nervous.",
       "textVi": "Cảm ơn. Tôi thực sự rất lo lắng.",
       "wordCount": 4
     },
     {
-      "index": 196,
+      "index": 237,
       "start": 817.28,
-      "end": 820.96,
-      "textEn": "Don't stress. You'll do great.",
-      "textVi": "Đừng căng thẳng. Bạn sẽ làm tốt thôi.",
-      "wordCount": 5
+      "end": 818.68,
+      "textEn": "Don't stress.",
+      "textVi": "Đừng căng thẳng.",
+      "wordCount": 2
     },
     {
-      "index": 197,
+      "index": 238,
+      "start": 818.68,
+      "end": 820.86,
+      "textEn": "You'll do great.",
+      "textVi": "Bạn sẽ làm rất tốt.",
+      "wordCount": 3
+    },
+    {
+      "index": 239,
       "start": 820.96,
-      "end": 822.17,
+      "end": 821.33,
       "textEn": "I hope so.",
       "textVi": "Tôi hy vọng vậy.",
       "wordCount": 3
     },
     {
-      "index": 198,
-      "start": 822.17,
+      "index": 240,
+      "start": 821.33,
       "end": 825.44,
       "textEn": "I've been looking for a job for months.",
       "textVi": "Tôi đã tìm việc trong nhiều tháng.",
       "wordCount": 8
     },
     {
-      "index": 199,
+      "index": 241,
       "start": 825.44,
-      "end": 828.13,
+      "end": 826.7,
       "textEn": "Well, you never know.",
       "textVi": "Chà, bạn không bao giờ biết trước được.",
       "wordCount": 4
     },
     {
-      "index": 200,
-      "start": 828.13,
+      "index": 242,
+      "start": 826.7,
       "end": 829.92,
       "textEn": "Today might be your lucky day.",
       "textVi": "Hôm nay có thể là ngày may mắn của bạn.",
       "wordCount": 6
     },
     {
-      "index": 201,
+      "index": 243,
       "start": 829.92,
       "end": 832.2,
       "textEn": "I hope you're right.",
@@ -1639,31 +1975,31 @@
       "wordCount": 4
     },
     {
-      "index": 202,
+      "index": 244,
       "start": 832.2,
-      "end": 835.35,
+      "end": 833.45,
       "textEn": "Here we are.",
       "textVi": "Chúng ta đến rồi.",
       "wordCount": 3
     },
     {
-      "index": 203,
-      "start": 835.35,
-      "end": 838.76,
+      "index": 245,
+      "start": 833.45,
+      "end": 835.32,
       "textEn": "Best of luck.",
       "textVi": "Chúc bạn may mắn.",
       "wordCount": 3
     },
     {
-      "index": 204,
-      "start": 838.76,
-      "end": 839.11,
+      "index": 246,
+      "start": 835.32,
+      "end": 838.76,
       "textEn": "Thanks. Have a good one.",
       "textVi": "Cảm ơn. Chúc bạn một ngày tốt lành.",
       "wordCount": 5
     },
     {
-      "index": 205,
+      "index": 247,
       "start": 846.44,
       "end": 854.2,
       "textEn": "Thanks for watching, and be sure to subscribe to our YouTube channel for more videos like this.",
@@ -1674,16 +2010,16 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 3,
-      "start": 27.88,
-      "end": 31.12,
-      "prompt": "Your ____. It fell out of your pocket.",
-      "sentenceVi": "Ví của bạn. Nó rơi ra khỏi túi bạn.",
+      "sentenceIndex": 17,
+      "start": 57.04,
+      "end": 62.28,
+      "prompt": "I once lost my ____ on a bus.",
+      "sentenceVi": "Tôi từng làm mất ví trên một chiếc xe buýt.",
       "answer": "wallet",
       "options": [
         "wallet",
         "injury",
-        "therapist",
+        "theory",
         "brush"
       ],
       "meaningVi": "ví",
@@ -1693,7 +2029,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 26,
+      "sentenceIndex": 32,
       "start": 114.32,
       "end": 117.36,
       "prompt": "Let me check the ____ board.",
@@ -1712,11 +2048,11 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 45,
-      "start": 207.32,
+      "sentenceIndex": 59,
+      "start": 209.08,
       "end": 212.6,
-      "prompt": "Oh, great. I have an ____ in 20 minutes.",
-      "sentenceVi": "Ồ, tuyệt. Tôi có cuộc hẹn trong 20 phút nữa.",
+      "prompt": "I have an ____ in 20 minutes.",
+      "sentenceVi": "Tôi có hẹn trong 20 phút nữa.",
       "answer": "appointment",
       "options": [
         "embarkation",
@@ -1731,7 +2067,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 61,
+      "sentenceIndex": 77,
       "start": 271.56,
       "end": 275.76,
       "prompt": "Do you know if this bus stops near the shopping ____?",
@@ -1750,7 +2086,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 134,
+      "sentenceIndex": 168,
       "start": 560.2,
       "end": 564.52,
       "prompt": "Excuse me, is this the line for the ____?",
@@ -1769,8 +2105,8 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 138,
-      "start": 575.91,
+      "sentenceIndex": 172,
+      "start": 573.17,
       "end": 579.84,
       "prompt": "I've been ____ here for almost 15 minutes.",
       "sentenceVi": "Tôi đã đứng đây gần 15 phút rồi.",
@@ -1788,7 +2124,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 168,
+      "sentenceIndex": 207,
       "start": 697.48,
       "end": 701.44,
       "prompt": "Sure. It's on the next ____, next to the cereal.",
@@ -1807,7 +2143,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 205,
+      "sentenceIndex": 247,
       "start": 846.44,
       "end": 854.2,
       "prompt": "Thanks for watching, and be sure to ____ to our YouTube channel for more videos like this.",
@@ -1824,5 +2160,6 @@
       "ipa": "/səbskrˈaɪb/",
       "pos": "v"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

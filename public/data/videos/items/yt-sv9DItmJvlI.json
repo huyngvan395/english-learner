@@ -8,7 +8,7 @@
   "durationSec": 376,
   "level": "B1",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 83,
+  "sentenceCount": 85,
   "wpm": 148,
   "thumbnail": "https://i.ytimg.com/vi/sv9DItmJvlI/hqdefault.jpg",
   "featured": false,
@@ -25,21 +25,29 @@
     {
       "index": 0,
       "start": 7.84,
-      "end": 11.89,
+      "end": 11.64,
       "textEn": "Hello, this is 6 Minute English from BBC Learning English.",
       "textVi": "Xin chào, đây là 6 Minute English từ BBC Learning English.",
       "wordCount": 10
     },
     {
       "index": 1,
-      "start": 11.89,
-      "end": 13.84,
-      "textEn": "I'm Phil. And I'm Pippa.",
-      "textVi": "Tôi là Phil. Và tôi là Pippa.",
-      "wordCount": 5
+      "start": 11.64,
+      "end": 12.52,
+      "textEn": "I'm Phil.",
+      "textVi": "Tôi là Phil.",
+      "wordCount": 2
     },
     {
       "index": 2,
+      "start": 12.52,
+      "end": 13.84,
+      "textEn": "And I'm Pippa.",
+      "textVi": "Và tôi là Pippa.",
+      "wordCount": 3
+    },
+    {
+      "index": 3,
       "start": 13.84,
       "end": 19.84,
       "textEn": "This summer is becoming one of the hottest ever with heatwaves across Europe.",
@@ -47,7 +55,7 @@
       "wordCount": 13
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 19.84,
       "end": 25.08,
       "textEn": "Here in the UK, a new record for the highest June temperature was set at.",
@@ -55,7 +63,7 @@
       "wordCount": 15
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 25.08,
       "end": 29.44,
       "textEn": "A sweltering 37.7°C.",
@@ -63,7 +71,7 @@
       "wordCount": 5
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 29.44,
       "end": 34.2,
       "textEn": "It seems that year after year, temperatures are going up.",
@@ -71,7 +79,7 @@
       "wordCount": 10
     },
     {
-      "index": 6,
+      "index": 7,
       "start": 34.2,
       "end": 41.52,
       "textEn": "In 2015, the COP21 summit agreed to limit global warming to 1.5°C,",
@@ -79,7 +87,7 @@
       "wordCount": 14
     },
     {
-      "index": 7,
+      "index": 8,
       "start": 41.52,
       "end": 45.72,
       "textEn": "But since then research shows temperatures exceeding that,",
@@ -87,7 +95,7 @@
       "wordCount": 8
     },
     {
-      "index": 8,
+      "index": 9,
       "start": 45.72,
       "end": 50.96,
       "textEn": "Leading to warnings of catastrophic damage to Earth's life support systems.",
@@ -95,7 +103,7 @@
       "wordCount": 11
     },
     {
-      "index": 9,
+      "index": 10,
       "start": 50.96,
       "end": 57.28,
       "textEn": "In this episode, we'll be discussing how hot the planet could get, using some useful new vocabulary.",
@@ -103,7 +111,7 @@
       "wordCount": 17
     },
     {
-      "index": 10,
+      "index": 11,
       "start": 57.28,
       "end": 63.8,
       "textEn": "And remember, you'll find a free transcript to read along with on our website, bbclearningenglish.com.",
@@ -111,7 +119,7 @@
       "wordCount": 16
     },
     {
-      "index": 11,
+      "index": 12,
       "start": 63.8,
       "end": 66.64,
       "textEn": "But first, I have a question for you, Phil.",
@@ -119,7 +127,7 @@
       "wordCount": 9
     },
     {
-      "index": 12,
+      "index": 13,
       "start": 66.64,
       "end": 71.24,
       "textEn": "Scientists monitor climate change using the Earth's energy imbalance –",
@@ -127,7 +135,7 @@
       "wordCount": 9
     },
     {
-      "index": 13,
+      "index": 14,
       "start": 71.24,
       "end": 77.92,
       "textEn": "The difference between the solar energy entering the Earth's atmosphere and the radiation going back out into space.",
@@ -135,7 +143,7 @@
       "wordCount": 18
     },
     {
-      "index": 14,
+      "index": 15,
       "start": 77.92,
       "end": 80.68,
       "textEn": "But which unit do scientists use for this?",
@@ -143,7 +151,7 @@
       "wordCount": 8
     },
     {
-      "index": 15,
+      "index": 16,
       "start": 80.68,
       "end": 87.8,
       "textEn": "Is it: a) Fahrenheit, b) Watts per square metre, or c) Joules?",
@@ -151,7 +159,7 @@
       "wordCount": 12
     },
     {
-      "index": 16,
+      "index": 17,
       "start": 87.8,
       "end": 93.16,
       "textEn": "Ooh, I know Joules is something to do with energy, so I'm going to go with c).",
@@ -159,7 +167,7 @@
       "wordCount": 17
     },
     {
-      "index": 17,
+      "index": 18,
       "start": 93.16,
       "end": 96.16,
       "textEn": "Well, we'll find out the answer at the end of the programme,",
@@ -167,7 +175,7 @@
       "wordCount": 12
     },
     {
-      "index": 18,
+      "index": 19,
       "start": 96.16,
       "end": 100.2,
       "textEn": "Although careful listeners might hear the answer sooner.",
@@ -175,15 +183,15 @@
       "wordCount": 8
     },
     {
-      "index": 19,
+      "index": 20,
       "start": 100.2,
-      "end": 102.56,
+      "end": 102.2,
       "textEn": "Ooh! Yes, exciting!",
       "textVi": "Ôi! Đúng rồi, thật phấn khích!",
       "wordCount": 3
     },
     {
-      "index": 20,
+      "index": 21,
       "start": 102.56,
       "end": 107.56,
       "textEn": "So, how do scientists calculate the effects of climate change in the first place?",
@@ -191,7 +199,7 @@
       "wordCount": 14
     },
     {
-      "index": 21,
+      "index": 22,
       "start": 107.56,
       "end": 109.68,
       "textEn": "The answer is with models.",
@@ -199,7 +207,7 @@
       "wordCount": 5
     },
     {
-      "index": 22,
+      "index": 23,
       "start": 109.68,
       "end": 114.44,
       "textEn": "Huge amounts of physical and chemical data are fed into supercomputers,",
@@ -207,7 +215,7 @@
       "wordCount": 11
     },
     {
-      "index": 23,
+      "index": 24,
       "start": 114.44,
       "end": 117.56,
       "textEn": "Which then paint pictures of possible futures on Earth.",
@@ -215,7 +223,7 @@
       "wordCount": 9
     },
     {
-      "index": 24,
+      "index": 25,
       "start": 117.56,
       "end": 120.88,
       "textEn": "But, as NASA climate scientist Kate Marvel explained.",
@@ -223,7 +231,7 @@
       "wordCount": 8
     },
     {
-      "index": 25,
+      "index": 26,
       "start": 120.88,
       "end": 125.76,
       "textEn": "To BBC World Service programme The Climate Question, nothing is certain.",
@@ -231,7 +239,7 @@
       "wordCount": 11
     },
     {
-      "index": 26,
+      "index": 27,
       "start": 125.76,
       "end": 129.24,
       "textEn": "Climate models don't make predictions – they make projections.",
@@ -239,7 +247,7 @@
       "wordCount": 8
     },
     {
-      "index": 27,
+      "index": 28,
       "start": 129.24,
       "end": 135.2,
       "textEn": "Predictions are saying this is what will happen and a projection is conditional.",
@@ -247,7 +255,7 @@
       "wordCount": 13
     },
     {
-      "index": 28,
+      "index": 29,
       "start": 135.2,
       "end": 138.8,
       "textEn": "A projection is: If we do this, then this will happen.",
@@ -255,7 +263,7 @@
       "wordCount": 11
     },
     {
-      "index": 29,
+      "index": 30,
       "start": 138.8,
       "end": 141.2,
       "textEn": "Climate models don't make predictions.",
@@ -263,7 +271,7 @@
       "wordCount": 5
     },
     {
-      "index": 30,
+      "index": 31,
       "start": 141.2,
       "end": 143.84,
       "textEn": "Those are statements about what's likely to happen.",
@@ -271,7 +279,7 @@
       "wordCount": 8
     },
     {
-      "index": 31,
+      "index": 32,
       "start": 143.84,
       "end": 150.76,
       "textEn": "Instead, they make projections about different possible futures, and these depend on many things.",
@@ -279,7 +287,7 @@
       "wordCount": 14
     },
     {
-      "index": 32,
+      "index": 33,
       "start": 150.76,
       "end": 157.24,
       "textEn": "In other words, climate models are conditional, meaning that they depend on other factors.",
@@ -287,7 +295,7 @@
       "wordCount": 14
     },
     {
-      "index": 33,
+      "index": 34,
       "start": 157.24,
       "end": 163.6,
       "textEn": "The main factor in climate change, of course, is human activity, especially greenhouse gas emissions.",
@@ -295,7 +303,7 @@
       "wordCount": 15
     },
     {
-      "index": 34,
+      "index": 35,
       "start": 163.6,
       "end": 167.04,
       "textEn": "Another influence on climate models is clouds.",
@@ -303,7 +311,7 @@
       "wordCount": 7
     },
     {
-      "index": 35,
+      "index": 36,
       "start": 167.04,
       "end": 171.16,
       "textEn": "We usually associate hot summers with cloudless blue skies,",
@@ -311,7 +319,7 @@
       "wordCount": 9
     },
     {
-      "index": 36,
+      "index": 37,
       "start": 171.16,
       "end": 174.28,
       "textEn": "But in fact clouds play a big part in the climate,",
@@ -319,7 +327,7 @@
       "wordCount": 11
     },
     {
-      "index": 37,
+      "index": 38,
       "start": 174.28,
       "end": 177.2,
       "textEn": "As Kate Marvel explained to the BBC World Service.",
@@ -327,7 +335,7 @@
       "wordCount": 9
     },
     {
-      "index": 38,
+      "index": 39,
       "start": 177.2,
       "end": 181.48,
       "textEn": "So, the thing about clouds is that they have this dual effect.",
@@ -335,7 +343,7 @@
       "wordCount": 12
     },
     {
-      "index": 39,
+      "index": 40,
       "start": 181.48,
       "end": 184.4,
       "textEn": "They both cool the planet by blocking sunlight,",
@@ -343,7 +351,7 @@
       "wordCount": 8
     },
     {
-      "index": 40,
+      "index": 41,
       "start": 184.4,
       "end": 188.88,
       "textEn": "And they warm the planet because they have their own greenhouse effect.",
@@ -351,7 +359,7 @@
       "wordCount": 12
     },
     {
-      "index": 41,
+      "index": 42,
       "start": 188.88,
       "end": 193.56,
       "textEn": "Right now, the unit that scientists use to measure the energy imbalance.",
@@ -359,7 +367,7 @@
       "wordCount": 12
     },
     {
-      "index": 42,
+      "index": 43,
       "start": 193.56,
       "end": 197.04,
       "textEn": "Of the planet – how much it's out of whack – is Watts,",
@@ -367,7 +375,7 @@
       "wordCount": 11
     },
     {
-      "index": 43,
+      "index": 44,
       "start": 197.04,
       "end": 199.4,
       "textEn": "Like in a light bulb, per square metre.",
@@ -375,7 +383,7 @@
       "wordCount": 8
     },
     {
-      "index": 44,
+      "index": 45,
       "start": 199.4,
       "end": 203.76,
       "textEn": "Kate starts by saying, The thing about clouds is.",
@@ -383,7 +391,7 @@
       "wordCount": 9
     },
     {
-      "index": 45,
+      "index": 46,
       "start": 203.76,
       "end": 211.24,
       "textEn": "She uses the expression 'the thing about' to introduce the most important detail about something.",
@@ -391,7 +399,7 @@
       "wordCount": 15
     },
     {
-      "index": 46,
+      "index": 47,
       "start": 211.24,
       "end": 216.16,
       "textEn": "Here, that detail is that clouds both cool the planet by blocking sunlight,",
@@ -399,7 +407,7 @@
       "wordCount": 13
     },
     {
-      "index": 47,
+      "index": 48,
       "start": 216.16,
       "end": 219.0,
       "textEn": "But also warm it by trapping heat.",
@@ -407,7 +415,7 @@
       "wordCount": 7
     },
     {
-      "index": 48,
+      "index": 49,
       "start": 219.0,
       "end": 225.2,
       "textEn": "So, climate models monitor clouds to accurately measure how much the Earth is out of whack.",
@@ -415,7 +423,7 @@
       "wordCount": 16
     },
     {
-      "index": 49,
+      "index": 50,
       "start": 225.2,
       "end": 229.92,
       "textEn": "If something is out of whack, it's out of balance and not working properly.",
@@ -423,7 +431,7 @@
       "wordCount": 14
     },
     {
-      "index": 50,
+      "index": 51,
       "start": 229.92,
       "end": 234.08,
       "textEn": "Hmm. Climate models sound very complicated to me, Pippa.",
@@ -431,7 +439,7 @@
       "wordCount": 9
     },
     {
-      "index": 51,
+      "index": 52,
       "start": 234.08,
       "end": 239.84,
       "textEn": "For one thing, how can you monitor clouds which are constantly moving and changing?",
@@ -439,7 +447,7 @@
       "wordCount": 14
     },
     {
-      "index": 52,
+      "index": 53,
       "start": 239.84,
       "end": 246.76,
       "textEn": "Yeah. And how much information from around the world would the supercomputers need to make accurate projections?",
@@ -447,7 +455,7 @@
       "wordCount": 17
     },
     {
-      "index": 53,
+      "index": 54,
       "start": 246.76,
       "end": 251.28,
       "textEn": "It's a concern that BBC presenter Graihagh Jackson raised with Kate Marvel.",
@@ -455,7 +463,7 @@
       "wordCount": 12
     },
     {
-      "index": 54,
+      "index": 55,
       "start": 251.28,
       "end": 254.44,
       "textEn": "For BBC World Service programme The Climate Question.",
@@ -463,7 +471,7 @@
       "wordCount": 8
     },
     {
-      "index": 55,
+      "index": 56,
       "start": 254.44,
       "end": 260.32,
       "textEn": "Surely we need to know the trajectory we're heading in, in order to adapt.",
@@ -471,15 +479,23 @@
       "wordCount": 14
     },
     {
-      "index": 56,
+      "index": 57,
       "start": 260.32,
-      "end": 263.52,
-      "textEn": "Oh absolutely. You know, I am very pro-science.",
-      "textVi": "Ồ, chắc chắn rồi. Bạn biết đấy, tôi rất ủng hộ khoa học.",
-      "wordCount": 9
+      "end": 261.48,
+      "textEn": "Oh absolutely.",
+      "textVi": "Ồ, chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 57,
+      "index": 58,
+      "start": 261.48,
+      "end": 263.52,
+      "textEn": "You know, I am very pro-science.",
+      "textVi": "Bạn biết đấy, tôi rất ủng hộ khoa học.",
+      "wordCount": 7
+    },
+    {
+      "index": 59,
       "start": 263.52,
       "end": 270.2,
       "textEn": "I am very pro-doing science because no climate change is unfortunately not on the table.",
@@ -487,7 +503,7 @@
       "wordCount": 16
     },
     {
-      "index": 58,
+      "index": 60,
       "start": 270.2,
       "end": 272.92,
       "textEn": "Kate is very pro-science.",
@@ -495,7 +511,7 @@
       "wordCount": 5
     },
     {
-      "index": 59,
+      "index": 61,
       "start": 272.92,
       "end": 277.2,
       "textEn": "If you're pro-something, it means you're in favour of it.",
@@ -503,7 +519,7 @@
       "wordCount": 11
     },
     {
-      "index": 60,
+      "index": 62,
       "start": 277.2,
       "end": 285.68,
       "textEn": "Models are complex, but they're necessary because unfortunately no climate change at all is not on the table,",
@@ -511,7 +527,7 @@
       "wordCount": 18
     },
     {
-      "index": 61,
+      "index": 63,
       "start": 285.68,
       "end": 288.96,
       "textEn": "And that's an idiom, meaning it's not an option.",
@@ -519,7 +535,7 @@
       "wordCount": 9
     },
     {
-      "index": 62,
+      "index": 64,
       "start": 288.96,
       "end": 291.48,
       "textEn": "If all this sounds a bit depressing.",
@@ -527,7 +543,7 @@
       "wordCount": 7
     },
     {
-      "index": 63,
+      "index": 65,
       "start": 291.48,
       "end": 294.16,
       "textEn": "Kate's final message is more hopeful.",
@@ -535,7 +551,7 @@
       "wordCount": 6
     },
     {
-      "index": 64,
+      "index": 66,
       "start": 294.16,
       "end": 299.64,
       "textEn": "Climate models prove beyond doubt that the problem of global warming is created by humans,",
@@ -543,7 +559,7 @@
       "wordCount": 15
     },
     {
-      "index": 65,
+      "index": 67,
       "start": 299.64,
       "end": 303.92,
       "textEn": "So we know beyond doubt that the solution is also in our hands.",
@@ -551,7 +567,7 @@
       "wordCount": 13
     },
     {
-      "index": 66,
+      "index": 68,
       "start": 303.92,
       "end": 311.32,
       "textEn": "Now, Pippa, careful listeners might already know, but go ahead and reveal the correct answer to your question.",
@@ -559,7 +575,7 @@
       "wordCount": 18
     },
     {
-      "index": 67,
+      "index": 69,
       "start": 311.32,
       "end": 316.88,
       "textEn": "Yes. I asked you, Which unit do scientists use to measure the Earth's energy imbalance?",
@@ -567,7 +583,7 @@
       "wordCount": 15
     },
     {
-      "index": 68,
+      "index": 70,
       "start": 316.88,
       "end": 319.32,
       "textEn": "And the answer was Watts per square metre.",
@@ -575,7 +591,7 @@
       "wordCount": 8
     },
     {
-      "index": 69,
+      "index": 71,
       "start": 319.32,
       "end": 320.8,
       "textEn": "And I didn't know that, Phil.",
@@ -583,7 +599,7 @@
       "wordCount": 6
     },
     {
-      "index": 70,
+      "index": 72,
       "start": 320.8,
       "end": 324.96,
       "textEn": "Right, it's time to recap the vocabulary we heard during this programme.",
@@ -591,7 +607,7 @@
       "wordCount": 12
     },
     {
-      "index": 71,
+      "index": 73,
       "start": 324.96,
       "end": 329.2,
       "textEn": "A prediction is a statement about what you think will happen in the future.",
@@ -599,7 +615,7 @@
       "wordCount": 14
     },
     {
-      "index": 72,
+      "index": 74,
       "start": 329.2,
       "end": 333.6,
       "textEn": "The adjective 'conditional' means depending on other factors.",
@@ -607,7 +623,7 @@
       "wordCount": 8
     },
     {
-      "index": 73,
+      "index": 75,
       "start": 333.6,
       "end": 336.52,
       "textEn": "You can use the informal expression 'the thing about'",
@@ -615,7 +631,7 @@
       "wordCount": 9
     },
     {
-      "index": 74,
+      "index": 76,
       "start": 336.52,
       "end": 340.52,
       "textEn": "To introduce the most important feature or detail of something.",
@@ -623,7 +639,7 @@
       "wordCount": 10
     },
     {
-      "index": 75,
+      "index": 77,
       "start": 340.52,
       "end": 345.6,
       "textEn": "The phrase 'out of whack' means out of balance and not working properly.",
@@ -631,7 +647,7 @@
       "wordCount": 13
     },
     {
-      "index": 76,
+      "index": 78,
       "start": 345.6,
       "end": 348.76,
       "textEn": "If you're pro-something, you're in favour of it.",
@@ -639,7 +655,7 @@
       "wordCount": 9
     },
     {
-      "index": 77,
+      "index": 79,
       "start": 348.76,
       "end": 353.08,
       "textEn": "And if something is not on the table, it's not an option.",
@@ -647,7 +663,7 @@
       "wordCount": 12
     },
     {
-      "index": 78,
+      "index": 80,
       "start": 353.08,
       "end": 355.12,
       "textEn": "It's not available to us.",
@@ -655,7 +671,7 @@
       "wordCount": 5
     },
     {
-      "index": 79,
+      "index": 81,
       "start": 355.12,
       "end": 358.12,
       "textEn": "That's the end of this episode of 6 Minute English.",
@@ -663,7 +679,7 @@
       "wordCount": 10
     },
     {
-      "index": 80,
+      "index": 82,
       "start": 358.12,
       "end": 362.16,
       "textEn": "Find a worksheet and quiz on our website to test what you've learned.",
@@ -671,7 +687,7 @@
       "wordCount": 13
     },
     {
-      "index": 81,
+      "index": 83,
       "start": 362.16,
       "end": 366.12,
       "textEn": "We'll be back next week with another episode, so make sure you don't miss it.",
@@ -679,7 +695,7 @@
       "wordCount": 15
     },
     {
-      "index": 82,
+      "index": 84,
       "start": 366.12,
       "end": 367.2,
       "textEn": "Bye for now.",
@@ -690,7 +706,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 6,
+      "sentenceIndex": 7,
       "start": 34.2,
       "end": 41.52,
       "prompt": "In 2015, the COP21 ____ agreed to limit global warming to 1.5°C,",
@@ -709,7 +725,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 10,
+      "sentenceIndex": 11,
       "start": 57.28,
       "end": 63.8,
       "prompt": "And remember, you'll find a free ____ to read along with on our website, bbclearningenglish.com.",
@@ -728,7 +744,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 12,
+      "sentenceIndex": 13,
       "start": 66.64,
       "end": 71.24,
       "prompt": "Scientists ____ climate change using the Earth's energy imbalance –",
@@ -747,7 +763,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 27,
+      "sentenceIndex": 28,
       "start": 129.24,
       "end": 135.2,
       "prompt": "Predictions are saying this is what will happen and a ____ is conditional.",
@@ -766,7 +782,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 34,
+      "sentenceIndex": 35,
       "start": 163.6,
       "end": 167.04,
       "prompt": "Another ____ on climate models is clouds.",
@@ -785,7 +801,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 49,
+      "sentenceIndex": 50,
       "start": 225.2,
       "end": 229.92,
       "prompt": "If something is out of whack, it's out of ____ and not working properly.",
@@ -804,7 +820,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 53,
+      "sentenceIndex": 54,
       "start": 246.76,
       "end": 251.28,
       "prompt": "It's a ____ that BBC presenter Graihagh Jackson raised with Kate Marvel.",
@@ -823,7 +839,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 71,
+      "sentenceIndex": 73,
       "start": 324.96,
       "end": 329.2,
       "prompt": "A ____ is a statement about what you think will happen in the future.",
@@ -840,5 +856,6 @@
       "ipa": "/prɪˈdɪkʃn/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

@@ -8,7 +8,7 @@
   "durationSec": 397,
   "level": "A2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 116,
+  "sentenceCount": 121,
   "wpm": 152,
   "thumbnail": "https://i.ytimg.com/vi/P3jsDVjil2o/hqdefault.jpg",
   "featured": false,
@@ -25,13 +25,21 @@
     {
       "index": 0,
       "start": 0.0,
-      "end": 1.28,
-      "textEn": "Hi Georgie. How are you?",
-      "textVi": "Chào Georgie. Bạn khỏe không?",
-      "wordCount": 5
+      "end": 0.36,
+      "textEn": "Hi Georgie.",
+      "textVi": "Chào Georgie.",
+      "wordCount": 2
     },
     {
       "index": 1,
+      "start": 0.36,
+      "end": 1.28,
+      "textEn": "How are you?",
+      "textVi": "Bạn khỏe không?",
+      "wordCount": 3
+    },
+    {
+      "index": 2,
       "start": 1.28,
       "end": 3.36,
       "textEn": "I'm pretty good thank you, Phil.",
@@ -39,7 +47,7 @@
       "wordCount": 6
     },
     {
-      "index": 2,
+      "index": 3,
       "start": 3.36,
       "end": 4.48,
       "textEn": "How are you doing?",
@@ -47,7 +55,7 @@
       "wordCount": 4
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 4.48,
       "end": 5.32,
       "textEn": "I'm really good.",
@@ -55,7 +63,7 @@
       "wordCount": 3
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 5.32,
       "end": 10.64,
       "textEn": "I think you're going to be even better when you find out what we're talking about today.",
@@ -63,15 +71,23 @@
       "wordCount": 17
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 10.64,
-      "end": 18.36,
-      "textEn": "Tell me. Well, I know we often talk about food, but today we're talking about desserts.",
-      "textVi": "Nói đi. Tôi biết chúng ta thường nói về đồ ăn, nhưng hôm nay chúng ta nói về món tráng miệng.",
-      "wordCount": 16
+      "end": 11.4,
+      "textEn": "Tell me.",
+      "textVi": "Nói đi.",
+      "wordCount": 2
     },
     {
-      "index": 6,
+      "index": 7,
+      "start": 11.4,
+      "end": 18.36,
+      "textEn": "Well, I know we often talk about food, but today we're talking about desserts.",
+      "textVi": "Tôi biết chúng ta thường nói về đồ ăn, nhưng hôm nay chúng ta nói về món tráng miệng.",
+      "wordCount": 14
+    },
+    {
+      "index": 8,
       "start": 18.36,
       "end": 19.68,
       "textEn": "You were right.",
@@ -79,7 +95,7 @@
       "wordCount": 3
     },
     {
-      "index": 7,
+      "index": 9,
       "start": 19.68,
       "end": 24.92,
       "textEn": "I love desserts or puddings – sometimes we call them puddings in the UK.",
@@ -87,7 +103,7 @@
       "wordCount": 13
     },
     {
-      "index": 8,
+      "index": 10,
       "start": 24.92,
       "end": 28.92,
       "textEn": "I have a big sweet tooth so, yeah, I will love this.",
@@ -95,7 +111,7 @@
       "wordCount": 12
     },
     {
-      "index": 9,
+      "index": 11,
       "start": 28.92,
       "end": 30.96,
       "textEn": "I will love talking about this topic.",
@@ -103,15 +119,15 @@
       "wordCount": 7
     },
     {
-      "index": 10,
+      "index": 12,
       "start": 30.96,
-      "end": 33.24,
+      "end": 33.05,
       "textEn": "Fantastic. Let's get started.",
       "textVi": "Tuyệt vời. Bắt đầu thôi.",
       "wordCount": 4
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 33.24,
       "end": 36.84,
       "textEn": "Well, first, before we start talking about my favourite topic,",
@@ -119,7 +135,7 @@
       "wordCount": 10
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 36.84,
       "end": 40.56,
       "textEn": "We have to remind our listeners that they can find a free worksheet.",
@@ -127,7 +143,7 @@
       "wordCount": 13
     },
     {
-      "index": 13,
+      "index": 15,
       "start": 40.56,
       "end": 44.8,
       "textEn": "And transcript to help them learn at bbclearningenglish.com.",
@@ -135,7 +151,7 @@
       "wordCount": 9
     },
     {
-      "index": 14,
+      "index": 16,
       "start": 50.48,
       "end": 56.04,
       "textEn": "So, Georgie, I think this is a silly question and I think I know the answer already,",
@@ -143,7 +159,7 @@
       "wordCount": 17
     },
     {
-      "index": 15,
+      "index": 17,
       "start": 56.04,
       "end": 58.52,
       "textEn": "But do you like desserts?",
@@ -151,7 +167,7 @@
       "wordCount": 5
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 58.52,
       "end": 60.92,
       "textEn": "Ah... do I like desserts?",
@@ -159,15 +175,15 @@
       "wordCount": 5
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 60.92,
-      "end": 62.6,
+      "end": 62.45,
       "textEn": "I love desserts!",
       "textVi": "Tôi thích món tráng miệng!",
       "wordCount": 3
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 62.6,
       "end": 67.68,
       "textEn": "I have a really big sweet tooth, which means that I really like sweet things,",
@@ -175,7 +191,7 @@
       "wordCount": 15
     },
     {
-      "index": 19,
+      "index": 21,
       "start": 67.68,
       "end": 71.92,
       "textEn": "Sugary things – I put sugar in my coffee sometimes.",
@@ -183,15 +199,23 @@
       "wordCount": 9
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 71.92,
-      "end": 77.12,
-      "textEn": "But I... if I'm in a restaurant, I will always order a dessert.",
-      "textVi": "Nhưng tôi... Nếu tôi ở nhà hàng, tôi luôn gọi món tráng miệng.",
-      "wordCount": 13
+      "end": 72.34,
+      "textEn": "But I...",
+      "textVi": "Nhưng tôi...",
+      "wordCount": 2
     },
     {
-      "index": 21,
+      "index": 23,
+      "start": 72.34,
+      "end": 77.12,
+      "textEn": "If I'm in a restaurant, I will always order a dessert.",
+      "textVi": "Nếu tôi ở nhà hàng, tôi luôn gọi món tráng miệng.",
+      "wordCount": 11
+    },
+    {
+      "index": 24,
       "start": 77.12,
       "end": 82.76,
       "textEn": "I would prefer to have a dessert or pudding than a starter, actually.",
@@ -199,39 +223,47 @@
       "wordCount": 13
     },
     {
-      "index": 22,
+      "index": 25,
       "start": 82.76,
-      "end": 84.36,
+      "end": 84.11,
       "textEn": "Yeah. What about you?",
       "textVi": "Vâng. Còn bạn thì sao?",
       "wordCount": 4
     },
     {
-      "index": 23,
-      "start": 84.36,
+      "index": 26,
+      "start": 84.11,
       "end": 85.72,
       "textEn": "Do you like them?",
       "textVi": "Bạn có thích họ không?",
       "wordCount": 4
     },
     {
-      "index": 24,
+      "index": 27,
       "start": 85.72,
-      "end": 86.6,
+      "end": 86.35,
       "textEn": "Yeah, I do.",
       "textVi": "Vâng, tôi thích.",
       "wordCount": 3
     },
     {
-      "index": 25,
-      "start": 86.6,
-      "end": 92.56,
-      "textEn": "I think... I think in a restaurant I'd probably order a starter rather than a dessert.",
-      "textVi": "Tôi nghĩ... Tôi nghĩ ở nhà hàng tôi có lẽ sẽ gọi món khai vị thay vì món tráng miệng.",
-      "wordCount": 16
+      "index": 28,
+      "start": 86.35,
+      "end": 87.4,
+      "textEn": "I think...",
+      "textVi": "Tôi nghĩ...",
+      "wordCount": 2
     },
     {
-      "index": 26,
+      "index": 29,
+      "start": 87.4,
+      "end": 92.56,
+      "textEn": "I think in a restaurant I'd probably order a starter rather than a dessert.",
+      "textVi": "Tôi nghĩ ở nhà hàng tôi sẽ gọi món khai vị thay vì món tráng miệng.",
+      "wordCount": 14
+    },
+    {
+      "index": 30,
       "start": 92.56,
       "end": 95.44,
       "textEn": "But yeah, it's nice when you get a good one.",
@@ -239,7 +271,7 @@
       "wordCount": 10
     },
     {
-      "index": 27,
+      "index": 31,
       "start": 95.44,
       "end": 97.2,
       "textEn": "Ah, it's so good.",
@@ -247,23 +279,23 @@
       "wordCount": 4
     },
     {
-      "index": 28,
+      "index": 32,
       "start": 97.2,
-      "end": 102.28,
+      "end": 102.03,
       "textEn": "I quite like homemade desserts – so, I don't know...",
       "textVi": "Tôi khá thích món tráng miệng tự làm – nên, tôi không biết nữa...",
       "wordCount": 9
     },
     {
-      "index": 29,
-      "start": 102.28,
-      "end": 104.52,
+      "index": 33,
+      "start": 102.03,
+      "end": 103.55,
       "textEn": "Homemade apple crumble.",
       "textVi": "Vụn táo tự làm.",
       "wordCount": 3
     },
     {
-      "index": 30,
+      "index": 34,
       "start": 104.52,
       "end": 105.92,
       "textEn": "Ooh, that's really good.",
@@ -271,7 +303,7 @@
       "wordCount": 4
     },
     {
-      "index": 31,
+      "index": 35,
       "start": 105.92,
       "end": 109.92,
       "textEn": "So, that's when we cook the apples a little bit so they're quite soft,",
@@ -279,7 +311,7 @@
       "wordCount": 14
     },
     {
-      "index": 32,
+      "index": 36,
       "start": 109.92,
       "end": 114.2,
       "textEn": "And then we put a biscuit topping at the top.",
@@ -287,7 +319,7 @@
       "wordCount": 10
     },
     {
-      "index": 33,
+      "index": 37,
       "start": 114.2,
       "end": 116.0,
       "textEn": "And it's really, really delicious.",
@@ -295,23 +327,23 @@
       "wordCount": 5
     },
     {
-      "index": 34,
+      "index": 38,
       "start": 116.0,
-      "end": 117.27,
+      "end": 117.02,
       "textEn": "And it's a hot...",
       "textVi": "Và đó là một món tráng miệng nóng...",
       "wordCount": 4
     },
     {
-      "index": 35,
-      "start": 117.27,
+      "index": 39,
+      "start": 117.02,
       "end": 118.32,
       "textEn": "A hot dessert.",
       "textVi": "Một món tráng miệng nóng.",
       "wordCount": 3
     },
     {
-      "index": 36,
+      "index": 40,
       "start": 118.32,
       "end": 123.12,
       "textEn": "Yeah. And a lot of fruit puddings that I quite like – they're sweet but.",
@@ -319,7 +351,7 @@
       "wordCount": 14
     },
     {
-      "index": 37,
+      "index": 41,
       "start": 123.12,
       "end": 124.76,
       "textEn": "They're also a bit sharp as well.",
@@ -327,7 +359,7 @@
       "wordCount": 7
     },
     {
-      "index": 38,
+      "index": 42,
       "start": 124.76,
       "end": 127.24,
       "textEn": "A bit sweet, a bit sour.",
@@ -335,23 +367,23 @@
       "wordCount": 6
     },
     {
-      "index": 39,
+      "index": 43,
       "start": 127.24,
-      "end": 128.85,
+      "end": 128.6,
       "textEn": "That's a really nice combination.",
       "textVi": "Đó là một sự kết hợp rất đẹp.",
       "wordCount": 5
     },
     {
-      "index": 40,
-      "start": 128.85,
+      "index": 44,
+      "start": 128.6,
       "end": 129.44,
       "textEn": "I love that.",
       "textVi": "Tôi thích điều đó.",
       "wordCount": 3
     },
     {
-      "index": 41,
+      "index": 45,
       "start": 129.44,
       "end": 134.32,
       "textEn": "Well, I do love fruit puddings but I am a chocolate person,",
@@ -359,7 +391,7 @@
       "wordCount": 12
     },
     {
-      "index": 42,
+      "index": 46,
       "start": 134.32,
       "end": 140.64,
       "textEn": "So if I have a menu in a restaurant, I will always look for the chocolate.",
@@ -367,7 +399,7 @@
       "wordCount": 16
     },
     {
-      "index": 43,
+      "index": 47,
       "start": 140.64,
       "end": 146.12,
       "textEn": "Dessert – maybe a chocolate brownie, chocolate cake, ice cream as well.",
@@ -375,7 +407,7 @@
       "wordCount": 11
     },
     {
-      "index": 44,
+      "index": 48,
       "start": 146.12,
       "end": 147.52,
       "textEn": "That's a really good dessert.",
@@ -383,7 +415,7 @@
       "wordCount": 5
     },
     {
-      "index": 45,
+      "index": 49,
       "start": 147.52,
       "end": 151.44,
       "textEn": "And sometimes if you're feeling very full after the meal,",
@@ -391,7 +423,7 @@
       "wordCount": 10
     },
     {
-      "index": 46,
+      "index": 50,
       "start": 151.44,
       "end": 156.56,
       "textEn": "Ice cream is a good option because it doesn't feel too filling, does it?",
@@ -399,7 +431,7 @@
       "wordCount": 14
     },
     {
-      "index": 47,
+      "index": 51,
       "start": 156.56,
       "end": 158.16,
       "textEn": "Do you like ice cream?",
@@ -407,7 +439,7 @@
       "wordCount": 5
     },
     {
-      "index": 48,
+      "index": 52,
       "start": 158.16,
       "end": 160.24,
       "textEn": "Yes, I really love ice cream.",
@@ -415,7 +447,7 @@
       "wordCount": 6
     },
     {
-      "index": 49,
+      "index": 53,
       "start": 160.24,
       "end": 163.2,
       "textEn": "I like most flavours of ice cream, I think.",
@@ -423,7 +455,7 @@
       "wordCount": 9
     },
     {
-      "index": 50,
+      "index": 54,
       "start": 163.2,
       "end": 166.72,
       "textEn": "I like the creamy ones and then some of the fruity ones as well,",
@@ -431,7 +463,7 @@
       "wordCount": 14
     },
     {
-      "index": 51,
+      "index": 55,
       "start": 166.72,
       "end": 168.4,
       "textEn": "Like mango ice cream or something.",
@@ -439,7 +471,7 @@
       "wordCount": 6
     },
     {
-      "index": 52,
+      "index": 56,
       "start": 168.4,
       "end": 170.48,
       "textEn": "On a hot day you can't beat it.",
@@ -447,7 +479,7 @@
       "wordCount": 8
     },
     {
-      "index": 53,
+      "index": 57,
       "start": 170.48,
       "end": 173.64,
       "textEn": "Do you often eat dessert?",
@@ -455,7 +487,7 @@
       "wordCount": 5
     },
     {
-      "index": 54,
+      "index": 58,
       "start": 173.64,
       "end": 175.16,
       "textEn": "No, I don't think I do.",
@@ -463,39 +495,39 @@
       "wordCount": 6
     },
     {
-      "index": 55,
+      "index": 59,
       "start": 175.16,
-      "end": 176.26,
+      "end": 176.01,
       "textEn": "Not that often.",
       "textVi": "Không thường xuyên lắm.",
       "wordCount": 3
     },
     {
-      "index": 56,
-      "start": 176.26,
+      "index": 60,
+      "start": 176.01,
       "end": 178.52,
       "textEn": "I keep it as a treat for, like,",
       "textVi": "Tôi giữ nó như một món quà tặng, kiểu như,",
       "wordCount": 8
     },
     {
-      "index": 57,
+      "index": 61,
       "start": 178.52,
-      "end": 183.7,
+      "end": 183.45,
       "textEn": "A special occasion or something to make a meal feel really special – dessert with it.",
       "textVi": "Một dịp đặc biệt hay điều gì đó để làm bữa ăn trở nên thật đặc biệt – kèm theo món tráng miệng.",
       "wordCount": 15
     },
     {
-      "index": 58,
-      "start": 183.7,
+      "index": 62,
+      "start": 183.45,
       "end": 185.0,
       "textEn": "But yeah, I wouldn't...",
       "textVi": "Nhưng vâng, tôi sẽ không...",
       "wordCount": 4
     },
     {
-      "index": 59,
+      "index": 63,
       "start": 185.0,
       "end": 187.12,
       "textEn": "I wouldn't have it every week, I don't think.",
@@ -503,7 +535,7 @@
       "wordCount": 9
     },
     {
-      "index": 60,
+      "index": 64,
       "start": 187.12,
       "end": 192.72,
       "textEn": "No, because it's not very healthy to eat too much sugar, is it?",
@@ -511,7 +543,7 @@
       "wordCount": 13
     },
     {
-      "index": 61,
+      "index": 65,
       "start": 192.72,
       "end": 194.12,
       "textEn": "You're very good.",
@@ -519,7 +551,7 @@
       "wordCount": 3
     },
     {
-      "index": 62,
+      "index": 66,
       "start": 194.12,
       "end": 198.4,
       "textEn": "I do eat pudding and dessert quite a lot.",
@@ -527,7 +559,7 @@
       "wordCount": 9
     },
     {
-      "index": 63,
+      "index": 67,
       "start": 198.4,
       "end": 202.64,
       "textEn": "I... Yeah, I just get really strong sugar cravings after meals.",
@@ -535,7 +567,7 @@
       "wordCount": 11
     },
     {
-      "index": 64,
+      "index": 68,
       "start": 202.64,
       "end": 207.0,
       "textEn": "What's the best dessert you've ever had?",
@@ -543,7 +575,7 @@
       "wordCount": 7
     },
     {
-      "index": 65,
+      "index": 69,
       "start": 207.0,
       "end": 211.28,
       "textEn": "OK. Well, I said that my favourite puddings are chocolatey,",
@@ -551,7 +583,7 @@
       "wordCount": 10
     },
     {
-      "index": 66,
+      "index": 70,
       "start": 211.28,
       "end": 216.88,
       "textEn": "But actually I think the best dessert I've ever tried,",
@@ -559,7 +591,7 @@
       "wordCount": 10
     },
     {
-      "index": 67,
+      "index": 71,
       "start": 216.88,
       "end": 220.76,
       "textEn": "Because it was the first time, was when I was in Jordan.",
@@ -567,7 +599,7 @@
       "wordCount": 12
     },
     {
-      "index": 68,
+      "index": 72,
       "start": 220.76,
       "end": 226.0,
       "textEn": "And I tried something called knafeh, and this is like a...",
@@ -575,7 +607,7 @@
       "wordCount": 11
     },
     {
-      "index": 69,
+      "index": 73,
       "start": 226.0,
       "end": 229.56,
       "textEn": "It's actually a cheesy pudding so it has cheese in it,",
@@ -583,7 +615,7 @@
       "wordCount": 11
     },
     {
-      "index": 70,
+      "index": 74,
       "start": 229.56,
       "end": 235.24,
       "textEn": "But it then has a kind of crispy topping that I think is made of honey.",
@@ -591,7 +623,7 @@
       "wordCount": 16
     },
     {
-      "index": 71,
+      "index": 75,
       "start": 235.24,
       "end": 241.12,
       "textEn": "Or sugary syrup, so it has the kind of savoury, which means salty,",
@@ -599,7 +631,7 @@
       "wordCount": 13
     },
     {
-      "index": 72,
+      "index": 76,
       "start": 241.12,
       "end": 246.08,
       "textEn": "Of the cheese – the salty flavour of the cheese – plus the sugary bit at the top.",
@@ -607,7 +639,7 @@
       "wordCount": 16
     },
     {
-      "index": 73,
+      "index": 77,
       "start": 246.08,
       "end": 248.68,
       "textEn": "And it was so delicious.",
@@ -615,7 +647,7 @@
       "wordCount": 5
     },
     {
-      "index": 74,
+      "index": 78,
       "start": 248.68,
       "end": 252.16,
       "textEn": "I ate all of it and it's, yeah, very rich.",
@@ -623,7 +655,7 @@
       "wordCount": 10
     },
     {
-      "index": 75,
+      "index": 79,
       "start": 252.16,
       "end": 253.2,
       "textEn": "That sounds amazing.",
@@ -631,7 +663,7 @@
       "wordCount": 3
     },
     {
-      "index": 76,
+      "index": 80,
       "start": 253.2,
       "end": 255.08,
       "textEn": "Do you have a favourite one?",
@@ -639,7 +671,7 @@
       "wordCount": 6
     },
     {
-      "index": 77,
+      "index": 81,
       "start": 255.08,
       "end": 258.64,
       "textEn": "The one I can remember best – I had it in a restaurant.",
@@ -647,7 +679,7 @@
       "wordCount": 12
     },
     {
-      "index": 78,
+      "index": 82,
       "start": 258.64,
       "end": 263.56,
       "textEn": "In Argentina about 20 years ago, and I can still remember it.",
@@ -655,7 +687,7 @@
       "wordCount": 12
     },
     {
-      "index": 79,
+      "index": 83,
       "start": 263.56,
       "end": 269.32,
       "textEn": "And it was deep-fried ice cream, which sounds crazy.",
@@ -663,7 +695,7 @@
       "wordCount": 10
     },
     {
-      "index": 80,
+      "index": 84,
       "start": 269.32,
       "end": 275.72,
       "textEn": "It's like ice cream and it was fried in, like, sweet batter or pastry.",
@@ -671,23 +703,23 @@
       "wordCount": 14
     },
     {
-      "index": 81,
+      "index": 85,
       "start": 275.72,
-      "end": 276.55,
+      "end": 276.3,
       "textEn": "It was amazing.",
       "textVi": "Thật tuyệt vời.",
       "wordCount": 3
     },
     {
-      "index": 82,
-      "start": 276.55,
+      "index": 86,
+      "start": 276.3,
       "end": 278.6,
       "textEn": "And I can remember it 20 years later.",
       "textVi": "Và tôi vẫn nhớ điều đó 20 năm sau.",
       "wordCount": 8
     },
     {
-      "index": 83,
+      "index": 87,
       "start": 278.6,
       "end": 280.0,
       "textEn": "That sounds incredible.",
@@ -695,7 +727,7 @@
       "wordCount": 3
     },
     {
-      "index": 84,
+      "index": 88,
       "start": 280.0,
       "end": 282.88,
       "textEn": "That's something that's very common in Scotland actually.",
@@ -703,7 +735,7 @@
       "wordCount": 8
     },
     {
-      "index": 85,
+      "index": 89,
       "start": 282.88,
       "end": 284.84,
       "textEn": "I'm surprised you had it in Argentina.",
@@ -711,23 +743,15 @@
       "wordCount": 7
     },
     {
-      "index": 86,
+      "index": 90,
       "start": 284.84,
-      "end": 290.56,
-      "textEn": "Maybe not ice cream, but in Scotland they like to deep fry – so,",
-      "textVi": "Có thể không phải kem, nhưng ở Scotland họ thích chiên ngập dầu – nên,",
-      "wordCount": 13
-    },
-    {
-      "index": 87,
-      "start": 290.56,
       "end": 293.24,
-      "textEn": "Put something in a lot of oil.",
-      "textVi": "Cho thứ gì đó vào thật nhiều dầu.",
-      "wordCount": 7
+      "textEn": "Maybe not ice cream, but in Scotland they like to deep fry – so, put something in a lot of oil.",
+      "textVi": "Có thể không phải kem, nhưng ở Scotland họ thích chiên ngập dầu – nên hãy cho nhiều dầu vào.",
+      "wordCount": 20
     },
     {
-      "index": 88,
+      "index": 91,
       "start": 293.24,
       "end": 298.84,
       "textEn": "They do that with chocolate bars and things like that so, yeah, not very healthy.",
@@ -735,7 +759,7 @@
       "wordCount": 15
     },
     {
-      "index": 89,
+      "index": 92,
       "start": 298.84,
       "end": 300.0,
       "textEn": "No, not at all...",
@@ -743,15 +767,23 @@
       "wordCount": 4
     },
     {
-      "index": 90,
+      "index": 93,
       "start": 300.0,
-      "end": 302.72,
-      "textEn": "But lovely. So delicious!",
-      "textVi": "Nhưng thật tuyệt. Ngon quá!",
-      "wordCount": 4
+      "end": 301.0,
+      "textEn": "But lovely.",
+      "textVi": "Nhưng thật tuyệt.",
+      "wordCount": 2
     },
     {
-      "index": 91,
+      "index": 94,
+      "start": 301.0,
+      "end": 302.15,
+      "textEn": "So delicious!",
+      "textVi": "Ngon quá!",
+      "wordCount": 2
+    },
+    {
+      "index": 95,
       "start": 308.04,
       "end": 312.56,
       "textEn": "OK. So, let's recap the vocabulary that we've been looking at today.",
@@ -759,7 +791,7 @@
       "wordCount": 12
     },
     {
-      "index": 92,
+      "index": 96,
       "start": 312.56,
       "end": 314.16,
       "textEn": "We're talking about desserts.",
@@ -767,7 +799,7 @@
       "wordCount": 4
     },
     {
-      "index": 93,
+      "index": 97,
       "start": 314.16,
       "end": 318.0,
       "textEn": "We also, particularly in the UK, call them 'puddings'.",
@@ -775,7 +807,7 @@
       "wordCount": 9
     },
     {
-      "index": 94,
+      "index": 98,
       "start": 318.0,
       "end": 321.32,
       "textEn": "And that's just something sweet that you eat at the end of a meal.",
@@ -783,7 +815,7 @@
       "wordCount": 14
     },
     {
-      "index": 95,
+      "index": 99,
       "start": 321.32,
       "end": 325.76,
       "textEn": "Yes. If you really like puddings and desserts and sweet things,",
@@ -791,7 +823,7 @@
       "wordCount": 11
     },
     {
-      "index": 96,
+      "index": 100,
       "start": 325.76,
       "end": 329.04,
       "textEn": "You could be described as 'having a sweet tooth'.",
@@ -799,7 +831,7 @@
       "wordCount": 9
     },
     {
-      "index": 97,
+      "index": 101,
       "start": 329.04,
       "end": 331.96,
       "textEn": "I have a sweet tooth, for example.",
@@ -807,7 +839,7 @@
       "wordCount": 7
     },
     {
-      "index": 98,
+      "index": 102,
       "start": 331.96,
       "end": 336.36,
       "textEn": "Yes. Of course, puddings aren't just sweet.",
@@ -815,7 +847,7 @@
       "wordCount": 7
     },
     {
-      "index": 99,
+      "index": 103,
       "start": 336.36,
       "end": 340.48,
       "textEn": "I talked about apple crumble, a very traditional British pudding,",
@@ -823,7 +855,7 @@
       "wordCount": 10
     },
     {
-      "index": 100,
+      "index": 104,
       "start": 340.48,
       "end": 345.56,
       "textEn": "And it's a little bit 'sharp', which kind of means the same as sour.",
@@ -831,7 +863,7 @@
       "wordCount": 14
     },
     {
-      "index": 101,
+      "index": 105,
       "start": 345.56,
       "end": 349.88,
       "textEn": "So, like, a lemon pudding would be sharp or sour.",
@@ -839,7 +871,7 @@
       "wordCount": 10
     },
     {
-      "index": 102,
+      "index": 106,
       "start": 349.88,
       "end": 356.56,
       "textEn": "We also heard the word 'filling', which describes a food or a pudding which makes you feel full.",
@@ -847,7 +879,7 @@
       "wordCount": 18
     },
     {
-      "index": 103,
+      "index": 107,
       "start": 356.56,
       "end": 360.96,
       "textEn": "Oh, and Georgie, you said you were a 'chocolate person'.",
@@ -855,7 +887,7 @@
       "wordCount": 10
     },
     {
-      "index": 104,
+      "index": 108,
       "start": 360.96,
       "end": 362.64,
       "textEn": "What do you mean by that?",
@@ -863,7 +895,7 @@
       "wordCount": 6
     },
     {
-      "index": 105,
+      "index": 109,
       "start": 362.64,
       "end": 367.04,
       "textEn": "That just means that I am a person who really likes chocolate.",
@@ -871,7 +903,7 @@
       "wordCount": 12
     },
     {
-      "index": 106,
+      "index": 110,
       "start": 367.04,
       "end": 368.56,
       "textEn": "What kind of person are you, Phil?",
@@ -879,7 +911,7 @@
       "wordCount": 7
     },
     {
-      "index": 107,
+      "index": 111,
       "start": 368.56,
       "end": 370.8,
       "textEn": "I think I might be an ice cream person.",
@@ -887,7 +919,7 @@
       "wordCount": 9
     },
     {
-      "index": 108,
+      "index": 112,
       "start": 370.8,
       "end": 372.84,
       "textEn": "I'm also an ice cream person.",
@@ -895,7 +927,7 @@
       "wordCount": 6
     },
     {
-      "index": 109,
+      "index": 113,
       "start": 372.84,
       "end": 374.68,
       "textEn": "I'm also a chocolate person.",
@@ -903,15 +935,23 @@
       "wordCount": 5
     },
     {
-      "index": 110,
+      "index": 114,
       "start": 374.68,
-      "end": 378.68,
-      "textEn": "Well, Phil. That is the end of this episode of Real Easy English.",
-      "textVi": "Thôi nào, Phil. Đó là kết thúc tập này của Real Easy English.",
-      "wordCount": 13
+      "end": 375.12,
+      "textEn": "Well, Phil.",
+      "textVi": "Vâng, Phil.",
+      "wordCount": 2
     },
     {
-      "index": 111,
+      "index": 115,
+      "start": 375.12,
+      "end": 378.68,
+      "textEn": "That is the end of this episode of Real Easy English.",
+      "textVi": "Đó là kết thúc tập này của Real Easy English.",
+      "wordCount": 11
+    },
+    {
+      "index": 116,
       "start": 378.68,
       "end": 382.56,
       "textEn": "We will of course be back next week with another conversation.",
@@ -919,7 +959,7 @@
       "wordCount": 11
     },
     {
-      "index": 112,
+      "index": 117,
       "start": 382.56,
       "end": 383.68,
       "textEn": "Yes, we will.",
@@ -927,7 +967,7 @@
       "wordCount": 3
     },
     {
-      "index": 113,
+      "index": 118,
       "start": 383.68,
       "end": 388.04,
       "textEn": "And don't forget that we have a worksheet that you can get from our website.",
@@ -935,17 +975,17 @@
       "wordCount": 15
     },
     {
-      "index": 114,
+      "index": 119,
       "start": 388.04,
-      "end": 391.24,
+      "end": 389.94,
       "textEn": "And that's bbclearningenglish.com.",
       "textVi": "Và đó là bbclearningenglish.com.",
       "wordCount": 4
     },
     {
-      "index": 115,
+      "index": 120,
       "start": 391.24,
-      "end": 393.2,
+      "end": 393.09,
       "textEn": "Goodbye. Goodbye.",
       "textVi": "Tạm biệt. Tạm biệt.",
       "wordCount": 2
@@ -954,7 +994,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 12,
+      "sentenceIndex": 14,
       "start": 36.84,
       "end": 40.56,
       "prompt": "We have to ____ our listeners that they can find a free worksheet.",
@@ -973,7 +1013,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 18,
+      "sentenceIndex": 20,
       "start": 62.6,
       "end": 67.68,
       "prompt": "I have a really big sweet tooth, which ____ that I really like sweet things,",
@@ -992,11 +1032,11 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 20,
-      "start": 71.92,
+      "sentenceIndex": 23,
+      "start": 72.34,
       "end": 77.12,
-      "prompt": "But I... if I'm in a restaurant, I will always order a ____.",
-      "sentenceVi": "Nhưng tôi... Nếu tôi ở nhà hàng, tôi luôn gọi món tráng miệng.",
+      "prompt": "If I'm in a restaurant, I will always order a ____.",
+      "sentenceVi": "Nếu tôi ở nhà hàng, tôi luôn gọi món tráng miệng.",
       "answer": "dessert",
       "options": [
         "dessert",
@@ -1011,9 +1051,9 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 28,
+      "sentenceIndex": 32,
       "start": 97.2,
-      "end": 102.28,
+      "end": 102.03,
       "prompt": "I quite like ____ desserts – so, I don't know...",
       "sentenceVi": "Tôi khá thích món tráng miệng tự làm – nên, tôi không biết nữa...",
       "answer": "homemade",
@@ -1030,7 +1070,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 37,
+      "sentenceIndex": 41,
       "start": 123.12,
       "end": 124.76,
       "prompt": "They're also a bit ____ as well.",
@@ -1049,9 +1089,9 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 39,
+      "sentenceIndex": 43,
       "start": 127.24,
-      "end": 128.85,
+      "end": 128.6,
       "prompt": "That's a really nice ____.",
       "sentenceVi": "Đó là một sự kết hợp rất đẹp.",
       "answer": "combination",
@@ -1068,7 +1108,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 72,
+      "sentenceIndex": 76,
       "start": 241.12,
       "end": 246.08,
       "prompt": "Of the cheese – the salty ____ of the cheese – plus the sugary bit at the top.",
@@ -1087,7 +1127,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 80,
+      "sentenceIndex": 84,
       "start": 269.32,
       "end": 275.72,
       "prompt": "It's like ice cream and it was fried in, like, sweet batter or ____.",
@@ -1104,5 +1144,6 @@
       "ipa": "/pˈeɪstriː/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

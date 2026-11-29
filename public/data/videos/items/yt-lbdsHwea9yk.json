@@ -25,14 +25,14 @@
     {
       "index": 0,
       "start": 0.0,
-      "end": 2.94,
+      "end": 1.67,
       "textEn": "Hurricanes, cyclones, typhoons.",
       "textVi": "Bão, lốc xoáy, bão.",
       "wordCount": 3
     },
     {
       "index": 1,
-      "start": 2.94,
+      "start": 2.69,
       "end": 10.42,
       "textEn": "We've all seen the damage that these tropical storms cause, but where do they come from?",
       "textVi": "Chúng ta đều đã chứng kiến thiệt hại mà các cơn bão nhiệt đới này gây ra, nhưng chúng đến từ đâu?",
@@ -65,14 +65,14 @@
     {
       "index": 5,
       "start": 25.16,
-      "end": 28.87,
+      "end": 28.62,
       "textEn": "I'm a forecaster and a weather presenter on the BBC.",
       "textVi": "Tôi là một nhà dự báo và người dẫn chương trình thời tiết trên BBC.",
       "wordCount": 10
     },
     {
       "index": 6,
-      "start": 28.87,
+      "start": 28.62,
       "end": 34.74,
       "textEn": "Storms are given different names: Hurricanes, typhoons and cyclones.",
       "textVi": "Các cơn bão được đặt nhiều tên gọi khác nhau: Bão, bão và xoáy đoái.",
@@ -145,14 +145,14 @@
     {
       "index": 15,
       "start": 74.86,
-      "end": 82.23,
+      "end": 81.98,
       "textEn": "But sometimes a hurricane can start its journey all the way in Africa over the Ethiopian Highlands.",
       "textVi": "Nhưng đôi khi một cơn bão có thể bắt đầu hành trình từ châu Phi qua Cao nguyên Ethiopia.",
       "wordCount": 17
     },
     {
       "index": 16,
-      "start": 82.23,
+      "start": 81.98,
       "end": 87.68,
       "textEn": "Here in the mountains you have a bunch of thunderstorms that produce heavy rain and.",
       "textVi": "Ở đây trên núi, bạn có rất nhiều cơn giông gây mưa lớn và.",
@@ -209,14 +209,14 @@
     {
       "index": 23,
       "start": 116.82,
-      "end": 124.39,
+      "end": 124.14,
       "textEn": "From the Sahara desert, then this bunch of thunderstorms can start spinning near the equator and strengthening.",
       "textVi": "Từ sa mạc Sahara, sau đó nhóm giông này có thể bắt đầu quay gần xích đạo và mạnh lên.",
       "wordCount": 17
     },
     {
       "index": 24,
-      "start": 124.39,
+      "start": 124.14,
       "end": 131.0,
       "textEn": "The winds will pick up, become stronger, it will then become from a tropical storm to a hurricane.",
       "textVi": "Gió sẽ mạnh lên, trở nên mạnh hơn, rồi từ bão nhiệt đới sẽ chuyển sang bão.",
@@ -243,7 +243,7 @@
     {
       "id": "q1",
       "sentenceIndex": 1,
-      "start": 2.94,
+      "start": 2.69,
       "end": 10.42,
       "prompt": "We've all seen the damage that these ____ storms cause, but where do they come from?",
       "sentenceVi": "Chúng ta đều đã chứng kiến thiệt hại mà các cơn bão nhiệt đới này gây ra, nhưng chúng đến từ đâu?",
@@ -263,7 +263,7 @@
       "id": "q2",
       "sentenceIndex": 5,
       "start": 25.16,
-      "end": 28.87,
+      "end": 28.62,
       "prompt": "I'm a forecaster and a weather ____ on the BBC.",
       "sentenceVi": "Tôi là một nhà dự báo và người dẫn chương trình thời tiết trên BBC.",
       "answer": "presenter",
@@ -319,7 +319,7 @@
     {
       "id": "q5",
       "sentenceIndex": 16,
-      "start": 82.23,
+      "start": 81.98,
       "end": 87.68,
       "prompt": "Here in the mountains you have a ____ of thunderstorms that produce heavy rain and.",
       "sentenceVi": "Ở đây trên núi, bạn có rất nhiều cơn giông gây mưa lớn và.",
@@ -355,5 +355,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

@@ -292,16 +292,36 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     : 0;
   const isFav = Boolean(progressRec?.favorite);
 
-  // Determine active playback window for YouTubePlayerBox
+  // Determine active playback window + neighbor boundaries for smart lead-in & hard-stop
   const activeSegment = useMemo(() => {
     if (activeMode === 'quiz' && currentQuiz) {
-      return { start: currentQuiz.start, end: currentQuiz.end };
+      const qSentIdx = currentQuiz.sentenceIndex;
+      const prevS = qSentIdx > 0 ? sentences[qSentIdx - 1] : null;
+      const nextS = qSentIdx >= 0 && qSentIdx + 1 < sentences.length ? sentences[qSentIdx + 1] : null;
+      return {
+        start: currentQuiz.start,
+        end: currentQuiz.end,
+        prevEnd: prevS ? prevS.end : null,
+        nextStart: nextS ? nextS.start : null,
+      };
     }
     if (currentSentence) {
-      return { start: currentSentence.start, end: currentSentence.end };
+      const prevS = sentenceIdx > 0 ? sentences[sentenceIdx - 1] : null;
+      const nextS = sentenceIdx + 1 < sentences.length ? sentences[sentenceIdx + 1] : null;
+      return {
+        start: currentSentence.start,
+        end: currentSentence.end,
+        prevEnd: prevS ? prevS.end : null,
+        nextStart: nextS ? nextS.start : null,
+      };
     }
-    return { start: 0, end: null as number | null };
-  }, [activeMode, currentQuiz, currentSentence]);
+    return {
+      start: 0,
+      end: null as number | null,
+      prevEnd: null as number | null,
+      nextStart: null as number | null,
+    };
+  }, [activeMode, currentQuiz, currentSentence, sentenceIdx, sentences]);
 
   const jumpToSentence = useCallback(
     (nextIdx: number, shouldPlay = true) => {
@@ -316,8 +336,15 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       setSpeechError(null);
 
       const target = video.sentences[nextIdx];
+      const prevS = nextIdx > 0 ? video.sentences[nextIdx - 1] : null;
+      const nextS = nextIdx + 1 < video.sentences.length ? video.sentences[nextIdx + 1] : null;
       if (shouldPlay && target) {
-        playerRef.current?.playSegment(target.start, activeMode === 'subtitles' ? null : target.end);
+        playerRef.current?.playSegment(
+          target.start,
+          activeMode === 'subtitles' ? null : target.end,
+          prevS ? prevS.end : null,
+          nextS ? nextS.start : null
+        );
       }
       if (activeMode === 'dictation' && window.innerWidth >= 768) {
         window.setTimeout(() => dictationInputRef.current?.focus(), 60);
@@ -328,16 +355,28 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
   const handleReplayCurrent = useCallback(() => {
     if (activeMode === 'quiz' && currentQuiz) {
-      playerRef.current?.playSegment(currentQuiz.start, currentQuiz.end);
+      const qSentIdx = currentQuiz.sentenceIndex;
+      const prevS = qSentIdx > 0 ? sentences[qSentIdx - 1] : null;
+      const nextS = qSentIdx >= 0 && qSentIdx + 1 < sentences.length ? sentences[qSentIdx + 1] : null;
+      playerRef.current?.playSegment(
+        currentQuiz.start,
+        currentQuiz.end,
+        prevS ? prevS.end : null,
+        nextS ? nextS.start : null
+      );
       return;
     }
     if (currentSentence) {
+      const prevS = sentenceIdx > 0 ? sentences[sentenceIdx - 1] : null;
+      const nextS = sentenceIdx + 1 < sentences.length ? sentences[sentenceIdx + 1] : null;
       playerRef.current?.playSegment(
         currentSentence.start,
-        activeMode === 'subtitles' ? null : currentSentence.end
+        activeMode === 'subtitles' ? null : currentSentence.end,
+        prevS ? prevS.end : null,
+        nextS ? nextS.start : null
       );
     }
-  }, [activeMode, currentQuiz, currentSentence]);
+  }, [activeMode, currentQuiz, currentSentence, sentenceIdx, sentences]);
 
   const handlePrev = useCallback(() => {
     if (activeMode === 'quiz') {
@@ -345,12 +384,16 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
         const nextIdx = quizIndex - 1;
         setQuizIndex(nextIdx);
         const q = quizItems[nextIdx];
-        if (q) playerRef.current?.playSegment(q.start, q.end);
+        if (q) {
+          const prevS = q.sentenceIndex > 0 ? sentences[q.sentenceIndex - 1] : null;
+          const nextS = q.sentenceIndex + 1 < sentences.length ? sentences[q.sentenceIndex + 1] : null;
+          playerRef.current?.playSegment(q.start, q.end, prevS?.end ?? null, nextS?.start ?? null);
+        }
       }
       return;
     }
     jumpToSentence(sentenceIdx - 1, true);
-  }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx]);
+  }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx, sentences]);
 
   const handleNext = useCallback(() => {
     if (activeMode === 'quiz') {
@@ -358,12 +401,16 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
         const nextIdx = quizIndex + 1;
         setQuizIndex(nextIdx);
         const q = quizItems[nextIdx];
-        if (q) playerRef.current?.playSegment(q.start, q.end);
+        if (q) {
+          const prevS = q.sentenceIndex > 0 ? sentences[q.sentenceIndex - 1] : null;
+          const nextS = q.sentenceIndex + 1 < sentences.length ? sentences[q.sentenceIndex + 1] : null;
+          playerRef.current?.playSegment(q.start, q.end, prevS?.end ?? null, nextS?.start ?? null);
+        }
       }
       return;
     }
     jumpToSentence(sentenceIdx + 1, true);
-  }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx]);
+  }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx, sentences]);
 
   // Live subtitle time sync in Subtitles mode (container-scoped smooth scroll; switches immediately at next sentence start)
   const handlePlayerTimeUpdate = useCallback(
@@ -760,11 +807,15 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
         >
           <YouTubePlayerBox
             ref={playerRef}
+            videoId={video.id}
             youtubeId={video.youtubeId}
             durationSec={video.durationSec}
             segmentStart={activeSegment.start}
             segmentEnd={activeMode === 'subtitles' ? null : activeSegment.end}
+            prevSegmentEnd={activeSegment.prevEnd}
+            nextSegmentStart={activeSegment.nextStart}
             autoStopAtSegmentEnd={activeMode !== 'subtitles'}
+            highPrecisionStop={activeMode !== 'subtitles'}
             loopSegment={loopSingle}
             onToggleLoop={() => setLoopSingle((v) => !v)}
             loopPauseMs={activeMode === 'shadowing' ? shadowPauseMs : 0}

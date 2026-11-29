@@ -8,7 +8,7 @@
   "durationSec": 343,
   "level": "A2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 87,
+  "sentenceCount": 93,
   "wpm": 128,
   "thumbnail": "https://i.ytimg.com/vi/_5x_h23rXWE/hqdefault.jpg",
   "featured": false,
@@ -41,13 +41,21 @@
     {
       "index": 2,
       "start": 9.44,
-      "end": 11.32,
-      "textEn": "I'm Beth. And I'm Neil.",
-      "textVi": "Tôi là Beth. Và tôi là Neil.",
-      "wordCount": 5
+      "end": 10.2,
+      "textEn": "I'm Beth.",
+      "textVi": "Tôi là Beth.",
+      "wordCount": 2
     },
     {
       "index": 3,
+      "start": 10.2,
+      "end": 11.32,
+      "textEn": "And I'm Neil.",
+      "textVi": "Và tôi là Neil.",
+      "wordCount": 3
+    },
+    {
+      "index": 4,
       "start": 11.32,
       "end": 15.36,
       "textEn": "There is a video version of this podcast on our website,",
@@ -55,7 +63,7 @@
       "wordCount": 11
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 15.36,
       "end": 19.92,
       "textEn": "Where you can also find a worksheet and transcript to help you learn.",
@@ -63,39 +71,63 @@
       "wordCount": 13
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 19.92,
-      "end": 22.84,
+      "end": 22.12,
       "textEn": "It's at bbclearningenglish.com.",
       "textVi": "Nó đang ở bbclearningenglish.com.",
       "wordCount": 4
     },
     {
-      "index": 6,
-      "start": 29.36,
-      "end": 31.12,
-      "textEn": "Hi, Neil. How are you?",
-      "textVi": "Chào Neil. Bạn khỏe không?",
-      "wordCount": 5
-    },
-    {
       "index": 7,
-      "start": 31.12,
-      "end": 33.3,
-      "textEn": "I'm hungry. Me too.",
-      "textVi": "Tôi đói. Tôi cũng vậy.",
-      "wordCount": 4
+      "start": 29.36,
+      "end": 29.86,
+      "textEn": "Hi, Neil.",
+      "textVi": "Chào Neil.",
+      "wordCount": 2
     },
     {
       "index": 8,
-      "start": 33.3,
-      "end": 40.4,
-      "textEn": "I'm starving. Well, that's good, because we're talking about lunch today.",
-      "textVi": "Tôi đói quá. Thế thì tốt, vì hôm nay chúng ta đang nói về bữa trưa.",
-      "wordCount": 11
+      "start": 29.86,
+      "end": 31.12,
+      "textEn": "How are you?",
+      "textVi": "Bạn khỏe không?",
+      "wordCount": 3
     },
     {
       "index": 9,
+      "start": 31.12,
+      "end": 32.08,
+      "textEn": "I'm hungry.",
+      "textVi": "Tôi đói.",
+      "wordCount": 2
+    },
+    {
+      "index": 10,
+      "start": 32.08,
+      "end": 33.05,
+      "textEn": "Me too.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 11,
+      "start": 33.05,
+      "end": 34.35,
+      "textEn": "I'm starving.",
+      "textVi": "Tôi đói quá.",
+      "wordCount": 2
+    },
+    {
+      "index": 12,
+      "start": 35.56,
+      "end": 40.4,
+      "textEn": "Well, that's good, because we're talking about lunch today.",
+      "textVi": "Tốt rồi, vì hôm nay chúng ta đang nói về bữa trưa.",
+      "wordCount": 9
+    },
+    {
+      "index": 13,
       "start": 40.4,
       "end": 46.48,
       "textEn": "We're recording this just before lunch, so it's no wonder that we're both very hungry.",
@@ -103,7 +135,7 @@
       "wordCount": 15
     },
     {
-      "index": 10,
+      "index": 14,
       "start": 46.48,
       "end": 52.48,
       "textEn": "You might be able to hear our tummies rumble because we're hungry.",
@@ -111,7 +143,7 @@
       "wordCount": 12
     },
     {
-      "index": 11,
+      "index": 15,
       "start": 52.48,
       "end": 54.56,
       "textEn": "OK. So, shall we begin?",
@@ -119,7 +151,7 @@
       "wordCount": 5
     },
     {
-      "index": 12,
+      "index": 16,
       "start": 54.56,
       "end": 55.76,
       "textEn": "Yes. Let's do it.",
@@ -127,7 +159,7 @@
       "wordCount": 4
     },
     {
-      "index": 13,
+      "index": 17,
       "start": 55.76,
       "end": 58.12,
       "textEn": "What have you got for lunch today?",
@@ -135,7 +167,7 @@
       "wordCount": 7
     },
     {
-      "index": 14,
+      "index": 18,
       "start": 58.12,
       "end": 66.2,
       "textEn": "Today for my lunch, I have chicken with potatoes and vegetables.",
@@ -143,15 +175,15 @@
       "wordCount": 11
     },
     {
-      "index": 15,
+      "index": 19,
       "start": 66.2,
-      "end": 68.6,
+      "end": 68.4,
       "textEn": "In a harissa paste.",
       "textVi": "Trong hỗn hợp harissa.",
       "wordCount": 4
     },
     {
-      "index": 16,
+      "index": 20,
       "start": 68.6,
       "end": 71.0,
       "textEn": "Oh, that sounds really nice.",
@@ -159,7 +191,7 @@
       "wordCount": 5
     },
     {
-      "index": 17,
+      "index": 21,
       "start": 71.0,
       "end": 77.56,
       "textEn": "Yeah, it's leftovers actually, which I have heated up and brought in, in a little flask.",
@@ -167,31 +199,31 @@
       "wordCount": 16
     },
     {
-      "index": 18,
+      "index": 22,
       "start": 77.56,
-      "end": 79.44,
+      "end": 79.31,
       "textEn": "What are leftovers?",
       "textVi": "Thức ăn thừa là gì?",
       "wordCount": 3
     },
     {
-      "index": 19,
+      "index": 23,
       "start": 79.44,
-      "end": 80.96,
-      "textEn": "Good question. Leftovers.",
-      "textVi": "Câu hỏi hay. Thức ăn thừa.",
-      "wordCount": 3
+      "end": 80.08,
+      "textEn": "Good question.",
+      "textVi": "Câu hỏi hay.",
+      "wordCount": 2
     },
     {
-      "index": 20,
-      "start": 80.96,
+      "index": 24,
+      "start": 80.08,
       "end": 85.56,
-      "textEn": "That's food from a meal that you've already had that you didn't finish.",
-      "textVi": "Đó là thức ăn từ bữa ăn bạn đã ăn mà chưa ăn hết.",
-      "wordCount": 13
+      "textEn": "Leftovers. That's food from a meal that you've already had that you didn't finish.",
+      "textVi": "Đồ ăn thừa. Đó là thức ăn từ bữa ăn mà bạn đã ăn mà chưa ăn hết.",
+      "wordCount": 14
     },
     {
-      "index": 21,
+      "index": 25,
       "start": 85.56,
       "end": 88.56,
       "textEn": "And you can heat it up and eat it again.",
@@ -199,7 +231,7 @@
       "wordCount": 10
     },
     {
-      "index": 22,
+      "index": 26,
       "start": 88.56,
       "end": 92.56,
       "textEn": "Yes. I also have leftovers for my lunch today.",
@@ -207,7 +239,7 @@
       "wordCount": 9
     },
     {
-      "index": 23,
+      "index": 27,
       "start": 92.56,
       "end": 101.68,
       "textEn": "So, yesterday I made a pasta for lunch with vegetables in it.",
@@ -215,7 +247,7 @@
       "wordCount": 12
     },
     {
-      "index": 24,
+      "index": 28,
       "start": 101.68,
       "end": 103.4,
       "textEn": "And I have that.",
@@ -223,7 +255,7 @@
       "wordCount": 4
     },
     {
-      "index": 25,
+      "index": 29,
       "start": 103.4,
       "end": 106.56,
       "textEn": "So, Beth, what do you usually have for lunch?",
@@ -231,7 +263,7 @@
       "wordCount": 9
     },
     {
-      "index": 26,
+      "index": 30,
       "start": 106.56,
       "end": 110.04,
       "textEn": "Is it usually leftovers or something else?",
@@ -239,7 +271,7 @@
       "wordCount": 7
     },
     {
-      "index": 27,
+      "index": 31,
       "start": 110.04,
       "end": 116.36,
       "textEn": "It's usually leftovers when I come into work because it's easier,",
@@ -247,7 +279,7 @@
       "wordCount": 11
     },
     {
-      "index": 28,
+      "index": 32,
       "start": 116.36,
       "end": 119.24,
       "textEn": "And then I don't need to buy lunch.",
@@ -255,7 +287,7 @@
       "wordCount": 8
     },
     {
-      "index": 29,
+      "index": 33,
       "start": 119.24,
       "end": 122.4,
       "textEn": "But if I go out and buy food,",
@@ -263,7 +295,7 @@
       "wordCount": 8
     },
     {
-      "index": 30,
+      "index": 34,
       "start": 122.4,
       "end": 128.88,
       "textEn": "Then I would usually go for something like sushi or ramen.",
@@ -271,23 +303,23 @@
       "wordCount": 11
     },
     {
-      "index": 31,
+      "index": 35,
       "start": 128.88,
-      "end": 130.36,
+      "end": 130.11,
       "textEn": "What about you?",
       "textVi": "Còn bạn thì sao?",
       "wordCount": 3
     },
     {
-      "index": 32,
-      "start": 130.36,
+      "index": 36,
+      "start": 130.11,
       "end": 133.8,
       "textEn": "What do you usually have for lunch?",
       "textVi": "Bạn thường ăn gì vào bữa trưa?",
       "wordCount": 7
     },
     {
-      "index": 33,
+      "index": 37,
       "start": 133.8,
       "end": 136.96,
       "textEn": "Yeah. Sometimes I have leftovers that I bring in.",
@@ -295,7 +327,7 @@
       "wordCount": 9
     },
     {
-      "index": 34,
+      "index": 38,
       "start": 136.96,
       "end": 140.48,
       "textEn": "Sometimes I buy a sandwich, for example.",
@@ -303,7 +335,7 @@
       "wordCount": 7
     },
     {
-      "index": 35,
+      "index": 39,
       "start": 140.48,
       "end": 144.28,
       "textEn": "What's your favourite kind of sandwich?",
@@ -311,7 +343,7 @@
       "wordCount": 6
     },
     {
-      "index": 36,
+      "index": 40,
       "start": 144.28,
       "end": 145.64,
       "textEn": "If I have a sandwich...",
@@ -319,7 +351,7 @@
       "wordCount": 5
     },
     {
-      "index": 37,
+      "index": 41,
       "start": 145.64,
       "end": 152.12,
       "textEn": "If I buy a sandwich for lunch, I like to get things like smoked salmon.",
@@ -327,15 +359,15 @@
       "wordCount": 15
     },
     {
-      "index": 38,
+      "index": 42,
       "start": 152.12,
-      "end": 154.56,
+      "end": 154.32,
       "textEn": "Nice, with pickles maybe.",
       "textVi": "Ngon, có thể có dưa chua.",
       "wordCount": 4
     },
     {
-      "index": 39,
+      "index": 43,
       "start": 154.56,
       "end": 161.44,
       "textEn": "Yeah. There's a really good baguette I like actually that has smoked salmon.",
@@ -343,7 +375,7 @@
       "wordCount": 13
     },
     {
-      "index": 40,
+      "index": 44,
       "start": 161.44,
       "end": 164.28,
       "textEn": "And egg mayonnaise in it.",
@@ -351,7 +383,7 @@
       "wordCount": 5
     },
     {
-      "index": 41,
+      "index": 45,
       "start": 164.28,
       "end": 165.52,
       "textEn": "Oh, it's so nice.",
@@ -359,39 +391,47 @@
       "wordCount": 4
     },
     {
-      "index": 42,
+      "index": 46,
       "start": 165.52,
-      "end": 166.64,
-      "textEn": "Stop it. Sorry.",
-      "textVi": "Dừng lại đi. Xin lỗi.",
-      "wordCount": 3
+      "end": 166.12,
+      "textEn": "Stop it.",
+      "textVi": "Dừng lại đi.",
+      "wordCount": 2
     },
     {
-      "index": 43,
-      "start": 166.64,
+      "index": 47,
+      "start": 166.12,
       "end": 167.6,
-      "textEn": "I'm so hungry.",
-      "textVi": "Tôi đói quá.",
-      "wordCount": 3
+      "textEn": "Sorry. I'm so hungry.",
+      "textVi": "Xin lỗi. Tôi đói quá.",
+      "wordCount": 4
     },
     {
-      "index": 44,
+      "index": 48,
       "start": 167.6,
-      "end": 171.28,
-      "textEn": "Me too. Neil, do you ever skip lunch?",
-      "textVi": "Tôi cũng vậy. Neil, cậu có bao giờ bỏ bữa trưa không?",
-      "wordCount": 8
+      "end": 168.07,
+      "textEn": "Me too.",
+      "textVi": "Tôi cũng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 45,
+      "index": 49,
+      "start": 168.07,
+      "end": 171.28,
+      "textEn": "Neil, do you ever skip lunch?",
+      "textVi": "Neil, cậu có bao giờ bỏ bữa trưa không?",
+      "wordCount": 6
+    },
+    {
+      "index": 50,
       "start": 171.28,
-      "end": 173.32,
+      "end": 173.03,
       "textEn": "No. No way!",
       "textVi": "Không. Không đời nào!",
       "wordCount": 3
     },
     {
-      "index": 46,
+      "index": 51,
       "start": 173.32,
       "end": 177.96,
       "textEn": "I would be in a horrible mood if I skipped lunch.",
@@ -399,7 +439,7 @@
       "wordCount": 11
     },
     {
-      "index": 47,
+      "index": 52,
       "start": 177.96,
       "end": 182.52,
       "textEn": "I don't understand how anyone can skip any meal.",
@@ -407,7 +447,7 @@
       "wordCount": 9
     },
     {
-      "index": 48,
+      "index": 53,
       "start": 182.52,
       "end": 185.48,
       "textEn": "I need to eat all my meals.",
@@ -415,7 +455,7 @@
       "wordCount": 7
     },
     {
-      "index": 49,
+      "index": 54,
       "start": 185.48,
       "end": 187.92,
       "textEn": "Yeah. Otherwise, you get hangry.",
@@ -423,7 +463,7 @@
       "wordCount": 5
     },
     {
-      "index": 50,
+      "index": 55,
       "start": 187.92,
       "end": 191.96,
       "textEn": "Exactly. 'Hangry' is hungry and angry.",
@@ -431,47 +471,55 @@
       "wordCount": 6
     },
     {
-      "index": 51,
+      "index": 56,
       "start": 191.96,
-      "end": 193.44,
+      "end": 193.19,
       "textEn": "I'm on the...",
       "textVi": "Tôi đang ở...",
       "wordCount": 3
     },
     {
-      "index": 52,
-      "start": 193.44,
+      "index": 57,
+      "start": 193.19,
       "end": 196.84,
       "textEn": "I'm almost getting hangry now.",
       "textVi": "Tôi gần như đói rồi.",
       "wordCount": 5
     },
     {
-      "index": 53,
+      "index": 58,
       "start": 196.84,
-      "end": 198.83,
+      "end": 198.58,
       "textEn": "What's your favourite meal?",
       "textVi": "Bữa ăn yêu thích của bạn là gì?",
       "wordCount": 4
     },
     {
-      "index": 54,
-      "start": 198.83,
+      "index": 59,
+      "start": 198.58,
       "end": 199.72,
       "textEn": "Is it lunch?",
       "textVi": "Có phải là bữa trưa không?",
       "wordCount": 3
     },
     {
-      "index": 55,
+      "index": 60,
       "start": 199.72,
-      "end": 208.96,
-      "textEn": "Breakfast? Dinner? I think the evening meal is probably my favourite because we sit at the table.",
-      "textVi": "Bữa sáng? Bữa tối? Tôi nghĩ bữa tối có lẽ là món tôi thích nhất vì chúng tôi ngồi cùng bàn.",
-      "wordCount": 17
+      "end": 202.18,
+      "textEn": "Breakfast? Dinner?",
+      "textVi": "Ăn sáng? Ăn tối?",
+      "wordCount": 2
     },
     {
-      "index": 56,
+      "index": 61,
+      "start": 202.88,
+      "end": 208.96,
+      "textEn": "I think the evening meal is probably my favourite because we sit at the table.",
+      "textVi": "Tôi nghĩ bữa tối có lẽ là món tôi thích nhất vì chúng tôi ngồi cùng bàn.",
+      "wordCount": 15
+    },
+    {
+      "index": 62,
       "start": 208.96,
       "end": 213.24,
       "textEn": "And chat and it's the biggest, nicest meal of the day.",
@@ -479,7 +527,7 @@
       "wordCount": 11
     },
     {
-      "index": 57,
+      "index": 63,
       "start": 213.24,
       "end": 218.04,
       "textEn": "And you don't really have to do anything after so you can relax.",
@@ -487,7 +535,7 @@
       "wordCount": 13
     },
     {
-      "index": 58,
+      "index": 64,
       "start": 218.04,
       "end": 219.6,
       "textEn": "Mmm. Yeah, that's good.",
@@ -495,7 +543,7 @@
       "wordCount": 4
     },
     {
-      "index": 59,
+      "index": 65,
       "start": 219.6,
       "end": 226.64,
       "textEn": "I really like brunch, which is that sort of in between breakfast and lunch – maybe 10:00.",
@@ -503,7 +551,7 @@
       "wordCount": 17
     },
     {
-      "index": 60,
+      "index": 66,
       "start": 226.64,
       "end": 232.4,
       "textEn": "And I might have eggs and bacon and hash browns and avocado,",
@@ -511,23 +559,23 @@
       "wordCount": 12
     },
     {
-      "index": 61,
+      "index": 67,
       "start": 232.4,
-      "end": 235.92,
+      "end": 235.67,
       "textEn": "A big meal full of lots of good food.",
       "textVi": "Một bữa ăn lớn với rất nhiều món ngon.",
       "wordCount": 9
     },
     {
-      "index": 62,
-      "start": 235.92,
+      "index": 68,
+      "start": 235.67,
       "end": 237.44,
       "textEn": "I like a brunch.",
       "textVi": "Tôi thích ăn brunch.",
       "wordCount": 4
     },
     {
-      "index": 63,
+      "index": 69,
       "start": 237.44,
       "end": 240.8,
       "textEn": "Do you ever have a working lunch?",
@@ -535,7 +583,7 @@
       "wordCount": 7
     },
     {
-      "index": 64,
+      "index": 70,
       "start": 240.8,
       "end": 246.72,
       "textEn": "I do occasionally if I'm working from home.",
@@ -543,7 +591,7 @@
       "wordCount": 8
     },
     {
-      "index": 65,
+      "index": 71,
       "start": 246.72,
       "end": 250.92,
       "textEn": "Because I can carry on working and eat quickly.",
@@ -551,7 +599,7 @@
       "wordCount": 9
     },
     {
-      "index": 66,
+      "index": 72,
       "start": 250.92,
       "end": 257.0,
       "textEn": "And then in my actual lunch break, I might have a nice long walk or something like that,",
@@ -559,7 +607,7 @@
       "wordCount": 18
     },
     {
-      "index": 67,
+      "index": 73,
       "start": 257.0,
       "end": 260.36,
       "textEn": "But when I'm in the office, I don't want to eat at my desk.",
@@ -567,7 +615,7 @@
       "wordCount": 14
     },
     {
-      "index": 68,
+      "index": 74,
       "start": 260.36,
       "end": 261.56,
       "textEn": "No. Me neither.",
@@ -575,7 +623,7 @@
       "wordCount": 3
     },
     {
-      "index": 69,
+      "index": 75,
       "start": 261.56,
       "end": 264.52,
       "textEn": "I don't really like working lunches.",
@@ -583,7 +631,7 @@
       "wordCount": 6
     },
     {
-      "index": 70,
+      "index": 76,
       "start": 264.52,
       "end": 269.08,
       "textEn": "I would rather eat my lunch without working.",
@@ -591,7 +639,7 @@
       "wordCount": 8
     },
     {
-      "index": 71,
+      "index": 77,
       "start": 269.08,
       "end": 272.68,
       "textEn": "Yeah, I'd prefer the same, really.",
@@ -599,7 +647,7 @@
       "wordCount": 6
     },
     {
-      "index": 72,
+      "index": 78,
       "start": 277.76,
       "end": 281.72,
       "textEn": "Let's recap the language we heard during the conversation.",
@@ -607,7 +655,7 @@
       "wordCount": 9
     },
     {
-      "index": 73,
+      "index": 79,
       "start": 281.72,
       "end": 285.92,
       "textEn": "We had 'skip', which means not have or do.",
@@ -615,7 +663,7 @@
       "wordCount": 9
     },
     {
-      "index": 74,
+      "index": 80,
       "start": 285.92,
       "end": 289.6,
       "textEn": "For example, I never skip lunch.",
@@ -623,7 +671,7 @@
       "wordCount": 6
     },
     {
-      "index": 75,
+      "index": 81,
       "start": 289.6,
       "end": 295.52,
       "textEn": "We heard 'working lunch', which is when you eat your lunch while you're working.",
@@ -631,7 +679,7 @@
       "wordCount": 14
     },
     {
-      "index": 76,
+      "index": 82,
       "start": 295.52,
       "end": 299.68,
       "textEn": "We also had 'leftovers', which is when you don't finish a meal.",
@@ -639,7 +687,7 @@
       "wordCount": 12
     },
     {
-      "index": 77,
+      "index": 83,
       "start": 299.68,
       "end": 303.8,
       "textEn": "So you have more of it at a different time, like the next day.",
@@ -647,7 +695,7 @@
       "wordCount": 14
     },
     {
-      "index": 78,
+      "index": 84,
       "start": 303.8,
       "end": 307.32,
       "textEn": "And we talked about which meals and food we 'prefer'.",
@@ -655,7 +703,7 @@
       "wordCount": 10
     },
     {
-      "index": 79,
+      "index": 85,
       "start": 307.32,
       "end": 311.36,
       "textEn": "If you prefer something, you like it better than something else.",
@@ -663,7 +711,7 @@
       "wordCount": 11
     },
     {
-      "index": 80,
+      "index": 86,
       "start": 311.36,
       "end": 316.0,
       "textEn": "Yes. And another phrase we can use to say this is 'would rather'.",
@@ -671,7 +719,7 @@
       "wordCount": 13
     },
     {
-      "index": 81,
+      "index": 87,
       "start": 316.0,
       "end": 320.8,
       "textEn": "For example, I'd rather have sushi than a sandwich for lunch.",
@@ -679,7 +727,7 @@
       "wordCount": 11
     },
     {
-      "index": 82,
+      "index": 88,
       "start": 320.8,
       "end": 323.4,
       "textEn": "That's it for this episode of Real Easy English.",
@@ -687,7 +735,7 @@
       "wordCount": 9
     },
     {
-      "index": 83,
+      "index": 89,
       "start": 323.4,
       "end": 328.48,
       "textEn": "Test what you've learned with a worksheet on our website, bbclearningenglish.com.",
@@ -695,7 +743,7 @@
       "wordCount": 12
     },
     {
-      "index": 84,
+      "index": 90,
       "start": 328.48,
       "end": 333.56,
       "textEn": "And make sure you join us again for another easy English conversation.",
@@ -703,7 +751,7 @@
       "wordCount": 12
     },
     {
-      "index": 85,
+      "index": 91,
       "start": 333.56,
       "end": 334.96,
       "textEn": "We'll be back next week.",
@@ -711,7 +759,7 @@
       "wordCount": 5
     },
     {
-      "index": 86,
+      "index": 92,
       "start": 334.96,
       "end": 336.16,
       "textEn": "See you soon.",
@@ -722,7 +770,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 4,
+      "sentenceIndex": 5,
       "start": 15.36,
       "end": 19.92,
       "prompt": "Where you can also find a worksheet and ____ to help you learn.",
@@ -741,7 +789,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 9,
+      "sentenceIndex": 13,
       "start": 40.4,
       "end": 46.48,
       "prompt": "We're recording this just before lunch, so it's no ____ that we're both very hungry.",
@@ -760,7 +808,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 23,
+      "sentenceIndex": 27,
       "start": 92.56,
       "end": 101.68,
       "prompt": "So, yesterday I made a ____ for lunch with vegetables in it.",
@@ -779,11 +827,11 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 44,
-      "start": 167.6,
+      "sentenceIndex": 49,
+      "start": 168.07,
       "end": 171.28,
-      "prompt": "Me too. Neil, do you ever ____ lunch?",
-      "sentenceVi": "Tôi cũng vậy. Neil, cậu có bao giờ bỏ bữa trưa không?",
+      "prompt": "Neil, do you ever ____ lunch?",
+      "sentenceVi": "Neil, cậu có bao giờ bỏ bữa trưa không?",
       "answer": "skip",
       "options": [
         "slam",
@@ -798,7 +846,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 46,
+      "sentenceIndex": 51,
       "start": 173.32,
       "end": 177.96,
       "prompt": "I would be in a ____ mood if I skipped lunch.",
@@ -817,7 +865,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 49,
+      "sentenceIndex": 54,
       "start": 185.48,
       "end": 187.92,
       "prompt": "Yeah. ____, you get hangry.",
@@ -836,7 +884,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 64,
+      "sentenceIndex": 70,
       "start": 240.8,
       "end": 246.72,
       "prompt": "I do ____ if I'm working from home.",
@@ -855,7 +903,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 66,
+      "sentenceIndex": 72,
       "start": 250.92,
       "end": 257.0,
       "prompt": "And then in my ____ lunch break, I might have a nice long walk or something like that,",
@@ -873,5 +921,5 @@
       "pos": "adj"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

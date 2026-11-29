@@ -8,7 +8,7 @@
   "durationSec": 362,
   "level": "A2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 92,
+  "sentenceCount": 99,
   "wpm": 146,
   "thumbnail": "https://i.ytimg.com/vi/E3G-dsvZHGU/hqdefault.jpg",
   "featured": false,
@@ -25,37 +25,45 @@
     {
       "index": 0,
       "start": 0.04,
-      "end": 1.48,
-      "textEn": "Hi Neil. How are you doing?",
-      "textVi": "Chào Neil. Bạn khỏe không?",
-      "wordCount": 6
+      "end": 0.23,
+      "textEn": "Hi Neil.",
+      "textVi": "Chào Neil.",
+      "wordCount": 2
     },
     {
       "index": 1,
+      "start": 0.23,
+      "end": 1.48,
+      "textEn": "How are you doing?",
+      "textVi": "Bạn thế nào rồi?",
+      "wordCount": 4
+    },
+    {
+      "index": 2,
       "start": 1.48,
-      "end": 2.95,
+      "end": 2.7,
       "textEn": "I'm very well, thank you Georgie.",
       "textVi": "Tôi rất khỏe, cảm ơn Georgie.",
       "wordCount": 6
     },
     {
-      "index": 2,
-      "start": 2.95,
+      "index": 3,
+      "start": 2.7,
       "end": 3.48,
       "textEn": "How are you?",
       "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 3.48,
-      "end": 6.04,
+      "end": 5.44,
       "textEn": "I'm very well too.",
       "textVi": "Tôi cũng rất khỏe.",
       "wordCount": 4
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 6.04,
       "end": 9.72,
       "textEn": "Neil, in this episode of Real Easy English we're talking.",
@@ -63,7 +71,7 @@
       "wordCount": 10
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 9.72,
       "end": 14.72,
       "textEn": "About complaining – that is when you say something is wrong,",
@@ -71,7 +79,7 @@
       "wordCount": 10
     },
     {
-      "index": 6,
+      "index": 7,
       "start": 14.72,
       "end": 17.72,
       "textEn": "Or you have a problem and you want to tell someone about it.",
@@ -79,7 +87,7 @@
       "wordCount": 13
     },
     {
-      "index": 7,
+      "index": 8,
       "start": 17.72,
       "end": 25.28,
       "textEn": "Yes. And people should remember that they can get a free worksheet for this podcast at bbclearningenglish.com.",
@@ -87,7 +95,7 @@
       "wordCount": 18
     },
     {
-      "index": 8,
+      "index": 9,
       "start": 31.84,
       "end": 36.08,
       "textEn": "I know that you have a recent experience with this, don't you?",
@@ -95,15 +103,23 @@
       "wordCount": 12
     },
     {
-      "index": 9,
+      "index": 10,
       "start": 36.08,
-      "end": 43.88,
-      "textEn": "Ah yes. Yeah, I booked somewhere to stay on a trip and the reviews were all really good.",
-      "textVi": "À đúng rồi. Vâng, tôi đã đặt chỗ ở cho một chuyến đi và các đánh giá đều rất tốt.",
-      "wordCount": 18
+      "end": 37.24,
+      "textEn": "Ah yes.",
+      "textVi": "À đúng rồi.",
+      "wordCount": 2
     },
     {
-      "index": 10,
+      "index": 11,
+      "start": 37.24,
+      "end": 43.88,
+      "textEn": "Yeah, I booked somewhere to stay on a trip and the reviews were all really good.",
+      "textVi": "Vâng, tôi đã đặt chỗ nghỉ trong một chuyến đi và các đánh giá đều rất tốt.",
+      "wordCount": 16
+    },
+    {
+      "index": 12,
       "start": 43.88,
       "end": 47.52,
       "textEn": "And then when I checked again, the reviews were all really bad.",
@@ -111,15 +127,23 @@
       "wordCount": 12
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 47.52,
-      "end": 49.92,
-      "textEn": "Oh no! What were they about?",
-      "textVi": "Ôi không! Chúng nói về chuyện gì vậy?",
-      "wordCount": 6
+      "end": 47.8,
+      "textEn": "Oh no!",
+      "textVi": "Ôi không!",
+      "wordCount": 2
     },
     {
-      "index": 12,
+      "index": 14,
+      "start": 47.8,
+      "end": 49.76,
+      "textEn": "What were they about?",
+      "textVi": "Chúng nói về chuyện gì?",
+      "wordCount": 4
+    },
+    {
+      "index": 15,
       "start": 49.92,
       "end": 52.64,
       "textEn": "They said the place was dirty and things were broken.",
@@ -127,31 +151,39 @@
       "wordCount": 10
     },
     {
-      "index": 13,
+      "index": 16,
       "start": 52.64,
-      "end": 54.91,
+      "end": 54.66,
       "textEn": "Oh no. What did you do?",
       "textVi": "Ôi không. Bạn đã làm gì?",
       "wordCount": 6
     },
     {
-      "index": 14,
-      "start": 54.91,
-      "end": 56.68,
+      "index": 17,
+      "start": 54.66,
+      "end": 56.62,
       "textEn": "Have you been yet?",
       "textVi": "Bạn đã đến chưa?",
       "wordCount": 4
     },
     {
-      "index": 15,
+      "index": 18,
       "start": 56.68,
-      "end": 60.32,
-      "textEn": "Not yet. No. So, what did you do?",
-      "textVi": "Chưa. Chưa. Vậy, bạn đã làm gì?",
-      "wordCount": 8
+      "end": 57.86,
+      "textEn": "Not yet.",
+      "textVi": "Chưa đâu.",
+      "wordCount": 2
     },
     {
-      "index": 16,
+      "index": 19,
+      "start": 58.18,
+      "end": 60.32,
+      "textEn": "No. So, what did you do?",
+      "textVi": "Không. Vậy, bạn đã làm gì?",
+      "wordCount": 6
+    },
+    {
+      "index": 20,
       "start": 60.32,
       "end": 62.0,
       "textEn": "I wrote to them.",
@@ -159,7 +191,7 @@
       "wordCount": 4
     },
     {
-      "index": 17,
+      "index": 21,
       "start": 62.0,
       "end": 66.32,
       "textEn": "I sent them an email to say I was worried.",
@@ -167,7 +199,7 @@
       "wordCount": 10
     },
     {
-      "index": 18,
+      "index": 22,
       "start": 66.32,
       "end": 73.52,
       "textEn": "And I asked them to assure me that the place would be clean and working properly.",
@@ -175,7 +207,7 @@
       "wordCount": 16
     },
     {
-      "index": 19,
+      "index": 23,
       "start": 73.52,
       "end": 75.92,
       "textEn": "OK. And did you get a response?",
@@ -183,7 +215,7 @@
       "wordCount": 7
     },
     {
-      "index": 20,
+      "index": 24,
       "start": 75.92,
       "end": 80.28,
       "textEn": "I did, but I really hated the whole process.",
@@ -191,23 +223,23 @@
       "wordCount": 9
     },
     {
-      "index": 21,
+      "index": 25,
       "start": 80.28,
-      "end": 82.24,
-      "textEn": "Oh no! Why?",
-      "textVi": "Ôi không! Tại sao?",
-      "wordCount": 3
+      "end": 81.21,
+      "textEn": "Oh no!",
+      "textVi": "Ôi không!",
+      "wordCount": 2
     },
     {
-      "index": 22,
-      "start": 82.24,
+      "index": 26,
+      "start": 81.21,
       "end": 84.16,
-      "textEn": "Because I don't like complaining.",
-      "textVi": "Bởi vì tôi không thích than phiền.",
-      "wordCount": 5
+      "textEn": "Why? Because I don't like complaining.",
+      "textVi": "Tại sao? Bởi vì tôi không thích than phiền.",
+      "wordCount": 6
     },
     {
-      "index": 23,
+      "index": 27,
       "start": 84.16,
       "end": 86.88,
       "textEn": "No, neither do I. I'm not very good at it.",
@@ -215,7 +247,7 @@
       "wordCount": 10
     },
     {
-      "index": 24,
+      "index": 28,
       "start": 86.88,
       "end": 89.04,
       "textEn": "I don't like to make people feel bad.",
@@ -223,7 +255,7 @@
       "wordCount": 8
     },
     {
-      "index": 25,
+      "index": 29,
       "start": 89.04,
       "end": 95.04,
       "textEn": "Even if there is a problem, and I've paid for something and it should be a certain way,",
@@ -231,7 +263,7 @@
       "wordCount": 18
     },
     {
-      "index": 26,
+      "index": 30,
       "start": 95.04,
       "end": 101.48,
       "textEn": "But it's not and I'm entitled to complain, I still don't like it.",
@@ -239,7 +271,7 @@
       "wordCount": 13
     },
     {
-      "index": 27,
+      "index": 31,
       "start": 101.48,
       "end": 103.04,
       "textEn": "I just feel...",
@@ -247,7 +279,7 @@
       "wordCount": 3
     },
     {
-      "index": 28,
+      "index": 32,
       "start": 103.04,
       "end": 105.0,
       "textEn": "Yeah, I feel embarrassed about it.",
@@ -255,7 +287,7 @@
       "wordCount": 6
     },
     {
-      "index": 29,
+      "index": 33,
       "start": 105.0,
       "end": 108.44,
       "textEn": "Yeah, it's not an easy thing to do, I think.",
@@ -263,7 +295,7 @@
       "wordCount": 10
     },
     {
-      "index": 30,
+      "index": 34,
       "start": 108.44,
       "end": 111.08,
       "textEn": "I think I'm getting better with age.",
@@ -271,7 +303,7 @@
       "wordCount": 7
     },
     {
-      "index": 31,
+      "index": 35,
       "start": 111.08,
       "end": 113.64,
       "textEn": "I think I'm getting braver.",
@@ -279,7 +311,7 @@
       "wordCount": 5
     },
     {
-      "index": 32,
+      "index": 36,
       "start": 113.64,
       "end": 116.92,
       "textEn": "I had an experience a couple of weeks ago.",
@@ -287,7 +319,7 @@
       "wordCount": 9
     },
     {
-      "index": 33,
+      "index": 37,
       "start": 116.92,
       "end": 125.04,
       "textEn": "Because I am subscribed to a food delivery service, I get a box of food every week,",
@@ -295,7 +327,7 @@
       "wordCount": 17
     },
     {
-      "index": 34,
+      "index": 38,
       "start": 125.04,
       "end": 132.48,
       "textEn": "And the last two weeks the delivery has been very late and I'm not happy about it.",
@@ -303,7 +335,7 @@
       "wordCount": 17
     },
     {
-      "index": 35,
+      "index": 39,
       "start": 132.48,
       "end": 137.16,
       "textEn": "And so, I found the courage – found the bravery.",
@@ -311,7 +343,7 @@
       "wordCount": 9
     },
     {
-      "index": 36,
+      "index": 40,
       "start": 137.16,
       "end": 141.32,
       "textEn": "To call up the customer service and complain.",
@@ -319,7 +351,7 @@
       "wordCount": 8
     },
     {
-      "index": 37,
+      "index": 41,
       "start": 141.32,
       "end": 143.32,
       "textEn": "And I was very strong.",
@@ -327,7 +359,7 @@
       "wordCount": 5
     },
     {
-      "index": 38,
+      "index": 42,
       "start": 143.32,
       "end": 147.68,
       "textEn": "And I asked for money – a discount on the next order.",
@@ -335,7 +367,7 @@
       "wordCount": 11
     },
     {
-      "index": 39,
+      "index": 43,
       "start": 147.68,
       "end": 151.04,
       "textEn": "Wow, that sounds very well done.",
@@ -343,7 +375,7 @@
       "wordCount": 6
     },
     {
-      "index": 40,
+      "index": 44,
       "start": 151.04,
       "end": 157.88,
       "textEn": "I think when you do complain, sometimes you feel bad about it.",
@@ -351,7 +383,7 @@
       "wordCount": 12
     },
     {
-      "index": 41,
+      "index": 45,
       "start": 157.88,
       "end": 163.96,
       "textEn": "But if it works out well, like with you and hopefully with my accommodation...",
@@ -359,7 +391,7 @@
       "wordCount": 14
     },
     {
-      "index": 42,
+      "index": 46,
       "start": 163.96,
       "end": 166.88,
       "textEn": "Yes. ...afterwards you feel really good.",
@@ -367,7 +399,7 @@
       "wordCount": 6
     },
     {
-      "index": 43,
+      "index": 47,
       "start": 166.88,
       "end": 171.16,
       "textEn": "Yes. Because you did what was right.",
@@ -375,7 +407,7 @@
       "wordCount": 7
     },
     {
-      "index": 44,
+      "index": 48,
       "start": 171.16,
       "end": 176.76,
       "textEn": "Yeah. If you've paid for something, I think you can expect it to be what you paid for.",
@@ -383,7 +415,7 @@
       "wordCount": 18
     },
     {
-      "index": 45,
+      "index": 49,
       "start": 176.76,
       "end": 180.0,
       "textEn": "So, if it isn't, I think you're allowed to...",
@@ -391,7 +423,7 @@
       "wordCount": 9
     },
     {
-      "index": 46,
+      "index": 50,
       "start": 180.0,
       "end": 181.12,
       "textEn": "You're allowed to complain.",
@@ -399,7 +431,7 @@
       "wordCount": 4
     },
     {
-      "index": 47,
+      "index": 51,
       "start": 181.12,
       "end": 183.68,
       "textEn": "But there is a nice way to do it, isn't there?",
@@ -407,23 +439,31 @@
       "wordCount": 11
     },
     {
-      "index": 48,
+      "index": 52,
       "start": 183.68,
-      "end": 184.76,
+      "end": 184.51,
       "textEn": "There is, yeah.",
       "textVi": "Có, đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 49,
-      "start": 184.76,
-      "end": 187.52,
-      "textEn": "Be polite. Don't be personal.",
-      "textVi": "Hãy lịch sự. Đừng cá nhân.",
-      "wordCount": 5
+      "index": 53,
+      "start": 184.51,
+      "end": 185.48,
+      "textEn": "Be polite.",
+      "textVi": "Hãy lịch sự.",
+      "wordCount": 2
     },
     {
-      "index": 50,
+      "index": 54,
+      "start": 185.48,
+      "end": 187.05,
+      "textEn": "Don't be personal.",
+      "textVi": "Đừng cá nhân hóa.",
+      "wordCount": 3
+    },
+    {
+      "index": 55,
       "start": 187.52,
       "end": 188.8,
       "textEn": "It's not often...",
@@ -431,7 +471,7 @@
       "wordCount": 3
     },
     {
-      "index": 51,
+      "index": 56,
       "start": 188.8,
       "end": 196.12,
       "textEn": "The person you are complaining to is often not the person responsible for the mistake or whatever.",
@@ -439,7 +479,7 @@
       "wordCount": 17
     },
     {
-      "index": 52,
+      "index": 57,
       "start": 196.12,
       "end": 202.48,
       "textEn": "Yeah. So, I think if you are respectful and polite but you know what you want.",
@@ -447,7 +487,7 @@
       "wordCount": 16
     },
     {
-      "index": 53,
+      "index": 58,
       "start": 202.48,
       "end": 209.24,
       "textEn": "So Neil, you and I find complaining quite stressful so we don't do it very often.",
@@ -455,7 +495,7 @@
       "wordCount": 16
     },
     {
-      "index": 54,
+      "index": 59,
       "start": 209.24,
       "end": 212.32,
       "textEn": "But do you know anyone that complains all the time?",
@@ -463,15 +503,23 @@
       "wordCount": 10
     },
     {
-      "index": 55,
+      "index": 60,
       "start": 212.32,
-      "end": 216.8,
-      "textEn": "Oh yeah. Some people seem to love complaining.",
-      "textVi": "Ồ, có chứ. Có người dường như rất thích than phiền.",
-      "wordCount": 8
+      "end": 212.88,
+      "textEn": "Oh yeah.",
+      "textVi": "Ồ đúng rồi.",
+      "wordCount": 2
     },
     {
-      "index": 56,
+      "index": 61,
+      "start": 212.88,
+      "end": 216.8,
+      "textEn": "Some people seem to love complaining.",
+      "textVi": "Một số người dường như thích than phiền.",
+      "wordCount": 6
+    },
+    {
+      "index": 62,
       "start": 216.8,
       "end": 221.6,
       "textEn": "And they complain about things that I would not complain about.",
@@ -479,7 +527,7 @@
       "wordCount": 11
     },
     {
-      "index": 57,
+      "index": 63,
       "start": 221.6,
       "end": 225.96,
       "textEn": "Yeah, I've been in restaurants with groups of people where there's been.",
@@ -487,7 +535,7 @@
       "wordCount": 12
     },
     {
-      "index": 58,
+      "index": 64,
       "start": 225.96,
       "end": 230.2,
       "textEn": "Someone that has complained about something that is really embarrassing,",
@@ -495,7 +543,7 @@
       "wordCount": 10
     },
     {
-      "index": 59,
+      "index": 65,
       "start": 230.2,
       "end": 234.0,
       "textEn": "And you just think this is not a real, big issue.",
@@ -503,7 +551,7 @@
       "wordCount": 11
     },
     {
-      "index": 60,
+      "index": 66,
       "start": 234.0,
       "end": 235.52,
       "textEn": "Has that ever happened to you?",
@@ -511,7 +559,7 @@
       "wordCount": 6
     },
     {
-      "index": 61,
+      "index": 67,
       "start": 235.52,
       "end": 237.08,
       "textEn": "Yeah, the same thing.",
@@ -519,7 +567,7 @@
       "wordCount": 4
     },
     {
-      "index": 62,
+      "index": 68,
       "start": 237.08,
       "end": 240.44,
       "textEn": "I've been having a meal with some friends.",
@@ -527,7 +575,7 @@
       "wordCount": 8
     },
     {
-      "index": 63,
+      "index": 69,
       "start": 240.44,
       "end": 244.64,
       "textEn": "And one of the people I was with – he used to be a waiter,",
@@ -535,7 +583,7 @@
       "wordCount": 14
     },
     {
-      "index": 64,
+      "index": 70,
       "start": 244.64,
       "end": 249.92,
       "textEn": "And he had a very clear idea about how waiters should behave.",
@@ -543,7 +591,7 @@
       "wordCount": 12
     },
     {
-      "index": 65,
+      "index": 71,
       "start": 249.92,
       "end": 254.04,
       "textEn": "And he didn't like something and he complained about it,",
@@ -551,7 +599,7 @@
       "wordCount": 10
     },
     {
-      "index": 66,
+      "index": 72,
       "start": 254.04,
       "end": 259.44,
       "textEn": "And nobody else really understood what he was talking about or why he was complaining.",
@@ -559,7 +607,7 @@
       "wordCount": 15
     },
     {
-      "index": 67,
+      "index": 73,
       "start": 259.44,
       "end": 261.04,
       "textEn": "And it was embarrassing.",
@@ -567,7 +615,7 @@
       "wordCount": 4
     },
     {
-      "index": 68,
+      "index": 74,
       "start": 261.04,
       "end": 263.0,
       "textEn": "Did he complain to the waiter?",
@@ -575,7 +623,7 @@
       "wordCount": 6
     },
     {
-      "index": 69,
+      "index": 75,
       "start": 263.0,
       "end": 265.04,
       "textEn": "Yeah, but so everyone could hear.",
@@ -583,7 +631,7 @@
       "wordCount": 6
     },
     {
-      "index": 70,
+      "index": 76,
       "start": 265.04,
       "end": 269.52,
       "textEn": "Oh no. And how did the waiter respond?",
@@ -591,7 +639,7 @@
       "wordCount": 8
     },
     {
-      "index": 71,
+      "index": 77,
       "start": 269.52,
       "end": 271.44,
       "textEn": "I don't think he liked it very much.",
@@ -599,7 +647,7 @@
       "wordCount": 8
     },
     {
-      "index": 72,
+      "index": 78,
       "start": 271.44,
       "end": 274.44,
       "textEn": "Well, I used to work in restaurants.",
@@ -607,7 +655,7 @@
       "wordCount": 7
     },
     {
-      "index": 73,
+      "index": 79,
       "start": 274.44,
       "end": 281.44,
       "textEn": "I've also worked in customer service, but in restaurants, if people have a reason to complain,",
@@ -615,7 +663,7 @@
       "wordCount": 16
     },
     {
-      "index": 74,
+      "index": 80,
       "start": 281.44,
       "end": 284.84,
       "textEn": "Of course I'm going to try to fix it.",
@@ -623,7 +671,7 @@
       "wordCount": 9
     },
     {
-      "index": 75,
+      "index": 81,
       "start": 284.84,
       "end": 289.08,
       "textEn": "But it also depends how they say it.",
@@ -631,7 +679,7 @@
       "wordCount": 8
     },
     {
-      "index": 76,
+      "index": 82,
       "start": 289.08,
       "end": 295.6,
       "textEn": "If they're very rude, as a waitress you don't really want to help them.",
@@ -639,7 +687,7 @@
       "wordCount": 14
     },
     {
-      "index": 77,
+      "index": 83,
       "start": 295.6,
       "end": 297.96,
       "textEn": "But if they're polite and they have a reason to complain,",
@@ -647,7 +695,7 @@
       "wordCount": 11
     },
     {
-      "index": 78,
+      "index": 84,
       "start": 297.96,
       "end": 302.16,
       "textEn": "Of course I'll try to fix their problems.",
@@ -655,7 +703,7 @@
       "wordCount": 8
     },
     {
-      "index": 79,
+      "index": 85,
       "start": 308.32,
       "end": 312.96,
       "textEn": "OK. Neil, it's time to recap the vocabulary we used in this conversation.",
@@ -663,7 +711,7 @@
       "wordCount": 13
     },
     {
-      "index": 80,
+      "index": 86,
       "start": 312.96,
       "end": 318.52,
       "textEn": "We used the verb 'complain', which is when you say something is wrong or not good enough.",
@@ -671,7 +719,7 @@
       "wordCount": 17
     },
     {
-      "index": 81,
+      "index": 87,
       "start": 318.52,
       "end": 321.16,
       "textEn": "And we also heard the noun 'complaint'.",
@@ -679,15 +727,23 @@
       "wordCount": 7
     },
     {
-      "index": 82,
+      "index": 88,
       "start": 321.16,
-      "end": 323.72,
-      "textEn": "We did. And you 'make a complaint', don't you?",
-      "textVi": "Chúng tôi đã làm. Và anh 'khiếu nại', đúng không?",
-      "wordCount": 9
+      "end": 321.31,
+      "textEn": "We did.",
+      "textVi": "Chúng tôi đã làm vậy.",
+      "wordCount": 2
     },
     {
-      "index": 83,
+      "index": 89,
+      "start": 321.31,
+      "end": 323.72,
+      "textEn": "And you 'make a complaint', don't you?",
+      "textVi": "Và bạn 'khiếu nại', đúng không?",
+      "wordCount": 7
+    },
+    {
+      "index": 90,
       "start": 323.72,
       "end": 329.32,
       "textEn": "Yes. We also heard 'discount', which is when you don't pay the full price of something.",
@@ -695,7 +751,7 @@
       "wordCount": 16
     },
     {
-      "index": 84,
+      "index": 91,
       "start": 329.32,
       "end": 333.04,
       "textEn": "You also said that people are 'entitled' to something,",
@@ -703,7 +759,7 @@
       "wordCount": 9
     },
     {
-      "index": 85,
+      "index": 92,
       "start": 333.04,
       "end": 337.92,
       "textEn": "And it means that that is something they should get if they paid for it.",
@@ -711,7 +767,7 @@
       "wordCount": 15
     },
     {
-      "index": 86,
+      "index": 93,
       "start": 337.92,
       "end": 343.32,
       "textEn": "And Neil, you said you were worried about the 'reviews' of the accommodation.",
@@ -719,7 +775,7 @@
       "wordCount": 13
     },
     {
-      "index": 87,
+      "index": 94,
       "start": 343.32,
       "end": 348.28,
       "textEn": "For your trip, which is when people write what they think about the place.",
@@ -727,7 +783,7 @@
       "wordCount": 14
     },
     {
-      "index": 88,
+      "index": 95,
       "start": 348.28,
       "end": 350.24,
       "textEn": "That's it then, Georgie, isn't it?",
@@ -735,7 +791,7 @@
       "wordCount": 6
     },
     {
-      "index": 89,
+      "index": 96,
       "start": 350.24,
       "end": 353.56,
       "textEn": "But join us again, another time for more Real Easy English.",
@@ -743,7 +799,7 @@
       "wordCount": 11
     },
     {
-      "index": 90,
+      "index": 97,
       "start": 353.56,
       "end": 355.92,
       "textEn": "Don't forget, there's a free worksheet on the website.",
@@ -751,7 +807,7 @@
       "wordCount": 9
     },
     {
-      "index": 91,
+      "index": 98,
       "start": 355.92,
       "end": 356.92,
       "textEn": "Goodbye for now.",
@@ -762,7 +818,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 4,
+      "sentenceIndex": 5,
       "start": 6.04,
       "end": 9.72,
       "prompt": "Neil, in this ____ of Real Easy English we're talking.",
@@ -781,7 +837,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 18,
+      "sentenceIndex": 22,
       "start": 66.32,
       "end": 73.52,
       "prompt": "And I asked them to ____ me that the place would be clean and working properly.",
@@ -800,7 +856,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 33,
+      "sentenceIndex": 37,
       "start": 116.92,
       "end": 125.04,
       "prompt": "Because I am subscribed to a food ____ service, I get a box of food every week,",
@@ -819,7 +875,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 35,
+      "sentenceIndex": 39,
       "start": 132.48,
       "end": 137.16,
       "prompt": "And so, I ____ the courage – found the bravery.",
@@ -838,7 +894,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 38,
+      "sentenceIndex": 42,
       "start": 143.32,
       "end": 147.68,
       "prompt": "And I asked for money – a ____ on the next order.",
@@ -857,7 +913,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 41,
+      "sentenceIndex": 45,
       "start": 157.88,
       "end": 163.96,
       "prompt": "But if it works out well, like with you and ____ with my accommodation...",
@@ -876,7 +932,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 76,
+      "sentenceIndex": 82,
       "start": 289.08,
       "end": 295.6,
       "prompt": "If they're very rude, as a ____ you don't really want to help them.",
@@ -895,7 +951,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 85,
+      "sentenceIndex": 92,
       "start": 333.04,
       "end": 337.92,
       "prompt": "And it ____ that that is something they should get if they paid for it.",
@@ -913,5 +969,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

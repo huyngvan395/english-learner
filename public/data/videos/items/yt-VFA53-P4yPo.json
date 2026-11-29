@@ -8,7 +8,7 @@
   "durationSec": 382,
   "level": "A2",
   "topic": "Công sở & Kinh doanh",
-  "sentenceCount": 86,
+  "sentenceCount": 91,
   "wpm": 148,
   "thumbnail": "https://i.ytimg.com/vi/VFA53-P4yPo/hqdefault.jpg",
   "featured": false,
@@ -25,29 +25,37 @@
     {
       "index": 0,
       "start": 0.24,
-      "end": 1.56,
-      "textEn": "Hi Neil. How are you?",
-      "textVi": "Chào Neil. Bạn khỏe không?",
-      "wordCount": 5
+      "end": 0.52,
+      "textEn": "Hi Neil.",
+      "textVi": "Chào Neil.",
+      "wordCount": 2
     },
     {
       "index": 1,
+      "start": 0.52,
+      "end": 1.56,
+      "textEn": "How are you?",
+      "textVi": "Bạn khỏe không?",
+      "wordCount": 3
+    },
+    {
+      "index": 2,
       "start": 1.56,
-      "end": 2.65,
+      "end": 2.4,
       "textEn": "I'm very well, Becca.",
       "textVi": "Tôi rất khỏe, Becca.",
       "wordCount": 4
     },
     {
-      "index": 2,
-      "start": 2.65,
+      "index": 3,
+      "start": 2.4,
       "end": 3.28,
       "textEn": "How are you?",
       "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 3.28,
       "end": 5.72,
       "textEn": "Yeah, I'm very well as well, thank you.",
@@ -55,7 +63,7 @@
       "wordCount": 8
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 5.72,
       "end": 10.32,
       "textEn": "Today on Real Easy English, we're talking about job interviews.",
@@ -63,31 +71,55 @@
       "wordCount": 10
     },
     {
-      "index": 5,
-      "start": 10.32,
-      "end": 13.2,
-      "textEn": "Job interviews... they're quite hard, aren't they?",
-      "textVi": "Phỏng vấn xin việc... Chúng khá khó nhỉ?",
-      "wordCount": 7
-    },
-    {
       "index": 6,
-      "start": 13.2,
-      "end": 15.52,
-      "textEn": "They are. They're a little bit stressful.",
-      "textVi": "Đúng vậy. Chúng hơi căng thẳng một chút.",
-      "wordCount": 7
+      "start": 10.32,
+      "end": 11.07,
+      "textEn": "Job interviews...",
+      "textVi": "Phỏng vấn xin việc...",
+      "wordCount": 2
     },
     {
       "index": 7,
-      "start": 15.52,
-      "end": 20.48,
-      "textEn": "Very stressful. But first, before we get started, we need to remind our listeners.",
-      "textVi": "Rất căng thẳng. Nhưng trước tiên, trước khi bắt đầu, chúng ta cần nhắc nhở người nghe.",
-      "wordCount": 14
+      "start": 11.07,
+      "end": 13.2,
+      "textEn": "They're quite hard, aren't they?",
+      "textVi": "Khá khó nhỉ?",
+      "wordCount": 5
     },
     {
       "index": 8,
+      "start": 13.2,
+      "end": 13.47,
+      "textEn": "They are.",
+      "textVi": "Đúng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 9,
+      "start": 13.47,
+      "end": 15.52,
+      "textEn": "They're a little bit stressful.",
+      "textVi": "Chúng hơi căng thẳng một chút.",
+      "wordCount": 5
+    },
+    {
+      "index": 10,
+      "start": 15.52,
+      "end": 16.4,
+      "textEn": "Very stressful.",
+      "textVi": "Rất căng thẳng.",
+      "wordCount": 2
+    },
+    {
+      "index": 11,
+      "start": 16.4,
+      "end": 20.48,
+      "textEn": "But first, before we get started, we need to remind our listeners.",
+      "textVi": "Nhưng trước tiên, trước khi bắt đầu, chúng ta cần nhắc nhở người nghe.",
+      "wordCount": 12
+    },
+    {
+      "index": 12,
       "start": 20.48,
       "end": 24.72,
       "textEn": "And our watchers that there is a transcript and a worksheet.",
@@ -95,7 +127,7 @@
       "wordCount": 11
     },
     {
-      "index": 9,
+      "index": 13,
       "start": 24.72,
       "end": 29.16,
       "textEn": "And activities over on our website, bbclearningenglish.com.",
@@ -103,7 +135,7 @@
       "wordCount": 8
     },
     {
-      "index": 10,
+      "index": 14,
       "start": 34.4,
       "end": 38.8,
       "textEn": "So, Becca, job interviews – how do they make you feel?",
@@ -111,7 +143,7 @@
       "wordCount": 10
     },
     {
-      "index": 11,
+      "index": 15,
       "start": 38.8,
       "end": 43.08,
       "textEn": "Ooh, they make me feel a little bit nervous, Neil.",
@@ -119,7 +151,7 @@
       "wordCount": 10
     },
     {
-      "index": 12,
+      "index": 16,
       "start": 43.08,
       "end": 48.72,
       "textEn": "Nervous? Is that because it's an important thing and you really want it to go well,",
@@ -127,7 +159,7 @@
       "wordCount": 16
     },
     {
-      "index": 13,
+      "index": 17,
       "start": 48.72,
       "end": 52.52,
       "textEn": "So it's that feeling of being worried that it won't go well?",
@@ -135,7 +167,7 @@
       "wordCount": 12
     },
     {
-      "index": 14,
+      "index": 18,
       "start": 52.52,
       "end": 58.24,
       "textEn": "Exactly. And I think it is natural to be nervous and natural to worry a little bit,",
@@ -143,7 +175,7 @@
       "wordCount": 17
     },
     {
-      "index": 15,
+      "index": 19,
       "start": 58.24,
       "end": 61.52,
       "textEn": "Because if you're not worried, it means that you don't care.",
@@ -151,23 +183,23 @@
       "wordCount": 11
     },
     {
-      "index": 16,
+      "index": 20,
       "start": 61.52,
-      "end": 62.51,
+      "end": 62.26,
       "textEn": "That's true, yeah.",
       "textVi": "Đúng vậy, đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 17,
-      "start": 62.51,
+      "index": 21,
+      "start": 62.26,
       "end": 63.6,
       "textEn": "And it's actually...",
       "textVi": "Và thực ra là...",
       "wordCount": 3
     },
     {
-      "index": 18,
+      "index": 22,
       "start": 63.6,
       "end": 70.64,
       "textEn": "It's a really strange situation, a job interview, because you meet these people, who you don't know,",
@@ -175,7 +207,7 @@
       "wordCount": 17
     },
     {
-      "index": 19,
+      "index": 23,
       "start": 70.64,
       "end": 75.56,
       "textEn": "And you have to be friendly and smiley and show that you're a nice person,",
@@ -183,7 +215,7 @@
       "wordCount": 15
     },
     {
-      "index": 20,
+      "index": 24,
       "start": 75.56,
       "end": 79.04,
       "textEn": "But also that you are serious and you can do the job.",
@@ -191,7 +223,7 @@
       "wordCount": 12
     },
     {
-      "index": 21,
+      "index": 25,
       "start": 79.04,
       "end": 83.92,
       "textEn": "And it is difficult to find that balance between being very friendly.",
@@ -199,7 +231,7 @@
       "wordCount": 12
     },
     {
-      "index": 22,
+      "index": 26,
       "start": 83.92,
       "end": 87.84,
       "textEn": "And also seeming very confident in yourself.",
@@ -207,7 +239,7 @@
       "wordCount": 7
     },
     {
-      "index": 23,
+      "index": 27,
       "start": 87.84,
       "end": 92.84,
       "textEn": "What are some common questions that you might be asked in an interview?",
@@ -215,7 +247,7 @@
       "wordCount": 13
     },
     {
-      "index": 24,
+      "index": 28,
       "start": 92.84,
       "end": 98.4,
       "textEn": "So, a really common interview question is, Why do you want this job?",
@@ -223,7 +255,7 @@
       "wordCount": 13
     },
     {
-      "index": 25,
+      "index": 29,
       "start": 98.4,
       "end": 105.88,
       "textEn": "And it's a good question because if you don't want the job, it means that you're lying immediately.",
@@ -231,7 +263,7 @@
       "wordCount": 18
     },
     {
-      "index": 26,
+      "index": 30,
       "start": 105.88,
       "end": 107.88,
       "textEn": "And that's not a good sign.",
@@ -239,7 +271,7 @@
       "wordCount": 6
     },
     {
-      "index": 27,
+      "index": 31,
       "start": 107.88,
       "end": 110.72,
       "textEn": "So, I think that's a really good question,",
@@ -247,7 +279,7 @@
       "wordCount": 8
     },
     {
-      "index": 28,
+      "index": 32,
       "start": 110.72,
       "end": 115.76,
       "textEn": "But it can be difficult to answer so you should probably be prepared.",
@@ -255,7 +287,7 @@
       "wordCount": 13
     },
     {
-      "index": 29,
+      "index": 33,
       "start": 115.76,
       "end": 118.88,
       "textEn": "And think about it before the interview.",
@@ -263,7 +295,7 @@
       "wordCount": 7
     },
     {
-      "index": 30,
+      "index": 34,
       "start": 118.88,
       "end": 125.6,
       "textEn": "I think with that question as well, it's really important to be confident in your answer,",
@@ -271,7 +303,7 @@
       "wordCount": 16
     },
     {
-      "index": 31,
+      "index": 35,
       "start": 125.6,
       "end": 130.08,
       "textEn": "Because there will be lots of people who are answering that same question as well.",
@@ -279,15 +311,23 @@
       "wordCount": 15
     },
     {
-      "index": 32,
+      "index": 36,
       "start": 130.08,
-      "end": 136.76,
-      "textEn": "Yeah, absolutely. And also, it's a little bit false when you are talking in an interview.",
-      "textVi": "Vâng, hoàn toàn đúng. Và cũng có phần sai khi bạn nói trong một cuộc phỏng vấn.",
-      "wordCount": 16
+      "end": 131.16,
+      "textEn": "Yeah, absolutely.",
+      "textVi": "Vâng, chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 33,
+      "index": 37,
+      "start": 131.16,
+      "end": 136.76,
+      "textEn": "And also, it's a little bit false when you are talking in an interview.",
+      "textVi": "Và cũng hơi sai khi bạn nói trong phỏng vấn.",
+      "wordCount": 14
+    },
+    {
+      "index": 38,
       "start": 136.76,
       "end": 143.08,
       "textEn": "Because you are answering the questions, but you're also trying to display lots of things,",
@@ -295,7 +335,7 @@
       "wordCount": 15
     },
     {
-      "index": 34,
+      "index": 39,
       "start": 143.08,
       "end": 148.52,
       "textEn": "So you're trying to tell someone about your skills and your experience, for example.",
@@ -303,7 +343,7 @@
       "wordCount": 14
     },
     {
-      "index": 35,
+      "index": 40,
       "start": 148.52,
       "end": 153.68,
       "textEn": "Yeah. Your skills are the things that you can do that will make you good for the job.",
@@ -311,7 +351,7 @@
       "wordCount": 18
     },
     {
-      "index": 36,
+      "index": 41,
       "start": 153.68,
       "end": 160.48,
       "textEn": "And the experience, of course, is if you have done this kind of thing before.",
@@ -319,7 +359,7 @@
       "wordCount": 15
     },
     {
-      "index": 37,
+      "index": 42,
       "start": 160.48,
       "end": 166.52,
       "textEn": "Yeah. And usually you'll give the interviewer your CV, your cover letter,",
@@ -327,7 +367,7 @@
       "wordCount": 12
     },
     {
-      "index": 38,
+      "index": 43,
       "start": 166.52,
       "end": 170.04,
       "textEn": "Which is a piece of paper that has your skills and experiences,",
@@ -335,7 +375,7 @@
       "wordCount": 12
     },
     {
-      "index": 39,
+      "index": 44,
       "start": 170.04,
       "end": 173.12,
       "textEn": "But they'll still ask you about these things,",
@@ -343,7 +383,7 @@
       "wordCount": 8
     },
     {
-      "index": 40,
+      "index": 45,
       "start": 173.12,
       "end": 177.56,
       "textEn": "And they'll want a little bit of a more detailed explanation.",
@@ -351,7 +391,7 @@
       "wordCount": 11
     },
     {
-      "index": 41,
+      "index": 46,
       "start": 177.56,
       "end": 180.04,
       "textEn": "So that they can get to know you a bit more.",
@@ -359,7 +399,7 @@
       "wordCount": 11
     },
     {
-      "index": 42,
+      "index": 47,
       "start": 180.04,
       "end": 183.48,
       "textEn": "Yeah. And what they really want is examples.",
@@ -367,7 +407,7 @@
       "wordCount": 8
     },
     {
-      "index": 43,
+      "index": 48,
       "start": 183.48,
       "end": 189.8,
       "textEn": "So, I think it's very easy to say, Oh, you should do this.",
@@ -375,7 +415,7 @@
       "wordCount": 13
     },
     {
-      "index": 44,
+      "index": 49,
       "start": 189.8,
       "end": 192.6,
       "textEn": "Or you should do this in this situation.",
@@ -383,7 +423,7 @@
       "wordCount": 8
     },
     {
-      "index": 45,
+      "index": 50,
       "start": 192.6,
       "end": 197.04,
       "textEn": "But if you can say, I did this in a previous job.",
@@ -391,7 +431,7 @@
       "wordCount": 12
     },
     {
-      "index": 46,
+      "index": 51,
       "start": 197.04,
       "end": 205.08,
       "textEn": "I did this and then it was a successful result, then that is what people want to hear.",
@@ -399,23 +439,23 @@
       "wordCount": 18
     },
     {
-      "index": 47,
+      "index": 52,
       "start": 205.08,
-      "end": 207.68,
-      "textEn": "Absolutely, yeah. And on top of that,",
-      "textVi": "Chắc chắn rồi. Và hơn thế nữa,",
-      "wordCount": 7
+      "end": 206.24,
+      "textEn": "Absolutely, yeah.",
+      "textVi": "Chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 48,
-      "start": 207.68,
+      "index": 53,
+      "start": 206.24,
       "end": 214.68,
-      "textEn": "Another way to prepare for a job interview is to research the company.",
-      "textVi": "Một cách khác để chuẩn bị cho buổi phỏng vấn xin việc là tìm hiểu về công ty.",
-      "wordCount": 13
+      "textEn": "And on top of that, another way to prepare for a job interview is to research the company.",
+      "textVi": "Và hơn thế nữa, một cách khác để chuẩn bị cho buổi phỏng vấn là tìm hiểu về công ty.",
+      "wordCount": 18
     },
     {
-      "index": 49,
+      "index": 54,
       "start": 214.68,
       "end": 220.88,
       "textEn": "Or wherever it is that you're interviewing because if you can give them examples that fit,",
@@ -423,7 +463,7 @@
       "wordCount": 16
     },
     {
-      "index": 50,
+      "index": 55,
       "start": 220.88,
       "end": 226.08,
       "textEn": "Maybe with the job that you're interviewing for, then they'll really like that.",
@@ -431,7 +471,7 @@
       "wordCount": 13
     },
     {
-      "index": 51,
+      "index": 56,
       "start": 226.08,
       "end": 230.6,
       "textEn": "Yeah, that's really good advice on how to prepare for a job interview.",
@@ -439,7 +479,7 @@
       "wordCount": 13
     },
     {
-      "index": 52,
+      "index": 57,
       "start": 230.6,
       "end": 234.68,
       "textEn": "Now, job interviews don't always go well.",
@@ -447,7 +487,7 @@
       "wordCount": 7
     },
     {
-      "index": 53,
+      "index": 58,
       "start": 234.68,
       "end": 238.84,
       "textEn": "Can you think of a time you've had a really bad question?",
@@ -455,7 +495,7 @@
       "wordCount": 12
     },
     {
-      "index": 54,
+      "index": 59,
       "start": 238.84,
       "end": 240.84,
       "textEn": "What's the worst question you've had?",
@@ -463,7 +503,7 @@
       "wordCount": 6
     },
     {
-      "index": 55,
+      "index": 60,
       "start": 240.84,
       "end": 248.16,
       "textEn": "Ooh... often the interviewer will ask what your weakness is.",
@@ -471,7 +511,7 @@
       "wordCount": 10
     },
     {
-      "index": 56,
+      "index": 61,
       "start": 248.16,
       "end": 250.68,
       "textEn": "So, you have your strengths – those are the things.",
@@ -479,7 +519,7 @@
       "wordCount": 9
     },
     {
-      "index": 57,
+      "index": 62,
       "start": 250.68,
       "end": 253.36,
       "textEn": "That you're really good at – so, like, your skills.",
@@ -487,7 +527,7 @@
       "wordCount": 9
     },
     {
-      "index": 58,
+      "index": 63,
       "start": 253.36,
       "end": 258.2,
       "textEn": "And then your weaknesses are the things that you might not be so good at,",
@@ -495,7 +535,7 @@
       "wordCount": 15
     },
     {
-      "index": 59,
+      "index": 64,
       "start": 258.2,
       "end": 263.24,
       "textEn": "So you don't really want to tell the interviewer what you're not good at!",
@@ -503,7 +543,7 @@
       "wordCount": 14
     },
     {
-      "index": 60,
+      "index": 65,
       "start": 263.24,
       "end": 266.44,
       "textEn": "But it is important, I think, to be honest.",
@@ -511,7 +551,7 @@
       "wordCount": 9
     },
     {
-      "index": 61,
+      "index": 66,
       "start": 266.44,
       "end": 273.0,
       "textEn": "Yeah. Maybe it's difficult to balance me saying what my weaknesses are,",
@@ -519,7 +559,7 @@
       "wordCount": 12
     },
     {
-      "index": 62,
+      "index": 67,
       "start": 273.0,
       "end": 278.52,
       "textEn": "But also, you know, kind of making that good for the job.",
@@ -527,7 +567,7 @@
       "wordCount": 12
     },
     {
-      "index": 63,
+      "index": 68,
       "start": 278.52,
       "end": 279.6,
       "textEn": "Yeah, it's really...",
@@ -535,7 +575,7 @@
       "wordCount": 3
     },
     {
-      "index": 64,
+      "index": 69,
       "start": 279.6,
       "end": 285.12,
       "textEn": "It's really tricky to answer because you don't want to be completely honest and say,",
@@ -543,7 +583,7 @@
       "wordCount": 15
     },
     {
-      "index": 65,
+      "index": 70,
       "start": 285.12,
       "end": 292.88,
       "textEn": "Oh well, my weakness is I really hate working and I can't get up on time.",
@@ -551,7 +591,7 @@
       "wordCount": 16
     },
     {
-      "index": 66,
+      "index": 71,
       "start": 292.88,
       "end": 300.68,
       "textEn": "Yeah...! But you also don't want to pretend that you're perfect because nobody believes that somebody is perfect.",
@@ -559,23 +599,23 @@
       "wordCount": 18
     },
     {
-      "index": 67,
+      "index": 72,
       "start": 300.68,
-      "end": 310.52,
-      "textEn": "Absolutely, yeah. Alright Neil, it's time to recap some.",
-      "textVi": "Chắc chắn rồi, đúng vậy. Được rồi Neil, đã đến lúc tóm tắt một vài điều.",
-      "wordCount": 9
+      "end": 301.86,
+      "textEn": "Absolutely, yeah.",
+      "textVi": "Chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 68,
-      "start": 310.52,
+      "index": 73,
+      "start": 308.56,
       "end": 313.6,
-      "textEn": "Of the vocabulary that we used in this conversation.",
-      "textVi": "Về từ vựng mà chúng tôi đã dùng trong cuộc trò chuyện này.",
-      "wordCount": 9
+      "textEn": "Alright Neil, it's time to recap some of the vocabulary that we used in this conversation.",
+      "textVi": "Được rồi Neil, đã đến lúc tóm tắt một số từ vựng mà chúng ta đã dùng trong cuộc trò chuyện này.",
+      "wordCount": 16
     },
     {
-      "index": 69,
+      "index": 74,
       "start": 313.6,
       "end": 315.2,
       "textEn": "And the first is an adjective.",
@@ -583,7 +623,7 @@
       "wordCount": 6
     },
     {
-      "index": 70,
+      "index": 75,
       "start": 315.2,
       "end": 319.84,
       "textEn": "That we all probably might feel in a job interview and that is 'nervous'.",
@@ -591,7 +631,7 @@
       "wordCount": 14
     },
     {
-      "index": 71,
+      "index": 76,
       "start": 319.84,
       "end": 323.88,
       "textEn": "So, 'nervous' is when you feel worried about something.",
@@ -599,7 +639,7 @@
       "wordCount": 9
     },
     {
-      "index": 72,
+      "index": 77,
       "start": 323.88,
       "end": 328.52,
       "textEn": "Yeah, we also heard, or we used, the word 'confident'.",
@@ -607,7 +647,7 @@
       "wordCount": 10
     },
     {
-      "index": 73,
+      "index": 78,
       "start": 328.52,
       "end": 332.6,
       "textEn": "If you are confident, it means that you are fairly sure.",
@@ -615,7 +655,7 @@
       "wordCount": 11
     },
     {
-      "index": 74,
+      "index": 79,
       "start": 332.6,
       "end": 335.24,
       "textEn": "That you're going to do well at something.",
@@ -623,7 +663,7 @@
       "wordCount": 8
     },
     {
-      "index": 75,
+      "index": 80,
       "start": 335.24,
       "end": 338.88,
       "textEn": "And you can be confident in your skills, for example.",
@@ -631,7 +671,7 @@
       "wordCount": 10
     },
     {
-      "index": 76,
+      "index": 81,
       "start": 338.88,
       "end": 342.08,
       "textEn": "So, your skills are the things that you can do.",
@@ -639,7 +679,7 @@
       "wordCount": 10
     },
     {
-      "index": 77,
+      "index": 82,
       "start": 342.08,
       "end": 343.84,
       "textEn": "And when you're in a job interview,",
@@ -647,7 +687,7 @@
       "wordCount": 7
     },
     {
-      "index": 78,
+      "index": 83,
       "start": 343.84,
       "end": 349.0,
       "textEn": "You need to tell the person interviewing you which skills you're good at.",
@@ -655,7 +695,7 @@
       "wordCount": 13
     },
     {
-      "index": 79,
+      "index": 84,
       "start": 349.0,
       "end": 355.16,
       "textEn": "Yes, and it's best if you use examples – examples.",
@@ -663,7 +703,7 @@
       "wordCount": 9
     },
     {
-      "index": 80,
+      "index": 85,
       "start": 355.16,
       "end": 358.6,
       "textEn": "Of real things that you've done that you can tell people,",
@@ -671,7 +711,7 @@
       "wordCount": 11
     },
     {
-      "index": 81,
+      "index": 86,
       "start": 358.6,
       "end": 363.92,
       "textEn": "So it doesn't sound like you just took these examples from the internet.",
@@ -679,7 +719,7 @@
       "wordCount": 13
     },
     {
-      "index": 82,
+      "index": 87,
       "start": 363.92,
       "end": 369.48,
       "textEn": "Well, that's it for this episode of Real Easy English, but we have a worksheet on our website.",
@@ -687,15 +727,15 @@
       "wordCount": 18
     },
     {
-      "index": 83,
+      "index": 88,
       "start": 369.48,
-      "end": 372.4,
+      "end": 371.44,
       "textEn": "That's at bbclearningenglish.com.",
       "textVi": "Đó là bbclearningenglish.com.",
       "wordCount": 4
     },
     {
-      "index": 84,
+      "index": 89,
       "start": 372.4,
       "end": 375.4,
       "textEn": "Join us again next week for another easy conversation.",
@@ -703,7 +743,7 @@
       "wordCount": 9
     },
     {
-      "index": 85,
+      "index": 90,
       "start": 375.4,
       "end": 375.96,
       "textEn": "Bye for now.",
@@ -714,11 +754,11 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 7,
-      "start": 15.52,
+      "sentenceIndex": 11,
+      "start": 16.4,
       "end": 20.48,
-      "prompt": "Very stressful. But first, before we get started, we need to ____ our listeners.",
-      "sentenceVi": "Rất căng thẳng. Nhưng trước tiên, trước khi bắt đầu, chúng ta cần nhắc nhở người nghe.",
+      "prompt": "But first, before we get started, we need to ____ our listeners.",
+      "sentenceVi": "Nhưng trước tiên, trước khi bắt đầu, chúng ta cần nhắc nhở người nghe.",
       "answer": "remind",
       "options": [
         "invest",
@@ -733,7 +773,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 15,
+      "sentenceIndex": 19,
       "start": 58.24,
       "end": 61.52,
       "prompt": "Because if you're not worried, it ____ that you don't care.",
@@ -752,7 +792,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 21,
+      "sentenceIndex": 25,
       "start": 79.04,
       "end": 83.92,
       "prompt": "And it is difficult to find that ____ between being very friendly.",
@@ -771,7 +811,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 33,
+      "sentenceIndex": 38,
       "start": 136.76,
       "end": 143.08,
       "prompt": "Because you are answering the questions, but you're also trying to ____ lots of things,",
@@ -790,7 +830,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 40,
+      "sentenceIndex": 45,
       "start": 173.12,
       "end": 177.56,
       "prompt": "And they'll want a little bit of a more ____ explanation.",
@@ -809,7 +849,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 49,
+      "sentenceIndex": 54,
       "start": 214.68,
       "end": 220.88,
       "prompt": "Or ____ it is that you're interviewing because if you can give them examples that fit,",
@@ -828,7 +868,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 55,
+      "sentenceIndex": 60,
       "start": 240.84,
       "end": 248.16,
       "prompt": "Ooh... often the interviewer will ask what your ____ is.",
@@ -847,7 +887,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 62,
+      "sentenceIndex": 67,
       "start": 273.0,
       "end": 278.52,
       "prompt": "But also, you know, kind of ____ that good for the job.",
@@ -864,5 +904,6 @@
       "ipa": "/ˈmeɪkɪŋ/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

@@ -33,14 +33,14 @@
     {
       "index": 1,
       "start": 6.64,
-      "end": 10.52,
+      "end": 10.27,
       "textEn": "And the dilemma has to do with the World Cup, as...",
       "textVi": "Và vấn đề liên quan đến World Cup, vì...",
       "wordCount": 11
     },
     {
       "index": 2,
-      "start": 10.52,
+      "start": 10.27,
       "end": 12.56,
       "textEn": "You want me to kick the ball, don't you?",
       "textVi": "Bạn muốn tôi đá bóng, đúng không?",
@@ -305,14 +305,14 @@
     {
       "index": 35,
       "start": 144.78,
-      "end": 146.45,
+      "end": 146.2,
       "textEn": "Well, I shouldn't say that.",
       "textVi": "Tôi không nên nói vậy.",
       "wordCount": 5
     },
     {
       "index": 36,
-      "start": 146.45,
+      "start": 146.2,
       "end": 151.98,
       "textEn": "In the unfortunate situation where Canada is out of the tournament, if that should.",
       "textVi": "Trong tình huống không may khi Canada bị loại khỏi giải đấu, nếu điều đó xảy ra.",
@@ -337,7 +337,7 @@
     {
       "index": 39,
       "start": 163.38,
-      "end": 165.17,
+      "end": 164.74,
       "textEn": "Rivalries to arise.",
       "textVi": "Những cuộc cạnh tranh sẽ nảy sinh.",
       "wordCount": 3
@@ -433,14 +433,14 @@
     {
       "index": 51,
       "start": 210.71,
-      "end": 211.41,
+      "end": 211.16,
       "textEn": "But I want...",
       "textVi": "Nhưng tôi muốn...",
       "wordCount": 3
     },
     {
       "index": 52,
-      "start": 211.41,
+      "start": 211.16,
       "end": 215.03,
       "textEn": "But what I want you to do is to tell me in the event.",
       "textVi": "Nhưng điều tôi muốn bạn làm là nói với tôi trong sự kiện.",
@@ -882,7 +882,7 @@
     {
       "id": "q6",
       "sentenceIndex": 36,
-      "start": 146.45,
+      "start": 146.2,
       "end": 151.98,
       "prompt": "In the ____ situation where Canada is out of the tournament, if that should.",
       "sentenceVi": "Trong tình huống không may khi Canada bị loại khỏi giải đấu, nếu điều đó xảy ra.",
@@ -937,5 +937,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

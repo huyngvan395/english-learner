@@ -33,14 +33,14 @@
     {
       "index": 1,
       "start": 15.12,
-      "end": 20.28,
+      "end": 20.03,
       "textEn": "Hi Tim here with another 925 English lesson.",
       "textVi": "Chào Tim, tôi lại có một bài học tiếng Anh 925 nữa.",
       "wordCount": 8
     },
     {
       "index": 2,
-      "start": 20.28,
+      "start": 20.03,
       "end": 27.46,
       "textEn": "In today's lesson we're going to learn how to talk about things you don't like.",
       "textVi": "Trong bài học hôm nay, chúng ta sẽ học cách nói về những điều bạn không thích.",
@@ -65,22 +65,22 @@
     {
       "index": 5,
       "start": 42.74,
-      "end": 46.22,
+      "end": 45.97,
       "textEn": "I really don't like long meetings.",
       "textVi": "Tôi thực sự không thích những cuộc họp dài.",
       "wordCount": 6
     },
     {
       "index": 6,
-      "start": 46.22,
-      "end": 49.06,
+      "start": 45.97,
+      "end": 48.81,
       "textEn": "And you're probably the same way.",
       "textVi": "Và có lẽ bạn cũng vậy.",
       "wordCount": 6
     },
     {
       "index": 7,
-      "start": 49.06,
+      "start": 48.81,
       "end": 54.81,
       "textEn": "There are things you just don't like and things you hate.",
       "textVi": "Có những điều bạn không thích và có những điều bạn ghét.",
@@ -105,14 +105,14 @@
     {
       "index": 10,
       "start": 62.97,
-      "end": 71.09,
+      "end": 70.84,
       "textEn": "Well you can say exactly that: I don't like getting stuck in traffic, for example.",
       "textVi": "Bạn có thể nói chính xác như vậy: ví dụ như tôi không thích bị kẹt xe.",
       "wordCount": 15
     },
     {
       "index": 11,
-      "start": 71.09,
+      "start": 70.84,
       "end": 78.09,
       "textEn": "To say you dislike something you can just change a positive sentence into.",
       "textVi": "Nói rằng bạn không thích một điều gì đó, bạn chỉ cần thay đổi một câu tích cực thành như vậy.",
@@ -121,14 +121,14 @@
     {
       "index": 12,
       "start": 78.09,
-      "end": 79.64,
+      "end": 79.39,
       "textEn": "A negative one.",
       "textVi": "Một câu trả lời tiêu cực.",
       "wordCount": 3
     },
     {
       "index": 13,
-      "start": 79.64,
+      "start": 79.39,
       "end": 85.14,
       "textEn": "In the same way you can say you're not all that fond of.",
       "textVi": "Cũng giống như bạn có thể nói rằng bạn không thích nó lắm.",
@@ -137,14 +137,14 @@
     {
       "index": 14,
       "start": 85.14,
-      "end": 91.91,
+      "end": 91.66,
       "textEn": "Something because being fond of something means liking it.",
       "textVi": "Một điều gì đó vì thích một điều gì đó nghĩa là thích nó.",
       "wordCount": 9
     },
     {
       "index": 15,
-      "start": 91.91,
+      "start": 91.66,
       "end": 98.43,
       "textEn": "There are even more ways to talk about dislikes.",
       "textVi": "Còn nhiều cách khác để nói về những điều không thích.",
@@ -425,7 +425,7 @@
     {
       "index": 50,
       "start": 343.73,
-      "end": 353.25,
+      "end": 346.58,
       "textEn": "I absolutely detest powerpoint.",
       "textVi": "Tôi hoàn toàn ghét powerpoint.",
       "wordCount": 4
@@ -681,7 +681,7 @@
     {
       "index": 82,
       "start": 560.18,
-      "end": 568.71,
+      "end": 561.8,
       "textEn": "The street.",
       "textVi": "Con phố.",
       "wordCount": 2
@@ -742,7 +742,7 @@
     {
       "id": "q2",
       "sentenceIndex": 11,
-      "start": 71.09,
+      "start": 70.84,
       "end": 78.09,
       "prompt": "To say you ____ something you can just change a positive sentence into.",
       "sentenceVi": "Nói rằng bạn không thích một điều gì đó, bạn chỉ cần thay đổi một câu tích cực thành như vậy.",
@@ -762,7 +762,7 @@
       "id": "q3",
       "sentenceIndex": 14,
       "start": 85.14,
-      "end": 91.91,
+      "end": 91.66,
       "prompt": "Something because being fond of something ____ liking it.",
       "sentenceVi": "Một điều gì đó vì thích một điều gì đó nghĩa là thích nó.",
       "answer": "means",
@@ -872,5 +872,6 @@
       "ipa": "/ˈsɔːftwer/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

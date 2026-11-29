@@ -8,7 +8,7 @@
   "durationSec": 77,
   "level": "B2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 19,
+  "sentenceCount": 20,
   "wpm": 189,
   "thumbnail": "https://i.ytimg.com/vi/UnrtLi7YIY4/hqdefault.jpg",
   "featured": false,
@@ -169,10 +169,18 @@
     {
       "index": 18,
       "start": 74.8,
+      "end": 74.96,
+      "textEn": "Try it.",
+      "textVi": "Thử đi.",
+      "wordCount": 2
+    },
+    {
+      "index": 19,
+      "start": 74.96,
       "end": 76.56,
-      "textEn": "Try it. See where it takes you.",
-      "textVi": "Thử đi. Xem nó dẫn bạn đến đâu.",
-      "wordCount": 7
+      "textEn": "See where it takes you.",
+      "textVi": "Xem nó dẫn bạn đến đâu.",
+      "wordCount": 5
     }
   ],
   "quizItems": [
@@ -290,5 +298,6 @@
       "ipa": "/ɪkˈskluːsɪv/",
       "pos": "adj"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

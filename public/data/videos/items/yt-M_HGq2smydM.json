@@ -8,7 +8,7 @@
   "durationSec": 266,
   "level": "A2",
   "topic": "Giao tiếp hàng ngày",
-  "sentenceCount": 69,
+  "sentenceCount": 78,
   "wpm": 144,
   "thumbnail": "https://i.ytimg.com/vi/M_HGq2smydM/hqdefault.jpg",
   "featured": false,
@@ -41,13 +41,21 @@
     {
       "index": 2,
       "start": 7.76,
-      "end": 9.84,
-      "textEn": "I'm Georgie. And I'm Neil.",
-      "textVi": "Tôi là Georgie. Và tôi là Neil.",
-      "wordCount": 5
+      "end": 8.6,
+      "textEn": "I'm Georgie.",
+      "textVi": "Tôi là Georgie.",
+      "wordCount": 2
     },
     {
       "index": 3,
+      "start": 8.6,
+      "end": 9.84,
+      "textEn": "And I'm Neil.",
+      "textVi": "Và tôi là Neil.",
+      "wordCount": 3
+    },
+    {
+      "index": 4,
       "start": 9.84,
       "end": 16.56,
       "textEn": "And you can watch a video version of this podcast and get a free worksheet at bbclearningenglish.com.",
@@ -55,39 +63,55 @@
       "wordCount": 18
     },
     {
-      "index": 4,
-      "start": 23.32,
-      "end": 25.32,
-      "textEn": "Hi, Neil. How are you?",
-      "textVi": "Chào Neil. Bạn khỏe không?",
-      "wordCount": 5
-    },
-    {
       "index": 5,
-      "start": 25.32,
-      "end": 26.64,
-      "textEn": "Hi, Georgie. Yeah, I'm very good.",
-      "textVi": "Chào Georgie. Vâng, tôi rất khỏe.",
-      "wordCount": 6
+      "start": 23.32,
+      "end": 23.93,
+      "textEn": "Hi, Neil.",
+      "textVi": "Chào Neil.",
+      "wordCount": 2
     },
     {
       "index": 6,
-      "start": 26.64,
-      "end": 28.28,
-      "textEn": "I'm excited. Why?",
-      "textVi": "Tôi rất háo hức. Tại sao?",
+      "start": 23.93,
+      "end": 25.32,
+      "textEn": "How are you?",
+      "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
       "index": 7,
-      "start": 28.28,
-      "end": 30.12,
-      "textEn": "I'm going to a birthday party.",
-      "textVi": "Tôi sẽ đi dự tiệc sinh nhật.",
-      "wordCount": 6
+      "start": 25.32,
+      "end": 25.57,
+      "textEn": "Hi, Georgie.",
+      "textVi": "Chào Georgie.",
+      "wordCount": 2
     },
     {
       "index": 8,
+      "start": 25.57,
+      "end": 26.64,
+      "textEn": "Yeah, I'm very good.",
+      "textVi": "Vâng, tôi rất giỏi.",
+      "wordCount": 4
+    },
+    {
+      "index": 9,
+      "start": 26.64,
+      "end": 27.82,
+      "textEn": "I'm excited.",
+      "textVi": "Tôi rất háo hức.",
+      "wordCount": 2
+    },
+    {
+      "index": 10,
+      "start": 27.88,
+      "end": 30.12,
+      "textEn": "Why? I'm going to a birthday party.",
+      "textVi": "Tại sao? Tôi đi dự tiệc sinh nhật.",
+      "wordCount": 7
+    },
+    {
+      "index": 11,
       "start": 30.12,
       "end": 31.36,
       "textEn": "Whose birthday party?",
@@ -95,15 +119,23 @@
       "wordCount": 3
     },
     {
-      "index": 9,
+      "index": 12,
       "start": 31.36,
-      "end": 33.4,
-      "textEn": "My sister's. Your sister.",
-      "textVi": "Tiệc của chị tôi. Chị gái của bạn.",
-      "wordCount": 4
+      "end": 32.54,
+      "textEn": "My sister's.",
+      "textVi": "Của chị tôi.",
+      "wordCount": 2
     },
     {
-      "index": 10,
+      "index": 13,
+      "start": 32.6,
+      "end": 33.4,
+      "textEn": "Your sister.",
+      "textVi": "Chị gái của bạn.",
+      "wordCount": 2
+    },
+    {
+      "index": 14,
       "start": 33.4,
       "end": 39.0,
       "textEn": "Well, that's funny, because today we are talking about brothers and sisters, or siblings.",
@@ -111,7 +143,7 @@
       "wordCount": 14
     },
     {
-      "index": 11,
+      "index": 15,
       "start": 39.0,
       "end": 41.92,
       "textEn": "Yeah. Do you have any siblings, Georgie?",
@@ -119,15 +151,23 @@
       "wordCount": 7
     },
     {
-      "index": 12,
+      "index": 16,
       "start": 41.92,
-      "end": 44.48,
-      "textEn": "I do. I have one sister.",
-      "textVi": "Có. Em có một chị gái.",
-      "wordCount": 6
+      "end": 42.23,
+      "textEn": "I do.",
+      "textVi": "Tôi thích.",
+      "wordCount": 2
     },
     {
-      "index": 13,
+      "index": 17,
+      "start": 42.23,
+      "end": 44.19,
+      "textEn": "I have one sister.",
+      "textVi": "Tôi có một chị gái.",
+      "wordCount": 4
+    },
+    {
+      "index": 18,
       "start": 44.48,
       "end": 52.24,
       "textEn": "She is younger, but she is taller and more mature and more sensible than I am.",
@@ -135,7 +175,7 @@
       "wordCount": 16
     },
     {
-      "index": 14,
+      "index": 19,
       "start": 52.24,
       "end": 53.24,
       "textEn": "How about you?",
@@ -143,7 +183,7 @@
       "wordCount": 3
     },
     {
-      "index": 15,
+      "index": 20,
       "start": 53.24,
       "end": 54.2,
       "textEn": "Exactly the same.",
@@ -151,7 +191,7 @@
       "wordCount": 3
     },
     {
-      "index": 16,
+      "index": 21,
       "start": 54.2,
       "end": 58.12,
       "textEn": "Yes, I have a younger sister, but she's a bit more grown-up than me.",
@@ -159,7 +199,7 @@
       "wordCount": 15
     },
     {
-      "index": 17,
+      "index": 22,
       "start": 58.12,
       "end": 59.92,
       "textEn": "A better version of you?",
@@ -167,15 +207,23 @@
       "wordCount": 5
     },
     {
-      "index": 18,
+      "index": 23,
       "start": 59.92,
-      "end": 64.56,
-      "textEn": "Yeah, definitely. Are you similar?",
-      "textVi": "Vâng, chắc chắn rồi. Bạn có giống nhau không?",
-      "wordCount": 5
+      "end": 61.1,
+      "textEn": "Yeah, definitely.",
+      "textVi": "Vâng, chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 19,
+      "index": 24,
+      "start": 62.92,
+      "end": 64.5,
+      "textEn": "Are you similar?",
+      "textVi": "Bạn có giống bạn không?",
+      "wordCount": 3
+    },
+    {
+      "index": 25,
       "start": 64.56,
       "end": 67.96,
       "textEn": "Well, are there any similarities between you and your sister?",
@@ -183,7 +231,7 @@
       "wordCount": 10
     },
     {
-      "index": 20,
+      "index": 26,
       "start": 67.96,
       "end": 73.64,
       "textEn": "Well, I mean, physically we don't look similar, but some people say we do.",
@@ -191,7 +239,7 @@
       "wordCount": 14
     },
     {
-      "index": 21,
+      "index": 27,
       "start": 73.64,
       "end": 75.56,
       "textEn": "I can't really see it.",
@@ -199,7 +247,7 @@
       "wordCount": 5
     },
     {
-      "index": 22,
+      "index": 28,
       "start": 75.56,
       "end": 81.0,
       "textEn": "But I think some aspects of our personality are similar.",
@@ -207,7 +255,7 @@
       "wordCount": 10
     },
     {
-      "index": 23,
+      "index": 29,
       "start": 81.0,
       "end": 83.96,
       "textEn": "We like some of the same things.",
@@ -215,39 +263,55 @@
       "wordCount": 7
     },
     {
-      "index": 24,
+      "index": 30,
       "start": 83.96,
-      "end": 85.04,
+      "end": 84.79,
       "textEn": "It's, you know...",
       "textVi": "Nó, bạn biết đấy...",
       "wordCount": 3
     },
     {
-      "index": 25,
-      "start": 85.04,
+      "index": 31,
+      "start": 84.79,
       "end": 88.4,
       "textEn": "It's good when we meet, but we don't meet very often.",
       "textVi": "Gặp nhau thì tốt, nhưng không gặp thường xuyên.",
       "wordCount": 11
     },
     {
-      "index": 26,
+      "index": 32,
       "start": 88.4,
+      "end": 89.58,
+      "textEn": "How often?",
+      "textVi": "Bao lâu một lần?",
+      "wordCount": 2
+    },
+    {
+      "index": 33,
+      "start": 90.12,
       "end": 91.36,
-      "textEn": "How often? Every few months.",
-      "textVi": "Bao lâu một lần? Vài tháng một lần.",
-      "wordCount": 5
+      "textEn": "Every few months.",
+      "textVi": "Cứ vài tháng một lần.",
+      "wordCount": 3
     },
     {
-      "index": 27,
+      "index": 34,
       "start": 91.36,
-      "end": 98.04,
-      "textEn": "Yeah? Yeah. Because, you know, she lives in a different city and has her family and life's busy.",
-      "textVi": "Vâng? Vâng. Bởi vvấn, bạn biết đấy, cô ấy sống ở một thành phố khác và có gia đình, cuộc sống bận rộn.",
-      "wordCount": 18
+      "end": 92.76,
+      "textEn": "Yeah? Yeah.",
+      "textVi": "Vâng? Vâng.",
+      "wordCount": 2
     },
     {
-      "index": 28,
+      "index": 35,
+      "start": 92.76,
+      "end": 98.04,
+      "textEn": "Because, you know, she lives in a different city and has her family and life's busy.",
+      "textVi": "Bởi vì, bạn biết đấy, cô ấy sống ở một thành phố khác, gia đình và cuộc sống bận rộn.",
+      "wordCount": 16
+    },
+    {
+      "index": 36,
       "start": 98.04,
       "end": 101.32,
       "textEn": "Yeah. I'm lucky because my sister lives in London,",
@@ -255,7 +319,7 @@
       "wordCount": 9
     },
     {
-      "index": 29,
+      "index": 37,
       "start": 101.32,
       "end": 104.8,
       "textEn": "So we are able to see each other quite regularly.",
@@ -263,7 +327,7 @@
       "wordCount": 10
     },
     {
-      "index": 30,
+      "index": 38,
       "start": 104.8,
       "end": 107.88,
       "textEn": "So, Georgie, are you close to your sister?",
@@ -271,7 +335,7 @@
       "wordCount": 8
     },
     {
-      "index": 31,
+      "index": 39,
       "start": 107.88,
       "end": 111.16,
       "textEn": "Yes. I would say that we are close.",
@@ -279,7 +343,7 @@
       "wordCount": 8
     },
     {
-      "index": 32,
+      "index": 40,
       "start": 111.16,
       "end": 114.08,
       "textEn": "Growing up, we weren't so close, I would say.",
@@ -287,7 +351,7 @@
       "wordCount": 9
     },
     {
-      "index": 33,
+      "index": 41,
       "start": 114.08,
       "end": 116.84,
       "textEn": "Although I think she disagrees.",
@@ -295,7 +359,7 @@
       "wordCount": 5
     },
     {
-      "index": 34,
+      "index": 42,
       "start": 116.84,
       "end": 122.56,
       "textEn": "But since we went travelling together, we became closer,",
@@ -303,7 +367,7 @@
       "wordCount": 9
     },
     {
-      "index": 35,
+      "index": 43,
       "start": 122.56,
       "end": 126.2,
       "textEn": "Because we had this kind of special experience together.",
@@ -311,7 +375,7 @@
       "wordCount": 9
     },
     {
-      "index": 36,
+      "index": 44,
       "start": 126.2,
       "end": 129.32,
       "textEn": "We were very far away from home.",
@@ -319,7 +383,7 @@
       "wordCount": 7
     },
     {
-      "index": 37,
+      "index": 45,
       "start": 129.32,
       "end": 134.92,
       "textEn": "We had to do lots of difficult things, you know, organising.",
@@ -327,7 +391,7 @@
       "wordCount": 11
     },
     {
-      "index": 38,
+      "index": 46,
       "start": 134.92,
       "end": 139.84,
       "textEn": "We were, yeah, together against the world so we became close.",
@@ -335,23 +399,23 @@
       "wordCount": 11
     },
     {
-      "index": 39,
+      "index": 47,
       "start": 139.84,
-      "end": 140.64,
+      "end": 140.39,
       "textEn": "How about you?",
       "textVi": "Còn bạn thì sao?",
       "wordCount": 3
     },
     {
-      "index": 40,
-      "start": 140.64,
+      "index": 48,
+      "start": 140.39,
       "end": 142.4,
       "textEn": "Are you close with your sister?",
       "textVi": "Bạn có thân với chị gái không?",
       "wordCount": 6
     },
     {
-      "index": 41,
+      "index": 49,
       "start": 142.4,
       "end": 145.68,
       "textEn": "I think when we're together, we get on well.",
@@ -359,31 +423,39 @@
       "wordCount": 9
     },
     {
-      "index": 42,
+      "index": 50,
       "start": 145.68,
-      "end": 149.97,
+      "end": 149.72,
       "textEn": "But then we can go a long period of time where we don't really talk, and that's...",
       "textVi": "Nhưng rồi chúng ta có thể trải qua một khoảng thời gian dài mà không thực sự nói chuyện, và điều đó...",
       "wordCount": 17
     },
     {
-      "index": 43,
-      "start": 149.97,
+      "index": 51,
+      "start": 149.72,
       "end": 150.76,
       "textEn": "And that's OK.",
       "textVi": "Và điều đó cũng ổn.",
       "wordCount": 3
     },
     {
-      "index": 44,
+      "index": 52,
       "start": 150.76,
-      "end": 154.68,
-      "textEn": "It's life. So you have a sister and you get on well.",
-      "textVi": "Đó là cuộc sống. Vậy là bạn có một người chị và mọi người hòa thuận.",
-      "wordCount": 12
+      "end": 151.94,
+      "textEn": "It's life.",
+      "textVi": "Đó là cuộc sống.",
+      "wordCount": 2
     },
     {
-      "index": 45,
+      "index": 53,
+      "start": 152.32,
+      "end": 154.68,
+      "textEn": "So you have a sister and you get on well.",
+      "textVi": "Vậy là bạn có một người chị và hai người hòa thuận.",
+      "wordCount": 10
+    },
+    {
+      "index": 54,
       "start": 154.68,
       "end": 159.12,
       "textEn": "But do you wish that you had more siblings.",
@@ -391,7 +463,7 @@
       "wordCount": 9
     },
     {
-      "index": 46,
+      "index": 55,
       "start": 159.12,
       "end": 162.4,
       "textEn": "Yes, I wish I had a brother.",
@@ -399,7 +471,7 @@
       "wordCount": 7
     },
     {
-      "index": 47,
+      "index": 56,
       "start": 162.4,
       "end": 169.92,
       "textEn": "It might sound strange, but I've always wanted to know what a boy in my family would look like.",
@@ -407,23 +479,23 @@
       "wordCount": 19
     },
     {
-      "index": 48,
+      "index": 57,
       "start": 169.92,
-      "end": 173.03,
+      "end": 172.78,
       "textEn": "Yeah, it might change the dynamic a little bit, though.",
       "textVi": "Đúng vậy, có thể nó sẽ thay đổi một chút động lực.",
       "wordCount": 10
     },
     {
-      "index": 49,
-      "start": 173.03,
+      "index": 58,
+      "start": 172.78,
       "end": 173.88,
       "textEn": "What about you?",
       "textVi": "Còn bạn thì sao?",
       "wordCount": 3
     },
     {
-      "index": 50,
+      "index": 59,
       "start": 173.88,
       "end": 177.28,
       "textEn": "Yeah, when I was younger, I thought it would be nice to have a brother.",
@@ -431,7 +503,7 @@
       "wordCount": 15
     },
     {
-      "index": 51,
+      "index": 60,
       "start": 177.28,
       "end": 181.24,
       "textEn": "An older brother to kind of show you the way.",
@@ -439,23 +511,23 @@
       "wordCount": 10
     },
     {
-      "index": 52,
+      "index": 61,
       "start": 181.24,
-      "end": 186.87,
+      "end": 186.62,
       "textEn": "Yeah? Because probably, you know, as the older sibling, you're kind of...",
       "textVi": "Vâng? Bởi vì có lẽ, bạn biết đấy, với tư cách là anh chị lớn, bạn hơi...",
       "wordCount": 12
     },
     {
-      "index": 53,
-      "start": 186.87,
+      "index": 62,
+      "start": 186.62,
       "end": 191.6,
       "textEn": "You get to do everything first, and that's sometimes good and sometimes bad.",
       "textVi": "Bạn được làm mọi thứ trước, và điều đó có lúc tốt, lúc thì xấu.",
       "wordCount": 13
     },
     {
-      "index": 54,
+      "index": 63,
       "start": 191.6,
       "end": 196.2,
       "textEn": "But it's funny because the stereotype of older siblings is usually.",
@@ -463,7 +535,7 @@
       "wordCount": 11
     },
     {
-      "index": 55,
+      "index": 64,
       "start": 196.2,
       "end": 203.12,
       "textEn": "That they are more responsible and sensible because they had, you know,",
@@ -471,7 +543,7 @@
       "wordCount": 12
     },
     {
-      "index": 56,
+      "index": 65,
       "start": 203.12,
       "end": 204.72,
       "textEn": "The more rules growing up.",
@@ -479,7 +551,7 @@
       "wordCount": 5
     },
     {
-      "index": 57,
+      "index": 66,
       "start": 204.72,
       "end": 209.52,
       "textEn": "And then when the younger sibling comes, they have less rules, or fewer rules.",
@@ -487,7 +559,7 @@
       "wordCount": 14
     },
     {
-      "index": 58,
+      "index": 67,
       "start": 209.52,
       "end": 215.56,
       "textEn": "But I think that my sister is the more serious and better behaved one.",
@@ -495,7 +567,7 @@
       "wordCount": 14
     },
     {
-      "index": 59,
+      "index": 68,
       "start": 222.8,
       "end": 226.32,
       "textEn": "Let's recap the vocabulary we heard in the conversation.",
@@ -503,7 +575,7 @@
       "wordCount": 9
     },
     {
-      "index": 60,
+      "index": 69,
       "start": 226.32,
       "end": 229.76,
       "textEn": "We had 'siblings', which means brothers and sisters.",
@@ -511,7 +583,7 @@
       "wordCount": 8
     },
     {
-      "index": 61,
+      "index": 70,
       "start": 229.76,
       "end": 234.44,
       "textEn": "We heard 'similar', which means almost, but not exactly the same.",
@@ -519,7 +591,7 @@
       "wordCount": 11
     },
     {
-      "index": 62,
+      "index": 71,
       "start": 234.44,
       "end": 238.24,
       "textEn": "We had 'get on with', which means to have a good relationship with someone.",
@@ -527,7 +599,7 @@
       "wordCount": 14
     },
     {
-      "index": 63,
+      "index": 72,
       "start": 238.24,
       "end": 241.64,
       "textEn": "For example, I get on well with my sister.",
@@ -535,7 +607,7 @@
       "wordCount": 9
     },
     {
-      "index": 64,
+      "index": 73,
       "start": 241.64,
       "end": 243.92,
       "textEn": "We heard the adjective 'close'.",
@@ -543,7 +615,7 @@
       "wordCount": 5
     },
     {
-      "index": 65,
+      "index": 74,
       "start": 243.92,
       "end": 248.52,
       "textEn": "If two people are close, they like each other and they talk to each other often.",
@@ -551,7 +623,7 @@
       "wordCount": 16
     },
     {
-      "index": 66,
+      "index": 75,
       "start": 248.52,
       "end": 251.44,
       "textEn": "And that's it for this episode of Real Easy English.",
@@ -559,7 +631,7 @@
       "wordCount": 10
     },
     {
-      "index": 67,
+      "index": 76,
       "start": 251.44,
       "end": 258.6,
       "textEn": "You can find a worksheet on our website and lots more episodes to help you practise – bbclearningenglish.com.",
@@ -567,7 +639,7 @@
       "wordCount": 18
     },
     {
-      "index": 68,
+      "index": 77,
       "start": 258.6,
       "end": 259.72,
       "textEn": "See you then.",
@@ -578,7 +650,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 3,
+      "sentenceIndex": 4,
       "start": 9.84,
       "end": 16.56,
       "prompt": "And you can watch a video ____ of this podcast and get a free worksheet at bbclearningenglish.com.",
@@ -597,7 +669,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 13,
+      "sentenceIndex": 18,
       "start": 44.48,
       "end": 52.24,
       "prompt": "She is younger, but she is taller and more ____ and more sensible than I am.",
@@ -616,7 +688,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 20,
+      "sentenceIndex": 26,
       "start": 67.96,
       "end": 73.64,
       "prompt": "Well, I mean, ____ we don't look similar, but some people say we do.",
@@ -635,7 +707,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 29,
+      "sentenceIndex": 37,
       "start": 101.32,
       "end": 104.8,
       "prompt": "So we are able to see each other quite ____.",
@@ -654,9 +726,9 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 48,
+      "sentenceIndex": 57,
       "start": 169.92,
-      "end": 173.03,
+      "end": 172.78,
       "prompt": "Yeah, it might change the ____ a little bit, though.",
       "sentenceVi": "Đúng vậy, có thể nó sẽ thay đổi một chút động lực.",
       "answer": "dynamic",
@@ -673,9 +745,9 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 52,
+      "sentenceIndex": 61,
       "start": 181.24,
-      "end": 186.87,
+      "end": 186.62,
       "prompt": "Yeah? Because probably, you know, as the older ____, you're kind of...",
       "sentenceVi": "Vâng? Bởi vì có lẽ, bạn biết đấy, với tư cách là anh chị lớn, bạn hơi...",
       "answer": "sibling",
@@ -692,7 +764,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 54,
+      "sentenceIndex": 63,
       "start": 191.6,
       "end": 196.2,
       "prompt": "But it's funny because the ____ of older siblings is usually.",
@@ -711,7 +783,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 60,
+      "sentenceIndex": 69,
       "start": 226.32,
       "end": 229.76,
       "prompt": "We had 'siblings', which ____ brothers and sisters.",
@@ -729,5 +801,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

@@ -417,18 +417,18 @@
     {
       "index": 49,
       "start": 234.65,
-      "end": 241.15,
-      "textEn": "However, many scientists hope to change this in the future, as accurately tracking this information could revolutionize.",
-      "textVi": "Tuy nhiên, nhiều nhà khoa học hy vọng sẽ thay đổi điều này trong tương lai, vì việc theo dõi chính xác thông tin này có thể mang tính cách mạng.",
-      "wordCount": 17
+      "end": 242.7,
+      "textEn": "However, many scientists hope to change this in the future, as accurately tracking this information could revolutionize personalized healthcare.",
+      "textVi": "Tuy nhiên, nhiều nhà khoa học hy vọng sẽ thay đổi điều này trong tương lai, vì việc theo dõi chính xác thông tin này có thể cách mạng hóa chăm sóc sức khỏe cá nhân hóa.",
+      "wordCount": 19
     },
     {
       "index": 50,
-      "start": 241.15,
+      "start": 242.99,
       "end": 246.74,
-      "textEn": "Personalized healthcare. For example, one day a person's accelerated biological age.",
-      "textVi": "Chăm sóc sức khỏe cá nhân hóa. Ví dụ, một ngày nào đó tuổi sinh học của một người sẽ tăng nhanh.",
-      "wordCount": 11
+      "textEn": "For example, one day a person's accelerated biological age.",
+      "textVi": "Ví dụ, một ngày nọ tuổi sinh học tăng nhanh của một người.",
+      "wordCount": 9
     },
     {
       "index": 51,
@@ -490,6 +490,25 @@
   "quizItems": [
     {
       "id": "q1",
+      "sentenceIndex": 6,
+      "start": 29.65,
+      "end": 33.91,
+      "prompt": "But in the past few decades, they’ve discovered small, ____ markers.",
+      "sentenceVi": "Nhưng trong vài thập kỷ qua, họ đã phát hiện ra những dấu hiệu nhỏ, vô hình.",
+      "answer": "invisible",
+      "options": [
+        "invisible",
+        "sympathetic",
+        "favourable",
+        "situated"
+      ],
+      "meaningVi": "vô hình",
+      "cefr": "C1",
+      "ipa": "/ɪnˈvɪzəbl/",
+      "pos": "adj"
+    },
+    {
+      "id": "q2",
       "sentenceIndex": 16,
       "start": 76.16,
       "end": 82.29,
@@ -497,10 +516,10 @@
       "sentenceVi": "Khi công nghệ phát triển, các nhà khoa học đã học được cách phát hiện những thay đổi DNA còn kín đáo hơn,",
       "answer": "detect",
       "options": [
-        "relate",
-        "detect",
-        "hardly",
-        "resolve"
+        "restore",
+        "satisfy",
+        "hail",
+        "detect"
       ],
       "meaningVi": "phát hiện",
       "cefr": "B2",
@@ -508,7 +527,7 @@
       "pos": "v"
     },
     {
-      "id": "q2",
+      "id": "q3",
       "sentenceIndex": 19,
       "start": 93.55,
       "end": 100.26,
@@ -516,10 +535,10 @@
       "sentenceVi": "Quá trình này có thể xảy ra nhanh chóng và thường xuyên, cho phép tế bào phản ứng với các tình huống khác nhau và thực hiện các chức năng bình thường.",
       "answer": "occur",
       "options": [
+        "develop",
         "occur",
-        "cancel",
-        "exclude",
-        "quit"
+        "print",
+        "rarely"
       ],
       "meaningVi": "xảy ra",
       "cefr": "B1",
@@ -527,7 +546,7 @@
       "pos": "v"
     },
     {
-      "id": "q3",
+      "id": "q4",
       "sentenceIndex": 29,
       "start": 140.34,
       "end": 146.23,
@@ -535,10 +554,10 @@
       "sentenceVi": "Nhưng khi chúng ta già đi, mức cơ bản của chúng tăng lên, dẫn đến viêm nhẹ mãn tính.",
       "answer": "chronic",
       "options": [
-        "elementary",
+        "sticky",
+        "timely",
         "chronic",
-        "racial",
-        "risky"
+        "sexy"
       ],
       "meaningVi": "mãn tính",
       "cefr": "C1",
@@ -546,7 +565,7 @@
       "pos": "adj"
     },
     {
-      "id": "q4",
+      "id": "q5",
       "sentenceIndex": 31,
       "start": 149.52,
       "end": 152.06,
@@ -554,10 +573,10 @@
       "sentenceVi": "Các nhà khoa học vẫn chưa rõ tại sao nó lại xảy ra,",
       "answer": "unsure",
       "options": [
-        "mobile",
-        "useless",
-        "colorful",
-        "unsure"
+        "glad",
+        "expected",
+        "unsure",
+        "secondary"
       ],
       "meaningVi": "không chắc chắn",
       "cefr": "B1",
@@ -565,7 +584,7 @@
       "pos": "adj"
     },
     {
-      "id": "q5",
+      "id": "q6",
       "sentenceIndex": 36,
       "start": 166.87,
       "end": 171.5,
@@ -573,10 +592,10 @@
       "sentenceVi": "Các nhà khoa học đã phát triển thêm một chiếc đồng hồ khác có thể đo chính xác quá trình lão hóa.",
       "answer": "accurately",
       "options": [
-        "whereby",
+        "heavily",
+        "emotionally",
         "accurately",
-        "increasingly",
-        "diversify"
+        "integrate"
       ],
       "meaningVi": "chính xác",
       "cefr": "B2",
@@ -584,7 +603,7 @@
       "pos": "v"
     },
     {
-      "id": "q6",
+      "id": "q7",
       "sentenceIndex": 41,
       "start": 188.56,
       "end": 194.44,
@@ -592,10 +611,10 @@
       "sentenceVi": "Mức độ tổn thương mà tế bào và cơ quan của bạn đã tích tụ, cũng như nguy cơ tổng thể của bạn đối với một số vấn đề sức khỏe nhất định.",
       "answer": "overall",
       "options": [
-        "objective",
-        "gentle",
-        "modest",
-        "overall"
+        "overall",
+        "prominent",
+        "constant",
+        "proud"
       ],
       "meaningVi": "tổng thể",
       "cefr": "B2",
@@ -603,7 +622,7 @@
       "pos": "adj"
     },
     {
-      "id": "q7",
+      "id": "q8",
       "sentenceIndex": 47,
       "start": 220.88,
       "end": 227.51,
@@ -611,34 +630,16 @@
       "sentenceVi": "Mặc dù các xét nghiệm này đã được thương mại hóa, giá trị và độ chính xác của các phép đo vẫn chưa rõ ràng.",
       "answer": "accuracy",
       "options": [
-        "calculator",
+        "depression",
         "accuracy",
-        "gambling",
-        "probability"
+        "malfunction",
+        "pharmacist"
       ],
       "meaningVi": "độ chính xác",
       "cefr": "B2",
       "ipa": "/ˈækjərəsi/",
       "pos": "n"
-    },
-    {
-      "id": "q8",
-      "sentenceIndex": 50,
-      "start": 241.15,
-      "end": 246.74,
-      "prompt": "Personalized ____. For example, one day a person's accelerated biological age.",
-      "sentenceVi": "Chăm sóc sức khỏe cá nhân hóa. Ví dụ, một ngày nào đó tuổi sinh học của một người sẽ tăng nhanh.",
-      "answer": "healthcare",
-      "options": [
-        "healthcare",
-        "documentary",
-        "premium",
-        "economy"
-      ],
-      "meaningVi": "chăm sóc sức khỏe",
-      "cefr": "B2",
-      "ipa": "/ˈhelθ ker/",
-      "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

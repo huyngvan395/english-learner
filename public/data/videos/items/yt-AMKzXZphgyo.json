@@ -8,7 +8,7 @@
   "durationSec": 305,
   "level": "B2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 56,
+  "sentenceCount": 57,
   "wpm": 149,
   "thumbnail": "https://i.ytimg.com/vi/AMKzXZphgyo/hqdefault.jpg",
   "featured": false,
@@ -337,13 +337,21 @@
     {
       "index": 39,
       "start": 202.74,
-      "end": 206.79,
-      "textEn": "Their claim? That the parents didn’t prevent their kids from crawling around.",
-      "textVi": "Lời khai của họ? Rằng cha mẹ không ngăn con mình bò lung tung.",
-      "wordCount": 13
+      "end": 203.82,
+      "textEn": "Their claim?",
+      "textVi": "Lời khai của họ?",
+      "wordCount": 2
     },
     {
       "index": 40,
+      "start": 203.82,
+      "end": 206.79,
+      "textEn": "That the parents didn’t prevent their kids from crawling around.",
+      "textVi": "Rằng cha mẹ không ngăn con mình bò quanh nhà.",
+      "wordCount": 11
+    },
+    {
+      "index": 41,
       "start": 206.79,
       "end": 210.54,
       "textEn": "And putting their hands in their mouths— typical behavior among children.",
@@ -351,7 +359,7 @@
       "wordCount": 11
     },
     {
-      "index": 41,
+      "index": 42,
       "start": 211.21,
       "end": 214.08,
       "textEn": "But evidence about lead’s harms were accumulating.",
@@ -359,7 +367,7 @@
       "wordCount": 8
     },
     {
-      "index": 42,
+      "index": 43,
       "start": 214.21,
       "end": 218.17,
       "textEn": "When Needleman’s team compared the lead levels in the baby teeth they’d collected,",
@@ -367,7 +375,7 @@
       "wordCount": 15
     },
     {
-      "index": 43,
+      "index": 44,
       "start": 218.17,
       "end": 223.89,
       "textEn": "They realized the children with the highest amounts performed worse on cognitive and behavioral assessments—",
@@ -375,7 +383,7 @@
       "wordCount": 15
     },
     {
-      "index": 44,
+      "index": 45,
       "start": 223.93,
       "end": 227.51,
       "textEn": "Findings the lead industry attempted to undermine and obfuscate.",
@@ -383,7 +391,7 @@
       "wordCount": 9
     },
     {
-      "index": 45,
+      "index": 46,
       "start": 227.89,
       "end": 233.85,
       "textEn": "Gradually, the US introduced laws against lead paint in the 1970s, lead water pipes in the 80s,",
@@ -391,7 +399,7 @@
       "wordCount": 17
     },
     {
-      "index": 46,
+      "index": 47,
       "start": 233.98,
       "end": 237.07,
       "textEn": "And leaded gasoline in on-road vehicles in the 90s.",
@@ -399,7 +407,7 @@
       "wordCount": 10
     },
     {
-      "index": 47,
+      "index": 48,
       "start": 237.32,
       "end": 241.82,
       "textEn": "But none of this undid the damage of decades of aggressive lead implementation,",
@@ -407,7 +415,7 @@
       "wordCount": 13
     },
     {
-      "index": 48,
+      "index": 49,
       "start": 241.82,
       "end": 246.62,
       "textEn": "And the process of removing lead is dangerous, time-consuming, and costly.",
@@ -415,7 +423,7 @@
       "wordCount": 12
     },
     {
-      "index": 49,
+      "index": 50,
       "start": 247.33,
       "end": 253.33,
       "textEn": "As of 2024, lead paint still coats walls and contaminates soil and water worldwide.",
@@ -423,7 +431,7 @@
       "wordCount": 14
     },
     {
-      "index": 50,
+      "index": 51,
       "start": 253.46,
       "end": 257.75,
       "textEn": "Tens of millions of people in the US alone drink water from lead pipes.",
@@ -431,7 +439,7 @@
       "wordCount": 14
     },
     {
-      "index": 51,
+      "index": 52,
       "start": 257.88,
       "end": 264.51,
       "textEn": "The lead industry made billions following same denial and disinformation playbook the oil and tobacco industries used,",
@@ -439,7 +447,7 @@
       "wordCount": 17
     },
     {
-      "index": 52,
+      "index": 53,
       "start": 264.76,
       "end": 267.64,
       "textEn": "Sometimes even relying on the same consulting firm.",
@@ -447,7 +455,7 @@
       "wordCount": 8
     },
     {
-      "index": 53,
+      "index": 54,
       "start": 268.22,
       "end": 270.6,
       "textEn": "But there have been some steps towards justice.",
@@ -455,7 +463,7 @@
       "wordCount": 8
     },
     {
-      "index": 54,
+      "index": 55,
       "start": 270.73,
       "end": 278.4,
       "textEn": "In California in 2019, lead manufacturers were ordered to finance over $300-million-worth of lead paint replacement—",
@@ -463,7 +471,7 @@
       "wordCount": 18
     },
     {
-      "index": 55,
+      "index": 56,
       "start": 278.57,
       "end": 282.44,
       "textEn": "A glint of levity in a history laden with industrial greed.",
@@ -569,7 +577,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 44,
+      "sentenceIndex": 45,
       "start": 223.93,
       "end": 227.51,
       "prompt": "Findings the lead industry attempted to ____ and obfuscate.",
@@ -588,7 +596,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 48,
+      "sentenceIndex": 49,
       "start": 241.82,
       "end": 246.62,
       "prompt": "And the process of removing lead is dangerous, time-consuming, and ____.",
@@ -607,7 +615,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 54,
+      "sentenceIndex": 55,
       "start": 270.73,
       "end": 278.4,
       "prompt": "In California in 2019, lead manufacturers were ordered to finance over $300-million-worth of lead paint ____—",
@@ -625,5 +633,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

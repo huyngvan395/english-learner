@@ -8,7 +8,7 @@
   "durationSec": 419,
   "level": "A2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 111,
+  "sentenceCount": 116,
   "wpm": 148,
   "thumbnail": "https://i.ytimg.com/vi/KHimUkNBDiQ/hqdefault.jpg",
   "featured": false,
@@ -25,21 +25,29 @@
     {
       "index": 0,
       "start": 0.04,
-      "end": 1.23,
-      "textEn": "Hi Georgie. Hi Phil.",
-      "textVi": "Chào Georgie. Chào Phil.",
-      "wordCount": 4
+      "end": 0.64,
+      "textEn": "Hi Georgie.",
+      "textVi": "Chào Georgie.",
+      "wordCount": 2
     },
     {
       "index": 1,
-      "start": 1.23,
+      "start": 0.64,
+      "end": 0.98,
+      "textEn": "Hi Phil.",
+      "textVi": "Chào Phil.",
+      "wordCount": 2
+    },
+    {
+      "index": 2,
+      "start": 0.98,
       "end": 2.12,
       "textEn": "How are you?",
       "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
-      "index": 2,
+      "index": 3,
       "start": 2.12,
       "end": 3.68,
       "textEn": "I'm good, I'm good.",
@@ -47,7 +55,7 @@
       "wordCount": 4
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 3.68,
       "end": 9.76,
       "textEn": "I wanted to ask if you've been to any famous places or landmarks in London recently.",
@@ -55,7 +63,7 @@
       "wordCount": 16
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 9.76,
       "end": 13.2,
       "textEn": "It's funny you should ask, because I did.",
@@ -63,7 +71,7 @@
       "wordCount": 8
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 13.2,
       "end": 16.68,
       "textEn": "A few days ago, I went to the Royal Albert Hall, which is.",
@@ -71,7 +79,7 @@
       "wordCount": 13
     },
     {
-      "index": 6,
+      "index": 7,
       "start": 16.68,
       "end": 19.68,
       "textEn": "A famous concert hall in London.",
@@ -79,7 +87,7 @@
       "wordCount": 6
     },
     {
-      "index": 7,
+      "index": 8,
       "start": 19.68,
       "end": 26.56,
       "textEn": "OK. So, Georgie, today we're talking about landmarks – British landmarks.",
@@ -87,7 +95,7 @@
       "wordCount": 10
     },
     {
-      "index": 8,
+      "index": 9,
       "start": 26.56,
       "end": 31.64,
       "textEn": "Now, those are famous buildings like the Royal Albert Hall or like...",
@@ -95,7 +103,7 @@
       "wordCount": 12
     },
     {
-      "index": 9,
+      "index": 10,
       "start": 31.64,
       "end": 33.16,
       "textEn": "Like Big Ben in London.",
@@ -103,7 +111,7 @@
       "wordCount": 5
     },
     {
-      "index": 10,
+      "index": 11,
       "start": 33.16,
       "end": 36.44,
       "textEn": "That's a really famous landmark that everyone knows.",
@@ -111,7 +119,7 @@
       "wordCount": 8
     },
     {
-      "index": 11,
+      "index": 12,
       "start": 36.44,
       "end": 41.2,
       "textEn": "Yeah, that's a famous clock tower, but before we start talking about landmarks,",
@@ -119,7 +127,7 @@
       "wordCount": 13
     },
     {
-      "index": 12,
+      "index": 13,
       "start": 41.2,
       "end": 44.92,
       "textEn": "I need to remind people that they can download a free worksheet.",
@@ -127,7 +135,7 @@
       "wordCount": 12
     },
     {
-      "index": 13,
+      "index": 14,
       "start": 44.92,
       "end": 49.96,
       "textEn": "To test the vocabulary they learn in this programme, at bbclearningenglish.com.",
@@ -135,7 +143,7 @@
       "wordCount": 12
     },
     {
-      "index": 14,
+      "index": 15,
       "start": 55.76,
       "end": 61.48,
       "textEn": "OK. So, Georgie, you just said you'd been to the Royal Albert Hall, which is.",
@@ -143,7 +151,7 @@
       "wordCount": 15
     },
     {
-      "index": 15,
+      "index": 16,
       "start": 61.48,
       "end": 64.68,
       "textEn": "A famous concert hall in London.",
@@ -151,7 +159,7 @@
       "wordCount": 6
     },
     {
-      "index": 16,
+      "index": 17,
       "start": 64.68,
       "end": 65.96,
       "textEn": "Why did you go there?",
@@ -159,7 +167,7 @@
       "wordCount": 5
     },
     {
-      "index": 17,
+      "index": 18,
       "start": 65.96,
       "end": 69.6,
       "textEn": "I went to a classical music concert,",
@@ -167,7 +175,7 @@
       "wordCount": 7
     },
     {
-      "index": 18,
+      "index": 19,
       "start": 69.6,
       "end": 73.68,
       "textEn": "But this was not the first time I've been to the Royal Albert Hall.",
@@ -175,7 +183,7 @@
       "wordCount": 14
     },
     {
-      "index": 19,
+      "index": 20,
       "start": 73.68,
       "end": 80.08,
       "textEn": "No? No, I actually performed there with my choir last year.",
@@ -183,23 +191,39 @@
       "wordCount": 11
     },
     {
-      "index": 20,
-      "start": 80.08,
-      "end": 81.88,
-      "textEn": "It was... it was amazing.",
-      "textVi": "Thật là... thật tuyệt vời.",
-      "wordCount": 5
-    },
-    {
       "index": 21,
-      "start": 81.88,
-      "end": 87.52,
-      "textEn": "Oh wow! Phil, have you visited any famous landmarks in London?",
-      "textVi": "Ôi tuyệt quá! Phil, anh đã từng ghé thăm địa danh nổi tiếng nào ở London chưa?",
-      "wordCount": 11
+      "start": 80.08,
+      "end": 80.5,
+      "textEn": "It was...",
+      "textVi": "Nó là...",
+      "wordCount": 2
     },
     {
       "index": 22,
+      "start": 80.5,
+      "end": 81.88,
+      "textEn": "It was amazing.",
+      "textVi": "Thật tuyệt vời.",
+      "wordCount": 3
+    },
+    {
+      "index": 23,
+      "start": 81.88,
+      "end": 82.56,
+      "textEn": "Oh wow!",
+      "textVi": "Ôi wow!",
+      "wordCount": 2
+    },
+    {
+      "index": 24,
+      "start": 82.56,
+      "end": 87.52,
+      "textEn": "Phil, have you visited any famous landmarks in London?",
+      "textVi": "Phil, anh đã từng đến thăm địa danh nổi tiếng nào ở London chưa?",
+      "wordCount": 9
+    },
+    {
+      "index": 25,
       "start": 87.52,
       "end": 88.52,
       "textEn": "Yeah, I think...",
@@ -207,7 +231,7 @@
       "wordCount": 3
     },
     {
-      "index": 23,
+      "index": 26,
       "start": 88.52,
       "end": 92.48,
       "textEn": "I think I've probably visited most of the famous ones.",
@@ -215,7 +239,7 @@
       "wordCount": 10
     },
     {
-      "index": 24,
+      "index": 27,
       "start": 92.48,
       "end": 94.36,
       "textEn": "I've been on the London Eye.",
@@ -223,15 +247,15 @@
       "wordCount": 6
     },
     {
-      "index": 25,
+      "index": 28,
       "start": 94.36,
-      "end": 96.68,
+      "end": 96.33,
       "textEn": "That's the big wheel.",
       "textVi": "Đó là bánh xe lớn.",
       "wordCount": 4
     },
     {
-      "index": 26,
+      "index": 29,
       "start": 96.68,
       "end": 100.44,
       "textEn": "I've been to Tower Bridge lots of times.",
@@ -239,7 +263,7 @@
       "wordCount": 8
     },
     {
-      "index": 27,
+      "index": 30,
       "start": 100.44,
       "end": 102.84,
       "textEn": "I've been in the Houses of Parliament.",
@@ -247,7 +271,7 @@
       "wordCount": 7
     },
     {
-      "index": 28,
+      "index": 31,
       "start": 102.84,
       "end": 105.76,
       "textEn": "That's right by Big Ben, where the government is.",
@@ -255,7 +279,7 @@
       "wordCount": 9
     },
     {
-      "index": 29,
+      "index": 32,
       "start": 105.76,
       "end": 108.52,
       "textEn": "Phil, why have you been in the Houses of Parliament?",
@@ -263,7 +287,7 @@
       "wordCount": 10
     },
     {
-      "index": 30,
+      "index": 33,
       "start": 108.52,
       "end": 115.0,
       "textEn": "It was just something for work, so it wasn't that interesting, but it's good to see the building.",
@@ -271,7 +295,7 @@
       "wordCount": 18
     },
     {
-      "index": 31,
+      "index": 34,
       "start": 115.0,
       "end": 116.76,
       "textEn": "You see it from outside all the time,",
@@ -279,39 +303,47 @@
       "wordCount": 8
     },
     {
-      "index": 32,
+      "index": 35,
       "start": 116.76,
-      "end": 119.53,
+      "end": 119.28,
       "textEn": "And it's kind of interesting to see it from the inside.",
       "textVi": "Và thật thú vị khi nhìn từ bên trong.",
       "wordCount": 11
     },
     {
-      "index": 33,
-      "start": 119.53,
-      "end": 122.52,
-      "textEn": "It's really... it's a very beautiful building as well, I think.",
-      "textVi": "Thật sự... Tôi nghĩ đây cũng là một tòa nhà rất đẹp.",
-      "wordCount": 11
+      "index": 36,
+      "start": 119.28,
+      "end": 120.24,
+      "textEn": "It's really...",
+      "textVi": "Thật sự...",
+      "wordCount": 2
     },
     {
-      "index": 34,
+      "index": 37,
+      "start": 120.24,
+      "end": 122.52,
+      "textEn": "It's a very beautiful building as well, I think.",
+      "textVi": "Tôi nghĩ đây cũng là một tòa nhà rất đẹp.",
+      "wordCount": 9
+    },
+    {
+      "index": 38,
       "start": 122.52,
-      "end": 123.27,
+      "end": 123.02,
       "textEn": "Yeah, it is.",
       "textVi": "Đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 35,
-      "start": 123.27,
+      "index": 39,
+      "start": 123.02,
       "end": 126.28,
       "textEn": "So, you've been to a lot of landmarks in London.",
       "textVi": "Vậy là bạn đã đến rất nhiều địa danh ở London.",
       "wordCount": 10
     },
     {
-      "index": 36,
+      "index": 40,
       "start": 126.28,
       "end": 128.0,
       "textEn": "Do you have a favourite one?",
@@ -319,7 +351,7 @@
       "wordCount": 6
     },
     {
-      "index": 37,
+      "index": 41,
       "start": 128.0,
       "end": 132.8,
       "textEn": "My favourite one is actually the river.",
@@ -327,7 +359,7 @@
       "wordCount": 7
     },
     {
-      "index": 38,
+      "index": 42,
       "start": 132.8,
       "end": 136.12,
       "textEn": "I love going up and down the river on a boat.",
@@ -335,7 +367,7 @@
       "wordCount": 11
     },
     {
-      "index": 39,
+      "index": 43,
       "start": 136.12,
       "end": 138.24,
       "textEn": "Yeah, I really like the river too.",
@@ -343,7 +375,7 @@
       "wordCount": 7
     },
     {
-      "index": 40,
+      "index": 44,
       "start": 138.24,
       "end": 142.32,
       "textEn": "My favourite landmark in London is the Tower of London.",
@@ -351,7 +383,7 @@
       "wordCount": 10
     },
     {
-      "index": 41,
+      "index": 45,
       "start": 142.32,
       "end": 144.56,
       "textEn": "I went with my dad.",
@@ -359,7 +391,7 @@
       "wordCount": 5
     },
     {
-      "index": 42,
+      "index": 46,
       "start": 144.56,
       "end": 147.44,
       "textEn": "It's a very, very old building.",
@@ -367,7 +399,7 @@
       "wordCount": 6
     },
     {
-      "index": 43,
+      "index": 47,
       "start": 147.44,
       "end": 153.92,
       "textEn": "I think in history a lot of people died there, so it has a kind of spooky...",
@@ -375,7 +407,7 @@
       "wordCount": 17
     },
     {
-      "index": 44,
+      "index": 48,
       "start": 153.92,
       "end": 155.8,
       "textEn": "A spooky feeling there.",
@@ -383,7 +415,7 @@
       "wordCount": 4
     },
     {
-      "index": 45,
+      "index": 49,
       "start": 155.8,
       "end": 159.28,
       "textEn": "But it's quite a large area you can walk around and,",
@@ -391,7 +423,7 @@
       "wordCount": 11
     },
     {
-      "index": 46,
+      "index": 50,
       "start": 159.28,
       "end": 162.44,
       "textEn": "Yeah, it all just feels really old and quite special.",
@@ -399,7 +431,7 @@
       "wordCount": 10
     },
     {
-      "index": 47,
+      "index": 51,
       "start": 162.44,
       "end": 167.52,
       "textEn": "OK. So, we've been talking about London, but what about the rest of Britain, Georgie?",
@@ -407,7 +439,7 @@
       "wordCount": 15
     },
     {
-      "index": 48,
+      "index": 52,
       "start": 167.52,
       "end": 170.72,
       "textEn": "What's your favourite landmark in the rest of Britain?",
@@ -415,7 +447,7 @@
       "wordCount": 9
     },
     {
-      "index": 49,
+      "index": 53,
       "start": 170.72,
       "end": 173.2,
       "textEn": "Ooh, I can't wait to talk about this!",
@@ -423,7 +455,7 @@
       "wordCount": 8
     },
     {
-      "index": 50,
+      "index": 54,
       "start": 173.2,
       "end": 178.24,
       "textEn": "One of my favourite places in the UK is Edinburgh, which is the capital of Scotland.",
@@ -431,7 +463,7 @@
       "wordCount": 16
     },
     {
-      "index": 51,
+      "index": 55,
       "start": 178.24,
       "end": 182.16,
       "textEn": "And in the city, they have – in the middle of the city,",
@@ -439,7 +471,7 @@
       "wordCount": 12
     },
     {
-      "index": 52,
+      "index": 56,
       "start": 182.16,
       "end": 185.6,
       "textEn": "They have a big black rock, like a hill.",
@@ -447,7 +479,7 @@
       "wordCount": 9
     },
     {
-      "index": 53,
+      "index": 57,
       "start": 185.6,
       "end": 191.88,
       "textEn": "And on the top, there is the castle, Edinburgh Castle, and it's so beautiful.",
@@ -455,7 +487,7 @@
       "wordCount": 14
     },
     {
-      "index": 54,
+      "index": 58,
       "start": 191.88,
       "end": 194.68,
       "textEn": "I used to live there when I was at university and.",
@@ -463,7 +495,7 @@
       "wordCount": 11
     },
     {
-      "index": 55,
+      "index": 59,
       "start": 194.68,
       "end": 197.44,
       "textEn": "Every time I walked past it, I was...",
@@ -471,7 +503,7 @@
       "wordCount": 8
     },
     {
-      "index": 56,
+      "index": 60,
       "start": 197.44,
       "end": 199.2,
       "textEn": "I felt like a tourist every day.",
@@ -479,7 +511,7 @@
       "wordCount": 7
     },
     {
-      "index": 57,
+      "index": 61,
       "start": 199.2,
       "end": 203.36,
       "textEn": "I was always taking photos of it because it looks unreal.",
@@ -487,23 +519,23 @@
       "wordCount": 11
     },
     {
-      "index": 58,
+      "index": 62,
       "start": 203.36,
-      "end": 204.75,
+      "end": 204.5,
       "textEn": "It doesn't look...",
       "textVi": "Nó không trông...",
       "wordCount": 3
     },
     {
-      "index": 59,
-      "start": 204.75,
+      "index": 63,
+      "start": 204.5,
       "end": 207.52,
       "textEn": "It looks like it's from a storybook.",
       "textVi": "Nó trông như trong truyện cổ tích.",
       "wordCount": 7
     },
     {
-      "index": 60,
+      "index": 64,
       "start": 207.52,
       "end": 209.68,
       "textEn": "It's magical, I love it.",
@@ -511,7 +543,7 @@
       "wordCount": 5
     },
     {
-      "index": 61,
+      "index": 65,
       "start": 209.68,
       "end": 210.88,
       "textEn": "Yeah, I love Edinburgh.",
@@ -519,7 +551,7 @@
       "wordCount": 4
     },
     {
-      "index": 62,
+      "index": 66,
       "start": 210.88,
       "end": 213.4,
       "textEn": "I went there one year for New Year and it was...",
@@ -527,31 +559,39 @@
       "wordCount": 11
     },
     {
-      "index": 63,
+      "index": 67,
       "start": 213.4,
-      "end": 216.64,
-      "textEn": "It's amazing. You can feel the history.",
-      "textVi": "Thật tuyệt vời. Bạn có thể cảm nhận được lịch sử.",
-      "wordCount": 7
+      "end": 214.26,
+      "textEn": "It's amazing.",
+      "textVi": "Thật tuyệt vời.",
+      "wordCount": 2
     },
     {
-      "index": 64,
+      "index": 68,
+      "start": 214.26,
+      "end": 216.64,
+      "textEn": "You can feel the history.",
+      "textVi": "Bạn có thể cảm nhận được lịch sử.",
+      "wordCount": 5
+    },
+    {
+      "index": 69,
       "start": 216.64,
-      "end": 219.75,
+      "end": 219.5,
       "textEn": "There're so many old buildings and it's...",
       "textVi": "Có rất nhiều tòa nhà cũ và nó...",
       "wordCount": 7
     },
     {
-      "index": 65,
-      "start": 219.75,
-      "end": 221.6,
+      "index": 70,
+      "start": 219.5,
+      "end": 221.47,
       "textEn": "Yeah, it's very dramatic.",
       "textVi": "Vâng, rất kịch tính.",
       "wordCount": 4
     },
     {
-      "index": 66,
+      "index": 71,
       "start": 221.6,
       "end": 224.16,
       "textEn": "I did a guided tour there actually once.",
@@ -559,7 +599,7 @@
       "wordCount": 8
     },
     {
-      "index": 67,
+      "index": 72,
       "start": 224.16,
       "end": 230.96,
       "textEn": "It was around Halloween, so it was a kind of spooky-themed guided tour.",
@@ -567,7 +607,7 @@
       "wordCount": 14
     },
     {
-      "index": 68,
+      "index": 73,
       "start": 230.96,
       "end": 238.64,
       "textEn": "They took us to a graveyard and they told us stories about witches, and that was really exciting.",
@@ -575,7 +615,7 @@
       "wordCount": 18
     },
     {
-      "index": 69,
+      "index": 74,
       "start": 238.64,
       "end": 240.32,
       "textEn": "I like guided tours.",
@@ -583,7 +623,7 @@
       "wordCount": 4
     },
     {
-      "index": 70,
+      "index": 75,
       "start": 240.32,
       "end": 242.08,
       "textEn": "Oh yeah, that sounds exciting.",
@@ -591,7 +631,7 @@
       "wordCount": 5
     },
     {
-      "index": 71,
+      "index": 76,
       "start": 242.08,
       "end": 244.32,
       "textEn": "So, Phil, do you enjoy sightseeing?",
@@ -599,7 +639,7 @@
       "wordCount": 6
     },
     {
-      "index": 72,
+      "index": 77,
       "start": 244.32,
       "end": 248.72,
       "textEn": "So, when you see lots of different landmarks in a city or a country.",
@@ -607,15 +647,15 @@
       "wordCount": 14
     },
     {
-      "index": 73,
+      "index": 78,
       "start": 248.72,
-      "end": 250.56,
+      "end": 250.29,
       "textEn": "I do, yes.",
       "textVi": "Tôi có, đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 74,
+      "index": 79,
       "start": 250.56,
       "end": 258.84,
       "textEn": "I think usually when you go sightseeing you see lots of old buildings, usually.",
@@ -623,7 +663,7 @@
       "wordCount": 14
     },
     {
-      "index": 75,
+      "index": 80,
       "start": 258.84,
       "end": 264.52,
       "textEn": "And they often give you an idea of how people used to live,",
@@ -631,7 +671,7 @@
       "wordCount": 13
     },
     {
-      "index": 76,
+      "index": 81,
       "start": 264.52,
       "end": 268.76,
       "textEn": "How people lived in the past, and I find that really interesting.",
@@ -639,7 +679,7 @@
       "wordCount": 12
     },
     {
-      "index": 77,
+      "index": 82,
       "start": 268.76,
       "end": 276.44,
       "textEn": "So yes, if I visit a new city, I almost always go sightseeing at some point.",
@@ -647,7 +687,7 @@
       "wordCount": 16
     },
     {
-      "index": 78,
+      "index": 83,
       "start": 276.44,
       "end": 278.6,
       "textEn": "Yeah, I really like sightseeing as well.",
@@ -655,7 +695,7 @@
       "wordCount": 7
     },
     {
-      "index": 79,
+      "index": 84,
       "start": 278.6,
       "end": 282.76,
       "textEn": "You can see lots of a city, or it's the best way to see a place, I think,",
@@ -663,7 +703,7 @@
       "wordCount": 18
     },
     {
-      "index": 80,
+      "index": 85,
       "start": 282.76,
       "end": 284.68,
       "textEn": "When you visit somewhere new.",
@@ -671,7 +711,7 @@
       "wordCount": 5
     },
     {
-      "index": 81,
+      "index": 86,
       "start": 284.68,
       "end": 286.64,
       "textEn": "It can be quite exhausting though, can't it?",
@@ -679,7 +719,7 @@
       "wordCount": 8
     },
     {
-      "index": 82,
+      "index": 87,
       "start": 286.64,
       "end": 292.04,
       "textEn": "Especially if you're walking all over the city to see all of these different landmarks.",
@@ -687,7 +727,7 @@
       "wordCount": 15
     },
     {
-      "index": 83,
+      "index": 88,
       "start": 292.04,
       "end": 296.92,
       "textEn": "So, Phil, my favourite UK landmark is Edinburgh Castle.",
@@ -695,7 +735,7 @@
       "wordCount": 9
     },
     {
-      "index": 84,
+      "index": 89,
       "start": 296.92,
       "end": 299.08,
       "textEn": "Do you have a favourite?",
@@ -703,7 +743,7 @@
       "wordCount": 5
     },
     {
-      "index": 85,
+      "index": 90,
       "start": 299.08,
       "end": 302.28,
       "textEn": "Yes. I think it's got to be.",
@@ -711,7 +751,7 @@
       "wordCount": 7
     },
     {
-      "index": 86,
+      "index": 91,
       "start": 302.28,
       "end": 309.04,
       "textEn": "Stonehenge, just because it is so old.",
@@ -719,7 +759,7 @@
       "wordCount": 7
     },
     {
-      "index": 87,
+      "index": 92,
       "start": 309.04,
       "end": 312.2,
       "textEn": "It's thousands of years old.",
@@ -727,7 +767,7 @@
       "wordCount": 5
     },
     {
-      "index": 88,
+      "index": 93,
       "start": 312.2,
       "end": 318.28,
       "textEn": "I don't think I've seen anything else that's that old.",
@@ -735,7 +775,7 @@
       "wordCount": 10
     },
     {
-      "index": 89,
+      "index": 94,
       "start": 318.28,
       "end": 321.16,
       "textEn": "Yeah. So, the Stonehenge is in England and.",
@@ -743,7 +783,7 @@
       "wordCount": 8
     },
     {
-      "index": 90,
+      "index": 95,
       "start": 321.16,
       "end": 327.76,
       "textEn": "It's a circle or a ring of really big, tall stones.",
@@ -751,7 +791,7 @@
       "wordCount": 11
     },
     {
-      "index": 91,
+      "index": 96,
       "start": 327.76,
       "end": 333.96,
       "textEn": "And humans put it up and it's really amazing because it's not fully known how they did it,",
@@ -759,7 +799,7 @@
       "wordCount": 18
     },
     {
-      "index": 92,
+      "index": 97,
       "start": 333.96,
       "end": 337.56,
       "textEn": "Because the rocks are so heavy.",
@@ -767,7 +807,7 @@
       "wordCount": 6
     },
     {
-      "index": 93,
+      "index": 98,
       "start": 337.56,
       "end": 343.96,
       "textEn": "So, if anyone comes to the UK to visit, I would really recommend going to see that.",
@@ -775,7 +815,7 @@
       "wordCount": 17
     },
     {
-      "index": 94,
+      "index": 99,
       "start": 349.52,
       "end": 352.84,
       "textEn": "So, let's look at some of the words that we talked about today.",
@@ -783,7 +823,7 @@
       "wordCount": 13
     },
     {
-      "index": 95,
+      "index": 100,
       "start": 352.84,
       "end": 355.76,
       "textEn": "And the big one was 'landmark',",
@@ -791,7 +831,7 @@
       "wordCount": 6
     },
     {
-      "index": 96,
+      "index": 101,
       "start": 355.76,
       "end": 361.36,
       "textEn": "And those are famous buildings or famous places that people visit,",
@@ -799,7 +839,7 @@
       "wordCount": 11
     },
     {
-      "index": 97,
+      "index": 102,
       "start": 361.36,
       "end": 364.16,
       "textEn": "And usually they know what they look like beforehand, often.",
@@ -807,7 +847,7 @@
       "wordCount": 10
     },
     {
-      "index": 98,
+      "index": 103,
       "start": 364.16,
       "end": 366.52,
       "textEn": "Yes. For example, the London Eye.",
@@ -815,7 +855,7 @@
       "wordCount": 6
     },
     {
-      "index": 99,
+      "index": 104,
       "start": 366.52,
       "end": 373.08,
       "textEn": "We also heard 'sightseeing', which is when you visit landmarks and famous places in a city or country.",
@@ -823,7 +863,7 @@
       "wordCount": 18
     },
     {
-      "index": 100,
+      "index": 105,
       "start": 373.08,
       "end": 376.4,
       "textEn": "Yes. And one of the ways that you can do sightseeing.",
@@ -831,7 +871,7 @@
       "wordCount": 11
     },
     {
-      "index": 101,
+      "index": 106,
       "start": 376.4,
       "end": 379.52,
       "textEn": "Is you can go on a guided tour,",
@@ -839,7 +879,7 @@
       "wordCount": 8
     },
     {
-      "index": 102,
+      "index": 107,
       "start": 379.52,
       "end": 384.56,
       "textEn": "And that's when someone, a guide, leads you around different places.",
@@ -847,7 +887,7 @@
       "wordCount": 11
     },
     {
-      "index": 103,
+      "index": 108,
       "start": 384.56,
       "end": 389.4,
       "textEn": "And they tell you about the history of all those places.",
@@ -855,7 +895,7 @@
       "wordCount": 11
     },
     {
-      "index": 104,
+      "index": 109,
       "start": 389.4,
       "end": 391.88,
       "textEn": "So, Georgie, we're out of time.",
@@ -863,7 +903,7 @@
       "wordCount": 6
     },
     {
-      "index": 105,
+      "index": 110,
       "start": 391.88,
       "end": 394.96,
       "textEn": "That's it for Real Easy English for this week.",
@@ -871,7 +911,7 @@
       "wordCount": 9
     },
     {
-      "index": 106,
+      "index": 111,
       "start": 394.96,
       "end": 399.8,
       "textEn": "But if you like landmarks, make sure you go to our website.",
@@ -879,7 +919,7 @@
       "wordCount": 12
     },
     {
-      "index": 107,
+      "index": 112,
       "start": 399.8,
       "end": 402.88,
       "textEn": "To check out the London Letter Challenge,",
@@ -887,7 +927,7 @@
       "wordCount": 7
     },
     {
-      "index": 108,
+      "index": 113,
       "start": 402.88,
       "end": 407.24,
       "textEn": "Where you can see lots of different landmarks and learn easy English.",
@@ -895,7 +935,7 @@
       "wordCount": 12
     },
     {
-      "index": 109,
+      "index": 114,
       "start": 407.24,
       "end": 412.8,
       "textEn": "And you can find a free worksheet and transcript on our website, bbclearningenglish.com.",
@@ -903,7 +943,7 @@
       "wordCount": 14
     },
     {
-      "index": 110,
+      "index": 115,
       "start": 412.8,
       "end": 413.92,
       "textEn": "Goodbye for now.",
@@ -914,7 +954,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 10,
+      "sentenceIndex": 11,
       "start": 33.16,
       "end": 36.44,
       "prompt": "That's a really famous ____ that everyone knows.",
@@ -933,7 +973,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 12,
+      "sentenceIndex": 13,
       "start": 41.2,
       "end": 44.92,
       "prompt": "I need to ____ people that they can download a free worksheet.",
@@ -952,7 +992,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 19,
+      "sentenceIndex": 20,
       "start": 73.68,
       "end": 80.08,
       "prompt": "No? No, I actually performed there with my ____ last year.",
@@ -971,7 +1011,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 27,
+      "sentenceIndex": 30,
       "start": 100.44,
       "end": 102.84,
       "prompt": "I've been in the Houses of ____.",
@@ -990,7 +1030,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 57,
+      "sentenceIndex": 61,
       "start": 199.2,
       "end": 203.36,
       "prompt": "I was always taking photos of it because it looks ____.",
@@ -1009,7 +1049,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 60,
+      "sentenceIndex": 64,
       "start": 207.52,
       "end": 209.68,
       "prompt": "It's ____, I love it.",
@@ -1028,7 +1068,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 97,
+      "sentenceIndex": 102,
       "start": 361.36,
       "end": 364.16,
       "prompt": "And usually they know what they look like ____, often.",
@@ -1047,7 +1087,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 109,
+      "sentenceIndex": 114,
       "start": 407.24,
       "end": 412.8,
       "prompt": "And you can find a free worksheet and ____ on our website, bbclearningenglish.com.",
@@ -1065,5 +1105,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

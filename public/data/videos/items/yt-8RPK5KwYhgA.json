@@ -33,14 +33,14 @@
     {
       "index": 1,
       "start": 13.13,
-      "end": 14.61,
+      "end": 14.36,
       "textEn": "But what if you just...",
       "textVi": "Nhưng nếu bạn chỉ...",
       "wordCount": 5
     },
     {
       "index": 2,
-      "start": 14.61,
+      "start": 14.36,
       "end": 18.89,
       "textEn": "Didn’t? What would happen if you stopped doing any oral hygiene?",
       "textVi": "Không làm sao? Điều gì sẽ xảy ra nếu bạn ngừng làm vệ sinh răng miệng?",
@@ -515,7 +515,7 @@
     {
       "id": "q1",
       "sentenceIndex": 2,
-      "start": 14.61,
+      "start": 14.36,
       "end": 18.89,
       "prompt": "Didn’t? What would happen if you stopped doing any oral ____?",
       "sentenceVi": "Không làm sao? Điều gì sẽ xảy ra nếu bạn ngừng làm vệ sinh răng miệng?",
@@ -665,5 +665,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

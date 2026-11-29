@@ -8,7 +8,7 @@
   "durationSec": 451,
   "level": "A2",
   "topic": "Công sở & Kinh doanh",
-  "sentenceCount": 47,
+  "sentenceCount": 46,
   "wpm": 82,
   "thumbnail": "https://i.ytimg.com/vi/vVeIjrrJZM0/hqdefault.jpg",
   "featured": false,
@@ -137,13 +137,21 @@
     {
       "index": 14,
       "start": 148.9,
-      "end": 157.47,
-      "textEn": "Sprint Sprint Scrum teams work in short cycles of work called Sprints in.",
-      "textVi": "Các nhóm Sprint Sprint Scrum làm việc theo chu kỳ ngắn gọi là Sprints.",
-      "wordCount": 13
+      "end": 150.22,
+      "textEn": "Sprint Sprint.",
+      "textVi": "Sprint Sprint.",
+      "wordCount": 2
     },
     {
       "index": 15,
+      "start": 152.8,
+      "end": 157.47,
+      "textEn": "Scrum teams work in short cycles of work called Sprints in.",
+      "textVi": "Các nhóm scrum làm việc theo chu kỳ ngắn gọi là Sprints.",
+      "wordCount": 11
+    },
+    {
+      "index": 16,
       "start": 159.19,
       "end": 166.17,
       "textEn": "Sprint a team develops tests and integrates a set of features into the product.",
@@ -151,7 +159,7 @@
       "wordCount": 14
     },
     {
-      "index": 16,
+      "index": 17,
       "start": 168.28,
       "end": 175.18,
       "textEn": "If we can get the coding done today, we'll have three days left in the sprint for testing.",
@@ -159,15 +167,15 @@
       "wordCount": 18
     },
     {
-      "index": 17,
+      "index": 18,
       "start": 181.73,
       "end": 190.44,
-      "textEn": "Product backlog product backlog Product backlog is a list of features.",
-      "textVi": "Tồn đọng sản phẩm Sản phẩm tồn đọng Sản phẩm Tồn đọng Sản phẩm là danh sách các tính năng.",
-      "wordCount": 11
+      "textEn": "Product backlog product backlog A Product backlog is a list of features.",
+      "textVi": "Tồn đọng sản phẩm Tồn đọng sản phẩm Tồn đọng sản phẩm là danh sách các tính năng.",
+      "wordCount": 12
     },
     {
-      "index": 18,
+      "index": 19,
       "start": 191.11,
       "end": 195.36,
       "textEn": "Described as user stories that will be included in the product.",
@@ -175,20 +183,12 @@
       "wordCount": 11
     },
     {
-      "index": 19,
-      "start": 198.16,
-      "end": 205.67,
-      "textEn": "Sprint Backlog Sprint Backlog Similarly a sprint backlog is a list of tasks.",
-      "textVi": "Sprint Backlog Sprint Tương tự, sprint backlog là một danh sách các tác vụ.",
-      "wordCount": 13
-    },
-    {
       "index": 20,
-      "start": 205.67,
+      "start": 198.16,
       "end": 209.37,
-      "textEn": "That need to be completed in a Sprint.",
-      "textVi": "Việc đó cần được hoàn thành trong một Sprint.",
-      "wordCount": 8
+      "textEn": "Sprint Backlog Sprint Backlog Similarly a sprint backlog is a list of tasks that need to be completed in a Sprint.",
+      "textVi": "Sprint Backlog Sprint Tương tự, Sprint backlog là danh sách các nhiệm vụ cần hoàn thành trong một Sprint.",
+      "wordCount": 21
     },
     {
       "index": 21,
@@ -209,21 +209,13 @@
     {
       "index": 23,
       "start": 239.19,
-      "end": 243.86,
-      "textEn": "The Scrum Master often viewed as the protector of the team working.",
-      "textVi": "Scrum Master thường được xem là người bảo vệ đội ngũ làm việc.",
-      "wordCount": 12
+      "end": 246.98,
+      "textEn": "The Scrum Master often viewed as the protector of the team working to ensure the team can perform at their best.",
+      "textVi": "Scrum Master thường được xem là người bảo vệ đội, làm việc để đảm bảo đội có thể thi đấu tốt nhất.",
+      "wordCount": 21
     },
     {
       "index": 24,
-      "start": 243.86,
-      "end": 246.98,
-      "textEn": "To ensure the team can perform at their best.",
-      "textVi": "Để đảm bảo đội ngũ có thể thi đấu tốt nhất.",
-      "wordCount": 9
-    },
-    {
-      "index": 25,
       "start": 249.42,
       "end": 254.93,
       "textEn": "Make sure you let the scrum master know if you see any problems that might impact this sprint.",
@@ -231,7 +223,7 @@
       "wordCount": 18
     },
     {
-      "index": 26,
+      "index": 25,
       "start": 261.33,
       "end": 272.12,
       "textEn": "Product owner product owner The product owner deals with stakeholders and makes decisions about the product and its features.",
@@ -239,7 +231,7 @@
       "wordCount": 19
     },
     {
-      "index": 27,
+      "index": 26,
       "start": 275.4,
       "end": 281.39,
       "textEn": "It's important that everyone on the team understands the product owners vision for the software.",
@@ -247,7 +239,7 @@
       "wordCount": 15
     },
     {
-      "index": 28,
+      "index": 27,
       "start": 289.06,
       "end": 300.03,
       "textEn": "Product teams product teams Scrum product teams are usually small self organized groups whose members?",
@@ -255,7 +247,7 @@
       "wordCount": 15
     },
     {
-      "index": 29,
+      "index": 28,
       "start": 300.37,
       "end": 305.1,
       "textEn": "Possess all the skills required to a working product I.",
@@ -263,7 +255,7 @@
       "wordCount": 10
     },
     {
-      "index": 30,
+      "index": 29,
       "start": 306.7,
       "end": 311.64,
       "textEn": "Really think we need to bring someone onto our product team with a marketing background.",
@@ -271,23 +263,23 @@
       "wordCount": 15
     },
     {
-      "index": 31,
+      "index": 30,
       "start": 320.45,
-      "end": 323.91,
+      "end": 323.66,
       "textEn": "Now it's your turn practice some of the words.",
       "textVi": "Giờ đến lượt bạn luyện tập một số từ.",
       "wordCount": 9
     },
     {
-      "index": 32,
-      "start": 323.91,
+      "index": 31,
+      "start": 323.66,
       "end": 327.07,
       "textEn": "We've looked at in this lesson in a moment.",
       "textVi": "Chúng ta sẽ xem lại trong bài học này ngay sau đây.",
       "wordCount": 9
     },
     {
-      "index": 33,
+      "index": 32,
       "start": 327.14,
       "end": 334.42,
       "textEn": "You'll hear a series of sentences with a word replaced with a beep Repeat each sentence.",
@@ -295,7 +287,7 @@
       "wordCount": 16
     },
     {
-      "index": 34,
+      "index": 33,
       "start": 334.43,
       "end": 343.82,
       "textEn": "Including the missing word For example if you hear we've decided to run this project in three week.",
@@ -303,7 +295,7 @@
       "wordCount": 18
     },
     {
-      "index": 35,
+      "index": 34,
       "start": 349.15,
       "end": 354.33,
       "textEn": "You can say we've decided to run this project in three weeks Sprints.",
@@ -311,39 +303,39 @@
       "wordCount": 13
     },
     {
-      "index": 36,
+      "index": 35,
       "start": 356.24,
-      "end": 363.23,
+      "end": 362.98,
       "textEn": "You We'll provide the answer after each question ready.",
       "textVi": "Bạn Chúng tôi sẽ cung cấp câu trả lời sau mỗi câu hỏi đã sẵn sàng.",
       "wordCount": 9
     },
     {
-      "index": 37,
-      "start": 363.23,
+      "index": 36,
+      "start": 362.98,
       "end": 365.03,
       "textEn": "Let's give it a go.",
       "textVi": "Hãy thử xem sao.",
       "wordCount": 5
     },
     {
-      "index": 38,
+      "index": 37,
       "start": 369.76,
-      "end": 371.32,
+      "end": 371.07,
       "textEn": "With Norman leaving us.",
       "textVi": "Norman rời bỏ chúng ta.",
       "wordCount": 4
     },
     {
-      "index": 39,
-      "start": 371.32,
+      "index": 38,
+      "start": 371.07,
       "end": 373.89,
       "textEn": "Need another programmer on our product.",
       "textVi": "Cần thêm một lập trình viên cho sản phẩm của chúng tôi.",
       "wordCount": 6
     },
     {
-      "index": 40,
+      "index": 39,
       "start": 379.15,
       "end": 384.81,
       "textEn": "Answer with Norman leaving us will need another programmer on our product team.",
@@ -351,7 +343,7 @@
       "wordCount": 13
     },
     {
-      "index": 41,
+      "index": 40,
       "start": 390.11,
       "end": 392.95,
       "textEn": "There are just two features left in our product.",
@@ -359,7 +351,7 @@
       "wordCount": 9
     },
     {
-      "index": 42,
+      "index": 41,
       "start": 398.44,
       "end": 402.51,
       "textEn": "Answer, there are just two features left in our product backlog.",
@@ -367,7 +359,7 @@
       "wordCount": 11
     },
     {
-      "index": 43,
+      "index": 42,
       "start": 408.61,
       "end": 413.97,
       "textEn": "Our scrum sure knows how to run a focused and productive meeting.",
@@ -375,7 +367,7 @@
       "wordCount": 12
     },
     {
-      "index": 44,
+      "index": 43,
       "start": 418.72,
       "end": 423.54,
       "textEn": "Answer our Scrum master sure knows how to run a focused and productive meeting.",
@@ -383,7 +375,7 @@
       "wordCount": 14
     },
     {
-      "index": 45,
+      "index": 44,
       "start": 431.46,
       "end": 437.72,
       "textEn": "That's all for this episode of video vocab be sure to check out our website at.",
@@ -391,7 +383,7 @@
       "wordCount": 16
     },
     {
-      "index": 46,
+      "index": 45,
       "start": 440.43,
       "end": 448.88,
       "textEn": "Www.att.com/biz Nough singlish vocabulary thanks for watching and see you again soon.",
@@ -459,7 +451,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 25,
+      "sentenceIndex": 24,
       "start": 249.42,
       "end": 254.93,
       "prompt": "Make sure you let the scrum master know if you see any problems that might ____ this sprint.",
@@ -478,7 +470,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 27,
+      "sentenceIndex": 26,
       "start": 275.4,
       "end": 281.39,
       "prompt": "It's important that everyone on the team understands the product owners vision for the ____.",
@@ -497,7 +489,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 30,
+      "sentenceIndex": 29,
       "start": 306.7,
       "end": 311.64,
       "prompt": "Really think we need to bring someone onto our product team with a ____ background.",
@@ -516,8 +508,8 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 39,
-      "start": 371.32,
+      "sentenceIndex": 38,
+      "start": 371.07,
       "end": 373.89,
       "prompt": "Need another ____ on our product.",
       "sentenceVi": "Cần thêm một lập trình viên cho sản phẩm của chúng tôi.",
@@ -535,7 +527,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 43,
+      "sentenceIndex": 42,
       "start": 408.61,
       "end": 413.97,
       "prompt": "Our scrum sure knows how to run a focused and ____ meeting.",
@@ -552,5 +544,6 @@
       "ipa": "/prəˈdʌk.tɪv/",
       "pos": "adj"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

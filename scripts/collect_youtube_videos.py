@@ -515,9 +515,92 @@ def is_valid_english_text(text: str) -> bool:
     return len(re.findall(r"[A-Za-z]", text)) >= 2
 
 
-def _split_at_sentence_boundaries(text: str, start: float, end: float) -> List[Tuple[str, float, float]]:
-    spans: List[str] = []
+CURRENT_TIMESTAMP_VERSION = 3
+
+
+def _align_word_timestamps(
+    cleaned_text: str,
+    raw_words: Optional[List[Dict[str, Any]]],
+) -> Optional[List[float]]:
+    """
+    Map each space-separated token in cleaned_text to its exact word-level timestamp
+    from YouTube json3 (tOffsetMs), srv3 (<s t="...">), or VTT (<HH:MM:SS.mmm>).
+    Returns None if raw_words is missing or alignment confidence is too low.
+    """
+    if not raw_words or not cleaned_text:
+        return None
+    tokens = cleaned_text.split(" ")
+    if not tokens:
+        return None
+
+    def _norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9']", "", html.unescape(s or "").lower())
+
+    valid_raw: List[Tuple[str, float]] = []
+    for item in raw_words:
+        if not isinstance(item, dict):
+            continue
+        w_str = str(item.get("w", "")).strip()
+        if not w_str:
+            continue
+        try:
+            t_val = float(item.get("t", 0.0))
+        except (TypeError, ValueError):
+            continue
+        valid_raw.append((_norm(w_str), max(0.0, t_val)))
+
+    if len(valid_raw) < 2:
+        return None
+
+    aligned: List[Optional[float]] = []
+    matched = 0
+    cursor = 0
+    for tok in tokens:
+        nt = _norm(tok)
+        found_t: Optional[float] = None
+        if nt:
+            limit = min(len(valid_raw), cursor + 7)
+            for k in range(cursor, limit):
+                rw, rt = valid_raw[k]
+                if rw and (rw == nt or (len(nt) >= 3 and (nt in rw or rw in nt))):
+                    found_t = rt
+                    cursor = k + 1
+                    matched += 1
+                    break
+        aligned.append(found_t)
+
+    if matched < max(1, int(len(tokens) * 0.6)):
+        return None
+
+    # Fill any unmatched token timestamps monotonically from neighbors
+    first_known = next((t for t in aligned if t is not None), valid_raw[0][1])
+    out: List[float] = []
+    last_t = first_known
+    for t in aligned:
+        if t is not None:
+            last_t = max(last_t, t)
+        out.append(last_t)
+    return out
+
+
+def _split_at_sentence_boundaries(
+    text: str,
+    start: float,
+    end: float,
+    word_times: Optional[List[float]] = None,
+) -> List[Tuple[str, float, float, bool]]:
+    """
+    Split a single raw YouTube caption fragment at internal sentence boundaries (. ? !).
+    - If word_times (from json3 tOffsetMs / srv3 / VTT) is available, anchor each split
+      span directly to the exact first-word timestamp of the next sentence (zero interpolation!).
+    - Otherwise (fallback cache without tOffsetMs), estimate inside [start, end] and pull
+      each subsequent sentence's start earlier by 0.25s (clamped >= start + 0.15) so opening
+      words like "I usually..." are never swallowed.
+    Returns tuples: (span_text, span_start, span_end, is_exact_timing).
+    """
+    span_ranges: List[Tuple[int, int, str]] = []
     cur: List[str] = []
+    cur_start_idx = 0
     tokens = text.split(" ")
     for i, tok in enumerate(tokens):
         cur.append(tok)
@@ -527,26 +610,69 @@ def _split_at_sentence_boundaries(text: str, start: float, end: float) -> List[T
         is_abbrev = low_tok in ABBREVIATIONS or bool(re.fullmatch(r"[A-Za-z]\.", clean_tok))
         is_decimal = bool(re.search(r"\d\.$", clean_tok))
         if is_end_punct and not is_abbrev and not is_decimal and i < len(tokens) - 1:
-            spans.append(" ".join(cur).strip())
+            span_ranges.append((cur_start_idx, i, " ".join(cur).strip()))
             cur = []
+            cur_start_idx = i + 1
     if cur:
-        spans.append(" ".join(cur).strip())
+        span_ranges.append((cur_start_idx, len(tokens) - 1, " ".join(cur).strip()))
 
-    if len(spans) <= 1:
-        return [(text, start, end)]
+    if len(span_ranges) <= 1:
+        return [(text, start, end, True)]
 
+    # Path A: Exact word-level timestamps available!
+    if word_times and len(word_times) == len(tokens):
+        out: List[Tuple[str, float, float, bool]] = []
+        for idx, (s_idx, _e_idx, s_txt) in enumerate(span_ranges):
+            if idx == 0:
+                sp_start = start
+            else:
+                raw_wt = word_times[s_idx]
+                prev_st = out[-1][1]
+                sp_start = max(prev_st + 0.15, min(end - 0.1, max(start, raw_wt)))
+            if idx == len(span_ranges) - 1:
+                sp_end = max(sp_start + 0.15, end)
+            else:
+                nxt_s_idx = span_ranges[idx + 1][0]
+                nxt_wt = word_times[nxt_s_idx]
+                sp_end = max(sp_start + 0.15, min(end, max(start, nxt_wt)))
+            out.append((s_txt, sp_start, sp_end, True))
+        # Ensure contiguous non-overlapping spans inside this fragment
+        for k in range(len(out) - 1):
+            t0, st0, en0, ex0 = out[k]
+            nxt_st = out[k + 1][1]
+            if en0 > nxt_st and nxt_st > st0:
+                out[k] = (t0, st0, nxt_st, ex0)
+        return out
+
+    # Path B: Fallback without word-level offsets — proportional split inside [start, end]
+    # with protective -0.25s lead-in on subsequent spans so opening words aren't clipped.
+    spans = [sr[2] for sr in span_ranges]
     total_chars = max(1, sum(len(s) for s in spans))
     dur = max(0.4, end - start)
-    out: List[Tuple[str, float, float]] = []
-    cursor = start
+
+    raw_bounds: List[float] = [start]
+    cum = 0
+    for s in spans[:-1]:
+        cum += len(s)
+        raw_bounds.append(min(end, start + dur * (cum / total_chars)))
+    raw_bounds.append(end)
+
+    adjusted_starts: List[float] = [start]
+    for idx in range(1, len(spans)):
+        lead_start = raw_bounds[idx] - 0.25
+        min_allowed = max(start + 0.15, adjusted_starts[-1] + 0.15)
+        max_allowed = max(min_allowed, end - 0.15)
+        adjusted_starts.append(min(max_allowed, max(min_allowed, lead_start)))
+
+    out_fb: List[Tuple[str, float, float, bool]] = []
     for idx, s in enumerate(spans):
-        frac = len(s) / total_chars
-        seg_end = end if idx == len(spans) - 1 else min(end, cursor + dur * frac)
-        if seg_end <= cursor:
-            seg_end = cursor + 0.3
-        out.append((s, cursor, seg_end))
-        cursor = seg_end
-    return out
+        sp_start = adjusted_starts[idx]
+        if idx == len(spans) - 1:
+            sp_end = max(sp_start + 0.2, end)
+        else:
+            sp_end = max(sp_start + 0.15, adjusted_starts[idx + 1])
+        out_fb.append((s, sp_start, sp_end, False))
+    return out_fb
 
 
 def _split_single_overlong_atom(text: str, start: float, end: float, max_words: int = 24) -> List[Tuple[str, float, float]]:
@@ -600,49 +726,66 @@ def _split_single_overlong_atom(text: str, start: float, end: float, max_words: 
 def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
     Merge raw YouTube caption fragments into clean sentences strictly anchored to
-    original YouTube timestamps:
-      - sentence.start = first_frag["start"]
-      - sentence.end   = last_frag["start"] + last_frag["duration"] (clamped at next raw
-        fragment's start when YouTube's 2-line rolling display duration overlaps!)
-      - Intra-fragment punctuation splits interpolate ONLY inside that single fragment;
-        the next raw fragment always re-anchors to its exact real YouTube start.
-      - Final overlap pass ONLY clamps sentence[i].end = min(sentence[i].end, sentence[i+1].start)
-        and NEVER pushes sentence[i+1].start forward.
+    original YouTube timestamps (v3):
+      - Uses exact word-level timestamps (tOffsetMs / srv3 <s t> / VTT inline) when present
+        so intra-fragment splits never drift or swallow opening words.
+      - Clamps YouTube's overlapping 2-line display tails to next_frag.start BEFORE splitting.
+      - Protects opening words on fallback splits without tOffsetMs (-0.25s lead-in).
+      - Caps abnormal tail stretching on short 1-4 word sentences using actual video WPM + 0.4s.
+      - Final non-drifting overlap pass ONLY clamps sentence[i].end <= sentence[i+1].start.
     """
-    # Step 1: Clean raw fragments while preserving exact YouTube start/end
-    clean_frags: List[Tuple[str, float, float]] = []
+    # Step 1: Clean raw fragments while preserving exact YouTube start/end & optional word_times
+    clean_frags: List[Tuple[str, float, float, Optional[List[float]]]] = []
     for sn in raw_snippets:
         txt = clean_caption_text(sn.get("text", ""))
-        if not is_valid_english_text(txt):
+        # Keep short/numeric fragments like "7:00.", "I", "a", "2025." so sentence endings aren't lost
+        if not txt or not re.search(r"[A-Za-z0-9]", txt):
             continue
         st = max(0.0, float(sn.get("start", 0.0)))
         dur = max(0.25, float(sn.get("duration", 2.0)))
-        clean_frags.append((txt, st, st + dur))
+        w_times = _align_word_timestamps(txt, sn.get("words"))
+        clean_frags.append((txt, st, st + dur, w_times))
 
     if not clean_frags:
         return []
 
+    # Estimate actual speaking speed (words/sec) across clamped fragments for short-sentence tail capping
+    total_spoken_words = 0
+    total_spoken_sec = 0.0
+    for i, (txt, st, raw_end, _wt) in enumerate(clean_frags):
+        fe = raw_end
+        if i + 1 < len(clean_frags) and clean_frags[i + 1][1] > st:
+            fe = min(raw_end, clean_frags[i + 1][1])
+        d = max(0.2, min(fe - st, 12.0))
+        wc = len(txt.split())
+        if wc > 0 and d > 0.15:
+            total_spoken_words += wc
+            total_spoken_sec += d
+    est_wps = (total_spoken_words / total_spoken_sec) if total_spoken_sec > 2.0 else 2.3
+    est_wps = max(1.6, min(4.2, est_wps))
+
     # Step 2: Clamp overlapping 2-line screen display tails to next fragment's real start
     # BEFORE splitting mid-fragment punctuation, so intra-fragment splits never drift past next_frag.start!
-    atoms: List[Tuple[str, float, float]] = []
-    for i, (txt, st, raw_end) in enumerate(clean_frags):
+    atoms: List[Tuple[str, float, float, bool]] = []
+    for i, (txt, st, raw_end, w_times) in enumerate(clean_frags):
         frag_end = raw_end
         if i + 1 < len(clean_frags):
             next_st = clean_frags[i + 1][1]
             if next_st > st:
                 frag_end = min(raw_end, next_st)
         frag_end = max(st + 0.2, frag_end)
-        atoms.extend(_split_at_sentence_boundaries(txt, st, frag_end))
+        atoms.extend(_split_at_sentence_boundaries(txt, st, frag_end, word_times=w_times))
 
     if not atoms:
         return []
 
     # Step 3: Group atoms into sentences, keeping individual atom anchors intact
-    merged: List[Tuple[str, float, float]] = []
-    buf_atoms: List[Tuple[str, float, float]] = []
+    # Tuple: (text, g_start, g_end, last_atom_start, last_atom_words, all_exact)
+    merged: List[Tuple[str, float, float, float, int, bool]] = []
+    buf_atoms: List[Tuple[str, float, float, bool]] = []
     buf_words = 0
 
-    def emit_group(group: List[Tuple[str, float, float]]):
+    def emit_group(group: List[Tuple[str, float, float, bool]]):
         if not group:
             return
         combined = re.sub(r"\s+", " ", " ".join(a[0] for a in group)).strip()
@@ -650,10 +793,14 @@ def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, An
             return
         g_start = group[0][1]
         g_end = max(group[-1][2], g_start + 0.25)
+        last_st = group[-1][1]
+        last_wc = max(1, len(group[-1][0].split()))
+        all_ex = all(a[3] for a in group)
         if len(group) == 1:
-            merged.extend(_split_single_overlong_atom(combined, g_start, g_end, max_words=24))
+            for c_txt, c_st, c_en in _split_single_overlong_atom(combined, g_start, g_end, max_words=24):
+                merged.append((c_txt, c_st, c_en, c_st, max(1, len(c_txt.split())), all_ex))
         else:
-            merged.append((combined, g_start, g_end))
+            merged.append((combined, g_start, g_end, last_st, last_wc, all_ex))
 
     def flush():
         nonlocal buf_atoms, buf_words
@@ -677,36 +824,44 @@ def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, An
         buf_atoms = []
         buf_words = 0
 
-    for txt, st, en in atoms:
+    for txt, st, en, ex in atoms:
         wcnt = len(txt.split())
+        last_tok = txt.split()[-1]
+        clean_last = last_tok.strip("\"'”’)")
+        is_end_punct = bool(re.search(r"[.!?][\"'”’)\]]*$", last_tok))
+        is_abbrev = clean_last.lower() in ABBREVIATIONS or bool(re.fullmatch(r"[A-Za-z]\.", clean_last))
+        is_decimal = bool(re.search(r"\d\.$", clean_last)) and not bool(re.search(r"\d:\d{2}\.$", clean_last))
+        atom_closes_sentence = is_end_punct and not is_abbrev and not is_decimal
+
         if buf_atoms:
             prev_end = buf_atoms[-1][2]
             gap = st - prev_end
             projected_words = buf_words + wcnt
             projected_dur = en - buf_atoms[0][1]
+            # Don't orphan a 1-2 word sentence-ending tail (e.g. "face.", "7:00.") onto the next sentence
+            is_short_closing_tail = atom_closes_sentence and wcnt <= 2 and gap < 1.2
             # Always flush across real silence/music gaps (>= 1.8s) or comfortable dictation limits
             if gap >= 1.8 or (gap >= 1.4 and buf_words >= 4) or (
-                buf_words >= 6 and (projected_words > 18 or projected_dur > 8.5)
+                not is_short_closing_tail
+                and buf_words >= 6
+                and (projected_words > 18 or projected_dur > 8.5)
             ):
                 flush()
 
-        buf_atoms.append((txt, st, en))
+        buf_atoms.append((txt, st, en, ex))
         buf_words += wcnt
 
-        last_tok = txt.split()[-1]
-        clean_last = last_tok.strip("\"'”’)")
-        is_end_punct = bool(re.search(r"[.!?][\"'”’)\]]*$", last_tok))
-        is_abbrev = clean_last.lower() in ABBREVIATIONS or bool(re.fullmatch(r"[A-Za-z]\.", clean_last))
-        is_decimal = bool(re.search(r"\d\.$", clean_last))
         cur_dur = buf_atoms[-1][2] - buf_atoms[0][1]
-        if (is_end_punct and not is_abbrev and not is_decimal and buf_words >= 3) or buf_words >= 18 or cur_dur >= 8.2:
+        # Flush crisp >= 2-word complete sentences (e.g. "Let's start.", "Are you ready?", "Thank you.")
+        if (atom_closes_sentence and buf_words >= 2) or buf_words >= 18 or cur_dur >= 8.2:
             flush()
 
     flush()
 
-    # Step 4: Format sentences preserving exact start; ONLY clamp end against next sentence's start!
+    # Step 4: Format sentences, cap abnormal tail stretch on short 1-4 word sentences,
+    # and enforce non-drifting overlap clamp (sentence[i].end <= sentence[i+1].start).
     raw_sentences: List[Dict[str, Any]] = []
-    for txt, st, en in merged:
+    for txt, st, en, last_atom_st, last_atom_wc, _all_ex in merged:
         txt = re.sub(r"\s+", " ", txt).strip()
         if txt and txt[0].islower():
             txt = txt[0].upper() + txt[1:]
@@ -715,6 +870,17 @@ def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, An
         wc = len(re.findall(r"[A-Za-z0-9']+", txt))
         if wc < 2:
             continue
+
+        # Short-sentence tail cap (1-4 words): prevent YouTube caption linger from stretching
+        # a quick utterance (e.g. "Are you ready?") to 3-5s and bleeding into the next line.
+        if wc <= 4:
+            if abs(last_atom_st - st) < 0.05:
+                safe_end = st + max(1.1, (wc / est_wps) + 0.4)
+            else:
+                safe_end = last_atom_st + max(0.85, (last_atom_wc / est_wps) + 0.4)
+            if en > safe_end:
+                en = safe_end
+
         st_r = round(max(0.0, st), 2)
         en_r = round(max(st_r + 0.2, en), 2)
         raw_sentences.append({
@@ -750,7 +916,11 @@ def _parse_vtt_timestamp(raw: str) -> float:
 
 
 def parse_json3_subtitles(raw_text: str) -> List[Dict[str, Any]]:
-    """Parse YouTube json3 subtitle file into normalized raw snippets [{text, start, duration}]."""
+    """
+    Parse YouTube json3 subtitle file into normalized raw snippets:
+    [{text, start, duration, words?: [{w, t}, ...]}].
+    Preserves exact per-word tOffsetMs timestamps when provided by YouTube.
+    """
     stripped = (raw_text or "").strip()
     if not stripped or not stripped.startswith("{"):
         return []
@@ -777,22 +947,42 @@ def parse_json3_subtitles(raw_text: str) -> List[Dict[str, Any]]:
                 dur_ms = max(400.0, float(events[idx + 1]["tStartMs"]) - start_ms)
             else:
                 dur_ms = 2000.0
+
+        # Extract word-level tOffsetMs timestamps when present
+        words: List[Dict[str, Any]] = []
+        has_word_offsets = False
+        for seg in segs:
+            raw_u = str(seg.get("utf8", ""))
+            off_ms = seg.get("tOffsetMs")
+            if off_ms is not None:
+                has_word_offsets = True
+            try:
+                t_sec = round(max(0.0, (start_ms + float(off_ms or 0.0)) / 1000.0), 3)
+            except (TypeError, ValueError):
+                t_sec = round(max(0.0, start_ms / 1000.0), 3)
+            for tok in re.sub(r"\s+", " ", raw_u.replace("\n", " ")).strip().split(" "):
+                if tok:
+                    words.append({"w": tok, "t": t_sec})
+
         # Deduplicate exact repeat lines produced by YouTube rolling captions
         if snippets and snippets[-1]["text"] == text and abs(snippets[-1]["start"] - start_ms / 1000.0) < 0.8:
             continue
-        snippets.append({
+        entry: Dict[str, Any] = {
             "text": text,
             "start": round(max(0.0, start_ms / 1000.0), 3),
             "duration": round(max(0.3, float(dur_ms) / 1000.0), 3),
-        })
+        }
+        if has_word_offsets and len(words) >= 2:
+            entry["words"] = words
+        snippets.append(entry)
     return snippets
 
 
 def parse_xml_srv3_subtitles(raw_text: str) -> List[Dict[str, Any]]:
     """
-    Parse YouTube XML subtitle formats (srv3 <p t="" d=""><s>...</s></p>,
+    Parse YouTube XML subtitle formats (srv3 <p t="" d=""><s t="">...</s></p>,
     srv1/srv2 <text start="" dur="">...</text>, and TTML <p begin="" end="">...</p>)
-    into normalized raw snippets [{text, start, duration}].
+    into normalized raw snippets [{text, start, duration, words?: [{w, t}, ...]}].
     """
     stripped = (raw_text or "").strip()
     if not stripped or "<" not in stripped:
@@ -867,13 +1057,40 @@ def parse_xml_srv3_subtitles(raw_text: str) -> List[Dict[str, Any]]:
             if dur is None or dur <= 0:
                 dur = 2.0
 
+        # Extract srv3 word-level <s t="offset_ms"> timestamps if present
+        words: List[Dict[str, Any]] = []
+        has_word_offsets = False
+        if "t" in el.attrib:
+            s_children = [ch for ch in el if local_tag(ch) == "s"]
+            if s_children:
+                if el.text and el.text.strip():
+                    for tok in re.sub(r"\s+", " ", html.unescape(el.text).replace("\n", " ")).strip().split(" "):
+                        if tok:
+                            words.append({"w": tok, "t": round(max(0.0, start), 3)})
+                for ch in s_children:
+                    off_attr = ch.attrib.get("t")
+                    if off_attr is not None:
+                        has_word_offsets = True
+                    try:
+                        off_sec = float(off_attr) / 1000.0 if off_attr is not None else 0.0
+                    except ValueError:
+                        off_sec = 0.0
+                    t_sec = round(max(0.0, start + off_sec), 3)
+                    chunk_txt = html.unescape("".join(ch.itertext()))
+                    for tok in re.sub(r"\s+", " ", chunk_txt.replace("\n", " ")).strip().split(" "):
+                        if tok:
+                            words.append({"w": tok, "t": t_sec})
+
         if snippets and snippets[-1]["text"] == text and abs(snippets[-1]["start"] - start) < 0.8:
             continue
-        snippets.append({
+        entry: Dict[str, Any] = {
             "text": text,
             "start": round(max(0.0, start), 3),
             "duration": round(max(0.3, dur), 3),
-        })
+        }
+        if has_word_offsets and len(words) >= 2:
+            entry["words"] = words
+        snippets.append(entry)
     return snippets
 
 
@@ -900,11 +1117,35 @@ def _parse_subtitle_payload(raw_text: str, ext: str = "") -> List[Dict[str, Any]
 
 
 def parse_vtt_subtitles(raw_text: str) -> List[Dict[str, Any]]:
-    """Parse WebVTT subtitle file (including rolling YouTube auto-subs) into [{text, start, duration}]."""
+    """
+    Parse WebVTT subtitle file (including rolling YouTube auto-subs with inline
+    word timestamps like <00:01:04.120><c> word</c>) into [{text, start, duration, words?}].
+    """
     normalized = (raw_text or "").replace("\r\n", "\n").replace("\r", "\n")
     blocks = re.split(r"\n{2,}", normalized)
     snippets: List[Dict[str, Any]] = []
     prev_line_clean = ""
+    ts_tag_re = re.compile(r"<(\d{1,2}:\d{2}(?::\d{2})?[.,]\d+)>")
+
+    def _extract_vtt_line_words(raw_line: str, base_start: float) -> Tuple[str, List[Dict[str, Any]], bool]:
+        parts = ts_tag_re.split(raw_line)
+        has_inline = len(parts) > 1
+        cur_t = base_start
+        words: List[Dict[str, Any]] = []
+        plain_parts: List[str] = []
+        for idx_p, part in enumerate(parts):
+            if idx_p % 2 == 1:
+                cur_t = _parse_vtt_timestamp(part)
+                continue
+            cleaned = re.sub(r"</?[^>]+>", "", part)
+            cleaned = html.unescape(cleaned)
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
+            if cleaned:
+                plain_parts.append(cleaned)
+                for tok in cleaned.split(" "):
+                    if tok:
+                        words.append({"w": tok, "t": round(max(0.0, cur_t), 3)})
+        return " ".join(plain_parts).strip(), words, has_inline
 
     for block in blocks:
         lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
@@ -920,33 +1161,44 @@ def parse_vtt_subtitles(raw_text: str) -> List[Dict[str, Any]]:
         dur = max(0.3, end - start)
 
         cue_lines: List[str] = []
+        cue_words_per_line: List[Tuple[List[Dict[str, Any]], bool]] = []
         for cl in lines[time_idx + 1:]:
-            # Strip inline VTT word timestamps (<00:00:01.200>) and <c> styling tags
-            cl = re.sub(r"<\d{1,2}:\d{2}(?::\d{2})?[.,]\d+>", "", cl)
-            cl = re.sub(r"</?[^>]+>", "", cl)
-            cl = html.unescape(cl)
-            cl = re.sub(r"\s+", " ", cl).strip()
-            if cl:
-                cue_lines.append(cl)
+            plain_cl, line_words, has_inl = _extract_vtt_line_words(cl, start)
+            if plain_cl:
+                cue_lines.append(plain_cl)
+                cue_words_per_line.append((line_words, has_inl))
         if not cue_lines:
             continue
 
         # Handle YouTube 2-line rolling auto-caption overlap (line 1 repeats previous cue's bottom line)
         if len(cue_lines) >= 2 and prev_line_clean and cue_lines[0].lower() == prev_line_clean.lower():
             text = " ".join(cue_lines[1:]).strip()
+            selected_word_lists = cue_words_per_line[1:]
         else:
             text = " ".join(cue_lines).strip()
+            selected_word_lists = cue_words_per_line
 
         prev_line_clean = cue_lines[-1]
         if not text:
             continue
         if snippets and snippets[-1]["text"].lower() == text.lower():
             continue
-        snippets.append({
+
+        flat_words: List[Dict[str, Any]] = []
+        any_inline = False
+        for wl, has_inl in selected_word_lists:
+            if has_inl:
+                any_inline = True
+            flat_words.extend(wl)
+
+        entry: Dict[str, Any] = {
             "text": text,
             "start": round(max(0.0, start), 3),
             "duration": round(dur, 3),
-        })
+        }
+        if any_inline and len(flat_words) >= 2:
+            entry["words"] = flat_words
+        snippets.append(entry)
     return snippets
 
 
@@ -1821,7 +2073,7 @@ def main():
         }
         detail_payload = {
             **meta_row,
-            "timestampVersion": 2,
+            "timestampVersion": CURRENT_TIMESTAMP_VERSION,
             "isManualCaption": is_manual,
             "cefrMetrics": cefr_dbg,
             "sentences": sentences,
@@ -1858,7 +2110,7 @@ def main():
                     continue
                 if args.tier != "all" and slug not in selected_slugs:
                     continue
-                if not args.force_fix and int(old_detail.get("timestampVersion", 1)) >= 2:
+                if not args.force_fix and int(old_detail.get("timestampVersion", 1)) >= CURRENT_TIMESTAMP_VERSION:
                     skipped_done += 1
                     continue
 
@@ -1882,6 +2134,7 @@ def main():
                     raw_snippets = cached_entry["snippets"]
                     is_manual = bool(cached_entry.get("isManual", is_manual))
                 else:
+                    backup_cache_entry = cached_entry if isinstance(cached_entry, dict) else None
                     if args.refetch_subs and yt_id in transcript_cache:
                         del transcript_cache[yt_id]
                     raw_snippets, is_manual, status, sub_source = fetch_english_transcript(
@@ -1894,7 +2147,14 @@ def main():
                         cookie_file=cookie_file,
                         proxy_url=proxy_url,
                     )
-                    if status == "rate_limited":
+                    if not raw_snippets and backup_cache_entry and backup_cache_entry.get("snippets"):
+                        # Restore cache & fall back gracefully when remote refetch hits 429/network error
+                        transcript_cache[yt_id] = backup_cache_entry
+                        raw_snippets = backup_cache_entry["snippets"]
+                        is_manual = bool(backup_cache_entry.get("isManual", is_manual))
+                        sub_source = "CACHE-FB"
+                        print(f"    ! [REFETCH-FALLBACK] {vid}: remote status={status}, falling back to cached raw snippets.")
+                    elif status == "rate_limited":
                         print(f"    ! [RATE-LIMIT] Stopped remote refetch on {vid}; checkpointing progress.")
                         break
 
@@ -1927,7 +2187,7 @@ def main():
 
                 updated_detail = {
                     **old_detail,
-                    "timestampVersion": 2,
+                    "timestampVersion": CURRENT_TIMESTAMP_VERSION,
                     "isManualCaption": is_manual,
                     "sentenceCount": len(new_sentences),
                     "sentences": new_sentences,

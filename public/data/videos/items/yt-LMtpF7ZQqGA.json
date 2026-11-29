@@ -8,7 +8,7 @@
   "durationSec": 299,
   "level": "B1",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 76,
+  "sentenceCount": 79,
   "wpm": 146,
   "thumbnail": "https://i.ytimg.com/vi/LMtpF7ZQqGA/hqdefault.jpg",
   "featured": false,
@@ -25,29 +25,37 @@
     {
       "index": 0,
       "start": 0.08,
-      "end": 1.24,
-      "textEn": "Hi Becca. How are you?",
-      "textVi": "Chào Becca. Bạn khỏe không?",
-      "wordCount": 5
+      "end": 0.33,
+      "textEn": "Hi Becca.",
+      "textVi": "Chào Becca.",
+      "wordCount": 2
     },
     {
       "index": 1,
+      "start": 0.33,
+      "end": 1.24,
+      "textEn": "How are you?",
+      "textVi": "Bạn khỏe không?",
+      "wordCount": 3
+    },
+    {
+      "index": 2,
       "start": 1.24,
-      "end": 2.42,
+      "end": 2.17,
       "textEn": "I'm well, thank you, Neil.",
       "textVi": "Tôi khỏe, cảm ơn bạn, Neil.",
       "wordCount": 5
     },
     {
-      "index": 2,
-      "start": 2.42,
+      "index": 3,
+      "start": 2.17,
       "end": 2.96,
       "textEn": "How are you?",
       "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 2.96,
       "end": 4.36,
       "textEn": "I'm very well, thanks.",
@@ -55,7 +63,7 @@
       "wordCount": 4
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 4.36,
       "end": 9.92,
       "textEn": "We're talking about oceans today, and I know you live near the sea.",
@@ -63,7 +71,7 @@
       "wordCount": 13
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 9.92,
       "end": 11.4,
       "textEn": "Is that because you like oceans?",
@@ -71,7 +79,7 @@
       "wordCount": 6
     },
     {
-      "index": 6,
+      "index": 7,
       "start": 11.4,
       "end": 15.72,
       "textEn": "Yes, I do live near the seaside and I love oceans.",
@@ -79,7 +87,7 @@
       "wordCount": 11
     },
     {
-      "index": 7,
+      "index": 8,
       "start": 15.72,
       "end": 19.0,
       "textEn": "Well, we're going to be talking about the ocean in this episode,",
@@ -87,7 +95,7 @@
       "wordCount": 12
     },
     {
-      "index": 8,
+      "index": 9,
       "start": 19.0,
       "end": 23.76,
       "textEn": "But people need to know that they can find a worksheet and a transcript.",
@@ -95,7 +103,7 @@
       "wordCount": 14
     },
     {
-      "index": 9,
+      "index": 10,
       "start": 23.76,
       "end": 28.44,
       "textEn": "To help them understand everything on our website, at bbclearningenglish.com.",
@@ -103,15 +111,23 @@
       "wordCount": 11
     },
     {
-      "index": 10,
+      "index": 11,
       "start": 34.16,
-      "end": 37.76,
-      "textEn": "OK Becca. So, why do you love the ocean?",
-      "textVi": "Được rồi Becca. Vậy tại sao bạn lại yêu đại dương?",
-      "wordCount": 9
+      "end": 34.74,
+      "textEn": "OK Becca.",
+      "textVi": "Được rồi Becca.",
+      "wordCount": 2
     },
     {
-      "index": 11,
+      "index": 12,
+      "start": 34.74,
+      "end": 37.76,
+      "textEn": "So, why do you love the ocean?",
+      "textVi": "Vậy tại sao bạn lại yêu đại dương?",
+      "wordCount": 7
+    },
+    {
+      "index": 13,
       "start": 37.76,
       "end": 41.56,
       "textEn": "Ooh, I love the ocean because it's very big.",
@@ -119,7 +135,7 @@
       "wordCount": 9
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 41.56,
       "end": 46.88,
       "textEn": "And in there live lots of really cool sea creatures.",
@@ -127,7 +143,7 @@
       "wordCount": 10
     },
     {
-      "index": 13,
+      "index": 15,
       "start": 46.88,
       "end": 49.28,
       "textEn": "Yeah. Have you got a favourite sea creature?",
@@ -135,7 +151,7 @@
       "wordCount": 8
     },
     {
-      "index": 14,
+      "index": 16,
       "start": 49.28,
       "end": 51.52,
       "textEn": "Difficult question for me to answer, Neil.",
@@ -143,7 +159,7 @@
       "wordCount": 7
     },
     {
-      "index": 15,
+      "index": 17,
       "start": 51.52,
       "end": 55.88,
       "textEn": "I love them all, but I really like octopuses.",
@@ -151,7 +167,7 @@
       "wordCount": 9
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 55.88,
       "end": 59.04,
       "textEn": "Octopuses? Why do you like octopuses?",
@@ -159,7 +175,7 @@
       "wordCount": 6
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 59.04,
       "end": 63.2,
       "textEn": "They're very intelligent, very smart creatures.",
@@ -167,7 +183,7 @@
       "wordCount": 6
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 63.2,
       "end": 66.48,
       "textEn": "And I also really like the way that they move through the water.",
@@ -175,7 +191,7 @@
       "wordCount": 13
     },
     {
-      "index": 19,
+      "index": 21,
       "start": 66.48,
       "end": 68.36,
       "textEn": "They swim with their tentacles.",
@@ -183,7 +199,7 @@
       "wordCount": 5
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 68.36,
       "end": 71.24,
       "textEn": "Tentacles? That's the name for their legs.",
@@ -191,23 +207,23 @@
       "wordCount": 7
     },
     {
-      "index": 21,
-      "start": 71.24,
-      "end": 75.36,
-      "textEn": "Yes. Yeah. And they can use their tentacles to also pick things up,",
-      "textVi": "Đúng vậy. Đúng vậy. Và chúng có thể dùng xúc tu để nhặt đồ vật,",
-      "wordCount": 13
-    },
-    {
-      "index": 22,
-      "start": 75.36,
-      "end": 76.76,
-      "textEn": "Which I think is really cool.",
-      "textVi": "Tôi nghĩ điều đó thật tuyệt.",
-      "wordCount": 6
-    },
-    {
       "index": 23,
+      "start": 71.24,
+      "end": 72.32,
+      "textEn": "Yes. Yeah.",
+      "textVi": "Đúng vậy. Đúng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 24,
+      "start": 72.32,
+      "end": 76.76,
+      "textEn": "And they can use their tentacles to also pick things up, which I think is really cool.",
+      "textVi": "Và chúng có thể dùng xúc tu để nhặt đồ vật, điều này tôi thấy rất tuyệt.",
+      "wordCount": 17
+    },
+    {
+      "index": 25,
       "start": 76.76,
       "end": 80.36,
       "textEn": "There aren't many sea creatures that can do that.",
@@ -215,7 +231,7 @@
       "wordCount": 9
     },
     {
-      "index": 24,
+      "index": 26,
       "start": 80.36,
       "end": 83.0,
       "textEn": "Do you know what my favourite sea creature is, Becca?",
@@ -223,31 +239,31 @@
       "wordCount": 10
     },
     {
-      "index": 25,
+      "index": 27,
       "start": 83.0,
-      "end": 83.94,
+      "end": 83.69,
       "textEn": "I don't know, Neil.",
       "textVi": "Tớ không biết, Neil.",
       "wordCount": 4
     },
     {
-      "index": 26,
-      "start": 83.94,
+      "index": 28,
+      "start": 83.69,
       "end": 84.48,
       "textEn": "What is it?",
       "textVi": "Có chuyện gì vậy?",
       "wordCount": 3
     },
     {
-      "index": 27,
+      "index": 29,
       "start": 84.48,
-      "end": 86.48,
+      "end": 86.45,
       "textEn": "I really like dolphins.",
       "textVi": "Tôi rất thích cá heo.",
       "wordCount": 4
     },
     {
-      "index": 28,
+      "index": 30,
       "start": 86.48,
       "end": 92.8,
       "textEn": "And I like dolphins for the same reason that you like your octopuses – because they're very intelligent,",
@@ -255,23 +271,23 @@
       "wordCount": 17
     },
     {
-      "index": 29,
+      "index": 31,
       "start": 92.8,
-      "end": 96.48,
+      "end": 96.23,
       "textEn": "They're very clever, and they're very beautiful, I think – very...",
       "textVi": "Chúng rất thông minh, và rất đẹp, tôi nghĩ – rất...",
       "wordCount": 10
     },
     {
-      "index": 30,
-      "start": 96.48,
+      "index": 32,
+      "start": 96.23,
       "end": 98.52,
       "textEn": "They're very pretty to look at.",
       "textVi": "Chúng rất đẹp để nhìn.",
       "wordCount": 6
     },
     {
-      "index": 31,
+      "index": 33,
       "start": 98.52,
       "end": 101.16,
       "textEn": "I think they're much more beautiful than octopuses.",
@@ -279,7 +295,7 @@
       "wordCount": 8
     },
     {
-      "index": 32,
+      "index": 34,
       "start": 101.16,
       "end": 102.64,
       "textEn": "Ooh, hold on now, Neil.",
@@ -287,7 +303,7 @@
       "wordCount": 5
     },
     {
-      "index": 33,
+      "index": 35,
       "start": 102.64,
       "end": 105.04,
       "textEn": "I don't think I agree with you.",
@@ -295,7 +311,7 @@
       "wordCount": 7
     },
     {
-      "index": 34,
+      "index": 36,
       "start": 105.04,
       "end": 109.28,
       "textEn": "Well, it doesn't matter if you prefer octopuses or dolphins.",
@@ -303,7 +319,7 @@
       "wordCount": 10
     },
     {
-      "index": 35,
+      "index": 37,
       "start": 109.28,
       "end": 116.32,
       "textEn": "There's lots of amazing creatures living in the sea, but there is actually a danger with the oceans.",
@@ -311,7 +327,7 @@
       "wordCount": 18
     },
     {
-      "index": 36,
+      "index": 38,
       "start": 116.32,
       "end": 118.92,
       "textEn": "They're not really in a good condition.",
@@ -319,7 +335,7 @@
       "wordCount": 7
     },
     {
-      "index": 37,
+      "index": 39,
       "start": 118.92,
       "end": 122.04,
       "textEn": "No. There are lots of threats to the oceans right now.",
@@ -327,7 +343,7 @@
       "wordCount": 11
     },
     {
-      "index": 38,
+      "index": 40,
       "start": 122.04,
       "end": 128.72,
       "textEn": "So, a threat is a danger, and one of those threats is pollution.",
@@ -335,7 +351,7 @@
       "wordCount": 13
     },
     {
-      "index": 39,
+      "index": 41,
       "start": 128.72,
       "end": 131.6,
       "textEn": "Yeah. Plastic is a real problem, isn't it?",
@@ -343,7 +359,7 @@
       "wordCount": 8
     },
     {
-      "index": 40,
+      "index": 42,
       "start": 131.6,
       "end": 136.8,
       "textEn": "So, the material that lots of bottles are made from that isn't glass.",
@@ -351,7 +367,7 @@
       "wordCount": 13
     },
     {
-      "index": 41,
+      "index": 43,
       "start": 136.8,
       "end": 142.8,
       "textEn": "That plastic ends up in the ocean, and then it's really bad for the sea creatures.",
@@ -359,23 +375,23 @@
       "wordCount": 16
     },
     {
-      "index": 42,
+      "index": 44,
       "start": 142.8,
-      "end": 143.66,
+      "end": 143.41,
       "textEn": "It is, yeah.",
       "textVi": "Đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 43,
-      "start": 143.66,
+      "index": 45,
+      "start": 143.41,
       "end": 148.04,
       "textEn": "I've seen lots of videos of sea creatures maybe getting stuck.",
       "textVi": "Tôi đã xem rất nhiều video về các sinh vật biển có thể bị mắc kẹt.",
       "wordCount": 11
     },
     {
-      "index": 44,
+      "index": 46,
       "start": 148.04,
       "end": 152.36,
       "textEn": "In plastic bottles, and it's really sad.",
@@ -383,7 +399,7 @@
       "wordCount": 7
     },
     {
-      "index": 45,
+      "index": 47,
       "start": 152.36,
       "end": 158.0,
       "textEn": "Pollution and single-use plastic are major, major threats to the ocean.",
@@ -391,7 +407,7 @@
       "wordCount": 12
     },
     {
-      "index": 46,
+      "index": 48,
       "start": 158.0,
       "end": 161.44,
       "textEn": "Yes, there are lots of threats to the ocean.",
@@ -399,7 +415,7 @@
       "wordCount": 9
     },
     {
-      "index": 47,
+      "index": 49,
       "start": 161.44,
       "end": 165.76,
       "textEn": "For example, the plastic pollution that you are talking about.",
@@ -407,7 +423,7 @@
       "wordCount": 10
     },
     {
-      "index": 48,
+      "index": 50,
       "start": 165.76,
       "end": 169.8,
       "textEn": "Also, the oceans are getting warmer and that's a real threat.",
@@ -415,7 +431,7 @@
       "wordCount": 11
     },
     {
-      "index": 49,
+      "index": 51,
       "start": 169.8,
       "end": 175.44,
       "textEn": "Because it can cause all kinds of environmental problems.",
@@ -423,23 +439,23 @@
       "wordCount": 9
     },
     {
-      "index": 50,
+      "index": 52,
       "start": 175.44,
-      "end": 176.29,
+      "end": 176.04,
       "textEn": "You're right, Neil.",
       "textVi": "Cậu nói đúng, Neil.",
       "wordCount": 3
     },
     {
-      "index": 51,
-      "start": 176.29,
+      "index": 53,
+      "start": 176.04,
       "end": 178.08,
       "textEn": "There are lots of threats to the oceans.",
       "textVi": "Có rất nhiều mối đe dọa đối với đại dương.",
       "wordCount": 8
     },
     {
-      "index": 52,
+      "index": 54,
       "start": 178.08,
       "end": 181.88,
       "textEn": "Do you do anything to protect the oceans?",
@@ -447,7 +463,7 @@
       "wordCount": 8
     },
     {
-      "index": 53,
+      "index": 55,
       "start": 181.88,
       "end": 189.32,
       "textEn": "Well, I don't go near the ocean very often, so I don't do anything directly.",
@@ -455,7 +471,7 @@
       "wordCount": 15
     },
     {
-      "index": 54,
+      "index": 56,
       "start": 189.32,
       "end": 193.6,
       "textEn": "But I try not to use single-use plastic.",
@@ -463,7 +479,7 @@
       "wordCount": 9
     },
     {
-      "index": 55,
+      "index": 57,
       "start": 193.6,
       "end": 200.44,
       "textEn": "So, single-use plastic is plastic that you use just once and then you throw it away.",
@@ -471,7 +487,7 @@
       "wordCount": 17
     },
     {
-      "index": 56,
+      "index": 58,
       "start": 200.44,
       "end": 206.16,
       "textEn": "So, for example, single-use plastic straws for drinks –",
@@ -479,7 +495,7 @@
       "wordCount": 9
     },
     {
-      "index": 57,
+      "index": 59,
       "start": 206.16,
       "end": 210.44,
       "textEn": "In the UK there are lots of places that don't use those anymore.",
@@ -487,7 +503,7 @@
       "wordCount": 13
     },
     {
-      "index": 58,
+      "index": 60,
       "start": 210.44,
       "end": 214.52,
       "textEn": "And I think that's a good way to help protect the oceans.",
@@ -495,7 +511,7 @@
       "wordCount": 12
     },
     {
-      "index": 59,
+      "index": 61,
       "start": 219.32,
       "end": 223.88,
       "textEn": "OK. Neil, let's recap some of the vocabulary that we used in this conversation.",
@@ -503,7 +519,7 @@
       "wordCount": 14
     },
     {
-      "index": 60,
+      "index": 62,
       "start": 223.88,
       "end": 227.56,
       "textEn": "We'll start with my favourite sea creature – that's an octopus.",
@@ -511,7 +527,7 @@
       "wordCount": 10
     },
     {
-      "index": 61,
+      "index": 63,
       "start": 227.56,
       "end": 235.84,
       "textEn": "So, 'octo-' means eight and octopuses have eight tentacles, and those are the arms of the octopus.",
@@ -519,15 +535,23 @@
       "wordCount": 18
     },
     {
-      "index": 62,
+      "index": 64,
       "start": 235.84,
-      "end": 239.24,
-      "textEn": "Or legs. Or legs, yeah!",
-      "textVi": "Hoặc chân. Hoặc chân, đúng vậy!",
-      "wordCount": 5
+      "end": 236.72,
+      "textEn": "Or legs.",
+      "textVi": "Hoặc chân.",
+      "wordCount": 2
     },
     {
-      "index": 63,
+      "index": 65,
+      "start": 236.72,
+      "end": 238.3,
+      "textEn": "Or legs, yeah!",
+      "textVi": "Hoặc chân, đúng vậy!",
+      "wordCount": 3
+    },
+    {
+      "index": 66,
       "start": 239.24,
       "end": 241.04,
       "textEn": "We also heard 'threat'.",
@@ -535,7 +559,7 @@
       "wordCount": 4
     },
     {
-      "index": 64,
+      "index": 67,
       "start": 241.04,
       "end": 245.0,
       "textEn": "Now, a threat is something that is a danger to something.",
@@ -543,7 +567,7 @@
       "wordCount": 11
     },
     {
-      "index": 65,
+      "index": 68,
       "start": 245.0,
       "end": 250.88,
       "textEn": "For example, the oceans getting warmer is a threat to the environment.",
@@ -551,7 +575,7 @@
       "wordCount": 12
     },
     {
-      "index": 66,
+      "index": 69,
       "start": 250.88,
       "end": 255.8,
       "textEn": "And another example of a threat that we mentioned was pollution.",
@@ -559,7 +583,7 @@
       "wordCount": 11
     },
     {
-      "index": 67,
+      "index": 70,
       "start": 255.8,
       "end": 259.12,
       "textEn": "And that is the things there that shouldn't be there.",
@@ -567,7 +591,7 @@
       "wordCount": 10
     },
     {
-      "index": 68,
+      "index": 71,
       "start": 259.12,
       "end": 267.08,
       "textEn": "They could be chemicals or rubbish, and pollution is very harmful to whatever lives in that environment.",
@@ -575,7 +599,7 @@
       "wordCount": 17
     },
     {
-      "index": 69,
+      "index": 72,
       "start": 267.08,
       "end": 273.76,
       "textEn": "Yes. And a big problem – a big part of that pollution is single-use plastic.",
@@ -583,7 +607,7 @@
       "wordCount": 15
     },
     {
-      "index": 70,
+      "index": 73,
       "start": 273.76,
       "end": 278.52,
       "textEn": "'Single-use' means it's something that you use just once and then throw it away.",
@@ -591,7 +615,7 @@
       "wordCount": 15
     },
     {
-      "index": 71,
+      "index": 74,
       "start": 278.52,
       "end": 281.28,
       "textEn": "That's it for this episode of Real Easy English,",
@@ -599,7 +623,7 @@
       "wordCount": 9
     },
     {
-      "index": 72,
+      "index": 75,
       "start": 281.28,
       "end": 284.08,
       "textEn": "But if you want to test yourself with a worksheet,",
@@ -607,7 +631,7 @@
       "wordCount": 10
     },
     {
-      "index": 73,
+      "index": 76,
       "start": 284.08,
       "end": 288.16,
       "textEn": "You can find it on our website at bbclearningenglish.com.",
@@ -615,7 +639,7 @@
       "wordCount": 10
     },
     {
-      "index": 74,
+      "index": 77,
       "start": 288.16,
       "end": 292.04,
       "textEn": "And we'll be back next week with another episode of Real Easy English.",
@@ -623,7 +647,7 @@
       "wordCount": 13
     },
     {
-      "index": 75,
+      "index": 78,
       "start": 292.04,
       "end": 292.72,
       "textEn": "Bye for now.",
@@ -634,7 +658,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 6,
+      "sentenceIndex": 7,
       "start": 11.4,
       "end": 15.72,
       "prompt": "Yes, I do live near the ____ and I love oceans.",
@@ -653,7 +677,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 8,
+      "sentenceIndex": 9,
       "start": 19.0,
       "end": 23.76,
       "prompt": "But people need to know that they can find a worksheet and a ____.",
@@ -672,7 +696,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 13,
+      "sentenceIndex": 15,
       "start": 46.88,
       "end": 49.28,
       "prompt": "Yeah. Have you got a favourite sea ____?",
@@ -691,7 +715,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 17,
+      "sentenceIndex": 19,
       "start": 59.04,
       "end": 63.2,
       "prompt": "They're very intelligent, very ____ creatures.",
@@ -710,7 +734,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 35,
+      "sentenceIndex": 37,
       "start": 109.28,
       "end": 116.32,
       "prompt": "There's lots of amazing creatures ____ in the sea, but there is actually a danger with the oceans.",
@@ -729,7 +753,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 38,
+      "sentenceIndex": 40,
       "start": 122.04,
       "end": 128.72,
       "prompt": "So, a ____ is a danger, and one of those threats is pollution.",
@@ -748,7 +772,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 61,
+      "sentenceIndex": 63,
       "start": 227.56,
       "end": 235.84,
       "prompt": "So, 'octo-' ____ eight and octopuses have eight tentacles, and those are the arms of the octopus.",
@@ -767,7 +791,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 68,
+      "sentenceIndex": 71,
       "start": 259.12,
       "end": 267.08,
       "prompt": "They could be chemicals or rubbish, and pollution is very ____ to whatever lives in that environment.",
@@ -785,5 +809,5 @@
       "pos": "adj"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

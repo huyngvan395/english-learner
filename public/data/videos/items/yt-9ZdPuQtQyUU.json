@@ -8,7 +8,7 @@
   "durationSec": 373,
   "level": "B1",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 99,
+  "sentenceCount": 103,
   "wpm": 178,
   "thumbnail": "https://i.ytimg.com/vi/9ZdPuQtQyUU/hqdefault.jpg",
   "featured": false,
@@ -25,13 +25,21 @@
     {
       "index": 0,
       "start": 0.04,
-      "end": 1.76,
-      "textEn": "Hi Neil. Hi Georgie.",
-      "textVi": "Chào Neil. Chào Georgie.",
-      "wordCount": 4
+      "end": 0.9,
+      "textEn": "Hi Neil.",
+      "textVi": "Chào Neil.",
+      "wordCount": 2
     },
     {
       "index": 1,
+      "start": 0.9,
+      "end": 1.76,
+      "textEn": "Hi Georgie.",
+      "textVi": "Chào Georgie.",
+      "wordCount": 2
+    },
+    {
+      "index": 2,
       "start": 1.76,
       "end": 4.46,
       "textEn": "Do you want to hear something quite unusual for me?",
@@ -39,31 +47,39 @@
       "wordCount": 10
     },
     {
-      "index": 2,
+      "index": 3,
       "start": 4.46,
-      "end": 9.72,
-      "textEn": "Err, yes! I haven't had an alcoholic drink this year.",
-      "textVi": "Ờ, có! Năm nay tôi chưa uống rượu nào.",
-      "wordCount": 10
+      "end": 5.48,
+      "textEn": "Err, yes!",
+      "textVi": "Ờ, đúng rồi!",
+      "wordCount": 2
     },
     {
-      "index": 3,
+      "index": 4,
+      "start": 5.48,
+      "end": 9.72,
+      "textEn": "I haven't had an alcoholic drink this year.",
+      "textVi": "Năm nay tôi chưa uống rượu nào.",
+      "wordCount": 8
+    },
+    {
+      "index": 5,
       "start": 9.72,
-      "end": 11.52,
+      "end": 11.27,
       "textEn": "Wow! That is really impressive.",
       "textVi": "Wow! Thật ấn tượng.",
       "wordCount": 5
     },
     {
-      "index": 4,
-      "start": 11.52,
+      "index": 6,
+      "start": 11.27,
       "end": 12.48,
       "textEn": "How do you feel?",
       "textVi": "Bạn cảm thấy thế nào?",
       "wordCount": 4
     },
     {
-      "index": 5,
+      "index": 7,
       "start": 12.48,
       "end": 13.68,
       "textEn": "Like a new person?",
@@ -71,7 +87,7 @@
       "wordCount": 4
     },
     {
-      "index": 6,
+      "index": 8,
       "start": 13.68,
       "end": 16.2,
       "textEn": "I do feel very good, I have to say.",
@@ -79,7 +95,7 @@
       "wordCount": 9
     },
     {
-      "index": 7,
+      "index": 9,
       "start": 16.2,
       "end": 20.48,
       "textEn": "I can't say the same – I did have a few alcoholic drinks at the weekend.",
@@ -87,15 +103,15 @@
       "wordCount": 15
     },
     {
-      "index": 8,
+      "index": 10,
       "start": 20.48,
-      "end": 21.96,
+      "end": 21.89,
       "textEn": "With my friends.",
       "textVi": "Với bạn bè của tôi.",
       "wordCount": 3
     },
     {
-      "index": 9,
+      "index": 11,
       "start": 21.96,
       "end": 25.72,
       "textEn": "But in many parts of the world, people don't drink alcohol at all.",
@@ -103,7 +119,7 @@
       "wordCount": 13
     },
     {
-      "index": 10,
+      "index": 12,
       "start": 25.72,
       "end": 30.04,
       "textEn": "In the UK it's very common – that is until recently.",
@@ -111,7 +127,7 @@
       "wordCount": 10
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 30.04,
       "end": 32.92,
       "textEn": "Today on 6 Minute English, we're going to find out.",
@@ -119,7 +135,7 @@
       "wordCount": 10
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 32.92,
       "end": 37.56,
       "textEn": "Why many people are choosing to give up or cut down on alcohol,",
@@ -127,7 +143,7 @@
       "wordCount": 13
     },
     {
-      "index": 13,
+      "index": 15,
       "start": 37.56,
       "end": 43.6,
       "textEn": "And we'll be asking, Is this the end of British drinking culture?",
@@ -135,7 +151,7 @@
       "wordCount": 12
     },
     {
-      "index": 14,
+      "index": 16,
       "start": 43.6,
       "end": 46.68,
       "textEn": "OK. Neil, let's start with a quiz question.",
@@ -143,7 +159,7 @@
       "wordCount": 8
     },
     {
-      "index": 15,
+      "index": 17,
       "start": 46.68,
       "end": 51.2,
       "textEn": "Many people in the UK and other countries choose to give up alcohol.",
@@ -151,7 +167,7 @@
       "wordCount": 13
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 51.2,
       "end": 57.24,
       "textEn": "In the new year for the whole of the month of January, but what is the challenge called?",
@@ -159,7 +175,7 @@
       "wordCount": 18
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 57.24,
       "end": 64.62,
       "textEn": "Is it: a) No-drink New Year b) Alcohol-free January, or c) Dry January?",
@@ -167,7 +183,7 @@
       "wordCount": 15
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 64.62,
       "end": 68.92,
       "textEn": "Well, I know the answer to this, but I'm not going to give it away.",
@@ -175,7 +191,7 @@
       "wordCount": 15
     },
     {
-      "index": 19,
+      "index": 21,
       "start": 68.92,
       "end": 72.7,
       "textEn": "OK. Well, then our listeners can find out the answer at the end of the programme.",
@@ -183,23 +199,23 @@
       "wordCount": 16
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 72.7,
-      "end": 73.66,
+      "end": 73.41,
       "textEn": "Yes, they can.",
       "textVi": "Có, họ có thể.",
       "wordCount": 3
     },
     {
-      "index": 21,
-      "start": 73.66,
+      "index": 23,
+      "start": 73.41,
       "end": 75.84,
       "textEn": "So, Georgie, I hear all the time.",
       "textVi": "Vậy nên, Georgie, tôi nghe chuyện này suốt.",
       "wordCount": 7
     },
     {
-      "index": 22,
+      "index": 24,
       "start": 75.84,
       "end": 81.38,
       "textEn": "That younger people don't drink as much alcohol today as they used to in the past.",
@@ -207,7 +223,7 @@
       "wordCount": 16
     },
     {
-      "index": 23,
+      "index": 25,
       "start": 81.38,
       "end": 82.7,
       "textEn": "Is that true?",
@@ -215,7 +231,7 @@
       "wordCount": 3
     },
     {
-      "index": 24,
+      "index": 26,
       "start": 82.7,
       "end": 88.1,
       "textEn": "Well, in the UK, surveys suggest that 16 to 24-year-olds are.",
@@ -223,7 +239,7 @@
       "wordCount": 13
     },
     {
-      "index": 25,
+      "index": 27,
       "start": 88.1,
       "end": 91.94,
       "textEn": "More likely to be non-drinkers than the older generations.",
@@ -231,7 +247,7 @@
       "wordCount": 10
     },
     {
-      "index": 26,
+      "index": 28,
       "start": 91.94,
       "end": 95.98,
       "textEn": "OK. So, why are more young people choosing to be sober?",
@@ -239,7 +255,7 @@
       "wordCount": 11
     },
     {
-      "index": 27,
+      "index": 29,
       "start": 95.98,
       "end": 98.26,
       "textEn": "That means not to drink alcohol.",
@@ -247,7 +263,7 @@
       "wordCount": 6
     },
     {
-      "index": 28,
+      "index": 30,
       "start": 98.26,
       "end": 103.18,
       "textEn": "Well, the BBC World Service podcast What in the World have been investigating this.",
@@ -255,7 +271,7 @@
       "wordCount": 14
     },
     {
-      "index": 29,
+      "index": 31,
       "start": 103.18,
       "end": 107.86,
       "textEn": "Presenter Hannah Gelbart met three young people who choose to be sober.",
@@ -263,7 +279,7 @@
       "wordCount": 12
     },
     {
-      "index": 30,
+      "index": 32,
       "start": 107.86,
       "end": 110.82,
       "textEn": "For some alcohol-free drinks to find out more.",
@@ -271,23 +287,23 @@
       "wordCount": 9
     },
     {
-      "index": 31,
+      "index": 33,
       "start": 110.82,
-      "end": 112.86,
+      "end": 112.69,
       "textEn": "Here's Daniel's story: Yeah.",
       "textVi": "Đây là câu chuyện của Daniel: đúng vậy.",
       "wordCount": 4
     },
     {
-      "index": 32,
-      "start": 112.86,
+      "index": 34,
+      "start": 112.69,
       "end": 114.86,
       "textEn": "So, today I don't drink at all,",
       "textVi": "Vậy nên, hôm nay tôi hoàn toàn không uống rượu,",
       "wordCount": 7
     },
     {
-      "index": 33,
+      "index": 35,
       "start": 114.86,
       "end": 117.82,
       "textEn": "But when I was in my early 20s, I think I felt maybe a bit of, like,",
@@ -295,7 +311,7 @@
       "wordCount": 17
     },
     {
-      "index": 34,
+      "index": 36,
       "start": 117.82,
       "end": 120.46,
       "textEn": "Societal pressure – you know, work drinks or being at uni,",
@@ -303,7 +319,7 @@
       "wordCount": 10
     },
     {
-      "index": 35,
+      "index": 37,
       "start": 120.46,
       "end": 122.9,
       "textEn": "Where it was the norm to just join in.",
@@ -311,7 +327,7 @@
       "wordCount": 9
     },
     {
-      "index": 36,
+      "index": 38,
       "start": 122.9,
       "end": 124.82,
       "textEn": "I think you'd probably get a few weird glances if you're like,",
@@ -319,7 +335,7 @@
       "wordCount": 12
     },
     {
-      "index": 37,
+      "index": 39,
       "start": 124.82,
       "end": 126.06,
       "textEn": "Yeah, I'm not going to join in at all.",
@@ -327,7 +343,7 @@
       "wordCount": 9
     },
     {
-      "index": 38,
+      "index": 40,
       "start": 126.06,
       "end": 129.46,
       "textEn": "So, I did that and I think Covid lockdown just gave me a bit.",
@@ -335,7 +351,7 @@
       "wordCount": 14
     },
     {
-      "index": 39,
+      "index": 41,
       "start": 129.46,
       "end": 132.1,
       "textEn": "Of confidence to say, OK, let me step away from this.",
@@ -343,7 +359,7 @@
       "wordCount": 11
     },
     {
-      "index": 40,
+      "index": 42,
       "start": 132.1,
       "end": 134.86,
       "textEn": "It's not necessarily something I want to do moving forward.",
@@ -351,7 +367,7 @@
       "wordCount": 10
     },
     {
-      "index": 41,
+      "index": 43,
       "start": 134.86,
       "end": 137.1,
       "textEn": "So, how many years have you been sober for?",
@@ -359,7 +375,7 @@
       "wordCount": 9
     },
     {
-      "index": 42,
+      "index": 44,
       "start": 137.1,
       "end": 139.14,
       "textEn": "I would say it's been six years now.",
@@ -367,15 +383,23 @@
       "wordCount": 8
     },
     {
-      "index": 43,
+      "index": 45,
       "start": 139.14,
-      "end": 145.82,
-      "textEn": "Six years? So, Daniel says that when he was younger, he felt societal pressure to drink alcohol.",
-      "textVi": "Sáu năm? Daniel nói khi còn trẻ, anh ấy cảm thấy áp lực xã hội phải uống rượu.",
-      "wordCount": 17
+      "end": 140.1,
+      "textEn": "Six years?",
+      "textVi": "Sáu năm?",
+      "wordCount": 2
     },
     {
-      "index": 44,
+      "index": 46,
+      "start": 140.1,
+      "end": 145.82,
+      "textEn": "So, Daniel says that when he was younger, he felt societal pressure to drink alcohol.",
+      "textVi": "Daniel nói khi còn trẻ, anh ấy cảm thấy áp lực xã hội phải uống rượu.",
+      "wordCount": 15
+    },
+    {
+      "index": 47,
       "start": 145.82,
       "end": 149.26,
       "textEn": "'Societal pressure' is feeling like you need to do something.",
@@ -383,7 +407,7 @@
       "wordCount": 10
     },
     {
-      "index": 45,
+      "index": 48,
       "start": 149.26,
       "end": 152.02,
       "textEn": "Because lots of people around you are doing it.",
@@ -391,7 +415,7 @@
       "wordCount": 9
     },
     {
-      "index": 46,
+      "index": 49,
       "start": 152.02,
       "end": 157.18,
       "textEn": "Right. So, Daniel says drinking was the norm at university and after work.",
@@ -399,7 +423,7 @@
       "wordCount": 13
     },
     {
-      "index": 47,
+      "index": 50,
       "start": 157.18,
       "end": 160.82,
       "textEn": "'The norm' is a way of saying that something is normal or common.",
@@ -407,7 +431,7 @@
       "wordCount": 13
     },
     {
-      "index": 48,
+      "index": 51,
       "start": 160.82,
       "end": 168.38,
       "textEn": "But during the Covid-19 pandemic, when people in the UK were unable to socialise and visit pubs and bars,",
@@ -415,7 +439,7 @@
       "wordCount": 20
     },
     {
-      "index": 49,
+      "index": 52,
       "start": 168.38,
       "end": 171.14,
       "textEn": "Daniel's attitude to alcohol changed.",
@@ -423,7 +447,7 @@
       "wordCount": 5
     },
     {
-      "index": 50,
+      "index": 53,
       "start": 171.14,
       "end": 176.58,
       "textEn": "After that, he decided to be sober and he hasn't had a drink for about six years.",
@@ -431,7 +455,7 @@
       "wordCount": 17
     },
     {
-      "index": 51,
+      "index": 54,
       "start": 176.58,
       "end": 181.06,
       "textEn": "So, Georgie, it seems like many young people don't drink at all and.",
@@ -439,7 +463,7 @@
       "wordCount": 13
     },
     {
-      "index": 52,
+      "index": 55,
       "start": 181.06,
       "end": 185.34,
       "textEn": "Lots of them share their experience of being sober on social media.",
@@ -447,7 +471,7 @@
       "wordCount": 12
     },
     {
-      "index": 53,
+      "index": 56,
       "start": 185.34,
       "end": 188.76,
       "textEn": "But recently there's been a bit of a change, hasn't there?",
@@ -455,7 +479,7 @@
       "wordCount": 11
     },
     {
-      "index": 54,
+      "index": 57,
       "start": 188.76,
       "end": 192.76,
       "textEn": "Yes. Whilst many people use social media to share their experience.",
@@ -463,7 +487,7 @@
       "wordCount": 11
     },
     {
-      "index": 55,
+      "index": 58,
       "start": 192.76,
       "end": 196.2,
       "textEn": "Of drinking less alcohol or no alcohol at all,",
@@ -471,7 +495,7 @@
       "wordCount": 9
     },
     {
-      "index": 56,
+      "index": 59,
       "start": 196.2,
       "end": 199.24,
       "textEn": "Some people have been saying that they want to go out more.",
@@ -479,7 +503,7 @@
       "wordCount": 12
     },
     {
-      "index": 57,
+      "index": 60,
       "start": 199.24,
       "end": 201.32,
       "textEn": "And drink and have fun with friends.",
@@ -487,7 +511,7 @@
       "wordCount": 7
     },
     {
-      "index": 58,
+      "index": 61,
       "start": 201.32,
       "end": 204.52,
       "textEn": "They argue we're too worried about fitness and wellness,",
@@ -495,7 +519,7 @@
       "wordCount": 9
     },
     {
-      "index": 59,
+      "index": 62,
       "start": 204.52,
       "end": 208.28,
       "textEn": "And that drinking some alcohol to have a good time is fine.",
@@ -503,7 +527,7 @@
       "wordCount": 12
     },
     {
-      "index": 60,
+      "index": 63,
       "start": 208.28,
       "end": 213.48,
       "textEn": "Here's Millie talking more about this to BBC World Service podcast What in the World:",
@@ -511,7 +535,7 @@
       "wordCount": 15
     },
     {
-      "index": 61,
+      "index": 64,
       "start": 213.48,
       "end": 217.28,
       "textEn": "I think we had this, like, rise of self-optimisation content.",
@@ -519,7 +543,7 @@
       "wordCount": 11
     },
     {
-      "index": 62,
+      "index": 65,
       "start": 217.28,
       "end": 219.84,
       "textEn": "I think unfortunately sobriety, kind of, got swept in with that.",
@@ -527,7 +551,7 @@
       "wordCount": 11
     },
     {
-      "index": 63,
+      "index": 66,
       "start": 219.84,
       "end": 223.68,
       "textEn": "And it got touted as this way to, you know, get up at 5am, do a HYROX.",
@@ -535,7 +559,7 @@
       "wordCount": 17
     },
     {
-      "index": 64,
+      "index": 67,
       "start": 223.68,
       "end": 226.6,
       "textEn": "And, you know, for many of us, that's probably not our reality with not drinking.",
@@ -543,7 +567,7 @@
       "wordCount": 15
     },
     {
-      "index": 65,
+      "index": 68,
       "start": 226.6,
       "end": 230.08,
       "textEn": "It's that we do it to feel a bit more sane or, you know, things like that.",
@@ -551,7 +575,7 @@
       "wordCount": 17
     },
     {
-      "index": 66,
+      "index": 69,
       "start": 230.08,
       "end": 232.12,
       "textEn": "And so I think now we are entering this,",
@@ -559,7 +583,7 @@
       "wordCount": 9
     },
     {
-      "index": 67,
+      "index": 70,
       "start": 232.12,
       "end": 235.96,
       "textEn": "Like, almost pushback era of that content and you're seeing celebrities...",
@@ -567,7 +591,7 @@
       "wordCount": 11
     },
     {
-      "index": 68,
+      "index": 71,
       "start": 235.96,
       "end": 238.24,
       "textEn": "Like, it's not just alcohol – you're seeing more celebrities smoking.",
@@ -575,7 +599,7 @@
       "wordCount": 10
     },
     {
-      "index": 69,
+      "index": 72,
       "start": 238.24,
       "end": 241.74,
       "textEn": "And, like, posting that on their Instagram and not worrying if it's brand-friendly.",
@@ -583,7 +607,7 @@
       "wordCount": 14
     },
     {
-      "index": 70,
+      "index": 73,
       "start": 241.74,
       "end": 246.04,
       "textEn": "OK. So, Millie thinks that being sober is associated with certain kinds.",
@@ -591,7 +615,7 @@
       "wordCount": 12
     },
     {
-      "index": 71,
+      "index": 74,
       "start": 246.04,
       "end": 252.96,
       "textEn": "Of self-optimisation content, where people talk about fitness, diet and having big goals for themselves.",
@@ -599,7 +623,7 @@
       "wordCount": 16
     },
     {
-      "index": 72,
+      "index": 75,
       "start": 252.96,
       "end": 259.32,
       "textEn": "Yes, and Millie says being sober gets touted as a way to get up at 5am to exercise.",
@@ -607,7 +631,7 @@
       "wordCount": 18
     },
     {
-      "index": 73,
+      "index": 76,
       "start": 259.32,
       "end": 263.92,
       "textEn": "In other words, people talk about it a lot and try to encourage people to do it.",
@@ -615,7 +639,7 @@
       "wordCount": 17
     },
     {
-      "index": 74,
+      "index": 77,
       "start": 263.92,
       "end": 268.76,
       "textEn": "But Millie says that being sober isn't always about being super fit and healthy.",
@@ -623,7 +647,7 @@
       "wordCount": 14
     },
     {
-      "index": 75,
+      "index": 78,
       "start": 268.76,
       "end": 271.24,
       "textEn": "For her, it's about being sane.",
@@ -631,7 +655,7 @@
       "wordCount": 6
     },
     {
-      "index": 76,
+      "index": 79,
       "start": 271.24,
       "end": 276.58,
       "textEn": "But still, Millie thinks there's a pushback against self-optimisation content.",
@@ -639,7 +663,7 @@
       "wordCount": 11
     },
     {
-      "index": 77,
+      "index": 80,
       "start": 276.58,
       "end": 282.44,
       "textEn": "'Pushback' means a criticism of the content, and people are pushing back by doing the opposite.",
@@ -647,7 +671,7 @@
       "wordCount": 16
     },
     {
-      "index": 78,
+      "index": 81,
       "start": 282.44,
       "end": 287.36,
       "textEn": "For example, lots of celebrities post about themselves drinking and smoking.",
@@ -655,7 +679,7 @@
       "wordCount": 11
     },
     {
-      "index": 79,
+      "index": 82,
       "start": 287.36,
       "end": 291.84,
       "textEn": "Well, Georgie, I've decided to try to give up alcohol for a whole year,",
@@ -663,7 +687,7 @@
       "wordCount": 14
     },
     {
-      "index": 80,
+      "index": 83,
       "start": 291.84,
       "end": 294.88,
       "textEn": "But I don't think everybody should do that if they don't want to.",
@@ -671,7 +695,7 @@
       "wordCount": 13
     },
     {
-      "index": 81,
+      "index": 84,
       "start": 294.88,
       "end": 297.14,
       "textEn": "It's really up to the individual.",
@@ -679,7 +703,7 @@
       "wordCount": 6
     },
     {
-      "index": 82,
+      "index": 85,
       "start": 297.14,
       "end": 300.08,
       "textEn": "Yeah, I still enjoy having a few drinks with my friends.",
@@ -687,7 +711,7 @@
       "wordCount": 11
     },
     {
-      "index": 83,
+      "index": 86,
       "start": 300.08,
       "end": 302.48,
       "textEn": "I think it's just all about balance, really.",
@@ -695,7 +719,7 @@
       "wordCount": 8
     },
     {
-      "index": 84,
+      "index": 87,
       "start": 302.48,
       "end": 306.32,
       "textEn": "OK. Neil, it's time to reveal the answer to this week's question.",
@@ -703,7 +727,7 @@
       "wordCount": 12
     },
     {
-      "index": 85,
+      "index": 88,
       "start": 306.32,
       "end": 312.4,
       "textEn": "I asked, What was the name given for when people give up alcohol in January?",
@@ -711,7 +735,7 @@
       "wordCount": 15
     },
     {
-      "index": 86,
+      "index": 89,
       "start": 312.4,
       "end": 315.64,
       "textEn": "Yes. And the answer is Dry January.",
@@ -719,23 +743,31 @@
       "wordCount": 7
     },
     {
-      "index": 87,
+      "index": 90,
       "start": 315.64,
-      "end": 316.58,
+      "end": 316.33,
       "textEn": "That is correct.",
       "textVi": "Đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 88,
-      "start": 316.58,
-      "end": 320.32,
-      "textEn": "Well done! Let's recap the vocabulary we learned in this programme,",
-      "textVi": "Làm tốt lắm! Hãy cùng ôn lại từ vựng chúng ta đã học trong chương trình này,",
-      "wordCount": 11
+      "index": 91,
+      "start": 316.33,
+      "end": 317.16,
+      "textEn": "Well done!",
+      "textVi": "Làm tốt lắm!",
+      "wordCount": 2
     },
     {
-      "index": 89,
+      "index": 92,
+      "start": 317.16,
+      "end": 320.32,
+      "textEn": "Let's recap the vocabulary we learned in this programme,",
+      "textVi": "Hãy cùng ôn lại từ vựng chúng ta đã học trong chương trình này,",
+      "wordCount": 9
+    },
+    {
+      "index": 93,
       "start": 320.32,
       "end": 326.96,
       "textEn": "Starting with 'sober', which describes someone who doesn't drink alcohol or take recreational drugs.",
@@ -743,7 +775,7 @@
       "wordCount": 14
     },
     {
-      "index": 90,
+      "index": 94,
       "start": 326.96,
       "end": 333.32,
       "textEn": "Societal pressure is the feeling that you should do something because lots of other people expect you to.",
@@ -751,7 +783,7 @@
       "wordCount": 18
     },
     {
-      "index": 91,
+      "index": 95,
       "start": 333.32,
       "end": 338.92,
       "textEn": "Saying something is 'the norm' is a way to say it's usual or common.",
@@ -759,7 +791,7 @@
       "wordCount": 14
     },
     {
-      "index": 92,
+      "index": 96,
       "start": 338.92,
       "end": 345.76,
       "textEn": "'Self-optimisation content' means videos and posts about being fit, healthy and achieving big goals.",
@@ -767,7 +799,7 @@
       "wordCount": 15
     },
     {
-      "index": 93,
+      "index": 97,
       "start": 345.76,
       "end": 349.88,
       "textEn": "If somebody touts an idea or lifestyle, they talk about it a lot.",
@@ -775,7 +807,7 @@
       "wordCount": 13
     },
     {
-      "index": 94,
+      "index": 98,
       "start": 349.88,
       "end": 352.08,
       "textEn": "And try to convince people to do it.",
@@ -783,7 +815,7 @@
       "wordCount": 8
     },
     {
-      "index": 95,
+      "index": 99,
       "start": 352.08,
       "end": 358.28,
       "textEn": "And pushback is strong criticism of a trend, and people doing the opposite.",
@@ -791,7 +823,7 @@
       "wordCount": 13
     },
     {
-      "index": 96,
+      "index": 100,
       "start": 358.28,
       "end": 362.96,
       "textEn": "Once again, our six minutes are up, but don't forget to test what you've learned with the worksheet.",
@@ -799,7 +831,7 @@
       "wordCount": 18
     },
     {
-      "index": 97,
+      "index": 101,
       "start": 362.96,
       "end": 366.2,
       "textEn": "On our website, bbclearningenglish.com.",
@@ -807,7 +839,7 @@
       "wordCount": 5
     },
     {
-      "index": 98,
+      "index": 102,
       "start": 366.2,
       "end": 368.0,
       "textEn": "Thank you for joining us and goodbye.",
@@ -818,7 +850,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 29,
+      "sentenceIndex": 31,
       "start": 103.18,
       "end": 107.86,
       "prompt": "____ Hannah Gelbart met three young people who choose to be sober.",
@@ -837,7 +869,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 39,
+      "sentenceIndex": 41,
       "start": 129.46,
       "end": 132.1,
       "prompt": "Of ____ to say, OK, let me step away from this.",
@@ -856,7 +888,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 49,
+      "sentenceIndex": 52,
       "start": 168.38,
       "end": 171.14,
       "prompt": "Daniel's ____ to alcohol changed.",
@@ -875,7 +907,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 58,
+      "sentenceIndex": 61,
       "start": 201.32,
       "end": 204.52,
       "prompt": "They argue we're too worried about ____ and wellness,",
@@ -894,7 +926,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 69,
+      "sentenceIndex": 72,
       "start": 238.24,
       "end": 241.74,
       "prompt": "And, like, posting that on their Instagram and not worrying if it's ____-friendly.",
@@ -913,7 +945,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 77,
+      "sentenceIndex": 80,
       "start": 276.58,
       "end": 282.44,
       "prompt": "'Pushback' means a ____ of the content, and people are pushing back by doing the opposite.",
@@ -932,7 +964,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 83,
+      "sentenceIndex": 86,
       "start": 300.08,
       "end": 302.48,
       "prompt": "I think it's just all about ____, really.",
@@ -951,7 +983,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 94,
+      "sentenceIndex": 98,
       "start": 349.88,
       "end": 352.08,
       "prompt": "And try to ____ people to do it.",
@@ -969,5 +1001,5 @@
       "pos": "v"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

@@ -225,14 +225,14 @@
     {
       "index": 25,
       "start": 117.25,
-      "end": 119.99,
+      "end": 119.74,
       "textEn": "There is no shortage of information.",
       "textVi": "Không thiếu thông tin.",
       "wordCount": 6
     },
     {
       "index": 26,
-      "start": 119.99,
+      "start": 119.74,
       "end": 124.31,
       "textEn": "In fact, Everything that you need to learn grammar and vocabulary.",
       "textVi": "Thực tế, tất cả những gì bạn cần để học ngữ pháp và từ vựng.",
@@ -369,7 +369,7 @@
     {
       "index": 43,
       "start": 199.09,
-      "end": 202.22,
+      "end": 201.11,
       "textEn": "To speak English better?",
       "textVi": "Nói tiếng Anh tốt hơn?",
       "wordCount": 4
@@ -585,15 +585,15 @@
     {
       "index": 70,
       "start": 339.68,
-      "end": 344.75,
+      "end": 344.5,
       "textEn": "It doesn't mean that you can't reach the same place as someone else.",
       "textVi": "Điều đó không có nghĩa là bạn không thể đạt được cùng một nơi với người khác.",
       "wordCount": 13
     },
     {
       "index": 71,
-      "start": 344.75,
-      "end": 346.29,
+      "start": 344.5,
+      "end": 346.11,
       "textEn": "Absolutely you can!",
       "textVi": "Hoàn toàn có thể!",
       "wordCount": 3
@@ -933,7 +933,7 @@
       "id": "q4",
       "sentenceIndex": 25,
       "start": 117.25,
-      "end": 119.99,
+      "end": 119.74,
       "prompt": "There is no ____ of information.",
       "sentenceVi": "Không thiếu thông tin.",
       "answer": "shortage",
@@ -1025,5 +1025,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

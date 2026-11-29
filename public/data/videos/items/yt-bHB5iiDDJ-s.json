@@ -8,7 +8,7 @@
   "durationSec": 390,
   "level": "B2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 63,
+  "sentenceCount": 64,
   "wpm": 112,
   "thumbnail": "https://i.ytimg.com/vi/bHB5iiDDJ-s/hqdefault.jpg",
   "featured": false,
@@ -473,13 +473,21 @@
     {
       "index": 56,
       "start": 333.87,
-      "end": 340.25,
-      "textEn": "Not yet. Despite the fact that influenza is ubiquitous in birds across the globe,",
-      "textVi": "Chưa. Mặc dù cúm phổ biến ở chim trên toàn thế giới,",
-      "wordCount": 14
+      "end": 334.87,
+      "textEn": "Not yet.",
+      "textVi": "Chưa đâu.",
+      "wordCount": 2
     },
     {
       "index": 57,
+      "start": 335.08,
+      "end": 340.25,
+      "textEn": "Despite the fact that influenza is ubiquitous in birds across the globe,",
+      "textVi": "Mặc dù cúm phổ biến ở các loài chim trên toàn thế giới,",
+      "wordCount": 12
+    },
+    {
+      "index": 58,
       "start": 340.46,
       "end": 345.3,
       "textEn": "Bird flu infections in humans are still relatively rare.",
@@ -487,7 +495,7 @@
       "wordCount": 9
     },
     {
-      "index": 58,
+      "index": 59,
       "start": 345.97,
       "end": 349.01,
       "textEn": "What's most important is to stay vigilant.",
@@ -495,7 +503,7 @@
       "wordCount": 7
     },
     {
-      "index": 59,
+      "index": 60,
       "start": 349.22,
       "end": 354.64,
       "textEn": "Scientists are working around the clock to monitor ongoing viral evolution,",
@@ -503,7 +511,7 @@
       "wordCount": 11
     },
     {
-      "index": 60,
+      "index": 61,
       "start": 354.93,
       "end": 358.85,
       "textEn": "Test vaccines, and strengthen biosecurity.",
@@ -511,7 +519,7 @@
       "wordCount": 5
     },
     {
-      "index": 61,
+      "index": 62,
       "start": 359.48,
       "end": 362.44,
       "textEn": "Everything could change with a single outbreak,",
@@ -519,7 +527,7 @@
       "wordCount": 7
     },
     {
-      "index": 62,
+      "index": 63,
       "start": 362.61,
       "end": 368.66,
       "textEn": "Ao the only way to win this viral arms race is to stay one flap ahead.",
@@ -663,7 +671,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 59,
+      "sentenceIndex": 60,
       "start": 349.22,
       "end": 354.64,
       "prompt": "Scientists are working around the clock to ____ ongoing viral evolution,",
@@ -681,5 +689,5 @@
       "pos": "v"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

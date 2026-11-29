@@ -25,14 +25,14 @@
     {
       "index": 0,
       "start": 2.5,
-      "end": 7.27,
+      "end": 7.02,
       "textEn": "You're learning with nine to five English.",
       "textVi": "Bạn đang học với tiếng Anh từ chín đến năm.",
       "wordCount": 7
     },
     {
       "index": 1,
-      "start": 7.27,
+      "start": 7.02,
       "end": 11.24,
       "textEn": "Business English for the workplace.",
       "textVi": "Tiếng Anh thương mại cho nơi làm việc.",
@@ -89,14 +89,14 @@
     {
       "index": 8,
       "start": 47.96,
-      "end": 52.32,
+      "end": 52.07,
       "textEn": "No you need to say a bit more than that.",
       "textVi": "Không, bạn cần nói nhiều hơn thế.",
       "wordCount": 10
     },
     {
       "index": 9,
-      "start": 52.32,
+      "start": 52.07,
       "end": 56.46,
       "textEn": "You can certainly start by saying what.",
       "textVi": "Bạn hoàn toàn có thể bắt đầu bằng cách nói gì.",
@@ -491,7 +491,7 @@
     {
       "id": "q1",
       "sentenceIndex": 1,
-      "start": 7.27,
+      "start": 7.02,
       "end": 11.24,
       "prompt": "Business English for the ____.",
       "sentenceVi": "Tiếng Anh thương mại cho nơi làm việc.",
@@ -641,5 +641,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

@@ -153,14 +153,14 @@
     {
       "index": 16,
       "start": 53.52,
-      "end": 58.04,
+      "end": 57.79,
       "textEn": "I needed to go to the bank and deposit some money for Jen's business.",
       "textVi": "Tôi cần đến ngân hàng gửi một ít tiền cho công việc kinh doanh của Jen.",
       "wordCount": 14
     },
     {
       "index": 17,
-      "start": 58.04,
+      "start": 57.79,
       "end": 63.62,
       "textEn": "I do need to go and get a few groceries and other small items today.",
       "textVi": "Hôm nay tôi cần đi mua vài món đồ tạp hóa và những món nhỏ khác.",
@@ -249,7 +249,7 @@
     {
       "index": 28,
       "start": 108.16,
-      "end": 110.02,
+      "end": 109.86,
       "textEn": "The fast food restaurants.",
       "textVi": "Các nhà hàng thức ăn nhanh.",
       "wordCount": 4
@@ -369,7 +369,7 @@
     {
       "index": 43,
       "start": 163.22,
-      "end": 165.34,
+      "end": 164.6,
       "textEn": "I mean, eventually...",
       "textVi": "Ý tôi là, cuối cùng thì...",
       "wordCount": 3
@@ -474,7 +474,7 @@
       "id": "q3",
       "sentenceIndex": 16,
       "start": 53.52,
-      "end": 58.04,
+      "end": 57.79,
       "prompt": "I needed to go to the bank and ____ some money for Jen's business.",
       "sentenceVi": "Tôi cần đến ngân hàng gửi một ít tiền cho công việc kinh doanh của Jen.",
       "answer": "deposit",
@@ -585,5 +585,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

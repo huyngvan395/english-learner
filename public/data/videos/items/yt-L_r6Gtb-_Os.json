@@ -65,26 +65,26 @@
     {
       "index": 5,
       "start": 28.0,
-      "end": 30.97,
+      "end": 30.51,
       "textEn": "Are data centers really a necessary evil?",
       "textVi": "Liệu các trung tâm dữ liệu có thực sự là điều ác cần thiết?",
       "wordCount": 7
     },
     {
       "index": 6,
-      "start": 30.97,
-      "end": 32.8,
+      "start": 30.51,
+      "end": 31.96,
       "textEn": "Let's find out.",
       "textVi": "Hãy cùng tìm hiểu.",
       "wordCount": 3
     },
     {
       "index": 7,
-      "start": 32.8,
+      "start": 31.96,
       "end": 38.28,
-      "textEn": "Liberals in Poland won power back from a government that many people believe to be authoritarian.",
-      "textVi": "Những người theo chủ nghĩa tự do ở Ba Lan đã giành lại quyền lực từ một chính phủ mà nhiều người tin là độc tài.",
-      "wordCount": 16
+      "textEn": "2023, liberals in Poland won power back from a government that many people believe to be authoritarian.",
+      "textVi": "Năm 2023, các nhà tự do ở Ba Lan đã giành lại quyền lực từ một chính phủ mà nhiều người tin là độc tài.",
+      "wordCount": 17
     },
     {
       "index": 8,
@@ -153,7 +153,7 @@
     {
       "index": 16,
       "start": 72.72,
-      "end": 75.52,
+      "end": 74.29,
       "textEn": "That surprises you.",
       "textVi": "Điều đó làm bạn ngạc nhiên đấy.",
       "wordCount": 3
@@ -233,15 +233,15 @@
     {
       "index": 26,
       "start": 107.84,
-      "end": 113.84,
+      "end": 113.59,
       "textEn": "Ask questions, follow the answers to wherever they lead, understand how things connect and why they matter.",
       "textVi": "Hãy đặt câu hỏi, theo dõi câu trả lời đến bất cứ đâu chúng dẫn đến, hiểu cách mọi thứ kết nối với nhau và lý do tại sao chúng quan trọng.",
       "wordCount": 17
     },
     {
       "index": 27,
-      "start": 113.84,
-      "end": 115.6,
+      "start": 113.59,
+      "end": 115.16,
       "textEn": "That's Vox journalism.",
       "textVi": "Đó là báo chí Vox.",
       "wordCount": 3
@@ -265,14 +265,14 @@
     {
       "index": 30,
       "start": 123.25,
-      "end": 126.07,
+      "end": 125.82,
       "textEn": "And now all of that journalism is easier to access.",
       "textVi": "Và giờ đây, tất cả báo chí đó đều dễ tiếp cận hơn.",
       "wordCount": 10
     },
     {
       "index": 31,
-      "start": 126.07,
+      "start": 125.82,
       "end": 132.57,
       "textEn": "With the new Vox app, you can find all of our stories, podcasts, and videos in one place.",
       "textVi": "Với ứng dụng Vox mới, bạn có thể tìm thấy tất cả các câu chuyện, podcast và video của chúng tôi ở một nơi.",
@@ -419,7 +419,7 @@
       "id": "q6",
       "sentenceIndex": 30,
       "start": 123.25,
-      "end": 126.07,
+      "end": 125.82,
       "prompt": "And now all of that ____ is easier to access.",
       "sentenceVi": "Và giờ đây, tất cả báo chí đó đều dễ tiếp cận hơn.",
       "answer": "journalism",
@@ -454,5 +454,5 @@
       "pos": "adj"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

@@ -8,7 +8,7 @@
   "durationSec": 326,
   "level": "A2",
   "topic": "Công sở & Kinh doanh",
-  "sentenceCount": 79,
+  "sentenceCount": 85,
   "wpm": 139,
   "thumbnail": "https://i.ytimg.com/vi/HHLfkHkUc14/hqdefault.jpg",
   "featured": false,
@@ -25,37 +25,45 @@
     {
       "index": 0,
       "start": 0.12,
-      "end": 1.35,
-      "textEn": "Hello Neil. Hi Georgie.",
-      "textVi": "Chào Neil. Chào Georgie.",
-      "wordCount": 4
+      "end": 0.68,
+      "textEn": "Hello Neil.",
+      "textVi": "Chào Neil.",
+      "wordCount": 2
     },
     {
       "index": 1,
-      "start": 1.35,
+      "start": 0.68,
+      "end": 1.1,
+      "textEn": "Hi Georgie.",
+      "textVi": "Chào Georgie.",
+      "wordCount": 2
+    },
+    {
+      "index": 2,
+      "start": 1.1,
       "end": 2.08,
       "textEn": "How are you?",
       "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
-      "index": 2,
+      "index": 3,
       "start": 2.08,
-      "end": 3.16,
+      "end": 2.91,
       "textEn": "I'm very well, thank you.",
       "textVi": "Tôi rất khỏe, cảm ơn.",
       "wordCount": 5
     },
     {
-      "index": 3,
-      "start": 3.16,
+      "index": 4,
+      "start": 2.91,
       "end": 3.68,
       "textEn": "How are you?",
       "textVi": "Bạn khỏe không?",
       "wordCount": 3
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 3.68,
       "end": 4.92,
       "textEn": "I'm excellent, thank you.",
@@ -63,7 +71,7 @@
       "wordCount": 4
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 4.92,
       "end": 9.16,
       "textEn": "Good. Neil, have you ever had a bad or difficult job?",
@@ -71,15 +79,23 @@
       "wordCount": 11
     },
     {
-      "index": 6,
+      "index": 7,
       "start": 9.16,
-      "end": 14.0,
-      "textEn": "Oh yes. There's one in particular that I remember.",
-      "textVi": "Ồ có. Có một việc đặc biệt mà tôi nhớ.",
-      "wordCount": 9
+      "end": 9.6,
+      "textEn": "Oh yes.",
+      "textVi": "Ồ đúng rồi.",
+      "wordCount": 2
     },
     {
-      "index": 7,
+      "index": 8,
+      "start": 9.6,
+      "end": 14.0,
+      "textEn": "There's one in particular that I remember.",
+      "textVi": "Có một câu chuyện đặc biệt mà tôi nhớ.",
+      "wordCount": 7
+    },
+    {
+      "index": 9,
       "start": 14.0,
       "end": 15.56,
       "textEn": "Ooh, that's intriguing.",
@@ -87,7 +103,7 @@
       "wordCount": 3
     },
     {
-      "index": 8,
+      "index": 10,
       "start": 15.56,
       "end": 20.32,
       "textEn": "I'm sure we're going to hear about it a bit later because that's what we're talking about today.",
@@ -95,7 +111,7 @@
       "wordCount": 18
     },
     {
-      "index": 9,
+      "index": 11,
       "start": 20.32,
       "end": 24.48,
       "textEn": "In Real Easy English – bad or difficult jobs we've had.",
@@ -103,7 +119,7 @@
       "wordCount": 10
     },
     {
-      "index": 10,
+      "index": 12,
       "start": 24.48,
       "end": 32.12,
       "textEn": "Yes, and people should remember that they can get a free worksheet for this podcast at bbclearningenglish.com.",
@@ -111,15 +127,15 @@
       "wordCount": 18
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 32.12,
-      "end": 33.64,
+      "end": 33.34,
       "textEn": "That's right.",
       "textVi": "Đúng vậy.",
       "wordCount": 2
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 40.16,
       "end": 44.76,
       "textEn": "So Neil, tell us all about your bad or difficult job.",
@@ -127,7 +143,7 @@
       "wordCount": 11
     },
     {
-      "index": 13,
+      "index": 15,
       "start": 44.76,
       "end": 56.08,
       "textEn": "Well, what happened was I found a job picking beans on a student holiday.",
@@ -135,7 +151,7 @@
       "wordCount": 14
     },
     {
-      "index": 14,
+      "index": 16,
       "start": 56.08,
       "end": 57.6,
       "textEn": "While I was in Canada.",
@@ -143,7 +159,7 @@
       "wordCount": 5
     },
     {
-      "index": 15,
+      "index": 17,
       "start": 57.6,
       "end": 59.48,
       "textEn": "Ooh. On a farm?",
@@ -151,7 +167,7 @@
       "wordCount": 4
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 59.48,
       "end": 62.6,
       "textEn": "Yeah, but we had to travel a long way.",
@@ -159,7 +175,7 @@
       "wordCount": 9
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 62.6,
       "end": 69.88,
       "textEn": "And when we got there, we discovered that you got paid by the amount that you picked.",
@@ -167,7 +183,7 @@
       "wordCount": 17
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 69.88,
       "end": 74.52,
       "textEn": "OK. And it cost $10 to get to this place on the coach.",
@@ -175,7 +191,7 @@
       "wordCount": 13
     },
     {
-      "index": 19,
+      "index": 21,
       "start": 74.52,
       "end": 76.88,
       "textEn": "And we worked really hard all day.",
@@ -183,7 +199,7 @@
       "wordCount": 7
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 76.88,
       "end": 79.8,
       "textEn": "And then I got my beans and weighed them.",
@@ -191,7 +207,7 @@
       "wordCount": 9
     },
     {
-      "index": 21,
+      "index": 23,
       "start": 79.8,
       "end": 83.56,
       "textEn": "And I got paid $8. Oh wow.",
@@ -199,7 +215,7 @@
       "wordCount": 7
     },
     {
-      "index": 22,
+      "index": 24,
       "start": 83.56,
       "end": 84.96,
       "textEn": "Was it a full day's work?",
@@ -207,15 +223,23 @@
       "wordCount": 6
     },
     {
-      "index": 23,
+      "index": 25,
       "start": 84.96,
-      "end": 89.48,
-      "textEn": "Oh yeah. Hard, hard work in the heat, in a field.",
-      "textVi": "Ồ có chứ. Làm việc vất vả trong cái nóng, trên cánh đồng.",
-      "wordCount": 11
+      "end": 85.46,
+      "textEn": "Oh yeah.",
+      "textVi": "Ồ đúng rồi.",
+      "wordCount": 2
     },
     {
-      "index": 24,
+      "index": 26,
+      "start": 85.46,
+      "end": 89.48,
+      "textEn": "Hard, hard work in the heat, in a field.",
+      "textVi": "Làm việc vất vả trong cái nóng, trên cánh đồng.",
+      "wordCount": 9
+    },
+    {
+      "index": 27,
       "start": 89.48,
       "end": 90.92,
       "textEn": "Was it fun, at least?",
@@ -223,7 +247,7 @@
       "wordCount": 5
     },
     {
-      "index": 25,
+      "index": 28,
       "start": 90.92,
       "end": 92.2,
       "textEn": "Were you with friends?",
@@ -231,7 +255,7 @@
       "wordCount": 4
     },
     {
-      "index": 26,
+      "index": 29,
       "start": 92.2,
       "end": 93.96,
       "textEn": "It's a good story now...",
@@ -239,7 +263,7 @@
       "wordCount": 5
     },
     {
-      "index": 27,
+      "index": 30,
       "start": 93.96,
       "end": 99.76,
       "textEn": "OK. ...but at the time, it was very annoying.",
@@ -247,7 +271,7 @@
       "wordCount": 9
     },
     {
-      "index": 28,
+      "index": 31,
       "start": 99.76,
       "end": 100.72,
       "textEn": "Exhausting, it sounds.",
@@ -255,7 +279,7 @@
       "wordCount": 3
     },
     {
-      "index": 29,
+      "index": 32,
       "start": 100.72,
       "end": 101.68,
       "textEn": "It was exhausting.",
@@ -263,7 +287,7 @@
       "wordCount": 3
     },
     {
-      "index": 30,
+      "index": 33,
       "start": 101.68,
       "end": 104.04,
       "textEn": "All day in the heat.",
@@ -271,7 +295,7 @@
       "wordCount": 5
     },
     {
-      "index": 31,
+      "index": 34,
       "start": 104.04,
       "end": 108.52,
       "textEn": "I had quite a difficult job – it was just a temporary one.",
@@ -279,7 +303,7 @@
       "wordCount": 12
     },
     {
-      "index": 32,
+      "index": 35,
       "start": 108.52,
       "end": 115.12,
       "textEn": "I was working in customer service, so I had to pick up calls from customers.",
@@ -287,7 +311,7 @@
       "wordCount": 15
     },
     {
-      "index": 33,
+      "index": 36,
       "start": 115.12,
       "end": 120.52,
       "textEn": "Who were needing help or were unhappy about the service they had.",
@@ -295,7 +319,7 @@
       "wordCount": 12
     },
     {
-      "index": 34,
+      "index": 37,
       "start": 120.52,
       "end": 122.08,
       "textEn": "OK. That sounds interesting.",
@@ -303,7 +327,7 @@
       "wordCount": 4
     },
     {
-      "index": 35,
+      "index": 38,
       "start": 122.08,
       "end": 125.08,
       "textEn": "What didn't you like about this job?",
@@ -311,7 +335,7 @@
       "wordCount": 7
     },
     {
-      "index": 36,
+      "index": 39,
       "start": 125.08,
       "end": 130.92,
       "textEn": "Well, the company was having a difficult time, so many or most.",
@@ -319,7 +343,7 @@
       "wordCount": 12
     },
     {
-      "index": 37,
+      "index": 40,
       "start": 130.92,
       "end": 136.04,
       "textEn": "Of the customers that were calling were unhappy about the service,",
@@ -327,7 +351,7 @@
       "wordCount": 11
     },
     {
-      "index": 38,
+      "index": 41,
       "start": 136.04,
       "end": 140.76,
       "textEn": "And so I had to talk to people who were very angry,",
@@ -335,7 +359,7 @@
       "wordCount": 12
     },
     {
-      "index": 39,
+      "index": 42,
       "start": 140.76,
       "end": 148.36,
       "textEn": "And it felt like they were angry with me, even though it wasn't my fault.",
@@ -343,7 +367,7 @@
       "wordCount": 15
     },
     {
-      "index": 40,
+      "index": 43,
       "start": 148.36,
       "end": 155.2,
       "textEn": "The company changed the warehouse where they kept the products and the delivery company at the same time,",
@@ -351,7 +375,7 @@
       "wordCount": 18
     },
     {
-      "index": 41,
+      "index": 44,
       "start": 155.2,
       "end": 160.8,
       "textEn": "So it was just all a big mess and I found it really stressful.",
@@ -359,15 +383,15 @@
       "wordCount": 14
     },
     {
-      "index": 42,
+      "index": 45,
       "start": 160.8,
-      "end": 163.04,
+      "end": 162.83,
       "textEn": "Yeah, you say stressful.",
       "textVi": "Đúng vậy, bạn nói là căng thẳng.",
       "wordCount": 4
     },
     {
-      "index": 43,
+      "index": 46,
       "start": 163.04,
       "end": 165.8,
       "textEn": "How else did it make you feel?",
@@ -375,7 +399,7 @@
       "wordCount": 7
     },
     {
-      "index": 44,
+      "index": 47,
       "start": 165.8,
       "end": 173.04,
       "textEn": "It made me feel very anxious because I took it too personally.",
@@ -383,7 +407,7 @@
       "wordCount": 12
     },
     {
-      "index": 45,
+      "index": 48,
       "start": 173.04,
       "end": 175.36,
       "textEn": "Like I said, it felt like they were angry with me,",
@@ -391,7 +415,7 @@
       "wordCount": 11
     },
     {
-      "index": 46,
+      "index": 49,
       "start": 175.36,
       "end": 177.88,
       "textEn": "Even though I had nothing to do with it.",
@@ -399,7 +423,7 @@
       "wordCount": 9
     },
     {
-      "index": 47,
+      "index": 50,
       "start": 177.88,
       "end": 185.64,
       "textEn": "If you heard somebody else talking about this kind of job, what advice would you give them?",
@@ -407,7 +431,7 @@
       "wordCount": 17
     },
     {
-      "index": 48,
+      "index": 51,
       "start": 185.64,
       "end": 189.56,
       "textEn": "Ooh, I would say, don't take it to heart.",
@@ -415,7 +439,7 @@
       "wordCount": 9
     },
     {
-      "index": 49,
+      "index": 52,
       "start": 189.56,
       "end": 193.12,
       "textEn": "As I said, I was taking it too personally,",
@@ -423,7 +447,7 @@
       "wordCount": 9
     },
     {
-      "index": 50,
+      "index": 53,
       "start": 193.12,
       "end": 197.12,
       "textEn": "But you need to realise that you can only do your best.",
@@ -431,7 +455,7 @@
       "wordCount": 12
     },
     {
-      "index": 51,
+      "index": 54,
       "start": 197.12,
       "end": 202.76,
       "textEn": "And at the end of the day, you can go home and enjoy yourself, relax,",
@@ -439,7 +463,7 @@
       "wordCount": 15
     },
     {
-      "index": 52,
+      "index": 55,
       "start": 202.76,
       "end": 205.2,
       "textEn": "And tomorrow is a new day.",
@@ -447,7 +471,7 @@
       "wordCount": 6
     },
     {
-      "index": 53,
+      "index": 56,
       "start": 205.2,
       "end": 207.0,
       "textEn": "That's a very positive attitude.",
@@ -455,7 +479,7 @@
       "wordCount": 5
     },
     {
-      "index": 54,
+      "index": 57,
       "start": 207.0,
       "end": 213.76,
       "textEn": "Yes. What advice would you give to people doing the job that you had in Canada?",
@@ -463,7 +487,7 @@
       "wordCount": 16
     },
     {
-      "index": 55,
+      "index": 58,
       "start": 213.76,
       "end": 221.28,
       "textEn": "I think it's really important to do some research before you say yes to a job,",
@@ -471,7 +495,7 @@
       "wordCount": 16
     },
     {
-      "index": 56,
+      "index": 59,
       "start": 221.28,
       "end": 224.68,
       "textEn": "If you're lucky to be able to choose.",
@@ -479,7 +503,7 @@
       "wordCount": 8
     },
     {
-      "index": 57,
+      "index": 60,
       "start": 224.68,
       "end": 231.36,
       "textEn": "So, probably find out how much you're going to get paid, what it means,",
@@ -487,7 +511,7 @@
       "wordCount": 14
     },
     {
-      "index": 58,
+      "index": 61,
       "start": 231.36,
       "end": 236.52,
       "textEn": "And how much you have to pay to get to the place to do the job.",
@@ -495,7 +519,7 @@
       "wordCount": 16
     },
     {
-      "index": 59,
+      "index": 62,
       "start": 236.52,
       "end": 237.64,
       "textEn": "Yeah, that's very important.",
@@ -503,7 +527,7 @@
       "wordCount": 4
     },
     {
-      "index": 60,
+      "index": 63,
       "start": 237.64,
       "end": 239.6,
       "textEn": "And that's some good advice.",
@@ -511,7 +535,7 @@
       "wordCount": 5
     },
     {
-      "index": 61,
+      "index": 64,
       "start": 246.12,
       "end": 250.88,
       "textEn": "OK. So, let's recap the vocabulary that we used in the conversation.",
@@ -519,15 +543,23 @@
       "wordCount": 12
     },
     {
-      "index": 62,
+      "index": 65,
       "start": 250.88,
-      "end": 255.44,
-      "textEn": "Good idea. We had a few adjectives to describe work.",
-      "textVi": "Ý hay đấy. Chúng tôi có vài tính từ để miêu tả công việc.",
-      "wordCount": 10
+      "end": 251.92,
+      "textEn": "Good idea.",
+      "textVi": "Ý hay đấy.",
+      "wordCount": 2
     },
     {
-      "index": 63,
+      "index": 66,
+      "start": 251.92,
+      "end": 255.44,
+      "textEn": "We had a few adjectives to describe work.",
+      "textVi": "Chúng tôi có vài tính từ để mô tả công việc.",
+      "wordCount": 8
+    },
+    {
+      "index": 67,
       "start": 255.44,
       "end": 258.12,
       "textEn": "You said that your job was stressful.",
@@ -535,15 +567,23 @@
       "wordCount": 7
     },
     {
-      "index": 64,
+      "index": 68,
       "start": 258.12,
-      "end": 266.2,
-      "textEn": "I did. So, you can describe something as 'stressful', and the emotion that you feel is 'stressed'.",
-      "textVi": "Tôi đã làm vậy. Vì vậy, bạn có thể mô tả một điều gì đó là 'căng thẳng', và cảm xúc bạn cảm nhận là 'căng thẳng'.",
-      "wordCount": 17
+      "end": 258.38,
+      "textEn": "I did.",
+      "textVi": "Đúng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 65,
+      "index": 69,
+      "start": 258.38,
+      "end": 266.2,
+      "textEn": "So, you can describe something as 'stressful', and the emotion that you feel is 'stressed'.",
+      "textVi": "Vì vậy, bạn có thể mô tả một điều gì đó là 'căng thẳng', và cảm xúc bạn cảm nhận là 'căng thẳng'.",
+      "wordCount": 15
+    },
+    {
+      "index": 70,
       "start": 266.2,
       "end": 269.04,
       "textEn": "You said that your job was exhausting,",
@@ -551,7 +591,7 @@
       "wordCount": 7
     },
     {
-      "index": 66,
+      "index": 71,
       "start": 269.04,
       "end": 273.32,
       "textEn": "So it was very hard work, so you got very tired doing it.",
@@ -559,7 +599,7 @@
       "wordCount": 13
     },
     {
-      "index": 67,
+      "index": 72,
       "start": 273.32,
       "end": 277.8,
       "textEn": "That's 'exhausting' and the feeling is 'exhausted'.",
@@ -567,7 +607,7 @@
       "wordCount": 7
     },
     {
-      "index": 68,
+      "index": 73,
       "start": 277.8,
       "end": 281.52,
       "textEn": "Yeah. And I think I also said my job was annoying.",
@@ -575,7 +615,7 @@
       "wordCount": 11
     },
     {
-      "index": 69,
+      "index": 74,
       "start": 281.52,
       "end": 288.36,
       "textEn": "Yes. And if something is annoying, it makes you feel annoyed.",
@@ -583,23 +623,23 @@
       "wordCount": 11
     },
     {
-      "index": 70,
+      "index": 75,
       "start": 288.36,
-      "end": 289.41,
+      "end": 289.16,
       "textEn": "Yes, that's right.",
       "textVi": "Đúng vậy.",
       "wordCount": 3
     },
     {
-      "index": 71,
-      "start": 289.41,
+      "index": 76,
+      "start": 289.16,
       "end": 292.6,
       "textEn": "I also used the expression 'take something personally',",
       "textVi": "Tôi cũng dùng cụm từ 'hãy để chuyện cá nhân hóa',",
       "wordCount": 8
     },
     {
-      "index": 72,
+      "index": 77,
       "start": 292.6,
       "end": 298.6,
       "textEn": "Which is when you feel that someone is angry with you when they're actually angry at the situation.",
@@ -607,7 +647,7 @@
       "wordCount": 18
     },
     {
-      "index": 73,
+      "index": 78,
       "start": 298.6,
       "end": 305.04,
       "textEn": "Yeah. And you used another expression with a similar meaning – 'take something to heart'.",
@@ -615,7 +655,7 @@
       "wordCount": 14
     },
     {
-      "index": 74,
+      "index": 79,
       "start": 305.04,
       "end": 309.6,
       "textEn": "If you take something to heart, just as you explained, you feel bad.",
@@ -623,7 +663,7 @@
       "wordCount": 13
     },
     {
-      "index": 75,
+      "index": 80,
       "start": 309.6,
       "end": 313.64,
       "textEn": "You feel someone is attacking you, but it's just the job.",
@@ -631,7 +671,7 @@
       "wordCount": 11
     },
     {
-      "index": 76,
+      "index": 81,
       "start": 313.64,
       "end": 317.36,
       "textEn": "OK. Well, that is the end of this episode of Real Easy English,",
@@ -639,7 +679,7 @@
       "wordCount": 13
     },
     {
-      "index": 77,
+      "index": 82,
       "start": 317.36,
       "end": 319.64,
       "textEn": "But Neil we'll be back next week, won't we?",
@@ -647,18 +687,26 @@
       "wordCount": 9
     },
     {
-      "index": 78,
+      "index": 83,
       "start": 319.64,
+      "end": 319.79,
+      "textEn": "We will.",
+      "textVi": "Chúng tôi sẽ làm.",
+      "wordCount": 2
+    },
+    {
+      "index": 84,
+      "start": 319.79,
       "end": 321.64,
-      "textEn": "We will. Thank you for listening and goodbye.",
-      "textVi": "Chúng ta sẽ quay lại. Cảm ơn bạn đã lắng nghe và tạm biệt.",
-      "wordCount": 8
+      "textEn": "Thank you for listening and goodbye.",
+      "textVi": "Cảm ơn bạn đã lắng nghe và tạm biệt.",
+      "wordCount": 6
     }
   ],
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 13,
+      "sentenceIndex": 15,
       "start": 44.76,
       "end": 56.08,
       "prompt": "Well, what happened was I ____ a job picking beans on a student holiday.",
@@ -677,7 +725,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 27,
+      "sentenceIndex": 30,
       "start": 93.96,
       "end": 99.76,
       "prompt": "OK. ...but at the time, it was very ____.",
@@ -696,7 +744,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 31,
+      "sentenceIndex": 34,
       "start": 104.04,
       "end": 108.52,
       "prompt": "I had quite a difficult job – it was just a ____ one.",
@@ -715,7 +763,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 40,
+      "sentenceIndex": 43,
       "start": 148.36,
       "end": 155.2,
       "prompt": "The company changed the ____ where they kept the products and the delivery company at the same time,",
@@ -734,7 +782,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 44,
+      "sentenceIndex": 47,
       "start": 165.8,
       "end": 173.04,
       "prompt": "It made me feel very ____ because I took it too personally.",
@@ -753,7 +801,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 46,
+      "sentenceIndex": 49,
       "start": 175.36,
       "end": 177.88,
       "prompt": "Even ____ I had nothing to do with it.",
@@ -772,7 +820,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 53,
+      "sentenceIndex": 56,
       "start": 205.2,
       "end": 207.0,
       "prompt": "That's a very positive ____.",
@@ -791,7 +839,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 57,
+      "sentenceIndex": 60,
       "start": 224.68,
       "end": 231.36,
       "prompt": "So, probably find out how much you're going to get paid, what it ____,",
@@ -809,5 +857,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

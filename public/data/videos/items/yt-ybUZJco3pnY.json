@@ -8,7 +8,7 @@
   "durationSec": 645,
   "level": "A2",
   "topic": "Giao tiếp hàng ngày",
-  "sentenceCount": 127,
+  "sentenceCount": 129,
   "wpm": 110,
   "thumbnail": "https://i.ytimg.com/vi/ybUZJco3pnY/hqdefault.jpg",
   "featured": false,
@@ -153,7 +153,7 @@
     {
       "index": 16,
       "start": 79.06,
-      "end": 81.06,
+      "end": 80.95,
       "textEn": "Hi, yeah, I'm good!",
       "textVi": "Chào, vâng, tôi ổn!",
       "wordCount": 4
@@ -281,7 +281,7 @@
     {
       "index": 32,
       "start": 128.76,
-      "end": 130.8,
+      "end": 130.65,
       "textEn": "Oh no, that sucks!",
       "textVi": "Ôi không, thật tệ!",
       "wordCount": 4
@@ -529,7 +529,7 @@
     {
       "index": 63,
       "start": 230.92,
-      "end": 232.52,
+      "end": 232.44,
       "textEn": "How's your family?",
       "textVi": "Gia đình bạn thế nào?",
       "wordCount": 3
@@ -665,13 +665,21 @@
     {
       "index": 80,
       "start": 355.22,
-      "end": 360.14,
-      "textEn": "Thank you! Listen, I have to run but let's touch base next week.",
-      "textVi": "Cảm ơn! Nghe này, tôi phải đi rồi nhưng tuần sau gặp lại nhé.",
-      "wordCount": 13
+      "end": 356.08,
+      "textEn": "Thank you!",
+      "textVi": "Cảm ơn bạn!",
+      "wordCount": 2
     },
     {
       "index": 81,
+      "start": 356.52,
+      "end": 360.14,
+      "textEn": "Listen, I have to run but let's touch base next week.",
+      "textVi": "Nghe này, tôi phải đi rồi nhưng tuần sau gặp lại nhé.",
+      "wordCount": 11
+    },
+    {
+      "index": 82,
       "start": 363.74,
       "end": 365.22,
       "textEn": "Okay, you want to swap now?",
@@ -679,7 +687,7 @@
       "wordCount": 6
     },
     {
-      "index": 82,
+      "index": 83,
       "start": 365.46,
       "end": 369.84,
       "textEn": "You can practise my part of the conversation and I'll do yours, okay?",
@@ -687,7 +695,7 @@
       "wordCount": 13
     },
     {
-      "index": 83,
+      "index": 84,
       "start": 370.16,
       "end": 372.14,
       "textEn": "So you need to start.",
@@ -695,15 +703,15 @@
       "wordCount": 5
     },
     {
-      "index": 84,
+      "index": 85,
       "start": 381.4,
-      "end": 383.65,
+      "end": 383.29,
       "textEn": "Hi, yeah, I'm good!",
       "textVi": "Chào, vâng, tôi ổn!",
       "wordCount": 4
     },
     {
-      "index": 85,
+      "index": 86,
       "start": 383.82,
       "end": 385.21,
       "textEn": "We're all good!",
@@ -711,7 +719,7 @@
       "wordCount": 3
     },
     {
-      "index": 86,
+      "index": 87,
       "start": 385.58,
       "end": 387.42,
       "textEn": "Tommy started school this year!",
@@ -719,7 +727,7 @@
       "wordCount": 5
     },
     {
-      "index": 87,
+      "index": 88,
       "start": 393.96,
       "end": 396.29,
       "textEn": "I know, time flies, right?",
@@ -727,7 +735,7 @@
       "wordCount": 5
     },
     {
-      "index": 88,
+      "index": 89,
       "start": 396.66,
       "end": 402.49,
       "textEn": "It's been a big transition for him but on the whole, he seems to be really loving it.",
@@ -735,7 +743,7 @@
       "wordCount": 18
     },
     {
-      "index": 89,
+      "index": 90,
       "start": 410.22,
       "end": 414.86,
       "textEn": "Yeah, I've been really struck by how resilient kids are.",
@@ -743,7 +751,7 @@
       "wordCount": 10
     },
     {
-      "index": 90,
+      "index": 91,
       "start": 415.14,
       "end": 418.13,
       "textEn": "Even when things are difficult, they adapt.",
@@ -751,7 +759,7 @@
       "wordCount": 7
     },
     {
-      "index": 91,
+      "index": 92,
       "start": 418.4,
       "end": 424.23,
       "textEn": "Tommy used to be so shy but since he started school, he's so sure of himself.",
@@ -759,23 +767,23 @@
       "wordCount": 16
     },
     {
-      "index": 92,
+      "index": 93,
       "start": 432.36,
-      "end": 434.24,
+      "end": 433.88,
       "textEn": "Sure, fire away.",
       "textVi": "Chắc rồi, cứ hỏi đi.",
       "wordCount": 3
     },
     {
-      "index": 93,
+      "index": 94,
       "start": 439.8,
-      "end": 441.91,
+      "end": 441.69,
       "textEn": "Oh no, that sucks!",
       "textVi": "Ôi không, thật tệ!",
       "wordCount": 4
     },
     {
-      "index": 94,
+      "index": 95,
       "start": 455.24,
       "end": 458.13,
       "textEn": "Oh, and moving house is a pain.",
@@ -783,7 +791,7 @@
       "wordCount": 7
     },
     {
-      "index": 95,
+      "index": 96,
       "start": 458.42,
       "end": 460.92,
       "textEn": "Hang in there, I'm sure you'll find something.",
@@ -791,7 +799,7 @@
       "wordCount": 8
     },
     {
-      "index": 96,
+      "index": 97,
       "start": 478.6,
       "end": 482.04,
       "textEn": "I can't think of anything off the top of my head.",
@@ -799,7 +807,7 @@
       "wordCount": 11
     },
     {
-      "index": 97,
+      "index": 98,
       "start": 482.04,
       "end": 484.64,
       "textEn": "But I'll definitely let you know if I hear of anything.",
@@ -807,7 +815,7 @@
       "wordCount": 11
     },
     {
-      "index": 98,
+      "index": 99,
       "start": 489.72,
       "end": 494.26,
       "textEn": "Actually, on second thoughts, we did have a new client come in this week.",
@@ -815,7 +823,7 @@
       "wordCount": 14
     },
     {
-      "index": 99,
+      "index": 100,
       "start": 494.26,
       "end": 497.05,
       "textEn": "With a portfolio of rental properties.",
@@ -823,7 +831,7 @@
       "wordCount": 6
     },
     {
-      "index": 100,
+      "index": 101,
       "start": 497.3,
       "end": 499.28,
       "textEn": "I'll look into it for you.",
@@ -831,7 +839,7 @@
       "wordCount": 6
     },
     {
-      "index": 101,
+      "index": 102,
       "start": 511.28,
       "end": 512.75,
       "textEn": "Great, we'll talk soon!",
@@ -839,7 +847,7 @@
       "wordCount": 4
     },
     {
-      "index": 102,
+      "index": 103,
       "start": 513.2,
       "end": 519.77,
       "textEn": "So here's the thing, practising with me like this is great practice.",
@@ -847,7 +855,7 @@
       "wordCount": 12
     },
     {
-      "index": 103,
+      "index": 104,
       "start": 519.88,
       "end": 522.78,
       "textEn": "We can keep doing this as much as you like.",
@@ -855,7 +863,7 @@
       "wordCount": 10
     },
     {
-      "index": 104,
+      "index": 105,
       "start": 522.78,
       "end": 531.14,
       "textEn": "But the next step, to take it a step further and instead of reading or repeating these expressions.",
@@ -863,7 +871,7 @@
       "wordCount": 18
     },
     {
-      "index": 105,
+      "index": 106,
       "start": 531.14,
       "end": 538.0,
       "textEn": "That you just learnt today, how can you actively use them in real conversations with other people.",
@@ -871,7 +879,7 @@
       "wordCount": 17
     },
     {
-      "index": 106,
+      "index": 107,
       "start": 538.0,
       "end": 542.62,
       "textEn": "And develop that experience using them in context?",
@@ -879,7 +887,7 @@
       "wordCount": 8
     },
     {
-      "index": 107,
+      "index": 108,
       "start": 542.77,
       "end": 549.64,
       "textEn": "You can't develop your speaking skills or improve your fluency without taking this step.",
@@ -887,7 +895,7 @@
       "wordCount": 14
     },
     {
-      "index": 108,
+      "index": 109,
       "start": 549.72,
       "end": 557.24,
       "textEn": "My online speaking community is a unique community for women who want to develop confidence and fluency.",
@@ -895,7 +903,7 @@
       "wordCount": 17
     },
     {
-      "index": 109,
+      "index": 110,
       "start": 557.24,
       "end": 558.76,
       "textEn": "As English speakers.",
@@ -903,7 +911,7 @@
       "wordCount": 3
     },
     {
-      "index": 110,
+      "index": 111,
       "start": 558.76,
       "end": 562.92,
       "textEn": "Now I know that means that some of you are unable to join.",
@@ -911,7 +919,7 @@
       "wordCount": 13
     },
     {
-      "index": 111,
+      "index": 112,
       "start": 562.92,
       "end": 569.61,
       "textEn": "But by being a women-only space, there are so many advantages especially.",
@@ -919,7 +927,7 @@
       "wordCount": 13
     },
     {
-      "index": 112,
+      "index": 113,
       "start": 569.61,
       "end": 574.69,
       "textEn": "For women who are developing their speaking skills because we feel nervous,",
@@ -927,7 +935,7 @@
       "wordCount": 12
     },
     {
-      "index": 113,
+      "index": 114,
       "start": 574.69,
       "end": 580.87,
       "textEn": "We feel worried about making mistakes and we need that environment to be as supportive.",
@@ -935,7 +943,7 @@
       "wordCount": 15
     },
     {
-      "index": 114,
+      "index": 115,
       "start": 581.01,
       "end": 586.28,
       "textEn": "And as fear-free as possible to help you step outside of your comfort zone.",
@@ -943,15 +951,23 @@
       "wordCount": 15
     },
     {
-      "index": 115,
+      "index": 116,
       "start": 586.46,
-      "end": 593.85,
-      "textEn": "Hey Lady! is a very supportive speaking community and the best part is that with your membership,",
-      "textVi": "Chào cô gái! là một cộng đồng nói chuyện rất ủng hộ và điều tuyệt vời nhất là với thành viên của bạn,",
-      "wordCount": 17
+      "end": 586.9,
+      "textEn": "Hey Lady!",
+      "textVi": "Chào cô gái!",
+      "wordCount": 2
     },
     {
-      "index": 116,
+      "index": 117,
+      "start": 586.9,
+      "end": 593.85,
+      "textEn": "Is a very supportive speaking community and the best part is that with your membership,",
+      "textVi": "Đây là một cộng đồng nói chuyện rất hỗ trợ và điều tuyệt vời nhất là với tư cách thành viên của bạn,",
+      "wordCount": 15
+    },
+    {
+      "index": 118,
       "start": 593.85,
       "end": 596.24,
       "textEn": "You can practise as much as you like.",
@@ -959,7 +975,7 @@
       "wordCount": 8
     },
     {
-      "index": 117,
+      "index": 119,
       "start": 596.52,
       "end": 601.57,
       "textEn": "If you're new to Hey Lady!, come and check out our Instagram account, see members,",
@@ -967,7 +983,7 @@
       "wordCount": 15
     },
     {
-      "index": 118,
+      "index": 120,
       "start": 601.8,
       "end": 608.19,
       "textEn": "Read their stories and their experiences and get some English tips and advice from our coaches.",
@@ -975,23 +991,23 @@
       "wordCount": 16
     },
     {
-      "index": 119,
+      "index": 121,
       "start": 608.19,
-      "end": 610.27,
+      "end": 610.02,
       "textEn": "And if you want to become a Hey Lady!",
       "textVi": "Và nếu bạn muốn trở thành Hey Lady!",
       "wordCount": 9
     },
     {
-      "index": 120,
-      "start": 610.27,
+      "index": 122,
+      "start": 610.02,
       "end": 617.25,
       "textEn": "Member today, the link is down in the description below and mmmEnglish students get fifteen percent off.",
       "textVi": "Thành viên hôm nay, liên kết nằm dưới phần mô tả bên dưới và sinh viên mmmEnglish được giảm giá 15%.",
       "wordCount": 17
     },
     {
-      "index": 121,
+      "index": 123,
       "start": 617.25,
       "end": 622.96,
       "textEn": "Their first payment so use the code MMM15. That's it from me today!",
@@ -999,7 +1015,7 @@
       "wordCount": 13
     },
     {
-      "index": 122,
+      "index": 124,
       "start": 623.06,
       "end": 626.0,
       "textEn": "Let me know if you enjoyed this lesson, give it a like.",
@@ -1007,7 +1023,7 @@
       "wordCount": 12
     },
     {
-      "index": 123,
+      "index": 125,
       "start": 626.0,
       "end": 629.18,
       "textEn": "Or drop a little comment down below to say hi.",
@@ -1015,7 +1031,7 @@
       "wordCount": 10
     },
     {
-      "index": 124,
+      "index": 126,
       "start": 629.4,
       "end": 635.79,
       "textEn": "And if you do want to review the expressions that we practised throughout this lesson today,",
@@ -1023,7 +1039,7 @@
       "wordCount": 16
     },
     {
-      "index": 125,
+      "index": 127,
       "start": 636.0,
       "end": 641.6,
       "textEn": "Check out this video right here because I teach all of them to you right there as well.",
@@ -1031,7 +1047,7 @@
       "wordCount": 18
     },
     {
-      "index": 126,
+      "index": 128,
       "start": 641.7,
       "end": 643.37,
       "textEn": "Let's go check it out together!",
@@ -1118,7 +1134,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 98,
+      "sentenceIndex": 99,
       "start": 489.72,
       "end": 494.26,
       "prompt": "Actually, on second thoughts, we did have a new ____ come in this week.",
@@ -1137,7 +1153,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 105,
+      "sentenceIndex": 106,
       "start": 531.14,
       "end": 538.0,
       "prompt": "That you just learnt today, how can you ____ use them in real conversations with other people.",
@@ -1156,7 +1172,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 108,
+      "sentenceIndex": 109,
       "start": 549.72,
       "end": 557.24,
       "prompt": "My online speaking community is a unique community for women who want to develop ____ and fluency.",
@@ -1175,7 +1191,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 114,
+      "sentenceIndex": 115,
       "start": 581.01,
       "end": 586.28,
       "prompt": "And as fear-free as possible to help you step outside of your ____ zone.",
@@ -1192,5 +1208,6 @@
       "ipa": "/ˈkʌmfərt/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

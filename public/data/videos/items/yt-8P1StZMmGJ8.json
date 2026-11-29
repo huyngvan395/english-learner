@@ -25,7 +25,7 @@
     {
       "index": 0,
       "start": 0.0,
-      "end": 2.04,
+      "end": 2.0,
       "textEn": "From BBC Learning English.",
       "textVi": "Từ BBC Học tiếng Anh.",
       "wordCount": 4
@@ -49,14 +49,14 @@
     {
       "index": 3,
       "start": 15.68,
-      "end": 16.81,
+      "end": 16.56,
       "textEn": "Hello, I'm Becca.",
       "textVi": "Xin chào, tôi là Becca.",
       "wordCount": 3
     },
     {
       "index": 4,
-      "start": 16.81,
+      "start": 16.56,
       "end": 17.68,
       "textEn": "And I'm Phil.",
       "textVi": "Và tôi là Phil.",
@@ -561,14 +561,14 @@
     {
       "index": 67,
       "start": 290.52,
-      "end": 293.45,
+      "end": 293.2,
       "textEn": "You can describe someone as 'a progressive'.",
       "textVi": "Bạn có thể mô tả ai đó là 'người tiến bộ'.",
       "wordCount": 7
     },
     {
       "index": 68,
-      "start": 293.45,
+      "start": 293.2,
       "end": 299.84,
       "textEn": "In very general terms, progressive policies or ideas attempt to change society, in contrast.",
       "textVi": "Nói một cách rất tổng quát, các chính sách hoặc ý tưởng tiến bộ cố gắng thay đổi xã hội, ngược lại.",
@@ -849,7 +849,7 @@
     {
       "index": 103,
       "start": 451.76,
-      "end": 453.68,
+      "end": 453.36,
       "textEn": "They were dismayed.",
       "textVi": "Họ rất thất vọng.",
       "wordCount": 3
@@ -897,7 +897,7 @@
     {
       "index": 109,
       "start": 484.8,
-      "end": 486.12,
+      "end": 485.87,
       "textEn": "Bye for now.",
       "textVi": "Tạm biệt nhé.",
       "wordCount": 3
@@ -964,7 +964,7 @@
     {
       "id": "q4",
       "sentenceIndex": 68,
-      "start": 293.45,
+      "start": 293.2,
       "end": 299.84,
       "prompt": "In very general ____, progressive policies or ideas attempt to change society, in contrast.",
       "sentenceVi": "Nói một cách rất tổng quát, các chính sách hoặc ý tưởng tiến bộ cố gắng thay đổi xã hội, ngược lại.",
@@ -1057,5 +1057,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

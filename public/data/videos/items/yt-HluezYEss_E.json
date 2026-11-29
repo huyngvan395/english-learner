@@ -25,22 +25,22 @@
     {
       "index": 0,
       "start": 0.0,
-      "end": 4.28,
+      "end": 4.03,
       "textEn": "Climate change is affecting weather around the world.",
       "textVi": "Biến đổi khí hậu đang ảnh hưởng đến thời tiết trên toàn thế giới.",
       "wordCount": 8
     },
     {
       "index": 1,
-      "start": 4.28,
-      "end": 8.35,
+      "start": 4.03,
+      "end": 8.1,
       "textEn": "Is it changing hurricanes, cyclones and typhoons?",
       "textVi": "Có phải là những cơn bão thay đổi, lốc xoáy và bão không?",
       "wordCount": 7
     },
     {
       "index": 2,
-      "start": 8.35,
+      "start": 8.1,
       "end": 13.46,
       "textEn": "Here's BBC weather forecaster and presenter, Darren Bett.",
       "textVi": "Đây là nhà dự báo thời tiết kiêm người dẫn chương trình của BBC, Darren Bett.",
@@ -57,14 +57,14 @@
     {
       "index": 4,
       "start": 17.0,
-      "end": 23.91,
+      "end": 23.66,
       "textEn": "It's making severe weather happen more often, and it's making severe weather more severe.",
       "textVi": "Nó làm cho thời tiết khắc nghiệt xảy ra thường xuyên hơn, và thời tiết khắc nghiệt trở nên nghiêm trọng hơn.",
       "wordCount": 14
     },
     {
       "index": 5,
-      "start": 23.91,
+      "start": 23.66,
       "end": 28.26,
       "textEn": "And we're likely to see changes with storms as well.",
       "textVi": "Và chúng ta cũng có khả năng sẽ thấy những thay đổi liên quan đến bão.",
@@ -121,14 +121,14 @@
     {
       "index": 12,
       "start": 60.52,
-      "end": 68.73,
+      "end": 68.48,
       "textEn": "Will last for longer, producing more flooding and more likelihood of flooding and landslides and also mud slides.",
       "textVi": "Sẽ kéo dài lâu hơn, gây ra nhiều lũ lụt hơn và khả năng xảy ra lũ lụt, sạt lở đất cũng như lở đất cao hơn.",
       "wordCount": 18
     },
     {
       "index": 13,
-      "start": 68.73,
+      "start": 68.48,
       "end": 76.06,
       "textEn": "The reason we think storms are likely to be stronger in the future is because of the sea surface temperature.",
       "textVi": "Lý do chúng ta nghĩ rằng các cơn bão có khả năng mạnh hơn trong tương lai là do nhiệt độ bề mặt biển.",
@@ -185,14 +185,14 @@
     {
       "index": 20,
       "start": 111.82,
-      "end": 116.02,
+      "end": 115.77,
       "textEn": "Is likely to be heavier, producing much greater impact.",
       "textVi": "Có khả năng nặng hơn, tạo ra tác động lớn hơn nhiều.",
       "wordCount": 9
     },
     {
       "index": 21,
-      "start": 116.02,
+      "start": 115.77,
       "end": 121.14,
       "textEn": "And as if that wasn't enough, storm surge, that's that body of water that.",
       "textVi": "Và như thể như thế vẫn chưa đủ, sóng dâng bão, đó là vùng nước đó.",
@@ -225,14 +225,14 @@
     {
       "index": 25,
       "start": 137.58,
-      "end": 145.68,
+      "end": 145.43,
       "textEn": "Of a storm that produces more casualties than any other, those storm surges could become even more dangerous.",
       "textVi": "Đối với một cơn bão gây ra nhiều thương vong hơn bất kỳ cơn bão nào khác, những đợt sóng thần đó có thể trở nên nguy hiểm hơn nữa.",
       "wordCount": 18
     },
     {
       "index": 26,
-      "start": 145.68,
+      "start": 145.43,
       "end": 154.54,
       "textEn": "So, storms like hurricanes, typhoons and cyclones already impact so many people's lives and it could.",
       "textVi": "Vì vậy, những cơn bão như bão, bão và xoáy thuận đã ảnh hưởng đến cuộc sống của rất nhiều người và điều đó có thể xảy ra.",
@@ -251,7 +251,7 @@
     {
       "id": "q1",
       "sentenceIndex": 2,
-      "start": 8.35,
+      "start": 8.1,
       "end": 13.46,
       "prompt": "Here's BBC weather forecaster and ____, Darren Bett.",
       "sentenceVi": "Đây là nhà dự báo thời tiết kiêm người dẫn chương trình của BBC, Darren Bett.",
@@ -290,7 +290,7 @@
       "id": "q3",
       "sentenceIndex": 12,
       "start": 60.52,
-      "end": 68.73,
+      "end": 68.48,
       "prompt": "Will last for longer, producing more flooding and more ____ of flooding and landslides and also mud slides.",
       "sentenceVi": "Sẽ kéo dài lâu hơn, gây ra nhiều lũ lụt hơn và khả năng xảy ra lũ lụt, sạt lở đất cũng như lở đất cao hơn.",
       "answer": "likelihood",
@@ -346,7 +346,7 @@
     {
       "id": "q6",
       "sentenceIndex": 21,
-      "start": 116.02,
+      "start": 115.77,
       "end": 121.14,
       "prompt": "And as if that wasn't enough, storm ____, that's that body of water that.",
       "sentenceVi": "Và như thể như thế vẫn chưa đủ, sóng dâng bão, đó là vùng nước đó.",
@@ -363,5 +363,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

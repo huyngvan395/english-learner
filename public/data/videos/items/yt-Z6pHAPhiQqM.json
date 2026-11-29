@@ -8,7 +8,7 @@
   "durationSec": 437,
   "level": "A2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 97,
+  "sentenceCount": 102,
   "wpm": 140,
   "thumbnail": "https://i.ytimg.com/vi/Z6pHAPhiQqM/hqdefault.jpg",
   "featured": false,
@@ -25,13 +25,21 @@
     {
       "index": 0,
       "start": 0.12,
-      "end": 1.44,
-      "textEn": "Hi Georgie. How are you?",
-      "textVi": "Chào Georgie. Bạn khỏe không?",
-      "wordCount": 5
+      "end": 0.5,
+      "textEn": "Hi Georgie.",
+      "textVi": "Chào Georgie.",
+      "wordCount": 2
     },
     {
       "index": 1,
+      "start": 0.5,
+      "end": 1.44,
+      "textEn": "How are you?",
+      "textVi": "Bạn khỏe không?",
+      "wordCount": 3
+    },
+    {
+      "index": 2,
       "start": 1.44,
       "end": 3.24,
       "textEn": "I'm very well, thank you, Neil.",
@@ -39,7 +47,7 @@
       "wordCount": 6
     },
     {
-      "index": 2,
+      "index": 3,
       "start": 3.24,
       "end": 8.16,
       "textEn": "I've just spent the weekend in the countryside, so I'm feeling very relaxed.",
@@ -47,7 +55,7 @@
       "wordCount": 13
     },
     {
-      "index": 3,
+      "index": 4,
       "start": 8.16,
       "end": 10.04,
       "textEn": "I had a lot of fresh air.",
@@ -55,7 +63,7 @@
       "wordCount": 7
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 10.04,
       "end": 11.2,
       "textEn": "How are you doing?",
@@ -63,15 +71,23 @@
       "wordCount": 4
     },
     {
-      "index": 5,
+      "index": 6,
       "start": 11.2,
-      "end": 17.0,
-      "textEn": "I'm OK. I'm a bit jealous because the countryside is a fantastic place to relax,",
-      "textVi": "Tôi ổn. Tôi hơi ghen tị vì vùng quê là nơi tuyệt vời để thư giãn,",
-      "wordCount": 15
+      "end": 11.56,
+      "textEn": "I'm OK.",
+      "textVi": "Tôi ổn.",
+      "wordCount": 2
     },
     {
-      "index": 6,
+      "index": 7,
+      "start": 11.56,
+      "end": 17.0,
+      "textEn": "I'm a bit jealous because the countryside is a fantastic place to relax,",
+      "textVi": "Tôi hơi ghen tị vì vùng quê là nơi tuyệt vời để thư giãn,",
+      "wordCount": 13
+    },
+    {
+      "index": 8,
       "start": 17.0,
       "end": 21.0,
       "textEn": "And that's what we're talking about in this episode of Real Easy English.",
@@ -79,7 +95,7 @@
       "wordCount": 13
     },
     {
-      "index": 7,
+      "index": 9,
       "start": 21.0,
       "end": 24.72,
       "textEn": "But people need to know, they can get a worksheet.",
@@ -87,7 +103,7 @@
       "wordCount": 10
     },
     {
-      "index": 8,
+      "index": 10,
       "start": 24.72,
       "end": 29.76,
       "textEn": "And a transcript from our website, bbclearningenglish.com.",
@@ -95,7 +111,7 @@
       "wordCount": 8
     },
     {
-      "index": 9,
+      "index": 11,
       "start": 34.64,
       "end": 40.4,
       "textEn": "So, we have talked about the countryside on this podcast in Real Easy English before,",
@@ -103,7 +119,7 @@
       "wordCount": 15
     },
     {
-      "index": 10,
+      "index": 12,
       "start": 40.4,
       "end": 45.76,
       "textEn": "But we've had some people commenting asking, What actually is the countryside?",
@@ -111,7 +127,7 @@
       "wordCount": 12
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 45.76,
       "end": 48.48,
       "textEn": "So, Neil, maybe you can help us out.",
@@ -119,7 +135,7 @@
       "wordCount": 8
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 48.48,
       "end": 56.84,
       "textEn": "Well, that's a good question actually, because the countryside is the green area outside of the city,",
@@ -127,7 +143,7 @@
       "wordCount": 17
     },
     {
-      "index": 13,
+      "index": 15,
       "start": 56.84,
       "end": 59.28,
       "textEn": "With hills and grass and fields,",
@@ -135,7 +151,7 @@
       "wordCount": 6
     },
     {
-      "index": 14,
+      "index": 16,
       "start": 59.28,
       "end": 66.32,
       "textEn": "But we also talk about villages and small towns outside of the city.",
@@ -143,15 +159,15 @@
       "wordCount": 13
     },
     {
-      "index": 15,
+      "index": 17,
       "start": 66.32,
-      "end": 68.04,
+      "end": 67.96,
       "textEn": "As the countryside.",
       "textVi": "Như vùng quê.",
       "wordCount": 3
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 68.04,
       "end": 71.8,
       "textEn": "So, you said, My parents live in the countryside.",
@@ -159,7 +175,7 @@
       "wordCount": 9
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 71.8,
       "end": 74.44,
       "textEn": "It doesn't mean they live in a field!",
@@ -167,23 +183,23 @@
       "wordCount": 8
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 74.44,
-      "end": 76.36,
+      "end": 76.11,
       "textEn": "No, they live in a small town.",
       "textVi": "Không, họ sống ở một thị trấn nhỏ.",
       "wordCount": 7
     },
     {
-      "index": 19,
-      "start": 76.36,
+      "index": 21,
+      "start": 76.11,
       "end": 77.32,
       "textEn": "But they can...",
       "textVi": "Nhưng họ có thể...",
       "wordCount": 3
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 77.32,
       "end": 82.6,
       "textEn": "Yeah, you can say, I live in the countryside, if you live in a small town.",
@@ -191,7 +207,7 @@
       "wordCount": 16
     },
     {
-      "index": 21,
+      "index": 23,
       "start": 82.6,
       "end": 85.72,
       "textEn": "Neil, what do you like about the British countryside?",
@@ -199,7 +215,7 @@
       "wordCount": 9
     },
     {
-      "index": 22,
+      "index": 24,
       "start": 85.72,
       "end": 90.32,
       "textEn": "Well, the countryside, like you said, is very relaxing.",
@@ -207,15 +223,15 @@
       "wordCount": 9
     },
     {
-      "index": 23,
+      "index": 25,
       "start": 90.32,
-      "end": 92.88,
+      "end": 91.96,
       "textEn": "It's not busy.",
       "textVi": "Không đông đâu.",
       "wordCount": 3
     },
     {
-      "index": 24,
+      "index": 26,
       "start": 92.88,
       "end": 99.36,
       "textEn": "And there's fresh air, and you can walk in hills, fields,",
@@ -223,7 +239,7 @@
       "wordCount": 11
     },
     {
-      "index": 25,
+      "index": 27,
       "start": 99.36,
       "end": 102.4,
       "textEn": "With great views very easily.",
@@ -231,7 +247,7 @@
       "wordCount": 5
     },
     {
-      "index": 26,
+      "index": 28,
       "start": 102.4,
       "end": 110.28,
       "textEn": "What I really like about the British countryside in particular is that it's very green and lush.",
@@ -239,7 +255,7 @@
       "wordCount": 17
     },
     {
-      "index": 27,
+      "index": 29,
       "start": 110.28,
       "end": 112.92,
       "textEn": "That's because we get a lot of rain.",
@@ -247,7 +263,7 @@
       "wordCount": 8
     },
     {
-      "index": 28,
+      "index": 30,
       "start": 112.92,
       "end": 118.28,
       "textEn": "But I also really like being close to the wildlife as well.",
@@ -255,7 +271,7 @@
       "wordCount": 12
     },
     {
-      "index": 29,
+      "index": 31,
       "start": 118.28,
       "end": 125.16,
       "textEn": "I once came very close to a baby badger, which is an animal.",
@@ -263,7 +279,7 @@
       "wordCount": 13
     },
     {
-      "index": 30,
+      "index": 32,
       "start": 125.16,
       "end": 126.52,
       "textEn": "That you can find in the...",
@@ -271,7 +287,7 @@
       "wordCount": 6
     },
     {
-      "index": 31,
+      "index": 33,
       "start": 126.52,
       "end": 129.6,
       "textEn": "Well, it's actually not very easy to find in the UK.",
@@ -279,7 +295,7 @@
       "wordCount": 11
     },
     {
-      "index": 32,
+      "index": 34,
       "start": 129.6,
       "end": 135.24,
       "textEn": "It's black and white, and I saw it during Covid and it came very close to us.",
@@ -287,7 +303,7 @@
       "wordCount": 17
     },
     {
-      "index": 33,
+      "index": 35,
       "start": 135.24,
       "end": 139.52,
       "textEn": "Now, you also like leaves, don't you?",
@@ -295,7 +311,7 @@
       "wordCount": 7
     },
     {
-      "index": 34,
+      "index": 36,
       "start": 139.52,
       "end": 145.92,
       "textEn": "Yes. I have a little booklet, which has pictures of leaves.",
@@ -303,7 +319,7 @@
       "wordCount": 11
     },
     {
-      "index": 35,
+      "index": 37,
       "start": 145.92,
       "end": 151.08,
       "textEn": "So that I can identify different trees, so I can...",
@@ -311,7 +327,7 @@
       "wordCount": 10
     },
     {
-      "index": 36,
+      "index": 38,
       "start": 151.08,
       "end": 156.12,
       "textEn": "Sometimes I go for a walk and I put the pictures up next to the trees,",
@@ -319,7 +335,7 @@
       "wordCount": 16
     },
     {
-      "index": 37,
+      "index": 39,
       "start": 156.12,
       "end": 160.28,
       "textEn": "And I can identify which ones I'm seeing.",
@@ -327,7 +343,7 @@
       "wordCount": 8
     },
     {
-      "index": 38,
+      "index": 40,
       "start": 160.28,
       "end": 162.92,
       "textEn": "And I've learnt a lot, actually.",
@@ -335,7 +351,7 @@
       "wordCount": 6
     },
     {
-      "index": 39,
+      "index": 41,
       "start": 162.92,
       "end": 167.84,
       "textEn": "Wow! I must come on a walk with you in the countryside.",
@@ -343,15 +359,23 @@
       "wordCount": 12
     },
     {
-      "index": 40,
+      "index": 42,
       "start": 167.84,
-      "end": 170.24,
-      "textEn": "You must. It does slow you down a bit,",
-      "textVi": "Bạn phải làm vậy. Nó làm bạn chậm lại một chút,",
-      "wordCount": 9
+      "end": 168.96,
+      "textEn": "You must.",
+      "textVi": "Bạn nhất định phải thế.",
+      "wordCount": 2
     },
     {
-      "index": 41,
+      "index": 43,
+      "start": 168.96,
+      "end": 170.24,
+      "textEn": "It does slow you down a bit,",
+      "textVi": "Nó làm bạn chậm lại một chút,",
+      "wordCount": 7
+    },
+    {
+      "index": 44,
       "start": 170.24,
       "end": 174.8,
       "textEn": "But we don't need to have a fast pace when we're in the countryside.",
@@ -359,7 +383,7 @@
       "wordCount": 14
     },
     {
-      "index": 42,
+      "index": 45,
       "start": 174.8,
       "end": 179.44,
       "textEn": "Now, Georgie, what is it about the countryside that you don't like?",
@@ -367,7 +391,7 @@
       "wordCount": 12
     },
     {
-      "index": 43,
+      "index": 46,
       "start": 179.44,
       "end": 185.16,
       "textEn": "Well, the reason I like the countryside is because it's green, because we get lots of rain.",
@@ -375,7 +399,7 @@
       "wordCount": 17
     },
     {
-      "index": 44,
+      "index": 47,
       "start": 185.16,
       "end": 191.32,
       "textEn": "But the downside of all the rain is that sometimes the countryside can be very muddy.",
@@ -383,7 +407,7 @@
       "wordCount": 16
     },
     {
-      "index": 45,
+      "index": 48,
       "start": 191.32,
       "end": 196.64,
       "textEn": "So, this means that the ground is very wet and sludgy,",
@@ -391,7 +415,7 @@
       "wordCount": 11
     },
     {
-      "index": 46,
+      "index": 49,
       "start": 196.64,
       "end": 201.04,
       "textEn": "And it can make your shoes very dirty, so that's not very fun.",
@@ -399,7 +423,7 @@
       "wordCount": 13
     },
     {
-      "index": 47,
+      "index": 50,
       "start": 201.04,
       "end": 202.08,
       "textEn": "What about you?",
@@ -407,7 +431,7 @@
       "wordCount": 3
     },
     {
-      "index": 48,
+      "index": 51,
       "start": 202.08,
       "end": 207.28,
       "textEn": "Well, when I was a teenager, I lived in the countryside,",
@@ -415,7 +439,7 @@
       "wordCount": 11
     },
     {
-      "index": 49,
+      "index": 52,
       "start": 207.28,
       "end": 211.56,
       "textEn": "And I think it's kind of boring.",
@@ -423,7 +447,7 @@
       "wordCount": 7
     },
     {
-      "index": 50,
+      "index": 53,
       "start": 211.56,
       "end": 215.8,
       "textEn": "If you start liking music and you want to go to concerts.",
@@ -431,7 +455,7 @@
       "wordCount": 12
     },
     {
-      "index": 51,
+      "index": 54,
       "start": 215.8,
       "end": 219.44,
       "textEn": "And do things which are usually in the city,",
@@ -439,7 +463,7 @@
       "wordCount": 9
     },
     {
-      "index": 52,
+      "index": 55,
       "start": 219.44,
       "end": 224.64,
       "textEn": "Then living in the countryside can be a bit dull.",
@@ -447,7 +471,7 @@
       "wordCount": 10
     },
     {
-      "index": 53,
+      "index": 56,
       "start": 224.64,
       "end": 228.48,
       "textEn": "Yes, particularly if you live in a place that's very remote.",
@@ -455,7 +479,7 @@
       "wordCount": 11
     },
     {
-      "index": 54,
+      "index": 57,
       "start": 228.48,
       "end": 233.44,
       "textEn": "So, a remote place is somewhere that's far away from towns and cities.",
@@ -463,7 +487,7 @@
       "wordCount": 13
     },
     {
-      "index": 55,
+      "index": 58,
       "start": 233.44,
       "end": 238.04,
       "textEn": "It can be very difficult to find things to do, or exciting things to do.",
@@ -471,7 +495,7 @@
       "wordCount": 15
     },
     {
-      "index": 56,
+      "index": 59,
       "start": 238.04,
       "end": 244.52,
       "textEn": "Yeah, it's difficult to get around as well unless you drive, so again...",
@@ -479,7 +503,7 @@
       "wordCount": 13
     },
     {
-      "index": 57,
+      "index": 60,
       "start": 244.52,
       "end": 251.68,
       "textEn": "Unless when you're a teenager, you have parents who want to drive you around everywhere.",
@@ -487,7 +511,7 @@
       "wordCount": 15
     },
     {
-      "index": 58,
+      "index": 61,
       "start": 251.68,
       "end": 253.36,
       "textEn": "That's very true actually.",
@@ -495,7 +519,7 @@
       "wordCount": 4
     },
     {
-      "index": 59,
+      "index": 62,
       "start": 253.36,
       "end": 259.64,
       "textEn": "When I turned 17, which is the age that you can start driving in the UK,",
@@ -503,7 +527,7 @@
       "wordCount": 16
     },
     {
-      "index": 60,
+      "index": 63,
       "start": 259.64,
       "end": 267.2,
       "textEn": "My parents pushed me to take lessons immediately because they were very tired of driving me around everywhere.",
@@ -511,7 +535,7 @@
       "wordCount": 18
     },
     {
-      "index": 61,
+      "index": 64,
       "start": 267.2,
       "end": 272.88,
       "textEn": "Mmm. Now, Neil, I know that you have recently been on a little trip, haven't you?",
@@ -519,7 +543,7 @@
       "wordCount": 16
     },
     {
-      "index": 62,
+      "index": 65,
       "start": 272.88,
       "end": 276.08,
       "textEn": "You went to the Lake District in the north of England.",
@@ -527,7 +551,7 @@
       "wordCount": 11
     },
     {
-      "index": 63,
+      "index": 66,
       "start": 276.08,
       "end": 280.88,
       "textEn": "I did, and it's fantastically beautiful.",
@@ -535,7 +559,7 @@
       "wordCount": 6
     },
     {
-      "index": 64,
+      "index": 67,
       "start": 280.88,
       "end": 287.76,
       "textEn": "There are mountains and lakes and it's very lush green because of all the rain.",
@@ -543,7 +567,7 @@
       "wordCount": 15
     },
     {
-      "index": 65,
+      "index": 68,
       "start": 287.76,
       "end": 294.16,
       "textEn": "Yeah. And you can go hiking and you can see fantastic scenery.",
@@ -551,7 +575,7 @@
       "wordCount": 12
     },
     {
-      "index": 66,
+      "index": 69,
       "start": 294.16,
       "end": 296.4,
       "textEn": "Mmm. It's a great place.",
@@ -559,7 +583,7 @@
       "wordCount": 5
     },
     {
-      "index": 67,
+      "index": 70,
       "start": 296.4,
       "end": 301.68,
       "textEn": "Would you say it's your favourite countryside area in the UK?",
@@ -567,15 +591,23 @@
       "wordCount": 11
     },
     {
-      "index": 68,
+      "index": 71,
       "start": 301.68,
-      "end": 309.76,
-      "textEn": "Yeah, probably. I mean, parts of Scotland are really spectacular, with even bigger mountains,",
-      "textVi": "Vâng, có lẽ vậy. Ý tôi là, một số khu vực của Scotland thực sự rất ngoạn mục, với những ngọn núi còn lớn hơn,",
-      "wordCount": 14
+      "end": 302.91,
+      "textEn": "Yeah, probably.",
+      "textVi": "Vâng, có lẽ vậy.",
+      "wordCount": 2
     },
     {
-      "index": 69,
+      "index": 72,
+      "start": 303.12,
+      "end": 309.76,
+      "textEn": "I mean, parts of Scotland are really spectacular, with even bigger mountains,",
+      "textVi": "Ý tôi là, một số khu vực ở Scotland thật sự rất ngoạn mục, với những ngọn núi còn lớn hơn,",
+      "wordCount": 12
+    },
+    {
+      "index": 73,
       "start": 309.76,
       "end": 312.68,
       "textEn": "But in England the Lake District is fantastic.",
@@ -583,7 +615,7 @@
       "wordCount": 8
     },
     {
-      "index": 70,
+      "index": 74,
       "start": 312.68,
       "end": 317.44,
       "textEn": "And in Wales I recently went to the Pembrokeshire coast –",
@@ -591,7 +623,7 @@
       "wordCount": 10
     },
     {
-      "index": 71,
+      "index": 75,
       "start": 317.44,
       "end": 323.6,
       "textEn": "That's in the west of Wales – and there's just stunning scenery there.",
@@ -599,31 +631,31 @@
       "wordCount": 12
     },
     {
-      "index": 72,
+      "index": 76,
       "start": 323.6,
-      "end": 326.14,
+      "end": 325.24,
       "textEn": "Beaches, coastal walks.",
       "textVi": "Bãi biển, những chuyến đi bộ ven biển.",
       "wordCount": 3
     },
     {
-      "index": 73,
-      "start": 326.14,
+      "index": 77,
+      "start": 325.89,
       "end": 329.08,
       "textEn": "Fantastic. Yes, I saw the photos of that trip.",
       "textVi": "Tuyệt vời. Vâng, tôi đã xem ảnh chuyến đi đó.",
       "wordCount": 9
     },
     {
-      "index": 74,
+      "index": 78,
       "start": 329.08,
-      "end": 331.24,
+      "end": 330.72,
       "textEn": "It looked amazing.",
       "textVi": "Nó trông thật tuyệt vời.",
       "wordCount": 3
     },
     {
-      "index": 75,
+      "index": 79,
       "start": 331.24,
       "end": 338.2,
       "textEn": "My favourite countryside area is probably Cornwall and Devon – southwest of England.",
@@ -631,7 +663,7 @@
       "wordCount": 12
     },
     {
-      "index": 76,
+      "index": 80,
       "start": 338.2,
       "end": 343.36,
       "textEn": "Once you start driving down there, the roads are very small.",
@@ -639,15 +671,23 @@
       "wordCount": 11
     },
     {
-      "index": 77,
+      "index": 81,
       "start": 343.36,
-      "end": 346.56,
-      "textEn": "There's no... there's not a lot of busy traffic.",
-      "textVi": "Không có... Không có nhiều xe cộ đông đúc.",
-      "wordCount": 9
+      "end": 344.0,
+      "textEn": "There's no...",
+      "textVi": "Không có...",
+      "wordCount": 2
     },
     {
-      "index": 78,
+      "index": 82,
+      "start": 344.0,
+      "end": 346.56,
+      "textEn": "There's not a lot of busy traffic.",
+      "textVi": "Giao thông không đông đúc lắm.",
+      "wordCount": 7
+    },
+    {
+      "index": 83,
       "start": 346.56,
       "end": 351.16,
       "textEn": "It can be quite stressful, though, because the roads are one way,",
@@ -655,7 +695,7 @@
       "wordCount": 12
     },
     {
-      "index": 79,
+      "index": 84,
       "start": 351.16,
       "end": 355.08,
       "textEn": "And on either side of the road you have these big hedges,",
@@ -663,7 +703,7 @@
       "wordCount": 12
     },
     {
-      "index": 80,
+      "index": 85,
       "start": 355.08,
       "end": 357.76,
       "textEn": "So you can't really see around the corners...",
@@ -671,7 +711,7 @@
       "wordCount": 8
     },
     {
-      "index": 81,
+      "index": 86,
       "start": 357.76,
       "end": 361.72,
       "textEn": "And if a car is coming towards you, it's not good!",
@@ -679,7 +719,7 @@
       "wordCount": 11
     },
     {
-      "index": 82,
+      "index": 87,
       "start": 361.72,
       "end": 363.04,
       "textEn": "No, it's a nightmare.",
@@ -687,7 +727,7 @@
       "wordCount": 4
     },
     {
-      "index": 83,
+      "index": 88,
       "start": 363.04,
       "end": 365.16,
       "textEn": "You might have to reverse for ages.",
@@ -695,7 +735,7 @@
       "wordCount": 7
     },
     {
-      "index": 84,
+      "index": 89,
       "start": 365.16,
       "end": 367.6,
       "textEn": "Yeah! I really hate that!",
@@ -703,7 +743,7 @@
       "wordCount": 5
     },
     {
-      "index": 85,
+      "index": 90,
       "start": 373.32,
       "end": 379.52,
       "textEn": "Time now, then, to recap the vocabulary that we used in this episode, starting with 'countryside'.",
@@ -711,7 +751,7 @@
       "wordCount": 16
     },
     {
-      "index": 86,
+      "index": 91,
       "start": 379.52,
       "end": 386.56,
       "textEn": "Now, the countryside is the area outside of the cities, where not many people live,",
@@ -719,7 +759,7 @@
       "wordCount": 15
     },
     {
-      "index": 87,
+      "index": 92,
       "start": 386.56,
       "end": 389.92,
       "textEn": "And there's lots of nature and wildlife.",
@@ -727,7 +767,7 @@
       "wordCount": 7
     },
     {
-      "index": 88,
+      "index": 93,
       "start": 389.92,
       "end": 396.64,
       "textEn": "Yes, and 'wildlife' is animals which live in natural environments – for example, badgers and birds.",
@@ -735,7 +775,7 @@
       "wordCount": 15
     },
     {
-      "index": 89,
+      "index": 94,
       "start": 396.64,
       "end": 403.56,
       "textEn": "We also heard the adjective 'lush', which describes a green area full of healthy plants and trees.",
@@ -743,7 +783,7 @@
       "wordCount": 17
     },
     {
-      "index": 90,
+      "index": 95,
       "start": 403.56,
       "end": 409.92,
       "textEn": "We also heard the adjective 'remote', which describes a place that's far away from towns and cities.",
@@ -751,7 +791,7 @@
       "wordCount": 17
     },
     {
-      "index": 91,
+      "index": 96,
       "start": 409.92,
       "end": 414.52,
       "textEn": "We also heard 'scenery', and scenery is what you can see in a place.",
@@ -759,7 +799,7 @@
       "wordCount": 14
     },
     {
-      "index": 92,
+      "index": 97,
       "start": 414.52,
       "end": 417.96,
       "textEn": "And in the countryside, the scenery is often beautiful.",
@@ -767,7 +807,7 @@
       "wordCount": 9
     },
     {
-      "index": 93,
+      "index": 98,
       "start": 417.96,
       "end": 421.4,
       "textEn": "OK. Well, that is it for this episode of Real Easy English,",
@@ -775,7 +815,7 @@
       "wordCount": 12
     },
     {
-      "index": 94,
+      "index": 99,
       "start": 421.4,
       "end": 424.52,
       "textEn": "But don't forget to sign up to our email newsletter.",
@@ -783,7 +823,7 @@
       "wordCount": 10
     },
     {
-      "index": 95,
+      "index": 100,
       "start": 424.52,
       "end": 428.36,
       "textEn": "You can get weekly tips and updates from your favourite presenters.",
@@ -791,7 +831,7 @@
       "wordCount": 11
     },
     {
-      "index": 96,
+      "index": 101,
       "start": 428.36,
       "end": 431.44,
       "textEn": "We'll be back next week with another episode, but bye for now!",
@@ -802,7 +842,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 2,
+      "sentenceIndex": 3,
       "start": 3.24,
       "end": 8.16,
       "prompt": "I've just spent the weekend in the ____, so I'm feeling very relaxed.",
@@ -821,7 +861,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 8,
+      "sentenceIndex": 10,
       "start": 24.72,
       "end": 29.76,
       "prompt": "And a ____ from our website, bbclearningenglish.com.",
@@ -840,7 +880,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 28,
+      "sentenceIndex": 30,
       "start": 112.92,
       "end": 118.28,
       "prompt": "But I also really like being close to the ____ as well.",
@@ -859,7 +899,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 34,
+      "sentenceIndex": 36,
       "start": 139.52,
       "end": 145.92,
       "prompt": "Yes. I have a little ____, which has pictures of leaves.",
@@ -878,7 +918,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 52,
+      "sentenceIndex": 55,
       "start": 219.44,
       "end": 224.64,
       "prompt": "Then living in the countryside can be a bit ____.",
@@ -897,7 +937,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 54,
+      "sentenceIndex": 57,
       "start": 228.48,
       "end": 233.44,
       "prompt": "So, a ____ place is somewhere that's far away from towns and cities.",
@@ -916,7 +956,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 65,
+      "sentenceIndex": 68,
       "start": 287.76,
       "end": 294.16,
       "prompt": "Yeah. And you can go hiking and you can see fantastic ____.",
@@ -935,7 +975,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 94,
+      "sentenceIndex": 99,
       "start": 421.4,
       "end": 424.52,
       "prompt": "But don't forget to sign up to our email ____.",
@@ -952,5 +992,6 @@
       "ipa": "/ˈnuːzletər/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

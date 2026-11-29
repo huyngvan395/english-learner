@@ -8,7 +8,7 @@
   "durationSec": 205,
   "level": "B1",
   "topic": "Giao tiếp hàng ngày",
-  "sentenceCount": 59,
+  "sentenceCount": 63,
   "wpm": 149,
   "thumbnail": "https://i.ytimg.com/vi/_dzHB29fEQA/hqdefault.jpg",
   "featured": false,
@@ -25,45 +25,61 @@
     {
       "index": 0,
       "start": 0.0,
-      "end": 2.71,
-      "textEn": "Precipitation. Rainfall. Showers.",
-      "textVi": "Mưa. Mưa. Mưa rơi.",
-      "wordCount": 3
+      "end": 1.71,
+      "textEn": "Precipitation. Rainfall.",
+      "textVi": "Mưa. Mưa.",
+      "wordCount": 2
     },
     {
       "index": 1,
-      "start": 2.71,
-      "end": 4.5,
-      "textEn": "Showery rain. Spitting.",
-      "textVi": "Mưa như mưa trút nước. Nhổ nước bọt.",
+      "start": 1.71,
+      "end": 3.65,
+      "textEn": "Showers. Showery rain.",
+      "textVi": "Vòi sen. Mưa như mưa trút nước.",
       "wordCount": 3
     },
     {
       "index": 2,
-      "start": 4.5,
+      "start": 3.92,
       "end": 6.84,
-      "textEn": "Chucking it down, bucketing it down.",
-      "textVi": "Ném xuống, đổ xô xuống.",
-      "wordCount": 6
+      "textEn": "Spitting. Chucking it down, bucketing it down.",
+      "textVi": "Nhổ nước bọt. Ném xuống, xô nước vào.",
+      "wordCount": 7
     },
     {
       "index": 3,
       "start": 6.84,
-      "end": 9.04,
-      "textEn": "Torrential rain. Pouring down.",
-      "textVi": "Mưa như trút nước. Mưa như trút nước.",
-      "wordCount": 4
+      "end": 7.8,
+      "textEn": "Torrential rain.",
+      "textVi": "Mưa như trút nước.",
+      "wordCount": 2
     },
     {
       "index": 4,
-      "start": 9.04,
-      "end": 10.76,
-      "textEn": "Mizzle. Drizzle. And you're soaked!",
-      "textVi": "Ngập nước. Mưa phùn. Và bạn ướt sũng!",
-      "wordCount": 5
+      "start": 7.8,
+      "end": 9.0,
+      "textEn": "Pouring down.",
+      "textVi": "Đổ xuống.",
+      "wordCount": 2
     },
     {
       "index": 5,
+      "start": 9.04,
+      "end": 9.76,
+      "textEn": "Mizzle. Drizzle.",
+      "textVi": "Rắc rối. Mưa phùn.",
+      "wordCount": 2
+    },
+    {
+      "index": 6,
+      "start": 9.76,
+      "end": 10.76,
+      "textEn": "And you're soaked!",
+      "textVi": "Và bạn ướt sũng rồi!",
+      "wordCount": 3
+    },
+    {
+      "index": 7,
       "start": 10.76,
       "end": 12.52,
       "textEn": "And you get soaking.",
@@ -71,7 +87,7 @@
       "wordCount": 4
     },
     {
-      "index": 6,
+      "index": 8,
       "start": 12.52,
       "end": 14.68,
       "textEn": "Rain. How do we talk about it?",
@@ -79,7 +95,7 @@
       "wordCount": 7
     },
     {
-      "index": 7,
+      "index": 9,
       "start": 14.68,
       "end": 21.96,
       "textEn": "I asked meteorologist and BBC weather presenter, Simon King what words we can use to talk about rain.",
@@ -87,7 +103,7 @@
       "wordCount": 18
     },
     {
-      "index": 8,
+      "index": 10,
       "start": 21.96,
       "end": 25.12,
       "textEn": "There are so many different words for rain in English.",
@@ -95,7 +111,7 @@
       "wordCount": 10
     },
     {
-      "index": 9,
+      "index": 11,
       "start": 25.12,
       "end": 28.44,
       "textEn": "We do use a lot of different words for rain.",
@@ -103,7 +119,7 @@
       "wordCount": 10
     },
     {
-      "index": 10,
+      "index": 12,
       "start": 28.44,
       "end": 32.84,
       "textEn": "So, overall, we use the word 'precipitation',",
@@ -111,7 +127,7 @@
       "wordCount": 7
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 32.84,
       "end": 37.92,
       "textEn": "And that basically means anything that comes out of the clouds, the sky.",
@@ -119,7 +135,7 @@
       "wordCount": 13
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 37.92,
       "end": 44.92,
       "textEn": "So that includes rainfall, but sleet, snow or hail.",
@@ -127,7 +143,7 @@
       "wordCount": 9
     },
     {
-      "index": 13,
+      "index": 15,
       "start": 44.92,
       "end": 47.76,
       "textEn": "So, that all encompasses precipitation.",
@@ -135,7 +151,7 @@
       "wordCount": 5
     },
     {
-      "index": 14,
+      "index": 16,
       "start": 47.76,
       "end": 52.04,
       "textEn": "OK. And there are lots of words, when I watch the weather forecast,",
@@ -143,7 +159,7 @@
       "wordCount": 13
     },
     {
-      "index": 15,
+      "index": 17,
       "start": 52.04,
       "end": 58.04,
       "textEn": "Or listen to the weather forecast, loads of different words for rain like 'shower',",
@@ -151,7 +167,7 @@
       "wordCount": 14
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 58.04,
       "end": 63.28,
       "textEn": "You use shower a lot, which is a bit confusing because this is a shower.",
@@ -159,7 +175,7 @@
       "wordCount": 15
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 63.28,
       "end": 65.2,
       "textEn": "So, what's going on?",
@@ -167,7 +183,7 @@
       "wordCount": 4
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 65.2,
       "end": 71.76,
       "textEn": "So, that's quite, it's quite meteorological, the difference between rain and showers,",
@@ -175,7 +191,7 @@
       "wordCount": 12
     },
     {
-      "index": 19,
+      "index": 21,
       "start": 71.76,
       "end": 76.84,
       "textEn": "But the most simple way to describe it is a shower is something,",
@@ -183,7 +199,7 @@
       "wordCount": 13
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 76.84,
       "end": 79.72,
       "textEn": "Well, it's rain, which may not last all that long,",
@@ -191,7 +207,7 @@
       "wordCount": 10
     },
     {
-      "index": 21,
+      "index": 23,
       "start": 79.72,
       "end": 82.2,
       "textEn": "So it may just last an hour or so.",
@@ -199,7 +215,7 @@
       "wordCount": 9
     },
     {
-      "index": 22,
+      "index": 24,
       "start": 82.2,
       "end": 86.76,
       "textEn": "Or we might say showery rain, which means that rain is on.",
@@ -207,7 +223,7 @@
       "wordCount": 12
     },
     {
-      "index": 23,
+      "index": 25,
       "start": 86.76,
       "end": 91.32,
       "textEn": "And off throughout the day, whereas rain is when it just rains a lot,",
@@ -215,7 +231,7 @@
       "wordCount": 14
     },
     {
-      "index": 24,
+      "index": 26,
       "start": 91.32,
       "end": 93.0,
       "textEn": "- OK - for a long period of time.",
@@ -223,7 +239,7 @@
       "wordCount": 7
     },
     {
-      "index": 25,
+      "index": 27,
       "start": 93.0,
       "end": 97.92,
       "textEn": "Yeah. And there's also a lot of informal rain words in English.",
@@ -231,7 +247,7 @@
       "wordCount": 12
     },
     {
-      "index": 26,
+      "index": 28,
       "start": 97.92,
       "end": 101.24,
       "textEn": "So, an example of that is 'spitting'.",
@@ -239,7 +255,7 @@
       "wordCount": 7
     },
     {
-      "index": 27,
+      "index": 29,
       "start": 101.24,
       "end": 104.56,
       "textEn": "Yes, 'spitting' - that's light rain.",
@@ -247,23 +263,23 @@
       "wordCount": 5
     },
     {
-      "index": 28,
+      "index": 30,
       "start": 104.56,
-      "end": 105.78,
+      "end": 105.53,
       "textEn": "Spitting rain, isn't it?",
       "textVi": "Mưa như trào ra, phải không?",
       "wordCount": 4
     },
     {
-      "index": 29,
-      "start": 105.78,
+      "index": 31,
+      "start": 105.53,
       "end": 106.44,
       "textEn": "I don't know.",
       "textVi": "Tôi không biết.",
       "wordCount": 3
     },
     {
-      "index": 30,
+      "index": 32,
       "start": 106.44,
       "end": 108.64,
       "textEn": "Bits and pieces of rain, I guess.",
@@ -271,7 +287,7 @@
       "wordCount": 7
     },
     {
-      "index": 31,
+      "index": 33,
       "start": 108.64,
       "end": 109.6,
       "textEn": "A small amount?",
@@ -279,7 +295,7 @@
       "wordCount": 3
     },
     {
-      "index": 32,
+      "index": 34,
       "start": 109.6,
       "end": 111.6,
       "textEn": "A splatter of rain, yeah.",
@@ -287,7 +303,7 @@
       "wordCount": 5
     },
     {
-      "index": 33,
+      "index": 35,
       "start": 111.6,
       "end": 115.84,
       "textEn": "Yeah. And then we have 'chucking it down' or 'bucketing it down'.",
@@ -295,7 +311,7 @@
       "wordCount": 12
     },
     {
-      "index": 34,
+      "index": 36,
       "start": 115.84,
       "end": 120.6,
       "textEn": "Imagine a bucket of water, literally, that's really rainy.",
@@ -303,7 +319,7 @@
       "wordCount": 9
     },
     {
-      "index": 35,
+      "index": 37,
       "start": 120.6,
       "end": 123.6,
       "textEn": "But I guess you wouldn't say that on the weather forecast.",
@@ -311,7 +327,7 @@
       "wordCount": 11
     },
     {
-      "index": 36,
+      "index": 38,
       "start": 123.6,
       "end": 125.68,
       "textEn": "We might say 'torrential rain'.",
@@ -319,7 +335,7 @@
       "wordCount": 5
     },
     {
-      "index": 37,
+      "index": 39,
       "start": 125.68,
       "end": 130.6,
       "textEn": "OK. Very occasionally, I might say it's pouring down outside.",
@@ -327,7 +343,7 @@
       "wordCount": 10
     },
     {
-      "index": 38,
+      "index": 40,
       "start": 130.6,
       "end": 133.6,
       "textEn": "And that's when we have some really big, heavy, rain showers.",
@@ -335,7 +351,7 @@
       "wordCount": 11
     },
     {
-      "index": 39,
+      "index": 41,
       "start": 133.6,
       "end": 140.32,
       "textEn": "And we can sometimes use those words because it's important to describe the weather as well.",
@@ -343,15 +359,23 @@
       "wordCount": 16
     },
     {
-      "index": 40,
+      "index": 42,
       "start": 140.32,
-      "end": 144.36,
-      "textEn": "OK, OK. But the other one, 'mizzle', is a good one.",
-      "textVi": "Được rồi, được rồi. Nhưng cái còn lại, 'mizzle', là một cái hay đấy.",
-      "wordCount": 11
+      "end": 141.16,
+      "textEn": "OK, OK.",
+      "textVi": "Được rồi, được rồi.",
+      "wordCount": 2
     },
     {
-      "index": 41,
+      "index": 43,
+      "start": 141.16,
+      "end": 144.36,
+      "textEn": "But the other one, 'mizzle', is a good one.",
+      "textVi": "Nhưng cái còn lại, 'mizzle', là một cái hay đấy.",
+      "wordCount": 9
+    },
+    {
+      "index": 44,
       "start": 144.36,
       "end": 145.52,
       "textEn": "What is mizzle?",
@@ -359,7 +383,7 @@
       "wordCount": 3
     },
     {
-      "index": 42,
+      "index": 45,
       "start": 145.52,
       "end": 148.12,
       "textEn": "So, drizzle is that very fine rain.",
@@ -367,7 +391,7 @@
       "wordCount": 7
     },
     {
-      "index": 43,
+      "index": 46,
       "start": 148.12,
       "end": 152.28,
       "textEn": "And it's comprised of very, very small rain droplets.",
@@ -375,7 +399,7 @@
       "wordCount": 9
     },
     {
-      "index": 44,
+      "index": 47,
       "start": 152.28,
       "end": 157.88,
       "textEn": "OK. Now, mizzle is a combination of mist and drizzle.",
@@ -383,7 +407,7 @@
       "wordCount": 10
     },
     {
-      "index": 45,
+      "index": 48,
       "start": 157.88,
       "end": 164.16,
       "textEn": "And it's when it's really misty, but you just feel a little bit of rain on your skin.",
@@ -391,7 +415,7 @@
       "wordCount": 18
     },
     {
-      "index": 46,
+      "index": 49,
       "start": 164.16,
       "end": 166.08,
       "textEn": "It gets you soaking wet.",
@@ -399,7 +423,7 @@
       "wordCount": 5
     },
     {
-      "index": 47,
+      "index": 50,
       "start": 166.08,
       "end": 169.48,
       "textEn": "Yeah. Sometimes you look outside and it's like \"It's not raining!\"",
@@ -407,7 +431,7 @@
       "wordCount": 11
     },
     {
-      "index": 48,
+      "index": 51,
       "start": 169.48,
       "end": 170.8,
       "textEn": "And then you go outside.",
@@ -415,7 +439,7 @@
       "wordCount": 5
     },
     {
-      "index": 49,
+      "index": 52,
       "start": 170.8,
       "end": 171.8,
       "textEn": "And you're soaked!",
@@ -423,23 +447,31 @@
       "wordCount": 3
     },
     {
-      "index": 50,
+      "index": 53,
       "start": 171.8,
-      "end": 172.88,
+      "end": 172.63,
       "textEn": "And you get soaking.",
       "textVi": "Và bạn sẽ bị ướt sũng.",
       "wordCount": 4
     },
     {
-      "index": 51,
-      "start": 172.88,
-      "end": 176.6,
-      "textEn": "Yeah, definitely. Well thank you, Simon, that was all very interesting.",
-      "textVi": "Vâng, chắc chắn rồi. Cảm ơn bạn, Simon, tất cả đều rất thú vị.",
-      "wordCount": 11
+      "index": 54,
+      "start": 172.63,
+      "end": 173.8,
+      "textEn": "Yeah, definitely.",
+      "textVi": "Vâng, chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 52,
+      "index": 55,
+      "start": 173.8,
+      "end": 176.6,
+      "textEn": "Well thank you, Simon, that was all very interesting.",
+      "textVi": "Cảm ơn Simon, tất cả đều rất thú vị.",
+      "wordCount": 9
+    },
+    {
+      "index": 56,
       "start": 176.6,
       "end": 181.12,
       "textEn": "And you have given us some words that we will hear in the weather forecast.",
@@ -447,7 +479,7 @@
       "wordCount": 15
     },
     {
-      "index": 53,
+      "index": 57,
       "start": 181.12,
       "end": 187.44,
       "textEn": "'Precipitation'. You talked about 'torrential rain', which is when it's raining really heavily.",
@@ -455,7 +487,7 @@
       "wordCount": 13
     },
     {
-      "index": 54,
+      "index": 58,
       "start": 187.44,
       "end": 189.92,
       "textEn": "But we also talked about some informal words.",
@@ -463,7 +495,7 @@
       "wordCount": 8
     },
     {
-      "index": 55,
+      "index": 59,
       "start": 189.92,
       "end": 193.24,
       "textEn": "Yeah. We have the other informal words that you might hear,",
@@ -471,7 +503,7 @@
       "wordCount": 11
     },
     {
-      "index": 56,
+      "index": 60,
       "start": 193.24,
       "end": 198.12,
       "textEn": "Like: 'pouring it down', 'spitting', 'bucketing it down'.",
@@ -479,7 +511,7 @@
       "wordCount": 8
     },
     {
-      "index": 57,
+      "index": 61,
       "start": 198.12,
       "end": 199.72,
       "textEn": "And raining cats and dogs.",
@@ -487,7 +519,7 @@
       "wordCount": 5
     },
     {
-      "index": 58,
+      "index": 62,
       "start": 199.72,
       "end": 202.96,
       "textEn": "Yes. Which no one actually says.",
@@ -498,7 +530,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 7,
+      "sentenceIndex": 9,
       "start": 14.68,
       "end": 21.96,
       "prompt": "I asked meteorologist and BBC weather ____, Simon King what words we can use to talk about rain.",
@@ -517,7 +549,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 10,
+      "sentenceIndex": 12,
       "start": 28.44,
       "end": 32.84,
       "prompt": "So, ____, we use the word 'precipitation',",
@@ -536,7 +568,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 12,
+      "sentenceIndex": 14,
       "start": 37.92,
       "end": 44.92,
       "prompt": "So that includes ____, but sleet, snow or hail.",
@@ -555,7 +587,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 14,
+      "sentenceIndex": 16,
       "start": 47.76,
       "end": 52.04,
       "prompt": "OK. And there are lots of words, when I watch the weather ____,",
@@ -574,7 +606,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 16,
+      "sentenceIndex": 18,
       "start": 58.04,
       "end": 63.28,
       "prompt": "You use shower a lot, which is a bit ____ because this is a shower.",
@@ -593,7 +625,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 22,
+      "sentenceIndex": 24,
       "start": 82.2,
       "end": 86.76,
       "prompt": "Or we might say showery rain, which ____ that rain is on.",
@@ -612,7 +644,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 34,
+      "sentenceIndex": 36,
       "start": 115.84,
       "end": 120.6,
       "prompt": "Imagine a bucket of water, literally, that's really ____.",
@@ -631,7 +663,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 44,
+      "sentenceIndex": 47,
       "start": 152.28,
       "end": 157.88,
       "prompt": "OK. Now, mizzle is a ____ of mist and drizzle.",
@@ -649,5 +681,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

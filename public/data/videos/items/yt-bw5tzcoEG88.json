@@ -8,7 +8,7 @@
   "durationSec": 299,
   "level": "B2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 63,
+  "sentenceCount": 64,
   "wpm": 133,
   "thumbnail": "https://i.ytimg.com/vi/bw5tzcoEG88/hqdefault.jpg",
   "featured": false,
@@ -425,37 +425,45 @@
     {
       "index": 50,
       "start": 235.4,
-      "end": 236.07,
+      "end": 235.82,
       "textEn": "“Here we go.",
       "textVi": "\"Bắt đầu thôi.",
       "wordCount": 3
     },
     {
       "index": 51,
-      "start": 236.07,
-      "end": 237.08,
+      "start": 235.82,
+      "end": 236.83,
       "textEn": "Can you see there?",
       "textVi": "Bạn có thấy ở đó không?",
       "wordCount": 4
     },
     {
       "index": 52,
-      "start": 237.08,
-      "end": 239.22,
-      "textEn": "It’s China. They’re moving — better health.",
-      "textVi": "Đó là Trung Quốc. Họ đang di chuyển — sức khỏe tốt hơn.",
-      "wordCount": 8
+      "start": 236.83,
+      "end": 237.69,
+      "textEn": "It’s China.",
+      "textVi": "Đó là Trung Quốc.",
+      "wordCount": 3
     },
     {
       "index": 53,
-      "start": 239.22,
+      "start": 237.69,
+      "end": 238.97,
+      "textEn": "They’re moving — better health.",
+      "textVi": "Họ đang di chuyển — sức khỏe tốt hơn.",
+      "wordCount": 5
+    },
+    {
+      "index": 54,
+      "start": 238.97,
       "end": 240.15,
       "textEn": "They are improving.",
       "textVi": "Họ đang tiến bộ.",
       "wordCount": 3
     },
     {
-      "index": 54,
+      "index": 55,
       "start": 240.15,
       "end": 242.61,
       "textEn": "There, all the green Latin American countries.",
@@ -463,7 +471,7 @@
       "wordCount": 7
     },
     {
-      "index": 55,
+      "index": 56,
       "start": 242.61,
       "end": 244.62,
       "textEn": "They are moving towards smaller families.”",
@@ -471,7 +479,7 @@
       "wordCount": 6
     },
     {
-      "index": 56,
+      "index": 57,
       "start": 244.62,
       "end": 248.66,
       "textEn": "Not everyone can be a Hans Rosling, but every speaker can ask:",
@@ -479,7 +487,7 @@
       "wordCount": 12
     },
     {
-      "index": 57,
+      "index": 58,
       "start": 248.79,
       "end": 252.21,
       "textEn": "Are visuals essential for explaining my idea?",
@@ -487,7 +495,7 @@
       "wordCount": 7
     },
     {
-      "index": 58,
+      "index": 59,
       "start": 252.71,
       "end": 255.83,
       "textEn": "And how can I combine them effectively with words?",
@@ -495,7 +503,7 @@
       "wordCount": 9
     },
     {
-      "index": 59,
+      "index": 60,
       "start": 256.71,
       "end": 259.42,
       "textEn": "Once you plan your visuals, revisit your words.",
@@ -503,7 +511,7 @@
       "wordCount": 8
     },
     {
-      "index": 60,
+      "index": 61,
       "start": 259.42,
       "end": 263.3,
       "textEn": "And figure out how to turn them into a rewarding presentation.",
@@ -511,7 +519,7 @@
       "wordCount": 11
     },
     {
-      "index": 61,
+      "index": 62,
       "start": 263.97,
       "end": 268.97,
       "textEn": "All these lessons should put you on your way to delivering a powerful talk—",
@@ -519,7 +527,7 @@
       "wordCount": 14
     },
     {
-      "index": 62,
+      "index": 63,
       "start": 269.39,
       "end": 275.23,
       "textEn": "One that inspires, delights, and may even change the world.",
@@ -663,7 +671,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 58,
+      "sentenceIndex": 59,
       "start": 252.71,
       "end": 255.83,
       "prompt": "And how can I ____ them effectively with words?",
@@ -681,5 +689,5 @@
       "pos": "v"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

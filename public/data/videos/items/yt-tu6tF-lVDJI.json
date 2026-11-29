@@ -8,7 +8,7 @@
   "durationSec": 233,
   "level": "B2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 45,
+  "sentenceCount": 46,
   "wpm": 117,
   "thumbnail": "https://i.ytimg.com/vi/tu6tF-lVDJI/hqdefault.jpg",
   "featured": false,
@@ -377,10 +377,18 @@
     {
       "index": 44,
       "start": 229.02,
-      "end": 232.69,
-      "textEn": "Thank you. (Cheers and applause)",
-      "textVi": "Cảm ơn. (Tiếng reo hò và vỗ tay)",
-      "wordCount": 5
+      "end": 230.19,
+      "textEn": "Thank you.",
+      "textVi": "Cảm ơn bạn.",
+      "wordCount": 2
+    },
+    {
+      "index": 45,
+      "start": 230.19,
+      "end": 231.96,
+      "textEn": "(Cheers and applause)",
+      "textVi": "(Tiếng reo hò và vỗ tay)",
+      "wordCount": 3
     }
   ],
   "quizItems": [
@@ -536,5 +544,6 @@
       "ipa": "/ˌɪntərˈækʃn/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

@@ -8,7 +8,7 @@
   "durationSec": 644,
   "level": "A1",
   "topic": "Giao tiếp hàng ngày",
-  "sentenceCount": 221,
+  "sentenceCount": 233,
   "wpm": 119,
   "thumbnail": "https://i.ytimg.com/vi/X5lXhd0hOI8/hqdefault.jpg",
   "featured": false,
@@ -33,125 +33,157 @@
     {
       "index": 1,
       "start": 5.28,
-      "end": 9.76,
-      "textEn": "Wake up. Progress doesn't happen by itself.",
-      "textVi": "Hãy tỉnh táo đi. Tiến bộ không tự nhiên xảy ra.",
-      "wordCount": 7
+      "end": 5.88,
+      "textEn": "Wake up.",
+      "textVi": "Thức dậy đi.",
+      "wordCount": 2
     },
     {
       "index": 2,
+      "start": 5.88,
+      "end": 9.76,
+      "textEn": "Progress doesn't happen by itself.",
+      "textVi": "Tiến bộ không tự nhiên xảy ra.",
+      "wordCount": 5
+    },
+    {
+      "index": 3,
       "start": 9.76,
-      "end": 12.23,
+      "end": 11.25,
       "textEn": "No more excuses.",
       "textVi": "Không còn lý do nữa.",
       "wordCount": 3
     },
     {
-      "index": 3,
-      "start": 12.23,
-      "end": 15.79,
-      "textEn": "No more. Maybe tomorrow.",
-      "textVi": "Không còn nữa. Có thể là ngày mai.",
-      "wordCount": 4
-    },
-    {
       "index": 4,
-      "start": 15.79,
-      "end": 18.88,
-      "textEn": "It's today. It's now.",
-      "textVi": "Là hôm nay. Là bây giờ.",
-      "wordCount": 4
+      "start": 11.25,
+      "end": 12.11,
+      "textEn": "No more.",
+      "textVi": "Không còn nữa.",
+      "wordCount": 2
     },
     {
       "index": 5,
+      "start": 12.11,
+      "end": 13.45,
+      "textEn": "Maybe tomorrow.",
+      "textVi": "Có thể là ngày mai.",
+      "wordCount": 2
+    },
+    {
+      "index": 6,
+      "start": 13.74,
+      "end": 14.93,
+      "textEn": "It's today.",
+      "textVi": "Là hôm nay.",
+      "wordCount": 2
+    },
+    {
+      "index": 7,
+      "start": 14.93,
+      "end": 16.16,
+      "textEn": "It's now.",
+      "textVi": "Là bây giờ.",
+      "wordCount": 2
+    },
+    {
+      "index": 8,
       "start": 16.16,
-      "end": 17.59,
+      "end": 16.94,
       "textEn": "Come with us.",
       "textVi": "Đi với chúng tôi.",
       "wordCount": 3
     },
     {
-      "index": 6,
-      "start": 17.59,
-      "end": 21.1,
+      "index": 9,
+      "start": 16.94,
+      "end": 19.46,
       "textEn": "Make English dance in your head.",
       "textVi": "Hãy làm cho tiếng Anh nhảy múa trong đầu bạn.",
       "wordCount": 6
     },
     {
-      "index": 7,
-      "start": 21.1,
-      "end": 22.08,
-      "textEn": "Where words stick in your mind.",
-      "textVi": "Nơi những lời nói cứ ám ảnh trong tâm trí bạn.",
-      "wordCount": 6
-    },
-    {
-      "index": 8,
-      "start": 22.08,
-      "end": 26.96,
-      "textEn": "With better pronunciation >> and English becomes simpler than ever.",
-      "textVi": "Với phát âm tốt hơn, >> và tiếng Anh trở nên đơn giản hơn bao giờ hết.",
-      "wordCount": 9
-    },
-    {
-      "index": 9,
-      "start": 26.96,
-      "end": 32.84,
-      "textEn": "Hit play. Speak out loud and let's start.",
-      "textVi": "Nhấn phát. Nói to và bắt đầu thôi.",
-      "wordCount": 8
-    },
-    {
       "index": 10,
-      "start": 34.64,
-      "end": 39.28,
-      "textEn": "Hey there. Mind if I sit here?",
-      "textVi": "Chào bạn. Bạn có phiền nếu tôi ngồi đây không?",
-      "wordCount": 7
+      "start": 19.46,
+      "end": 26.96,
+      "textEn": "Where words stick in your mind with better pronunciation >> and English becomes simpler than ever.",
+      "textVi": "Nơi các từ ngữ vang lên trong đầu bạn với cách phát âm tốt hơn >> và tiếng Anh trở nên đơn giản hơn bao giờ hết.",
+      "wordCount": 15
     },
     {
       "index": 11,
-      "start": 39.28,
-      "end": 40.48,
+      "start": 26.96,
+      "end": 28.03,
+      "textEn": "Hit play.",
+      "textVi": "Nhấn phát.",
+      "wordCount": 2
+    },
+    {
+      "index": 12,
+      "start": 28.03,
+      "end": 32.84,
+      "textEn": "Speak out loud and let's start.",
+      "textVi": "Hãy nói to lên và bắt đầu thôi.",
+      "wordCount": 6
+    },
+    {
+      "index": 13,
+      "start": 34.64,
+      "end": 35.61,
+      "textEn": "Hey there.",
+      "textVi": "Chào bạn.",
+      "wordCount": 2
+    },
+    {
+      "index": 14,
+      "start": 35.61,
+      "end": 37.92,
+      "textEn": "Mind if I sit here?",
+      "textVi": "Anh có phiền nếu tôi ngồi đây không?",
+      "wordCount": 5
+    },
+    {
+      "index": 15,
+      "start": 37.92,
+      "end": 40.19,
       "textEn": ">> No, you can sit.",
       "textVi": ">> Không, bạn có thể ngồi.",
       "wordCount": 4
     },
     {
-      "index": 12,
+      "index": 16,
       "start": 40.48,
-      "end": 44.99,
+      "end": 43.67,
       "textEn": "Thanks. Um, you look sad.",
       "textVi": "Cảm ơn. Ờ, trông bạn buồn quá.",
       "wordCount": 5
     },
     {
-      "index": 13,
-      "start": 44.99,
-      "end": 47.43,
+      "index": 17,
+      "start": 43.67,
+      "end": 45.47,
       "textEn": "Are you okay?",
       "textVi": "Bạn ổn chứ?",
       "wordCount": 3
     },
     {
-      "index": 14,
-      "start": 47.43,
-      "end": 49.85,
+      "index": 18,
+      "start": 45.53,
+      "end": 48.69,
       "textEn": "Do you want to talk about it?",
       "textVi": "Bạn có muốn nói về chuyện đó không?",
       "wordCount": 7
     },
     {
-      "index": 15,
-      "start": 49.85,
-      "end": 51.44,
+      "index": 19,
+      "start": 48.69,
+      "end": 50.96,
       "textEn": ">> Oh, no. It's nothing.",
       "textVi": ">> Ồ, không. Không có gì đâu.",
       "wordCount": 4
     },
     {
-      "index": 16,
+      "index": 20,
       "start": 51.44,
       "end": 56.8,
       "textEn": "You know, when someone says it's nothing, it means they have a problem.",
@@ -159,775 +191,807 @@
       "wordCount": 13
     },
     {
-      "index": 17,
+      "index": 21,
       "start": 56.8,
-      "end": 61.59,
-      "textEn": "Yeah, maybe. >> I'm Joe, by the way.",
-      "textVi": "Ừ, có thể. >> Tôi là Joe, nhân tiện.",
-      "wordCount": 7
+      "end": 57.82,
+      "textEn": "Yeah, maybe.",
+      "textVi": "Ừ, có thể.",
+      "wordCount": 2
     },
     {
-      "index": 18,
-      "start": 61.59,
-      "end": 62.32,
+      "index": 22,
+      "start": 57.82,
+      "end": 60.27,
+      "textEn": ">> I'm Joe, by the way.",
+      "textVi": ">> tôi là Joe, nhân tiện.",
+      "wordCount": 5
+    },
+    {
+      "index": 23,
+      "start": 60.27,
+      "end": 62.07,
       "textEn": "What's your name?",
       "textVi": "Tên bạn là gì?",
       "wordCount": 3
     },
     {
-      "index": 19,
+      "index": 24,
       "start": 62.32,
-      "end": 66.64,
-      "textEn": "I'm Anna. >> It's nice to meet you, Anna.",
-      "textVi": "Tôi là Anna. >> Rất vui được gặp bạn, Anna.",
-      "wordCount": 8
+      "end": 63.04,
+      "textEn": "I'm Anna.",
+      "textVi": "Tôi là Anna.",
+      "wordCount": 2
     },
     {
-      "index": 20,
+      "index": 25,
+      "start": 63.04,
+      "end": 66.64,
+      "textEn": ">> It's nice to meet you, Anna.",
+      "textVi": ">> Rất vui được gặp bạn, Anna.",
+      "wordCount": 6
+    },
+    {
+      "index": 26,
       "start": 66.64,
-      "end": 72.5,
+      "end": 70.07,
       "textEn": "Sometimes talking makes you feel better.",
       "textVi": "Đôi khi nói chuyện khiến bạn cảm thấy khá hơn.",
       "wordCount": 6
     },
     {
-      "index": 21,
-      "start": 72.5,
-      "end": 74.4,
+      "index": 27,
+      "start": 70.07,
+      "end": 71.52,
       "textEn": "I can listen.",
       "textVi": "Tôi có thể lắng nghe.",
       "wordCount": 3
     },
     {
-      "index": 22,
-      "start": 74.4,
-      "end": 74.75,
+      "index": 28,
+      "start": 71.52,
+      "end": 73.4,
       "textEn": "It's It's my English.",
       "textVi": "Đó là tiếng Anh của tôi.",
       "wordCount": 4
     },
     {
-      "index": 23,
-      "start": 74.4,
-      "end": 76.6,
+      "index": 29,
+      "start": 73.4,
+      "end": 74.74,
       "textEn": ">> Your English?",
       "textVi": ">> Tiếng Anh của bạn?",
       "wordCount": 2
     },
     {
-      "index": 24,
-      "start": 76.6,
-      "end": 78.52,
+      "index": 30,
+      "start": 75.02,
+      "end": 76.44,
       "textEn": "What about it?",
       "textVi": "Sao vậy?",
       "wordCount": 3
     },
     {
-      "index": 25,
-      "start": 78.52,
-      "end": 79.84,
+      "index": 31,
+      "start": 76.44,
+      "end": 78.95,
       "textEn": "It sounds just fine to me.",
       "textVi": "Nghe có vẻ ổn với tôi.",
       "wordCount": 6
     },
     {
-      "index": 26,
-      "start": 79.84,
-      "end": 86.68,
+      "index": 32,
+      "start": 78.95,
+      "end": 84.74,
       "textEn": ">> At school, when I try to talk, my classmates, they laugh at me.",
       "textVi": ">> Ở trường, khi tôi cố nói chuyện, các bạn cùng lớp đều cười nhạo tôi.",
       "wordCount": 13
     },
     {
-      "index": 27,
-      "start": 86.68,
-      "end": 90.29,
+      "index": 33,
+      "start": 84.74,
+      "end": 86.77,
       "textEn": ">> Oh, no. I'm sorry, Anna.",
       "textVi": ">> Ôi không. Xin lỗi, Anna.",
       "wordCount": 5
     },
     {
-      "index": 28,
-      "start": 90.29,
-      "end": 92.16,
+      "index": 34,
+      "start": 86.77,
+      "end": 88.67,
       "textEn": "That must feel awful.",
       "textVi": "Chắc hẳn cảm giác đó rất tệ.",
       "wordCount": 4
     },
     {
-      "index": 29,
-      "start": 92.16,
-      "end": 94.39,
+      "index": 35,
+      "start": 88.67,
+      "end": 92.72,
       "textEn": "Can you tell me what happens?",
       "textVi": "Bạn có thể kể cho tôi nghe chuyện gì xảy ra không?",
       "wordCount": 6
     },
     {
-      "index": 30,
-      "start": 94.39,
-      "end": 98.12,
+      "index": 36,
+      "start": 92.72,
+      "end": 97.07,
       "textEn": ">> Okay, so the story is Okay, class.",
       "textVi": ">> Được rồi, câu chuyện là Được rồi, cả lớp.",
       "wordCount": 7
     },
     {
-      "index": 31,
-      "start": 98.12,
+      "index": 37,
+      "start": 97.07,
       "end": 100.48,
       "textEn": "Can you tell me what you do every day?",
       "textVi": "Bạn có thể kể cho tôi nghe bạn làm gì mỗi ngày không?",
       "wordCount": 9
     },
     {
-      "index": 32,
+      "index": 38,
       "start": 100.48,
-      "end": 102.96,
-      "textEn": "Yes, Tom. I eat breakfast.",
-      "textVi": "Vâng, Tom. Tôi ăn sáng.",
-      "wordCount": 5
+      "end": 100.95,
+      "textEn": "Yes, Tom.",
+      "textVi": "Vâng, Tom.",
+      "wordCount": 2
     },
     {
-      "index": 33,
-      "start": 102.96,
-      "end": 104.46,
+      "index": 39,
+      "start": 100.95,
+      "end": 102.23,
+      "textEn": "I eat breakfast.",
+      "textVi": "Tôi ăn sáng.",
+      "wordCount": 3
+    },
+    {
+      "index": 40,
+      "start": 102.23,
+      "end": 103.43,
       "textEn": "I go to school.",
       "textVi": "Tôi đi học.",
       "wordCount": 4
     },
     {
-      "index": 34,
-      "start": 104.46,
-      "end": 107.18,
+      "index": 41,
+      "start": 103.43,
+      "end": 106.38,
       "textEn": "I play video games with my friends.",
       "textVi": "Tôi chơi game với bạn bè.",
       "wordCount": 7
     },
     {
-      "index": 35,
-      "start": 107.18,
-      "end": 109.49,
+      "index": 42,
+      "start": 106.38,
+      "end": 107.71,
       "textEn": ">> Very good.",
       "textVi": ">> Rất tốt.",
       "wordCount": 2
     },
     {
-      "index": 36,
-      "start": 109.49,
-      "end": 110.64,
+      "index": 43,
+      "start": 107.79,
+      "end": 110.06,
       "textEn": "Caroline, how about you?",
       "textVi": "Caroline, còn bạn thì sao?",
       "wordCount": 4
     },
     {
-      "index": 37,
+      "index": 44,
       "start": 110.64,
-      "end": 114.84,
+      "end": 112.96,
       "textEn": "I do my homework after school.",
       "textVi": "Tôi làm bài tập về nhà sau giờ học.",
       "wordCount": 6
     },
     {
-      "index": 38,
-      "start": 114.84,
+      "index": 45,
+      "start": 112.96,
       "end": 115.44,
       "textEn": "I help my mom with dinner.",
       "textVi": "Tôi giúp mẹ nấu bữa tối.",
       "wordCount": 6
     },
     {
-      "index": 39,
+      "index": 46,
       "start": 115.44,
-      "end": 118.88,
+      "end": 118.01,
       "textEn": "I watch movies on my tablet.",
       "textVi": "Tôi xem phim trên máy tính bảng.",
       "wordCount": 6
     },
     {
-      "index": 40,
-      "start": 118.88,
-      "end": 122.57,
-      "textEn": ">> Great. Now, Anna, your turn.",
-      "textVi": ">> Tuyệt. Bây giờ, Anna, đến lượt bạn.",
-      "wordCount": 5
+      "index": 47,
+      "start": 118.92,
+      "end": 121.04,
+      "textEn": "Now, Anna, your turn.",
+      "textVi": "Bây giờ, Anna, đến lượt bạn.",
+      "wordCount": 4
     },
     {
-      "index": 41,
-      "start": 122.57,
-      "end": 130.72,
+      "index": 48,
+      "start": 121.04,
+      "end": 125.0,
       "textEn": "What do you do every day?",
       "textVi": "Bạn làm gì mỗi ngày?",
       "wordCount": 6
     },
     {
-      "index": 42,
-      "start": 130.72,
-      "end": 135.14,
+      "index": 49,
+      "start": 125.0,
+      "end": 133.66,
       "textEn": ">> I I um every day I I I do um ha she doesn't know.",
       "textVi": ">> tôi, ừm, mỗi ngày, tôi ừm, ừm, ừm, cô ấy không biết.",
       "wordCount": 14
     },
     {
-      "index": 43,
-      "start": 135.14,
-      "end": 137.81,
+      "index": 50,
+      "start": 133.66,
+      "end": 135.46,
       "textEn": "Come on, Anna.",
       "textVi": "Thôi nào, Anna.",
       "wordCount": 3
     },
     {
-      "index": 44,
-      "start": 137.81,
-      "end": 141.14,
-      "textEn": "Say something. Or you don't know how to say.",
-      "textVi": "Nói gì đi. Hoặc bạn không biết phải nói thế nào.",
-      "wordCount": 9
+      "index": 51,
+      "start": 135.94,
+      "end": 137.28,
+      "textEn": "Say something.",
+      "textVi": "Nói gì đi.",
+      "wordCount": 2
     },
     {
-      "index": 45,
-      "start": 141.14,
-      "end": 143.52,
+      "index": 52,
+      "start": 138.48,
+      "end": 140.28,
+      "textEn": "Or you don't know how to say.",
+      "textVi": "Hoặc bạn không biết phải nói thế nào.",
+      "wordCount": 7
+    },
+    {
+      "index": 53,
+      "start": 140.28,
+      "end": 142.12,
       "textEn": ">> Jacob, that's not nice.",
       "textVi": ">> Jacob, điều đó không hay chút nào.",
       "wordCount": 4
     },
     {
-      "index": 46,
-      "start": 143.52,
-      "end": 144.8,
+      "index": 54,
+      "start": 142.12,
+      "end": 143.85,
       "textEn": "Don't laugh at others.",
       "textVi": "Đừng cười người khác.",
       "wordCount": 4
     },
     {
-      "index": 47,
-      "start": 144.68,
+      "index": 55,
+      "start": 143.85,
       "end": 147.68,
       "textEn": "All right, Anna, you can sit down.",
       "textVi": "Được rồi, Anna, em có thể ngồi xuống.",
       "wordCount": 7
     },
     {
-      "index": 48,
+      "index": 56,
       "start": 147.68,
-      "end": 157.17,
-      "textEn": "Anyone else? Can anyone tell me what 8 + 3 is?",
-      "textVi": "Có ai khác không? Có ai cho tôi biết 8 + 3 là gì không?",
-      "wordCount": 10
+      "end": 149.02,
+      "textEn": "Anyone else?",
+      "textVi": "Có ai khác không?",
+      "wordCount": 2
     },
     {
-      "index": 49,
-      "start": 157.17,
-      "end": 161.86,
+      "index": 57,
+      "start": 152.0,
+      "end": 155.42,
+      "textEn": "Can anyone tell me what 8 + 3 is?",
+      "textVi": "Có ai có thể cho tôi biết 8 + 3 là gì không?",
+      "wordCount": 8
+    },
+    {
+      "index": 58,
+      "start": 155.42,
+      "end": 158.76,
       "textEn": ">> It's Oh, Anna wants to try.",
       "textVi": ">> Là Ồ, Anna muốn thử.",
       "wordCount": 6
     },
     {
-      "index": 50,
-      "start": 161.86,
-      "end": 162.41,
+      "index": 59,
+      "start": 158.76,
+      "end": 161.02,
       "textEn": "That's enough, Tom.",
       "textVi": "Đủ rồi, Tom.",
       "wordCount": 3
     },
     {
-      "index": 51,
-      "start": 162.41,
-      "end": 165.6,
+      "index": 60,
+      "start": 161.52,
+      "end": 163.33,
       "textEn": "Let her speak.",
       "textVi": "Để cô ấy nói.",
       "wordCount": 3
     },
     {
-      "index": 52,
-      "start": 165.6,
-      "end": 168.34,
+      "index": 61,
+      "start": 163.96,
+      "end": 167.27,
       "textEn": ">> It's E E1. Correct.",
       "textVi": ">> là E E1. Chính xác.",
       "wordCount": 4
     },
     {
-      "index": 53,
-      "start": 168.34,
+      "index": 62,
+      "start": 167.27,
       "end": 171.92,
       "textEn": ">> I can answer that in 5 seconds.",
       "textVi": ">> tôi có thể trả lời trong 5 giây.",
       "wordCount": 7
     },
     {
-      "index": 54,
+      "index": 63,
       "start": 171.92,
-      "end": 176.66,
+      "end": 175.01,
       "textEn": "People People laugh at my English.",
       "textVi": "Mọi người cười nhạo tiếng Anh của tôi.",
       "wordCount": 6
     },
     {
-      "index": 55,
-      "start": 176.66,
+      "index": 64,
+      "start": 175.01,
       "end": 178.8,
       "textEn": "I just I don't want to talk anymore.",
       "textVi": "Tôi chỉ không muốn nói chuyện nữa.",
       "wordCount": 8
     },
     {
-      "index": 56,
+      "index": 65,
       "start": 178.8,
-      "end": 182.38,
+      "end": 181.0,
       "textEn": "Yeah, it hurts when people laugh.",
       "textVi": "Đúng vậy, thật đau lòng khi người ta cười.",
       "wordCount": 6
     },
     {
-      "index": 57,
-      "start": 182.38,
-      "end": 185.53,
+      "index": 66,
+      "start": 181.0,
+      "end": 183.16,
       "textEn": "But English is just practice.",
       "textVi": "Nhưng tiếng Anh chỉ là luyện tập.",
       "wordCount": 5
     },
     {
-      "index": 58,
-      "start": 185.53,
-      "end": 186.4,
+      "index": 67,
+      "start": 183.16,
+      "end": 184.83,
       "textEn": "Everyone starts somewhere.",
       "textVi": "Ai cũng bắt đầu từ đâu đó.",
       "wordCount": 3
     },
     {
-      "index": 59,
-      "start": 186.4,
-      "end": 187.87,
+      "index": 68,
+      "start": 184.83,
+      "end": 186.74,
       "textEn": "Can I show you a little trick?",
       "textVi": "Tôi có thể chỉ cho bạn một mẹo nhỏ không?",
       "wordCount": 7
     },
     {
-      "index": 60,
-      "start": 187.87,
-      "end": 190.4,
+      "index": 69,
+      "start": 186.74,
+      "end": 189.47,
       "textEn": "A way to make it less scary.",
       "textVi": "Một cách để làm cho nó bớt đáng sợ.",
       "wordCount": 7
     },
     {
-      "index": 61,
-      "start": 190.4,
-      "end": 192.91,
+      "index": 70,
+      "start": 189.47,
+      "end": 191.97,
       "textEn": ">> Um, what trick?",
       "textVi": ">> Ừm, mẹo gì vậy?",
       "wordCount": 3
     },
     {
-      "index": 62,
-      "start": 192.91,
-      "end": 198.3,
+      "index": 71,
+      "start": 191.97,
+      "end": 195.29,
       "textEn": ">> I call this trick start small.",
       "textVi": ">> tôi gọi mẹo này bắt đầu từ nhỏ.",
       "wordCount": 6
     },
     {
-      "index": 63,
-      "start": 198.3,
-      "end": 199.62,
+      "index": 72,
+      "start": 195.29,
+      "end": 198.14,
       "textEn": "You say something simple and you keep going.",
       "textVi": "Bạn nói điều gì đó đơn giản rồi cứ tiếp tục.",
       "wordCount": 8
     },
     {
-      "index": 64,
-      "start": 199.62,
-      "end": 204.05,
+      "index": 73,
+      "start": 198.14,
+      "end": 202.71,
       "textEn": "You don't need to think about the whole story, just one small piece.",
       "textVi": "Bạn không cần phải nghĩ về toàn bộ câu chuyện, chỉ cần một mảnh nhỏ thôi.",
       "wordCount": 13
     },
     {
-      "index": 65,
-      "start": 204.05,
+      "index": 74,
+      "start": 202.71,
       "end": 206.0,
       "textEn": ">> But I don't know how to say things.",
       "textVi": ">> Nhưng tôi không biết phải nói thế nào.",
       "wordCount": 8
     },
     {
-      "index": 66,
+      "index": 75,
       "start": 206.0,
-      "end": 211.21,
+      "end": 208.8,
       "textEn": "Then let's start right now.",
       "textVi": "Vậy hãy bắt đầu ngay bây giờ.",
       "wordCount": 5
     },
     {
-      "index": 67,
-      "start": 211.21,
-      "end": 212.56,
-      "textEn": ">> Now? Yeah.",
-      "textVi": ">> Bây giờ à? Đúng vậy.",
-      "wordCount": 2
+      "index": 76,
+      "start": 209.84,
+      "end": 213.89,
+      "textEn": "Yeah. If someone asks you, \"What do you do every day?\"",
+      "textVi": "Đúng vậy. Nếu ai đó hỏi bạn, \"Bạn làm gì mỗi ngày?\"",
+      "wordCount": 11
     },
     {
-      "index": 68,
-      "start": 212.56,
-      "end": 215.79,
-      "textEn": "If someone asks you, \"What do you do every day?\"",
-      "textVi": "Nếu ai đó hỏi bạn, \"Bạn làm gì mỗi ngày?\"",
-      "wordCount": 10
-    },
-    {
-      "index": 69,
-      "start": 215.79,
-      "end": 217.92,
+      "index": 77,
+      "start": 213.89,
+      "end": 215.68,
       "textEn": "Just answer simply.",
       "textVi": "Chỉ cần trả lời đơn giản.",
       "wordCount": 3
     },
     {
-      "index": 70,
-      "start": 217.92,
-      "end": 219.3,
+      "index": 78,
+      "start": 215.68,
+      "end": 217.47,
       "textEn": "Follow what I say.",
       "textVi": "Hãy làm theo lời tôi.",
       "wordCount": 4
     },
     {
-      "index": 71,
-      "start": 219.3,
-      "end": 221.92,
+      "index": 79,
+      "start": 217.47,
+      "end": 219.2,
       "textEn": "Okay. >> Okay.",
       "textVi": "Được rồi. >> Được rồi.",
       "wordCount": 2
     },
     {
-      "index": 72,
-      "start": 221.92,
-      "end": 225.44,
-      "textEn": "I wake up at 6:00 a.m. >> I I wake up at 6:00 a.m.",
-      "textVi": "Tôi thức dậy lúc 6 giờ sáng >> Tôi thức dậy lúc 6 giờ sáng.",
-      "wordCount": 17
+      "index": 80,
+      "start": 219.2,
+      "end": 225.71,
+      "textEn": "I wake up at 6:00 a.m. >> I I wake up at 6:00 a.m. Good.",
+      "textVi": "Tôi thức dậy lúc 6 giờ sáng >> Tôi dậy lúc 6 giờ sáng. Tốt.",
+      "wordCount": 18
     },
     {
-      "index": 73,
-      "start": 225.44,
-      "end": 228.73,
-      "textEn": "Good. Clear and simple.",
-      "textVi": "Tốt. Rõ ràng và đơn giản.",
-      "wordCount": 4
+      "index": 81,
+      "start": 225.71,
+      "end": 227.47,
+      "textEn": "Clear and simple.",
+      "textVi": "Rõ ràng và đơn giản.",
+      "wordCount": 3
     },
     {
-      "index": 74,
-      "start": 228.73,
+      "index": 82,
+      "start": 227.47,
       "end": 231.76,
       "textEn": "Next. After I wake up, I brush my teeth.",
       "textVi": "Tiếp theo. Sau khi thức dậy, tôi đánh răng.",
       "wordCount": 9
     },
     {
-      "index": 75,
+      "index": 83,
       "start": 231.76,
-      "end": 236.1,
+      "end": 234.15,
       "textEn": "After I wake up, I brush my teeth.",
       "textVi": "Sau khi thức dậy, tôi đánh răng.",
       "wordCount": 8
     },
     {
-      "index": 76,
-      "start": 236.1,
+      "index": 84,
+      "start": 234.15,
       "end": 236.96,
       "textEn": ">> Then I get dressed for school.",
       "textVi": ">> Rồi tôi thay đồ đi học.",
       "wordCount": 6
     },
     {
-      "index": 77,
+      "index": 85,
       "start": 236.96,
-      "end": 240.17,
+      "end": 239.25,
       "textEn": "I get dressed for school.",
       "textVi": "Tôi mặc đồ đi học.",
       "wordCount": 5
     },
     {
-      "index": 78,
-      "start": 240.17,
-      "end": 241.7,
-      "textEn": ">> See? Easy.",
-      "textVi": ">> Thấy chưa? Dễ thôi.",
-      "wordCount": 2
+      "index": 86,
+      "start": 239.96,
+      "end": 244.36,
+      "textEn": "Easy. Right now, I eat breakfast with my family.",
+      "textVi": "Bình tĩnh. Hiện tại, tôi ăn sáng cùng gia đình.",
+      "wordCount": 9
     },
     {
-      "index": 79,
-      "start": 241.7,
-      "end": 245.52,
-      "textEn": "Right now, I eat breakfast with my family.",
-      "textVi": "Hiện tại, tôi ăn sáng cùng gia đình.",
-      "wordCount": 8
-    },
-    {
-      "index": 80,
-      "start": 245.52,
+      "index": 87,
+      "start": 244.36,
       "end": 247.44,
       "textEn": ">> I eat breakfast with my family.",
       "textVi": ">> tôi ăn sáng cùng gia đình.",
       "wordCount": 6
     },
     {
-      "index": 81,
+      "index": 88,
       "start": 247.44,
-      "end": 253.13,
+      "end": 250.37,
       "textEn": "Okay. Now, Anna, let's put it together.",
       "textVi": "Được rồi. Bây giờ, Anna, chúng ta hãy ghép lại với nhau.",
       "wordCount": 7
     },
     {
-      "index": 82,
-      "start": 253.13,
-      "end": 256.88,
+      "index": 89,
+      "start": 250.37,
+      "end": 252.72,
       "textEn": "What do you do every day?",
       "textVi": "Bạn làm gì mỗi ngày?",
       "wordCount": 6
     },
     {
-      "index": 83,
-      "start": 256.88,
-      "end": 258.11,
+      "index": 90,
+      "start": 252.72,
+      "end": 256.36,
       "textEn": "I wake up at 6:00 a.m. I brush my teeth.",
       "textVi": "Tôi thức dậy lúc 6 giờ sáng. Tôi đánh răng.",
       "wordCount": 12
     },
     {
-      "index": 84,
-      "start": 258.11,
-      "end": 261.49,
+      "index": 91,
+      "start": 256.36,
+      "end": 258.78,
       "textEn": "I get dressed for school.",
       "textVi": "Tôi mặc đồ đi học.",
       "wordCount": 5
     },
     {
-      "index": 85,
-      "start": 261.49,
-      "end": 262.16,
+      "index": 92,
+      "start": 258.78,
+      "end": 261.3,
       "textEn": "I eat breakfast with my family.",
       "textVi": "Tôi ăn sáng cùng gia đình.",
       "wordCount": 6
     },
     {
-      "index": 86,
-      "start": 262.16,
-      "end": 265.02,
+      "index": 93,
+      "start": 261.3,
+      "end": 263.5,
       "textEn": "And I walk to the bus stop.",
       "textVi": "Rồi tôi đi bộ đến trạm xe buýt.",
       "wordCount": 7
     },
     {
-      "index": 87,
-      "start": 265.02,
-      "end": 266.18,
+      "index": 94,
+      "start": 263.5,
+      "end": 265.22,
       "textEn": "I go to my classes.",
       "textVi": "Tôi đi học.",
       "wordCount": 5
     },
     {
-      "index": 88,
-      "start": 266.18,
+      "index": 95,
+      "start": 265.22,
       "end": 268.64,
       "textEn": "After school, I read a book.",
       "textVi": "Sau giờ học, tôi đọc một cuốn sách.",
       "wordCount": 6
     },
     {
-      "index": 89,
+      "index": 96,
       "start": 268.64,
-      "end": 270.92,
+      "end": 270.06,
       "textEn": "That was perfect, Anna.",
       "textVi": "Thật hoàn hảo, Anna.",
       "wordCount": 4
     },
     {
-      "index": 90,
-      "start": 270.92,
-      "end": 275.9,
+      "index": 97,
+      "start": 270.06,
+      "end": 275.12,
       "textEn": "You just need to say an action with a time or another simple idea.",
       "textVi": "Bạn chỉ cần nói một hành động kèm thời gian hoặc một ý tưởng đơn giản khác.",
       "wordCount": 14
     },
     {
-      "index": 91,
-      "start": 275.9,
-      "end": 278.22,
+      "index": 98,
+      "start": 275.12,
+      "end": 276.74,
       "textEn": ">> It is simple.",
       "textVi": ">> Rất đơn giản.",
       "wordCount": 3
     },
     {
-      "index": 92,
-      "start": 278.22,
+      "index": 99,
+      "start": 276.74,
       "end": 279.52,
       "textEn": "I really like your trick.",
       "textVi": "Tôi thực sự thích mẹo của bạn.",
       "wordCount": 5
     },
     {
-      "index": 93,
+      "index": 100,
       "start": 279.52,
-      "end": 281.6,
+      "end": 280.89,
       "textEn": "Thank you, Joe.",
       "textVi": "Cảm ơn, Joe.",
       "wordCount": 3
     },
     {
-      "index": 94,
-      "start": 281.6,
-      "end": 283.83,
+      "index": 101,
+      "start": 280.89,
+      "end": 282.62,
       "textEn": "But >> But what?",
       "textVi": "Nhưng >> Nhưng gì?",
       "wordCount": 3
     },
     {
-      "index": 95,
-      "start": 283.83,
-      "end": 285.63,
+      "index": 102,
+      "start": 282.62,
+      "end": 284.03,
       "textEn": "Just tell me.",
       "textVi": "Chỉ cần nói cho tôi biết.",
       "wordCount": 3
     },
     {
-      "index": 96,
-      "start": 285.63,
-      "end": 287.05,
+      "index": 103,
+      "start": 284.03,
+      "end": 286.3,
       "textEn": "But I'm still scared.",
       "textVi": "Nhưng tôi vẫn sợ.",
       "wordCount": 4
     },
     {
-      "index": 97,
-      "start": 287.05,
-      "end": 292.95,
+      "index": 104,
+      "start": 286.3,
+      "end": 290.0,
       "textEn": "At school, people still laugh.",
       "textVi": "Ở trường, mọi người vẫn cười.",
       "wordCount": 5
     },
     {
-      "index": 98,
-      "start": 292.95,
-      "end": 294.32,
+      "index": 105,
+      "start": 290.0,
+      "end": 291.94,
       "textEn": "It It's different here.",
       "textVi": "Ở đây thì khác.",
       "wordCount": 4
     },
     {
-      "index": 99,
-      "start": 294.32,
-      "end": 294.67,
+      "index": 106,
+      "start": 291.94,
+      "end": 293.09,
       "textEn": "H, you're right.",
       "textVi": "H, bạn nói đúng.",
       "wordCount": 3
     },
     {
-      "index": 100,
-      "start": 294.42,
-      "end": 296.12,
+      "index": 107,
+      "start": 293.09,
+      "end": 294.23,
       "textEn": "It is different.",
       "textVi": "Nó khác biệt.",
       "wordCount": 3
     },
     {
-      "index": 101,
-      "start": 296.12,
-      "end": 299.05,
+      "index": 108,
+      "start": 294.23,
+      "end": 298.31,
       "textEn": "It sounds like you don't have a safe place to practice.",
       "textVi": "Nghe có vẻ bạn không có nơi an toàn để luyện tập.",
       "wordCount": 11
     },
     {
-      "index": 102,
-      "start": 299.05,
-      "end": 300.54,
+      "index": 109,
+      "start": 298.31,
+      "end": 299.51,
       "textEn": "How about this?",
       "textVi": "Thế này nhé?",
       "wordCount": 3
     },
     {
-      "index": 103,
-      "start": 300.54,
-      "end": 303.52,
+      "index": 110,
+      "start": 299.51,
+      "end": 302.68,
       "textEn": "Let's make this park your safe place.",
       "textVi": "Hãy biến công viên này thành nơi an toàn của bạn.",
       "wordCount": 7
     },
     {
-      "index": 104,
-      "start": 303.5,
-      "end": 304.72,
+      "index": 111,
+      "start": 302.68,
+      "end": 304.02,
       "textEn": ">> Safe place.",
       "textVi": ">> Nơi an toàn.",
       "wordCount": 2
     },
     {
-      "index": 105,
+      "index": 112,
       "start": 304.72,
-      "end": 309.39,
+      "end": 307.2,
       "textEn": "I'll be here every day after your school.",
       "textVi": "Tôi sẽ ở đây mỗi ngày sau khi bạn học xong.",
       "wordCount": 8
     },
     {
-      "index": 106,
-      "start": 309.39,
-      "end": 310.39,
+      "index": 113,
+      "start": 307.2,
+      "end": 309.65,
       "textEn": "You come here and we will practice.",
       "textVi": "Cậu đến đây, chúng ta sẽ luyện tập.",
       "wordCount": 7
     },
     {
-      "index": 107,
-      "start": 310.39,
-      "end": 317.01,
-      "textEn": "Just us. You can say anything and I will listen.",
-      "textVi": "Chỉ có chúng ta thôi. Anh có thể nói bất cứ điều gì và tôi sẽ lắng nghe.",
-      "wordCount": 10
+      "index": 114,
+      "start": 309.65,
+      "end": 310.35,
+      "textEn": "Just us.",
+      "textVi": "Chỉ có chúng ta thôi.",
+      "wordCount": 2
     },
     {
-      "index": 108,
-      "start": 317.01,
-      "end": 318.56,
+      "index": 115,
+      "start": 310.35,
+      "end": 313.75,
+      "textEn": "You can say anything and I will listen.",
+      "textVi": "Bạn có thể nói bất cứ điều gì và tôi sẽ lắng nghe.",
+      "wordCount": 8
+    },
+    {
+      "index": 116,
+      "start": 313.75,
+      "end": 315.81,
       "textEn": "No laughing every day.",
       "textVi": "Không phải cười mỗi ngày.",
       "wordCount": 4
     },
     {
-      "index": 109,
-      "start": 317.1,
-      "end": 321.81,
+      "index": 117,
+      "start": 315.81,
+      "end": 318.22,
       "textEn": "You You would do that.",
       "textVi": "Bạn Bạn sẽ làm vậy mà.",
       "wordCount": 5
     },
     {
-      "index": 110,
-      "start": 321.81,
-      "end": 325.88,
+      "index": 118,
+      "start": 318.22,
+      "end": 320.03,
       "textEn": ">> Yeah, I promise.",
       "textVi": ">> vâng, tôi hứa.",
       "wordCount": 3
     },
     {
-      "index": 111,
-      "start": 325.88,
-      "end": 326.23,
+      "index": 119,
+      "start": 320.56,
+      "end": 322.83,
       "textEn": "Thank you so much.",
       "textVi": "Cảm ơn bạn rất nhiều.",
       "wordCount": 4
     },
     {
-      "index": 112,
-      "start": 326.23,
-      "end": 326.58,
+      "index": 120,
+      "start": 323.13,
+      "end": 325.4,
       "textEn": "I'll do my best.",
       "textVi": "Tôi sẽ cố gắng hết sức.",
       "wordCount": 4
     },
     {
-      "index": 113,
+      "index": 121,
       "start": 328.16,
       "end": 332.08,
       "textEn": "Joe, can I ask what do you do for your job?",
@@ -935,47 +999,47 @@
       "wordCount": 11
     },
     {
-      "index": 114,
+      "index": 122,
       "start": 332.08,
-      "end": 334.16,
+      "end": 333.31,
       "textEn": "I'm almost a teacher.",
       "textVi": "Tôi gần như là giáo viên rồi.",
       "wordCount": 4
     },
     {
-      "index": 115,
-      "start": 334.16,
-      "end": 338.71,
+      "index": 123,
+      "start": 333.31,
+      "end": 336.56,
       "textEn": "I help a teacher with her class at her school.",
       "textVi": "Tôi giúp một giáo viên trong lớp học của cô ấy ở trường.",
       "wordCount": 10
     },
     {
-      "index": 116,
-      "start": 338.71,
-      "end": 339.6,
+      "index": 124,
+      "start": 336.56,
+      "end": 338.87,
       "textEn": "Sometimes I help students, too.",
       "textVi": "Đôi khi tôi cũng giúp học sinh.",
       "wordCount": 5
     },
     {
-      "index": 117,
-      "start": 339.6,
-      "end": 343.39,
-      "textEn": ">> Ooh. So, you are like a teacher's helper.",
-      "textVi": ">> Ồ. Vậy là bạn giống như trợ giảng của giáo viên.",
-      "wordCount": 8
+      "index": 125,
+      "start": 339.43,
+      "end": 343.14,
+      "textEn": "So, you are like a teacher's helper.",
+      "textVi": "Vậy nên, bạn giống như người giúp việc của giáo viên.",
+      "wordCount": 7
     },
     {
-      "index": 118,
-      "start": 343.39,
-      "end": 346.76,
+      "index": 126,
+      "start": 343.14,
+      "end": 344.95,
       "textEn": "That sounds fun.",
       "textVi": "Nghe có vẻ vui đấy.",
       "wordCount": 3
     },
     {
-      "index": 119,
+      "index": 127,
       "start": 348.24,
       "end": 351.68,
       "textEn": "Class, can you tell me what you did last weekend?",
@@ -983,223 +1047,239 @@
       "wordCount": 10
     },
     {
-      "index": 120,
+      "index": 128,
       "start": 351.68,
-      "end": 358.71,
-      "textEn": "Me, teacher. >> Oh, great.",
-      "textVi": "Tôi, thầy ơi. >> Ồ, tuyệt quá.",
-      "wordCount": 4
+      "end": 353.02,
+      "textEn": "Me, teacher.",
+      "textVi": "Tôi, thầy ơi.",
+      "wordCount": 2
     },
     {
-      "index": 121,
-      "start": 358.71,
+      "index": 129,
+      "start": 353.21,
+      "end": 354.55,
+      "textEn": ">> Oh, great.",
+      "textVi": ">> Ồ, tuyệt.",
+      "wordCount": 2
+    },
+    {
+      "index": 130,
+      "start": 355.14,
       "end": 363.04,
       "textEn": "It's Anna, get ready for the uh Jacob, you need to stop that.",
       "textVi": "Là Anna, chuẩn bị đi, ờ Jacob, cậu phải dừng lại đi.",
       "wordCount": 13
     },
     {
-      "index": 122,
+      "index": 131,
       "start": 363.04,
-      "end": 368.41,
+      "end": 366.41,
       "textEn": "What? He's just saying class, be quiet.",
       "textVi": "Gì cơ? Anh ấy chỉ nói lớp học, im lặng thôi.",
       "wordCount": 7
     },
     {
-      "index": 123,
-      "start": 368.41,
-      "end": 370.53,
+      "index": 132,
+      "start": 366.41,
+      "end": 367.84,
       "textEn": "Go ahead, Anna.",
       "textVi": "Cứ làm đi, Anna.",
       "wordCount": 3
     },
     {
-      "index": 124,
-      "start": 370.53,
-      "end": 373.36,
+      "index": 133,
+      "start": 367.84,
+      "end": 369.65,
       "textEn": "We're all listening.",
       "textVi": "Tất cả chúng ta đều đang lắng nghe.",
       "wordCount": 3
     },
     {
-      "index": 125,
-      "start": 373.36,
-      "end": 374.53,
+      "index": 134,
+      "start": 370.0,
+      "end": 372.84,
       "textEn": "Last weekend, I visited my grandma.",
       "textVi": "Cuối tuần trước, tôi đã đến thăm bà ngoại.",
       "wordCount": 6
     },
     {
-      "index": 126,
-      "start": 374.53,
-      "end": 378.03,
+      "index": 135,
+      "start": 372.84,
+      "end": 375.23,
       "textEn": "I helped her in the garden.",
       "textVi": "Tôi đã giúp cô ấy trong vườn.",
       "wordCount": 6
     },
     {
-      "index": 127,
-      "start": 378.03,
-      "end": 379.1,
+      "index": 136,
+      "start": 375.23,
+      "end": 378.01,
       "textEn": "Then we cooked dinner together.",
       "textVi": "Rồi chúng tôi cùng nhau nấu bữa tối.",
       "wordCount": 5
     },
     {
-      "index": 128,
-      "start": 379.1,
-      "end": 382.22,
+      "index": 137,
+      "start": 378.01,
+      "end": 380.03,
       "textEn": "We made potato salad.",
       "textVi": "Chúng tôi làm salad khoai tây.",
       "wordCount": 4
     },
     {
-      "index": 129,
-      "start": 382.22,
+      "index": 138,
+      "start": 380.03,
       "end": 382.88,
       "textEn": "It was a very good weekend.",
       "textVi": "Đó là một cuối tuần rất tuyệt.",
       "wordCount": 6
     },
     {
-      "index": 130,
+      "index": 139,
       "start": 382.88,
-      "end": 387.22,
+      "end": 385.52,
       "textEn": "Wow, you're so great, Anna.",
       "textVi": "Wow, Anna, bạn thật tuyệt.",
       "wordCount": 5
     },
     {
-      "index": 131,
-      "start": 387.22,
-      "end": 391.71,
+      "index": 140,
+      "start": 385.52,
+      "end": 387.8,
       "textEn": ">> Anna, that was wonderful.",
       "textVi": ">> Anna, thật tuyệt vời.",
       "wordCount": 4
     },
     {
-      "index": 132,
-      "start": 391.71,
-      "end": 393.32,
-      "textEn": "Well done. Thank you, teacher.",
-      "textVi": "Làm tốt lắm. Cảm ơn thầy.",
-      "wordCount": 5
+      "index": 141,
+      "start": 388.52,
+      "end": 389.84,
+      "textEn": "Well done.",
+      "textVi": "Làm tốt lắm.",
+      "wordCount": 2
     },
     {
-      "index": 133,
+      "index": 142,
+      "start": 389.84,
+      "end": 391.65,
+      "textEn": "Thank you, teacher.",
+      "textVi": "Cảm ơn thầy.",
+      "wordCount": 3
+    },
+    {
+      "index": 143,
       "start": 394.72,
-      "end": 396.67,
+      "end": 395.91,
       "textEn": "Um, Anna, wait.",
       "textVi": "Ờ, Anna, đợi đã.",
       "wordCount": 3
     },
     {
-      "index": 134,
-      "start": 396.67,
-      "end": 397.84,
+      "index": 144,
+      "start": 395.91,
+      "end": 396.77,
       "textEn": ">> Go on.",
       "textVi": ">> Tiếp đi.",
       "wordCount": 2
     },
     {
-      "index": 135,
-      "start": 397.84,
-      "end": 400.75,
+      "index": 145,
+      "start": 396.77,
+      "end": 400.29,
       "textEn": "You guys should say something to her.",
       "textVi": "Các cậu nên nói gì đó với cô ấy.",
       "wordCount": 7
     },
     {
-      "index": 136,
-      "start": 400.75,
-      "end": 406.24,
-      "textEn": "Say it. >> Sorry for, you know, before for laughing.",
-      "textVi": "Nói đi. >> Xin lỗi vì, bạn biết đấy, trước đây vì đã cười.",
-      "wordCount": 9
+      "index": 146,
+      "start": 400.29,
+      "end": 401.08,
+      "textEn": "Say it.",
+      "textVi": "Nói đi.",
+      "wordCount": 2
     },
     {
-      "index": 137,
-      "start": 406.24,
-      "end": 410.21,
-      "textEn": "And make fun of you, Anna.",
-      "textVi": "Và trêu chọc cô nữa, Anna.",
-      "wordCount": 6
+      "index": 147,
+      "start": 401.08,
+      "end": 408.55,
+      "textEn": ">> Sorry for, you know, before for laughing and make fun of you, Anna.",
+      "textVi": ">> Xin lỗi vì, bạn biết đấy, trước đây vì đã cười và trêu chọc bạn, Anna.",
+      "wordCount": 13
     },
     {
-      "index": 138,
-      "start": 410.21,
-      "end": 412.65,
+      "index": 148,
+      "start": 408.55,
+      "end": 410.12,
       "textEn": ">> Yeah, me too.",
       "textVi": ">> vâng, tôi cũng vậy.",
       "wordCount": 3
     },
     {
-      "index": 139,
-      "start": 412.65,
-      "end": 416.16,
+      "index": 149,
+      "start": 410.12,
+      "end": 412.4,
       "textEn": "I'm really sorry, Anna.",
       "textVi": "Tôi thật sự xin lỗi, Anna.",
       "wordCount": 4
     },
     {
-      "index": 140,
-      "start": 416.16,
-      "end": 416.51,
+      "index": 150,
+      "start": 412.64,
+      "end": 413.62,
       "textEn": "It's all guys.",
       "textVi": "Tất cả đều là đàn ông.",
       "wordCount": 3
     },
     {
-      "index": 141,
-      "start": 416.51,
-      "end": 416.86,
+      "index": 151,
+      "start": 413.62,
+      "end": 415.2,
       "textEn": "I forgive you all.",
       "textVi": "Tôi tha thứ cho tất cả các bạn.",
       "wordCount": 4
     },
     {
-      "index": 142,
-      "start": 416.86,
-      "end": 419.64,
+      "index": 152,
+      "start": 415.2,
+      "end": 417.92,
       "textEn": ">> And don't do that next time.",
       "textVi": ">> Và lần sau đừng làm thế.",
       "wordCount": 6
     },
     {
-      "index": 143,
-      "start": 419.64,
-      "end": 420.64,
+      "index": 153,
+      "start": 417.92,
+      "end": 419.72,
       "textEn": "That's so bad.",
       "textVi": "Thật tệ.",
       "wordCount": 3
     },
     {
-      "index": 144,
-      "start": 419.97,
-      "end": 425.0,
+      "index": 154,
+      "start": 419.72,
+      "end": 421.52,
       "textEn": ">> Yes, we're sorry,",
       "textVi": ">> Vâng, chúng tôi xin lỗi,",
       "wordCount": 3
     },
     {
-      "index": 145,
+      "index": 155,
       "start": 427.12,
-      "end": 430.28,
+      "end": 428.7,
       "textEn": "Joe. I did it.",
       "textVi": "Joe. Tôi đã làm rồi.",
       "wordCount": 4
     },
     {
-      "index": 146,
-      "start": 430.28,
-      "end": 431.2,
+      "index": 156,
+      "start": 428.7,
+      "end": 430.5,
       "textEn": ">> You did what?",
       "textVi": ">> Cậu làm gì cơ?",
       "wordCount": 3
     },
     {
-      "index": 147,
+      "index": 157,
       "start": 431.2,
       "end": 437.84,
       "textEn": "I answered the question in class about my weekend and everyone clapped for me.",
@@ -1207,79 +1287,87 @@
       "wordCount": 14
     },
     {
-      "index": 148,
+      "index": 158,
       "start": 437.84,
-      "end": 442.58,
+      "end": 440.81,
       "textEn": "The teacher said it was wonderful.",
       "textVi": "Cô giáo nói rằng điều đó thật tuyệt vời.",
       "wordCount": 6
     },
     {
-      "index": 149,
-      "start": 442.58,
+      "index": 159,
+      "start": 440.81,
       "end": 444.48,
       "textEn": "Tom and Jacob, they even said sorry.",
       "textVi": "Tom và Jacob, họ thậm chí còn xin lỗi.",
       "wordCount": 7
     },
     {
-      "index": 150,
+      "index": 160,
       "start": 444.48,
-      "end": 448.64,
-      "textEn": "That's amazing. I am so so proud of you, Anna.",
-      "textVi": "Thật tuyệt vời. Anh rất rất tự hào về em, Anna.",
-      "wordCount": 10
+      "end": 445.62,
+      "textEn": "That's amazing.",
+      "textVi": "Thật tuyệt vời.",
+      "wordCount": 2
     },
     {
-      "index": 151,
+      "index": 161,
+      "start": 445.62,
+      "end": 448.64,
+      "textEn": "I am so so proud of you, Anna.",
+      "textVi": "Anh rất rất tự hào về em, Anna.",
+      "wordCount": 8
+    },
+    {
+      "index": 162,
       "start": 448.64,
-      "end": 452.62,
+      "end": 450.64,
       "textEn": "Thank you so much, Drew.",
       "textVi": "Cảm ơn bạn rất nhiều, Drew.",
       "wordCount": 5
     },
     {
-      "index": 152,
-      "start": 452.62,
-      "end": 453.83,
+      "index": 163,
+      "start": 450.64,
+      "end": 453.09,
       "textEn": "Because of you, I No, Anna.",
       "textVi": "Vì cậu, tôi không, Anna.",
       "wordCount": 6
     },
     {
-      "index": 153,
-      "start": 453.83,
-      "end": 458.64,
+      "index": 164,
+      "start": 453.09,
+      "end": 456.17,
       "textEn": "Because of you, you worked hard.",
       "textVi": "Chính vì bạn mà bạn đã làm việc chăm chỉ.",
       "wordCount": 6
     },
     {
-      "index": 154,
-      "start": 458.64,
-      "end": 462.24,
+      "index": 165,
+      "start": 456.17,
+      "end": 458.44,
       "textEn": "You practiced every day.",
       "textVi": "Bạn luyện tập mỗi ngày.",
       "wordCount": 4
     },
     {
-      "index": 155,
+      "index": 166,
       "start": 458.72,
-      "end": 462.3,
+      "end": 461.24,
       "textEn": "But you helped me so much.",
       "textVi": "Nhưng bạn đã giúp tôi rất nhiều.",
       "wordCount": 6
     },
     {
-      "index": 156,
-      "start": 462.3,
+      "index": 167,
+      "start": 461.24,
       "end": 464.8,
       "textEn": ">> That's what friends are for.",
       "textVi": ">> Đó là việc của bạn bè.",
       "wordCount": 5
     },
     {
-      "index": 157,
+      "index": 168,
       "start": 464.8,
       "end": 467.84,
       "textEn": "Well, Will will you still come here tomorrow?",
@@ -1287,504 +1375,512 @@
       "wordCount": 8
     },
     {
-      "index": 158,
+      "index": 169,
       "start": 467.84,
-      "end": 469.39,
+      "end": 468.77,
       "textEn": "I wish I could.",
       "textVi": "Ước gì tôi có thể.",
       "wordCount": 4
     },
     {
-      "index": 159,
-      "start": 469.39,
-      "end": 471.76,
+      "index": 170,
+      "start": 468.77,
+      "end": 470.59,
       "textEn": "My new job starts soon.",
       "textVi": "Công việc mới của tôi sắp bắt đầu.",
       "wordCount": 5
     },
     {
-      "index": 160,
-      "start": 471.76,
+      "index": 171,
+      "start": 470.59,
       "end": 473.84,
       "textEn": "I I can't come here every day anymore.",
       "textVi": "Tôi không thể đến đây mỗi ngày nữa.",
       "wordCount": 8
     },
     {
-      "index": 161,
+      "index": 172,
       "start": 473.84,
-      "end": 477.32,
+      "end": 476.33,
       "textEn": "Oh, >> hey, don't be sad.",
       "textVi": "Ồ, >> này, đừng buồn.",
       "wordCount": 5
     },
     {
-      "index": 162,
-      "start": 477.32,
-      "end": 480.02,
+      "index": 173,
+      "start": 476.33,
+      "end": 479.38,
       "textEn": "You are so strong and smart now.",
       "textVi": "Giờ con mạnh mẽ và thông minh lắm.",
       "wordCount": 7
     },
     {
-      "index": 163,
-      "start": 480.02,
+      "index": 174,
+      "start": 479.38,
       "end": 482.8,
       "textEn": ">> But I cannot practice with you anymore.",
       "textVi": ">> Nhưng tôi không thể luyện tập với anh nữa.",
       "wordCount": 7
     },
     {
-      "index": 164,
+      "index": 175,
       "start": 482.8,
-      "end": 484.93,
+      "end": 483.98,
       "textEn": "I'm so afraid.",
       "textVi": "Tôi rất sợ.",
       "wordCount": 3
     },
     {
-      "index": 165,
-      "start": 484.93,
-      "end": 487.36,
+      "index": 176,
+      "start": 483.98,
+      "end": 485.61,
       "textEn": "It's okay, girl.",
       "textVi": "Không sao đâu, cô gái.",
       "wordCount": 3
     },
     {
-      "index": 166,
-      "start": 487.36,
-      "end": 488.0,
+      "index": 177,
+      "start": 485.61,
+      "end": 487.88,
       "textEn": "You found your voice.",
       "textVi": "Bạn đã tìm thấy tiếng nói của mình.",
       "wordCount": 4
     },
     {
-      "index": 167,
+      "index": 178,
       "start": 488.0,
-      "end": 490.31,
+      "end": 489.48,
       "textEn": "You see your power.",
       "textVi": "Bạn thấy sức mạnh của mình.",
       "wordCount": 4
     },
     {
-      "index": 168,
-      "start": 490.31,
-      "end": 492.74,
+      "index": 179,
+      "start": 489.48,
+      "end": 491.3,
       "textEn": "You can do it alone.",
       "textVi": "Bạn có thể làm một mình.",
       "wordCount": 5
     },
     {
-      "index": 169,
-      "start": 492.74,
-      "end": 493.96,
+      "index": 180,
+      "start": 491.3,
+      "end": 492.21,
       "textEn": "I am sure.",
       "textVi": "Tôi chắc chắn.",
       "wordCount": 3
     },
     {
-      "index": 170,
-      "start": 493.96,
+      "index": 181,
+      "start": 492.21,
       "end": 494.64,
       "textEn": "Maybe we still can meet.",
       "textVi": "Có thể chúng ta vẫn có thể gặp nhau.",
       "wordCount": 5
     },
     {
-      "index": 171,
+      "index": 182,
       "start": 494.64,
-      "end": 496.56,
+      "end": 495.78,
       "textEn": "Really? But when?",
       "textVi": "Thật sao? Nhưng khi nào?",
       "wordCount": 3
     },
     {
-      "index": 172,
-      "start": 496.56,
-      "end": 499.56,
+      "index": 183,
+      "start": 495.78,
+      "end": 497.95,
       "textEn": ">> Well, that's a secret.",
       "textVi": ">> Đó là bí mật.",
       "wordCount": 4
     },
     {
-      "index": 173,
-      "start": 499.56,
-      "end": 502.02,
+      "index": 184,
+      "start": 497.95,
+      "end": 501.12,
       "textEn": "But I promise you may see me again.",
       "textVi": "Nhưng tôi hứa bạn sẽ gặp lại tôi.",
       "wordCount": 8
     },
     {
-      "index": 174,
-      "start": 502.02,
+      "index": 185,
+      "start": 501.92,
       "end": 505.36,
-      "textEn": ">> Okay. Oh, I have a small gift for you.",
-      "textVi": ">> Được rồi. Ồ, tôi có một món quà nhỏ cho bạn.",
-      "wordCount": 9
+      "textEn": "Oh, I have a small gift for you.",
+      "textVi": "Ồ, tôi có một món quà nhỏ cho bạn.",
+      "wordCount": 8
     },
     {
-      "index": 175,
+      "index": 186,
       "start": 505.36,
-      "end": 507.92,
+      "end": 506.8,
       "textEn": "Really? What is it?",
       "textVi": "Thật sao? Cái gì vậy?",
       "wordCount": 4
     },
     {
-      "index": 176,
-      "start": 507.92,
-      "end": 509.2,
+      "index": 187,
+      "start": 506.8,
+      "end": 507.64,
       "textEn": ">> A pen.",
       "textVi": ">> Một cây bút.",
       "wordCount": 2
     },
     {
-      "index": 177,
-      "start": 509.2,
-      "end": 514.38,
+      "index": 188,
+      "start": 507.64,
+      "end": 512.46,
       "textEn": "You're a teacher helper, so you need a good pen, right?",
       "textVi": "Bạn là trợ lý giáo viên, nên cần một cây bút tốt đúng không?",
       "wordCount": 11
     },
     {
-      "index": 178,
-      "start": 514.38,
+      "index": 189,
+      "start": 512.46,
       "end": 515.28,
       "textEn": "For writing and helping others.",
       "textVi": "Để viết và giúp đỡ người khác.",
       "wordCount": 5
     },
     {
-      "index": 179,
+      "index": 190,
       "start": 515.28,
-      "end": 518.7,
+      "end": 517.62,
       "textEn": "Wow, this is the best gift.",
       "textVi": "Wow, đây là món quà tuyệt nhất.",
       "wordCount": 6
     },
     {
-      "index": 180,
-      "start": 518.7,
-      "end": 520.73,
+      "index": 191,
+      "start": 517.62,
+      "end": 519.16,
       "textEn": "Thank you, Anna.",
       "textVi": "Cảm ơn, Anna.",
       "wordCount": 3
     },
     {
-      "index": 181,
-      "start": 520.73,
+      "index": 192,
+      "start": 519.16,
       "end": 521.52,
       "textEn": "I'll use it every day.",
       "textVi": "Tôi sẽ dùng nó mỗi ngày.",
       "wordCount": 5
     },
     {
-      "index": 182,
+      "index": 193,
       "start": 521.52,
-      "end": 523.82,
+      "end": 522.41,
       "textEn": "Thank you, Joe.",
       "textVi": "Cảm ơn, Joe.",
       "wordCount": 3
     },
     {
-      "index": 183,
-      "start": 523.82,
-      "end": 527.65,
+      "index": 194,
+      "start": 522.41,
+      "end": 524.32,
       "textEn": "Thank you for everything.",
       "textVi": "Cảm ơn vì tất cả.",
       "wordCount": 4
     },
     {
-      "index": 184,
-      "start": 527.65,
-      "end": 531.48,
+      "index": 195,
+      "start": 524.32,
+      "end": 526.48,
       "textEn": "I'm happy that I met you.",
       "textVi": "Tôi rất vui vì đã gặp bạn.",
       "wordCount": 6
     },
     {
-      "index": 185,
-      "start": 531.48,
-      "end": 531.83,
+      "index": 196,
+      "start": 526.48,
+      "end": 528.29,
       "textEn": "Yeah, me too.",
       "textVi": "Vâng, tôi cũng vậy.",
       "wordCount": 3
     },
     {
-      "index": 186,
-      "start": 531.83,
-      "end": 536.66,
-      "textEn": "Goodbye, Anna. My my, that was quite a warm goodbye.",
-      "textVi": "Tạm biệt, Anna. Ôi trời, đó là một lời tạm biệt thật ấm áp.",
-      "wordCount": 10
+      "index": 197,
+      "start": 528.64,
+      "end": 529.97,
+      "textEn": "Goodbye, Anna.",
+      "textVi": "Tạm biệt, Anna.",
+      "wordCount": 2
     },
     {
-      "index": 187,
-      "start": 536.66,
-      "end": 540.21,
+      "index": 198,
+      "start": 532.8,
+      "end": 535.81,
+      "textEn": "My my, that was quite a warm goodbye.",
+      "textVi": "Ôi trời, đó là một lời tạm biệt thật ấm áp.",
+      "wordCount": 8
+    },
+    {
+      "index": 199,
+      "start": 535.81,
+      "end": 538.81,
       "textEn": ">> Jesse, where did you come from?",
       "textVi": ">> Jesse, cậu đến từ đâu vậy?",
       "wordCount": 6
     },
     {
-      "index": 188,
-      "start": 540.21,
-      "end": 541.2,
+      "index": 200,
+      "start": 538.81,
+      "end": 540.62,
       "textEn": "Were you watching us?",
       "textVi": "Cậu đang theo dõi chúng tôi à?",
       "wordCount": 4
     },
     {
-      "index": 189,
-      "start": 541.2,
-      "end": 544.92,
-      "textEn": ">> Relax. I was just walking by.",
-      "textVi": ">> Bình tĩnh đi. Tôi chỉ đi ngang qua thôi.",
-      "wordCount": 6
+      "index": 201,
+      "start": 541.46,
+      "end": 543.5,
+      "textEn": "I was just walking by.",
+      "textVi": "Tôi chỉ đi ngang qua thôi.",
+      "wordCount": 5
     },
     {
-      "index": 190,
-      "start": 544.92,
-      "end": 546.05,
+      "index": 202,
+      "start": 543.5,
+      "end": 545.32,
       "textEn": "So, you know Anna?",
       "textVi": "Vậy, bạn biết Anna?",
       "wordCount": 4
     },
     {
-      "index": 191,
-      "start": 546.05,
-      "end": 549.03,
+      "index": 203,
+      "start": 545.32,
+      "end": 547.43,
       "textEn": ">> You can say so.",
       "textVi": ">> Bạn có thể nói vậy.",
       "wordCount": 4
     },
     {
-      "index": 192,
-      "start": 549.03,
+      "index": 204,
+      "start": 547.43,
       "end": 549.68,
       "textEn": "We met by chance.",
       "textVi": "Chúng tôi gặp nhau tình cờ.",
       "wordCount": 4
     },
     {
-      "index": 193,
+      "index": 205,
       "start": 549.68,
-      "end": 552.02,
+      "end": 550.97,
       "textEn": "You helped her, right?",
       "textVi": "Anh đã giúp cô ấy đúng không?",
       "wordCount": 4
     },
     {
-      "index": 194,
-      "start": 552.02,
+      "index": 206,
+      "start": 550.97,
       "end": 553.52,
       "textEn": "I saw her come here after school.",
       "textVi": "Tôi thấy cô ấy đến đây sau giờ học.",
       "wordCount": 7
     },
     {
-      "index": 195,
+      "index": 207,
       "start": 553.52,
-      "end": 555.85,
+      "end": 554.8,
       "textEn": "Maybe a little.",
       "textVi": "Có thể một chút.",
       "wordCount": 3
     },
     {
-      "index": 196,
-      "start": 555.85,
-      "end": 561.61,
+      "index": 208,
+      "start": 554.8,
+      "end": 558.56,
       "textEn": ">> Well, whatever you did, thank you.",
       "textVi": ">> Dù bạn đã làm gì, cảm ơn bạn.",
       "wordCount": 6
     },
     {
-      "index": 197,
-      "start": 561.61,
-      "end": 562.6,
+      "index": 209,
+      "start": 558.56,
+      "end": 560.99,
       "textEn": "She is very different now.",
       "textVi": "Cô ấy giờ rất khác.",
       "wordCount": 5
     },
     {
-      "index": 198,
-      "start": 562.6,
-      "end": 563.36,
+      "index": 210,
+      "start": 560.99,
+      "end": 563.26,
       "textEn": "Much happier in class.",
       "textVi": "Hạnh phúc hơn nhiều trong lớp học.",
       "wordCount": 4
     },
     {
-      "index": 199,
+      "index": 211,
       "start": 563.36,
-      "end": 567.59,
+      "end": 565.61,
       "textEn": "She only needed someone to listen.",
       "textVi": "Cô chỉ cần ai đó lắng nghe.",
       "wordCount": 6
     },
     {
-      "index": 200,
-      "start": 567.59,
+      "index": 212,
+      "start": 565.61,
       "end": 568.0,
       "textEn": "You said I'm a good listener.",
       "textVi": "Bạn nói tôi là người biết lắng nghe.",
       "wordCount": 6
     },
     {
-      "index": 201,
+      "index": 213,
       "start": 568.0,
-      "end": 571.73,
+      "end": 570.71,
       "textEn": "So, your new job, is it at my school?",
       "textVi": "Vậy, công việc mới của bạn là ở trường tôi à?",
       "wordCount": 9
     },
     {
-      "index": 202,
-      "start": 571.73,
-      "end": 573.14,
+      "index": 214,
+      "start": 570.71,
+      "end": 571.83,
       "textEn": "Ha! You got me.",
       "textVi": "Ha! Bạn bắt được tôi rồi.",
       "wordCount": 4
     },
     {
-      "index": 203,
-      "start": 573.14,
-      "end": 575.74,
+      "index": 215,
+      "start": 571.83,
+      "end": 574.72,
       "textEn": "I'm the new teacher at your school.",
       "textVi": "Tôi là giáo viên mới ở trường bạn.",
       "wordCount": 7
     },
     {
-      "index": 204,
-      "start": 575.74,
-      "end": 577.8,
+      "index": 216,
+      "start": 574.72,
+      "end": 575.94,
       "textEn": ">> I knew it.",
       "textVi": ">> tôi biết mà.",
       "wordCount": 3
     },
     {
-      "index": 205,
-      "start": 577.8,
-      "end": 579.32,
+      "index": 217,
+      "start": 575.94,
+      "end": 578.8,
       "textEn": "Welcome to the school, Mr. Joe.",
       "textVi": "Chào mừng đến trường, thầy Joe.",
       "wordCount": 6
     },
     {
-      "index": 206,
-      "start": 579.32,
-      "end": 583.26,
+      "index": 218,
+      "start": 578.8,
+      "end": 581.15,
       "textEn": "The kids will love you.",
       "textVi": "Bọn trẻ sẽ thích thầy.",
       "wordCount": 5
     },
     {
-      "index": 207,
-      "start": 583.26,
-      "end": 584.54,
-      "textEn": "Especially Anna. Don't tell her.",
-      "textVi": "Đặc biệt là Anna. Đừng nói với cô ấy.",
-      "wordCount": 5
+      "index": 219,
+      "start": 581.15,
+      "end": 582.49,
+      "textEn": "Especially Anna.",
+      "textVi": "Đặc biệt là Anna.",
+      "wordCount": 2
     },
     {
-      "index": 208,
-      "start": 584.54,
-      "end": 586.65,
+      "index": 220,
+      "start": 583.04,
+      "end": 583.86,
+      "textEn": "Don't tell her.",
+      "textVi": "Đừng nói với cô ấy.",
+      "wordCount": 3
+    },
+    {
+      "index": 221,
+      "start": 583.86,
+      "end": 585.36,
       "textEn": "Okay. It's a surprise.",
       "textVi": "Được rồi. Đó là một bất ngờ.",
       "wordCount": 4
     },
     {
-      "index": 209,
-      "start": 586.65,
-      "end": 593.11,
+      "index": 222,
+      "start": 585.36,
+      "end": 591.2,
       "textEn": ">> You buy me tacos tonight, and I will forget everything.",
       "textVi": ">> Tối nay cậu mua taco cho tớ, tớ sẽ quên hết mọi thứ.",
       "wordCount": 10
     },
     {
-      "index": 210,
-      "start": 593.11,
-      "end": 593.77,
-      "textEn": ">> What? Fine.",
-      "textVi": ">> Gì cơ? Được rồi.",
-      "wordCount": 2
+      "index": 223,
+      "start": 592.8,
+      "end": 596.74,
+      "textEn": "Fine. >> That's what friends are for.",
+      "textVi": "Được thôi. >> Đó là việc của bạn bè.",
+      "wordCount": 6
     },
     {
-      "index": 211,
-      "start": 593.77,
-      "end": 599.81,
-      "textEn": ">> That's what friends are for.",
-      "textVi": ">> Đó là việc của bạn bè.",
-      "wordCount": 5
-    },
-    {
-      "index": 212,
-      "start": 599.81,
-      "end": 601.76,
+      "index": 224,
+      "start": 596.74,
+      "end": 598.68,
       "textEn": "Now, let's go.",
       "textVi": "Giờ thì đi thôi.",
       "wordCount": 3
     },
     {
-      "index": 213,
-      "start": 601.76,
-      "end": 609.2,
-      "textEn": "I'm hungry. Don't forget to practice your English every day to improve your English level.",
-      "textVi": "Tôi đói rồi. Đừng quên luyện tiếng Anh mỗi ngày để nâng cao trình độ tiếng Anh.",
-      "wordCount": 15
+      "index": 225,
+      "start": 598.68,
+      "end": 600.02,
+      "textEn": "I'm hungry.",
+      "textVi": "Tôi đói.",
+      "wordCount": 2
     },
     {
-      "index": 214,
+      "index": 226,
+      "start": 604.32,
+      "end": 609.2,
+      "textEn": "Don't forget to practice your English every day to improve your English level.",
+      "textVi": "Đừng quên luyện tập tiếng Anh mỗi ngày để nâng cao trình độ tiếng Anh.",
+      "wordCount": 13
+    },
+    {
+      "index": 227,
       "start": 609.2,
-      "end": 612.07,
+      "end": 611.17,
       "textEn": "Watch the video for one week.",
       "textVi": "Xem video trong một tuần.",
       "wordCount": 6
     },
     {
-      "index": 215,
-      "start": 612.07,
-      "end": 614.98,
+      "index": 228,
+      "start": 611.17,
+      "end": 614.56,
       "textEn": "Try to think and speak in English every time.",
       "textVi": "Hãy cố gắng suy nghĩ và nói bằng tiếng Anh mỗi lần.",
       "wordCount": 9
     },
     {
-      "index": 216,
-      "start": 614.98,
-      "end": 618.08,
-      "textEn": "Listen and repeat the lesson out loud to.",
-      "textVi": "Nghe và lặp lại bài học đó với nhau.",
-      "wordCount": 8
-    },
-    {
-      "index": 217,
-      "start": 618.08,
+      "index": 229,
+      "start": 614.56,
       "end": 621.52,
-      "textEn": "Improve your listening and speaking skills fast.",
-      "textVi": "Cải thiện kỹ năng nghe và nói nhanh chóng.",
-      "wordCount": 7
+      "textEn": "Listen and repeat the lesson out loud to improve your listening and speaking skills fast.",
+      "textVi": "Nghe và lặp lại bài học thành tiếng để cải thiện kỹ năng nghe và nói nhanh chóng.",
+      "wordCount": 15
     },
     {
-      "index": 218,
+      "index": 230,
       "start": 621.52,
-      "end": 623.66,
+      "end": 622.45,
       "textEn": "Thanks for watching.",
       "textVi": "Cảm ơn bạn đã theo dõi.",
       "wordCount": 3
     },
     {
-      "index": 219,
-      "start": 623.66,
-      "end": 628.14,
+      "index": 231,
+      "start": 622.45,
+      "end": 624.92,
       "textEn": "Please give us a like, share, and comment.",
       "textVi": "Xin hãy cho chúng tôi một lượt thích, chia sẻ và bình luận.",
       "wordCount": 8
     },
     {
-      "index": 220,
-      "start": 628.14,
+      "index": 232,
+      "start": 624.92,
       "end": 629.64,
       "textEn": "Click here for more useful videos.",
       "textVi": "Nhấn vào đây để xem thêm nhiều video hữu ích.",
@@ -1794,11 +1890,11 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 7,
-      "start": 21.1,
-      "end": 22.08,
-      "prompt": "Where words ____ in your mind.",
-      "sentenceVi": "Nơi những lời nói cứ ám ảnh trong tâm trí bạn.",
+      "sentenceIndex": 10,
+      "start": 19.46,
+      "end": 26.96,
+      "prompt": "Where words ____ in your mind with better pronunciation >> and English becomes simpler than ever.",
+      "sentenceVi": "Nơi các từ ngữ vang lên trong đầu bạn với cách phát âm tốt hơn >> và tiếng Anh trở nên đơn giản hơn bao giờ hết.",
       "answer": "stick",
       "options": [
         "drug",
@@ -1813,7 +1909,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 16,
+      "sentenceIndex": 20,
       "start": 51.44,
       "end": 56.8,
       "prompt": "You know, when someone says it's nothing, it ____ they have a problem.",
@@ -1832,9 +1928,9 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 59,
-      "start": 186.4,
-      "end": 187.87,
+      "sentenceIndex": 68,
+      "start": 184.83,
+      "end": 186.74,
       "prompt": "Can I show you a little ____?",
       "sentenceVi": "Tôi có thể chỉ cho bạn một mẹo nhỏ không?",
       "answer": "trick",
@@ -1851,8 +1947,8 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 76,
-      "start": 236.1,
+      "sentenceIndex": 84,
+      "start": 234.15,
       "end": 236.96,
       "prompt": ">> Then I get ____ for school.",
       "sentenceVi": ">> Rồi tôi thay đồ đi học.",
@@ -1870,11 +1966,11 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 150,
-      "start": 444.48,
+      "sentenceIndex": 161,
+      "start": 445.62,
       "end": 448.64,
-      "prompt": "That's amazing. I am so so ____ of you, Anna.",
-      "sentenceVi": "Thật tuyệt vời. Anh rất rất tự hào về em, Anna.",
+      "prompt": "I am so so ____ of you, Anna.",
+      "sentenceVi": "Anh rất rất tự hào về em, Anna.",
       "answer": "proud",
       "options": [
         "proud",
@@ -1889,9 +1985,9 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 162,
-      "start": 477.32,
-      "end": 480.02,
+      "sentenceIndex": 173,
+      "start": 476.33,
+      "end": 479.38,
       "prompt": "You are so strong and ____ now.",
       "sentenceVi": "Giờ con mạnh mẽ và thông minh lắm.",
       "answer": "smart",
@@ -1908,9 +2004,9 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 196,
-      "start": 555.85,
-      "end": 561.61,
+      "sentenceIndex": 208,
+      "start": 554.8,
+      "end": 558.56,
       "prompt": ">> Well, ____ you did, thank you.",
       "sentenceVi": ">> Dù bạn đã làm gì, cảm ơn bạn.",
       "answer": "whatever",
@@ -1927,8 +2023,8 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 220,
-      "start": 628.14,
+      "sentenceIndex": 232,
+      "start": 624.92,
       "end": 629.64,
       "prompt": "____ here for more useful videos.",
       "sentenceVi": "Nhấn vào đây để xem thêm nhiều video hữu ích.",
@@ -1944,5 +2040,6 @@
       "ipa": "/klɪk/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

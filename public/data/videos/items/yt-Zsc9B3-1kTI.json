@@ -249,14 +249,14 @@
     {
       "index": 28,
       "start": 104.06,
-      "end": 105.11,
+      "end": 104.86,
       "textEn": "That activates them.",
       "textVi": "Điều đó kích hoạt chúng.",
       "wordCount": 3
     },
     {
       "index": 29,
-      "start": 105.11,
+      "start": 104.86,
       "end": 110.36,
       "textEn": "They start flying, and then, they kind of surge and cast through a CO2 plume.",
       "textVi": "Chúng bắt đầu bay, rồi chúng lao lên và xuyên qua một cột CO2.",
@@ -377,7 +377,7 @@
     {
       "index": 44,
       "start": 161.45,
-      "end": 163.08,
+      "end": 163.07,
       "textEn": "So that'd be sad for the mosquito.",
       "textVi": "Vậy thì thật buồn cho con muỗi.",
       "wordCount": 7
@@ -625,14 +625,14 @@
     {
       "index": 75,
       "start": 278.02,
-      "end": 279.6,
+      "end": 279.35,
       "textEn": "For instance, how do they bite?",
       "textVi": "Ví dụ, chúng cắn như thế nào?",
       "wordCount": 6
     },
     {
       "index": 76,
-      "start": 279.6,
+      "start": 279.35,
       "end": 280.78,
       "textEn": "How often do they bite?",
       "textVi": "Chúng cắn bao lâu một lần?",
@@ -948,7 +948,7 @@
     {
       "id": "q4",
       "sentenceIndex": 29,
-      "start": 105.11,
+      "start": 104.86,
       "end": 110.36,
       "prompt": "They start flying, and then, they kind of ____ and cast through a CO2 plume.",
       "sentenceVi": "Chúng bắt đầu bay, rồi chúng lao lên và xuyên qua một cột CO2.",
@@ -1040,5 +1040,6 @@
       "ipa": "/ˈvækjuːm/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

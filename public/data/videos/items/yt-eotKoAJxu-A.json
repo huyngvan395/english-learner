@@ -25,14 +25,14 @@
     {
       "index": 0,
       "start": 2.44,
-      "end": 7.99,
+      "end": 7.74,
       "textEn": "You're learning with nine to five English.",
       "textVi": "Bạn đang học với tiếng Anh từ chín đến năm.",
       "wordCount": 7
     },
     {
       "index": 1,
-      "start": 7.99,
+      "start": 7.74,
       "end": 12.62,
       "textEn": "Business English for the workplace.",
       "textVi": "Tiếng Anh thương mại cho nơi làm việc.",
@@ -41,30 +41,30 @@
     {
       "index": 2,
       "start": 15.3,
-      "end": 20.28,
+      "end": 20.03,
       "textEn": "Hi Tim here with another 9 to 5 English lesson.",
       "textVi": "Chào Tim, tôi vừa có thêm một bài học tiếng Anh từ 9 giờ sáng đến 5 giờ.",
       "wordCount": 10
     },
     {
       "index": 3,
-      "start": 20.28,
-      "end": 27.71,
+      "start": 20.03,
+      "end": 27.46,
       "textEn": "In our last two lessons we looked at how to talk about your job and your work.",
       "textVi": "Trong hai bài học gần đây, chúng tôi đã tìm hiểu cách nói về công việc và công việc của bạn.",
       "wordCount": 17
     },
     {
       "index": 4,
-      "start": 27.71,
-      "end": 33.09,
+      "start": 27.46,
+      "end": 32.84,
       "textEn": "Today we're going to learn how to talk about your company.",
       "textVi": "Hôm nay chúng ta sẽ học cách nói về công ty của bạn.",
       "wordCount": 11
     },
     {
       "index": 5,
-      "start": 33.09,
+      "start": 32.84,
       "end": 37.68,
       "textEn": "Anytime you talk about your work you're probably.",
       "textVi": "Bất cứ khi nào bạn nói về công việc của mình, có lẽ bạn cũng vậy.",
@@ -89,14 +89,14 @@
     {
       "index": 8,
       "start": 51.68,
-      "end": 57.46,
+      "end": 57.21,
       "textEn": "Well to begin with you can talk about what your company actually does.",
       "textVi": "Trước tiên, bạn có thể nói về những gì công ty bạn thực sự làm.",
       "wordCount": 13
     },
     {
       "index": 9,
-      "start": 57.46,
+      "start": 57.21,
       "end": 64.42,
       "textEn": "That's probably the most important piece of information and when we talk about what.",
       "textVi": "Đó có lẽ là thông tin quan trọng nhất và khi chúng ta nói về cái gì.",
@@ -273,7 +273,7 @@
     {
       "index": 31,
       "start": 228.25,
-      "end": 231.57,
+      "end": 229.77,
       "textEn": "Customer service.",
       "textVi": "Dịch vụ khách hàng.",
       "wordCount": 2
@@ -571,7 +571,7 @@
     {
       "id": "q1",
       "sentenceIndex": 1,
-      "start": 7.99,
+      "start": 7.74,
       "end": 12.62,
       "prompt": "Business English for the ____.",
       "sentenceVi": "Tiếng Anh thương mại cho nơi làm việc.",
@@ -721,5 +721,5 @@
       "pos": "v"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

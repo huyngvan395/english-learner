@@ -8,7 +8,7 @@
   "durationSec": 351,
   "level": "A2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 77,
+  "sentenceCount": 80,
   "wpm": 132,
   "thumbnail": "https://i.ytimg.com/vi/TL61VKkme14/hqdefault.jpg",
   "featured": false,
@@ -41,13 +41,21 @@
     {
       "index": 2,
       "start": 8.28,
-      "end": 11.04,
-      "textEn": "I'm Georgie. And I'm Beth.",
-      "textVi": "Tôi là Georgie. Và tôi là Beth.",
-      "wordCount": 5
+      "end": 9.4,
+      "textEn": "I'm Georgie.",
+      "textVi": "Tôi là Georgie.",
+      "wordCount": 2
     },
     {
       "index": 3,
+      "start": 9.4,
+      "end": 11.04,
+      "textEn": "And I'm Beth.",
+      "textVi": "Và tôi là Beth.",
+      "wordCount": 3
+    },
+    {
+      "index": 4,
       "start": 11.04,
       "end": 17.0,
       "textEn": "You can find a video of this podcast and a worksheet to help you learn on our website,",
@@ -55,23 +63,31 @@
       "wordCount": 18
     },
     {
-      "index": 4,
+      "index": 5,
       "start": 17.0,
-      "end": 26.18,
-      "textEn": "Bbclearningenglish.com. Hi Beth.",
-      "textVi": "Bbclearningenglish.com. Chào Beth.",
-      "wordCount": 4
+      "end": 18.27,
+      "textEn": "Bbclearningenglish.com.",
+      "textVi": "Bbclearningenglish.com.",
+      "wordCount": 2
     },
     {
-      "index": 5,
-      "start": 26.18,
+      "index": 6,
+      "start": 25.68,
+      "end": 25.93,
+      "textEn": "Hi Beth.",
+      "textVi": "Chào Beth.",
+      "wordCount": 2
+    },
+    {
+      "index": 7,
+      "start": 25.93,
       "end": 27.32,
       "textEn": "How are you today?",
       "textVi": "Hôm nay bạn thế nào?",
       "wordCount": 4
     },
     {
-      "index": 6,
+      "index": 8,
       "start": 27.32,
       "end": 28.48,
       "textEn": "I'm good, thank you.",
@@ -79,7 +95,7 @@
       "wordCount": 4
     },
     {
-      "index": 7,
+      "index": 9,
       "start": 28.48,
       "end": 29.68,
       "textEn": "I am very busy.",
@@ -87,7 +103,7 @@
       "wordCount": 4
     },
     {
-      "index": 8,
+      "index": 10,
       "start": 29.68,
       "end": 31.84,
       "textEn": "I have a lot of meetings.",
@@ -95,7 +111,7 @@
       "wordCount": 6
     },
     {
-      "index": 9,
+      "index": 11,
       "start": 31.84,
       "end": 32.92,
       "textEn": "How are you?",
@@ -103,7 +119,7 @@
       "wordCount": 3
     },
     {
-      "index": 10,
+      "index": 12,
       "start": 32.92,
       "end": 36.48,
       "textEn": "I'm OK, thank you, Beth, I don't have many meetings today.",
@@ -111,7 +127,7 @@
       "wordCount": 11
     },
     {
-      "index": 11,
+      "index": 13,
       "start": 36.48,
       "end": 41.52,
       "textEn": "But today we are talking about meetings – in particular work meetings,",
@@ -119,7 +135,7 @@
       "wordCount": 11
     },
     {
-      "index": 12,
+      "index": 14,
       "start": 41.52,
       "end": 46.4,
       "textEn": "Where you talk to colleagues and discuss ideas or make decisions.",
@@ -127,23 +143,23 @@
       "wordCount": 11
     },
     {
-      "index": 13,
-      "start": 46.4,
-      "end": 47.84,
-      "textEn": "That's right. OK.",
-      "textVi": "Đúng vậy. Được rồi.",
-      "wordCount": 3
-    },
-    {
-      "index": 14,
-      "start": 47.84,
-      "end": 49.12,
-      "textEn": "Shall we get started?",
-      "textVi": "Chúng ta bắt đầu nhé?",
-      "wordCount": 4
-    },
-    {
       "index": 15,
+      "start": 46.4,
+      "end": 47.32,
+      "textEn": "That's right.",
+      "textVi": "Đúng vậy.",
+      "wordCount": 2
+    },
+    {
+      "index": 16,
+      "start": 47.32,
+      "end": 49.12,
+      "textEn": "OK. Shall we get started?",
+      "textVi": "Được rồi. Chúng ta bắt đầu nhé?",
+      "wordCount": 5
+    },
+    {
+      "index": 17,
       "start": 49.12,
       "end": 52.88,
       "textEn": "Yes. So, Beth, you have a lot of meetings today.",
@@ -151,7 +167,7 @@
       "wordCount": 10
     },
     {
-      "index": 16,
+      "index": 18,
       "start": 52.88,
       "end": 57.4,
       "textEn": "Do you generally have a lot of meetings at work?",
@@ -159,7 +175,7 @@
       "wordCount": 10
     },
     {
-      "index": 17,
+      "index": 19,
       "start": 57.4,
       "end": 62.16,
       "textEn": "It really depends on what I'm working on.",
@@ -167,7 +183,7 @@
       "wordCount": 8
     },
     {
-      "index": 18,
+      "index": 20,
       "start": 62.16,
       "end": 68.8,
       "textEn": "So, if I have a project where I need to meet a lot of people,",
@@ -175,7 +191,7 @@
       "wordCount": 15
     },
     {
-      "index": 19,
+      "index": 21,
       "start": 68.8,
       "end": 71.88,
       "textEn": "Then I might have quite a few meetings.",
@@ -183,7 +199,7 @@
       "wordCount": 8
     },
     {
-      "index": 20,
+      "index": 22,
       "start": 71.88,
       "end": 74.2,
       "textEn": "And that's why I'm busy now.",
@@ -191,7 +207,7 @@
       "wordCount": 6
     },
     {
-      "index": 21,
+      "index": 23,
       "start": 74.2,
       "end": 77.72,
       "textEn": "But generally, we have a lot of...",
@@ -199,7 +215,7 @@
       "wordCount": 7
     },
     {
-      "index": 22,
+      "index": 24,
       "start": 77.72,
       "end": 85.32,
       "textEn": "A few meetings together as a team, but I don't think we have loads of meetings.",
@@ -207,7 +223,7 @@
       "wordCount": 16
     },
     {
-      "index": 23,
+      "index": 25,
       "start": 85.32,
       "end": 89.28,
       "textEn": "Compared to other jobs, I don't think we have many meetings.",
@@ -215,7 +231,7 @@
       "wordCount": 11
     },
     {
-      "index": 24,
+      "index": 26,
       "start": 89.28,
       "end": 95.76,
       "textEn": "Most of our work is producing things and editing and writing.",
@@ -223,23 +239,23 @@
       "wordCount": 11
     },
     {
-      "index": 25,
+      "index": 27,
       "start": 95.76,
-      "end": 96.74,
+      "end": 96.49,
       "textEn": "But you're right.",
       "textVi": "Nhưng bạn nói đúng.",
       "wordCount": 3
     },
     {
-      "index": 26,
-      "start": 96.74,
+      "index": 28,
+      "start": 96.49,
       "end": 102.68,
       "textEn": "When there are lots of big projects that we need to talk to other people on the project,",
       "textVi": "Khi có nhiều dự án lớn mà chúng tôi cần trao đổi với người khác trong dự án,",
       "wordCount": 18
     },
     {
-      "index": 27,
+      "index": 29,
       "start": 102.68,
       "end": 104.32,
       "textEn": "We have more meetings.",
@@ -247,7 +263,7 @@
       "wordCount": 4
     },
     {
-      "index": 28,
+      "index": 30,
       "start": 104.32,
       "end": 106.88,
       "textEn": "But yeah, like you, it really depends.",
@@ -255,7 +271,7 @@
       "wordCount": 7
     },
     {
-      "index": 29,
+      "index": 31,
       "start": 106.88,
       "end": 110.68,
       "textEn": "So, when do you think meetings are useful?",
@@ -263,7 +279,7 @@
       "wordCount": 8
     },
     {
-      "index": 30,
+      "index": 32,
       "start": 110.68,
       "end": 116.88,
       "textEn": "I think when you need to brainstorm.",
@@ -271,7 +287,7 @@
       "wordCount": 7
     },
     {
-      "index": 31,
+      "index": 33,
       "start": 116.88,
       "end": 121.48,
       "textEn": "So, a brainstorm is when you have lots of new ideas and.",
@@ -279,7 +295,7 @@
       "wordCount": 12
     },
     {
-      "index": 32,
+      "index": 34,
       "start": 121.48,
       "end": 123.6,
       "textEn": "You need to talk about them together.",
@@ -287,7 +303,7 @@
       "wordCount": 7
     },
     {
-      "index": 33,
+      "index": 35,
       "start": 123.6,
       "end": 129.56,
       "textEn": "I think then meetings are really useful because you hear lots of new ideas,",
@@ -295,7 +311,7 @@
       "wordCount": 14
     },
     {
-      "index": 34,
+      "index": 36,
       "start": 129.56,
       "end": 134.0,
       "textEn": "And when you're in a room with other people, if,",
@@ -303,7 +319,7 @@
       "wordCount": 10
     },
     {
-      "index": 35,
+      "index": 37,
       "start": 134.0,
       "end": 137.72,
       "textEn": "For example, I have an idea and you say, that's good,",
@@ -311,7 +327,7 @@
       "wordCount": 11
     },
     {
-      "index": 36,
+      "index": 38,
       "start": 137.72,
       "end": 142.44,
       "textEn": "And we can also do this and we can all work together,",
@@ -319,7 +335,7 @@
       "wordCount": 12
     },
     {
-      "index": 37,
+      "index": 39,
       "start": 142.44,
       "end": 146.48,
       "textEn": "And I think those kind of meetings are really useful.",
@@ -327,7 +343,7 @@
       "wordCount": 10
     },
     {
-      "index": 38,
+      "index": 40,
       "start": 146.48,
       "end": 151.08,
       "textEn": "Yeah, I think that way of doing it is also more efficient.",
@@ -335,7 +351,7 @@
       "wordCount": 12
     },
     {
-      "index": 39,
+      "index": 41,
       "start": 151.08,
       "end": 159.04,
       "textEn": "So, sometimes it's better to just have one hour, come up with ideas and decide on the ideas.",
@@ -343,15 +359,23 @@
       "wordCount": 18
     },
     {
-      "index": 40,
+      "index": 42,
       "start": 159.04,
-      "end": 164.6,
-      "textEn": "Yeah, definitely. Do you tend to speak up in meetings?",
-      "textVi": "Vâng, chắc chắn rồi. Bạn có thường lên tiếng trong các cuộc họp không?",
-      "wordCount": 10
+      "end": 160.31,
+      "textEn": "Yeah, definitely.",
+      "textVi": "Vâng, chắc chắn rồi.",
+      "wordCount": 2
     },
     {
-      "index": 41,
+      "index": 43,
+      "start": 160.64,
+      "end": 164.6,
+      "textEn": "Do you tend to speak up in meetings?",
+      "textVi": "Bạn có thường lên tiếng trong các cuộc họp không?",
+      "wordCount": 8
+    },
+    {
+      "index": 44,
       "start": 164.6,
       "end": 170.6,
       "textEn": "So, that means do you ask questions and feel confident to speak?",
@@ -359,7 +383,7 @@
       "wordCount": 12
     },
     {
-      "index": 42,
+      "index": 45,
       "start": 170.6,
       "end": 175.72,
       "textEn": "I think, if the meeting has lots of people,",
@@ -367,7 +391,7 @@
       "wordCount": 9
     },
     {
-      "index": 43,
+      "index": 46,
       "start": 175.72,
       "end": 179.92,
       "textEn": "I find it a bit more stressful to speak up.",
@@ -375,7 +399,7 @@
       "wordCount": 10
     },
     {
-      "index": 44,
+      "index": 47,
       "start": 179.92,
       "end": 184.2,
       "textEn": "Because I get a bit nervous to speak in front of lots of people.",
@@ -383,23 +407,23 @@
       "wordCount": 14
     },
     {
-      "index": 45,
+      "index": 48,
       "start": 184.2,
-      "end": 192.11,
+      "end": 191.86,
       "textEn": "But if it's a meeting with just our team, for example, you guys I like and trust, I...",
       "textVi": "Nhưng nếu đó là cuộc họp chỉ có đội của chúng ta, ví dụ như các bạn tôi thích và tin tưởng, tôi...",
       "wordCount": 18
     },
     {
-      "index": 46,
-      "start": 192.11,
+      "index": 49,
+      "start": 191.86,
       "end": 195.88,
       "textEn": "I don't mind speaking up that much.",
       "textVi": "Tôi không ngại lên tiếng nhiều như vậy.",
       "wordCount": 7
     },
     {
-      "index": 47,
+      "index": 50,
       "start": 195.88,
       "end": 200.52,
       "textEn": "And sometimes we have meetings in person.",
@@ -407,7 +431,7 @@
       "wordCount": 7
     },
     {
-      "index": 48,
+      "index": 51,
       "start": 200.52,
       "end": 203.0,
       "textEn": "Sometimes you have meetings on a call.",
@@ -415,39 +439,39 @@
       "wordCount": 7
     },
     {
-      "index": 49,
+      "index": 52,
       "start": 203.0,
-      "end": 204.82,
+      "end": 204.57,
       "textEn": "So a video call.",
       "textVi": "Vậy là gọi video.",
       "wordCount": 4
     },
     {
-      "index": 50,
-      "start": 204.82,
+      "index": 53,
+      "start": 204.57,
       "end": 210.28,
       "textEn": "Do you prefer meeting in person or having calls?",
       "textVi": "Bạn thích gặp mặt trực tiếp hay gọi điện thoại?",
       "wordCount": 9
     },
     {
-      "index": 51,
+      "index": 54,
       "start": 210.28,
-      "end": 215.25,
+      "end": 215.0,
       "textEn": "I think I prefer meetings in person because you can...",
       "textVi": "Tôi nghĩ tôi thích gặp mặt trực tiếp vì bạn có thể...",
       "wordCount": 10
     },
     {
-      "index": 52,
-      "start": 215.25,
+      "index": 55,
+      "start": 215.0,
       "end": 221.32,
       "textEn": "You can kind of see the facial expressions and body language more easily, I think.",
       "textVi": "Bạn có thể dễ dàng nhìn thấy biểu cảm khuôn mặt và ngôn ngữ cơ thể hơn, tôi nghĩ vậy.",
       "wordCount": 15
     },
     {
-      "index": 53,
+      "index": 56,
       "start": 221.32,
       "end": 228.36,
       "textEn": "And it's easier to know when a person wants to speak – these kinds of things.",
@@ -455,7 +479,7 @@
       "wordCount": 15
     },
     {
-      "index": 54,
+      "index": 57,
       "start": 228.36,
       "end": 231.6,
       "textEn": "Yeah. No, I agree with what you're saying.",
@@ -463,7 +487,7 @@
       "wordCount": 8
     },
     {
-      "index": 55,
+      "index": 58,
       "start": 231.6,
       "end": 235.32,
       "textEn": "A lot of the meetings that I have had recently have been.",
@@ -471,7 +495,7 @@
       "wordCount": 12
     },
     {
-      "index": 56,
+      "index": 59,
       "start": 235.32,
       "end": 240.08,
       "textEn": "With people in different time zones in different countries.",
@@ -479,7 +503,7 @@
       "wordCount": 9
     },
     {
-      "index": 57,
+      "index": 60,
       "start": 240.08,
       "end": 248.52,
       "textEn": "So, definitely then a call is better because it's the best way to speak.",
@@ -487,7 +511,7 @@
       "wordCount": 14
     },
     {
-      "index": 58,
+      "index": 61,
       "start": 248.52,
       "end": 252.64,
       "textEn": "Without having to go to different countries.",
@@ -495,7 +519,7 @@
       "wordCount": 7
     },
     {
-      "index": 59,
+      "index": 62,
       "start": 252.64,
       "end": 260.2,
       "textEn": "But I agree, I think it's nice to be able to see body language better.",
@@ -503,7 +527,7 @@
       "wordCount": 15
     },
     {
-      "index": 60,
+      "index": 63,
       "start": 260.2,
       "end": 270.04,
       "textEn": "In a face-to-face meeting, but meetings on calls now are so normal that there's not loads of difference.",
@@ -511,7 +535,7 @@
       "wordCount": 20
     },
     {
-      "index": 61,
+      "index": 64,
       "start": 270.04,
       "end": 275.2,
       "textEn": "It is also really nice to be able to take calls in your own house.",
@@ -519,7 +543,7 @@
       "wordCount": 15
     },
     {
-      "index": 62,
+      "index": 65,
       "start": 275.2,
       "end": 282.84,
       "textEn": "So, working from home can be really nice because you can have your snacks and drinks nearby.",
@@ -527,7 +551,7 @@
       "wordCount": 17
     },
     {
-      "index": 63,
+      "index": 66,
       "start": 282.84,
       "end": 285.4,
       "textEn": "So, yeah, they both have their pros and cons.",
@@ -535,23 +559,23 @@
       "wordCount": 9
     },
     {
-      "index": 64,
+      "index": 67,
       "start": 285.4,
-      "end": 293.44,
-      "textEn": "That's true. OK.",
-      "textVi": "Đúng vậy. Được rồi.",
-      "wordCount": 3
+      "end": 286.6,
+      "textEn": "That's true.",
+      "textVi": "Đúng vậy.",
+      "wordCount": 2
     },
     {
-      "index": 65,
-      "start": 293.44,
+      "index": 68,
+      "start": 293.24,
       "end": 299.04,
-      "textEn": "Let's recap the language we heard during the conversation, starting with 'brainstorm',",
-      "textVi": "Hãy cùng điểm lại ngôn ngữ chúng ta đã nghe trong cuộc trò chuyện, bắt đầu với 'động não',",
-      "wordCount": 12
+      "textEn": "OK. Let's recap the language we heard during the conversation, starting with 'brainstorm',",
+      "textVi": "Được rồi. Hãy cùng điểm lại ngôn ngữ chúng ta đã nghe trong cuộc trò chuyện, bắt đầu với 'động não',",
+      "wordCount": 13
     },
     {
-      "index": 66,
+      "index": 69,
       "start": 299.04,
       "end": 304.56,
       "textEn": "Which is when you get together with a group of people to come up with ideas.",
@@ -559,7 +583,7 @@
       "wordCount": 16
     },
     {
-      "index": 67,
+      "index": 70,
       "start": 304.56,
       "end": 311.16,
       "textEn": "If you 'speak up' in a meeting, you express your opinion using your voice.",
@@ -567,7 +591,7 @@
       "wordCount": 14
     },
     {
-      "index": 68,
+      "index": 71,
       "start": 311.16,
       "end": 315.96,
       "textEn": "In an 'in-person' meeting, everyone is in the same physical place.",
@@ -575,7 +599,7 @@
       "wordCount": 12
     },
     {
-      "index": 69,
+      "index": 72,
       "start": 315.96,
       "end": 319.32,
       "textEn": "We can also call this a 'face-to-face' meeting.",
@@ -583,7 +607,7 @@
       "wordCount": 10
     },
     {
-      "index": 70,
+      "index": 73,
       "start": 319.32,
       "end": 322.84,
       "textEn": "And we also talked about 'having a call'.",
@@ -591,7 +615,7 @@
       "wordCount": 8
     },
     {
-      "index": 71,
+      "index": 74,
       "start": 322.84,
       "end": 326.08,
       "textEn": "This could be a phone call or a video call.",
@@ -599,7 +623,7 @@
       "wordCount": 10
     },
     {
-      "index": 72,
+      "index": 75,
       "start": 326.08,
       "end": 330.32,
       "textEn": "And we can also describe this as a 'remote' meeting.",
@@ -607,7 +631,7 @@
       "wordCount": 10
     },
     {
-      "index": 73,
+      "index": 76,
       "start": 330.32,
       "end": 333.56,
       "textEn": "That's it for this episode of Real Easy English.",
@@ -615,7 +639,7 @@
       "wordCount": 9
     },
     {
-      "index": 74,
+      "index": 77,
       "start": 333.56,
       "end": 339.36,
       "textEn": "Why not test what you've learned using the worksheet on our website, bbclearningenglish.com.",
@@ -623,7 +647,7 @@
       "wordCount": 14
     },
     {
-      "index": 75,
+      "index": 78,
       "start": 339.36,
       "end": 343.88,
       "textEn": "And we'll be back next week with another conversation in easy English.",
@@ -631,7 +655,7 @@
       "wordCount": 12
     },
     {
-      "index": 76,
+      "index": 79,
       "start": 343.88,
       "end": 344.96,
       "textEn": "See you then.",
@@ -642,7 +666,7 @@
   "quizItems": [
     {
       "id": "q1",
-      "sentenceIndex": 3,
+      "sentenceIndex": 4,
       "start": 11.04,
       "end": 17.0,
       "prompt": "You can find a video of this podcast and a worksheet to help you learn on our ____,",
@@ -661,7 +685,7 @@
     },
     {
       "id": "q2",
-      "sentenceIndex": 16,
+      "sentenceIndex": 18,
       "start": 52.88,
       "end": 57.4,
       "prompt": "Do you ____ have a lot of meetings at work?",
@@ -680,7 +704,7 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 30,
+      "sentenceIndex": 32,
       "start": 110.68,
       "end": 116.88,
       "prompt": "I think when you need to ____.",
@@ -699,7 +723,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 41,
+      "sentenceIndex": 44,
       "start": 164.6,
       "end": 170.6,
       "prompt": "So, that ____ do you ask questions and feel confident to speak?",
@@ -718,9 +742,9 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 45,
+      "sentenceIndex": 48,
       "start": 184.2,
-      "end": 192.11,
+      "end": 191.86,
       "prompt": "But if it's a meeting with just our team, for example, you guys I like and ____, I...",
       "sentenceVi": "Nhưng nếu đó là cuộc họp chỉ có đội của chúng ta, ví dụ như các bạn tôi thích và tin tưởng, tôi...",
       "answer": "trust",
@@ -737,7 +761,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 62,
+      "sentenceIndex": 65,
       "start": 275.2,
       "end": 282.84,
       "prompt": "So, working from home can be really nice because you can have your snacks and drinks ____.",
@@ -756,7 +780,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 67,
+      "sentenceIndex": 70,
       "start": 304.56,
       "end": 311.16,
       "prompt": "If you 'speak up' in a meeting, you ____ your opinion using your voice.",
@@ -775,7 +799,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 72,
+      "sentenceIndex": 75,
       "start": 326.08,
       "end": 330.32,
       "prompt": "And we can also describe this as a '____' meeting.",
@@ -792,5 +816,6 @@
       "ipa": "/rɪˈməʊt/",
       "pos": "adj"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }

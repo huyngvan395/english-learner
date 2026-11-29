@@ -113,14 +113,14 @@
     {
       "index": 11,
       "start": 54.16,
-      "end": 57.19,
+      "end": 56.94,
       "textEn": "The attacks caused fridges and freezers to heat up.",
       "textVi": "Các cuộc tấn công khiến tủ lạnh và tủ đông nóng lên.",
       "wordCount": 9
     },
     {
       "index": 12,
-      "start": 57.19,
+      "start": 56.94,
       "end": 64.2,
       "textEn": "The temperature of freezers in several shops across Europe reportedly rose to as high as 50C.",
       "textVi": "Nhiệt độ tủ đông ở một số cửa hàng trên khắp châu Âu được cho là đã lên tới 50°C.",
@@ -601,7 +601,7 @@
     {
       "index": 72,
       "start": 308.44,
-      "end": 310.44,
+      "end": 310.4,
       "textEn": "I think it's spoiled.",
       "textVi": "Tôi nghĩ nó bị hỏng rồi.",
       "wordCount": 4
@@ -681,14 +681,14 @@
     {
       "index": 82,
       "start": 355.4,
-      "end": 357.25,
+      "end": 357.0,
       "textEn": "So, to our next headline.",
       "textVi": "Vậy, đến với tiêu đề tiếp theo của chúng ta.",
       "wordCount": 5
     },
     {
       "index": 83,
-      "start": 357.25,
+      "start": 357.0,
       "end": 362.76,
       "textEn": "If hackers can take control of a supermarket freezer, how vulnerable is other tech?",
       "textVi": "Nếu tin tặc có thể kiểm soát tủ đông siêu thị, thì các công nghệ khác dễ bị tổn thương đến mức nào?",
@@ -697,7 +697,7 @@
     {
       "index": 84,
       "start": 362.76,
-      "end": 364.88,
+      "end": 364.72,
       "textEn": "That's from BBC News.",
       "textVi": "Đó là từ BBC News.",
       "wordCount": 4
@@ -865,14 +865,14 @@
     {
       "index": 105,
       "start": 453.28,
-      "end": 454.79,
+      "end": 454.54,
       "textEn": "Learning English every week.",
       "textVi": "Học tiếng Anh mỗi tuần.",
       "wordCount": 4
     },
     {
       "index": 106,
-      "start": 454.79,
+      "start": 454.54,
       "end": 461.6,
       "textEn": "There's a link in the notes to this episode, or you can go to our website, bbclearningenglish.com.",
       "textVi": "Có một liên kết trong phần ghi chú của tập này, hoặc bạn có thể truy cập trang web của chúng tôi bbclearningenglish.com.",
@@ -881,7 +881,7 @@
     {
       "index": 107,
       "start": 461.6,
-      "end": 462.85,
+      "end": 462.6,
       "textEn": "Bye for now.",
       "textVi": "Tạm biệt nhé.",
       "wordCount": 3
@@ -910,7 +910,7 @@
     {
       "id": "q2",
       "sentenceIndex": 12,
-      "start": 57.19,
+      "start": 56.94,
       "end": 64.2,
       "prompt": "The temperature of freezers in several shops across Europe reportedly ____ to as high as 50C.",
       "sentenceVi": "Nhiệt độ tủ đông ở một số cửa hàng trên khắp châu Âu được cho là đã lên tới 50°C.",
@@ -1005,7 +1005,7 @@
     {
       "id": "q7",
       "sentenceIndex": 83,
-      "start": 357.25,
+      "start": 357.0,
       "end": 362.76,
       "prompt": "If hackers can take control of a supermarket freezer, how ____ is other tech?",
       "sentenceVi": "Nếu tin tặc có thể kiểm soát tủ đông siêu thị, thì các công nghệ khác dễ bị tổn thương đến mức nào?",
@@ -1041,5 +1041,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

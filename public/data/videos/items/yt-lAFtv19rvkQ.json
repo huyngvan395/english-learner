@@ -145,7 +145,7 @@
     {
       "index": 15,
       "start": 56.87,
-      "end": 58.79,
+      "end": 58.5,
       "textEn": "Have achieved the goal.",
       "textVi": "Đã đạt được mục tiêu.",
       "wordCount": 4
@@ -201,14 +201,14 @@
     {
       "index": 22,
       "start": 81.03,
-      "end": 82.24,
+      "end": 81.99,
       "textEn": "So that's the kicker.",
       "textVi": "Đó chính là điểm mấu chốt.",
       "wordCount": 4
     },
     {
       "index": 23,
-      "start": 82.24,
+      "start": 81.99,
       "end": 87.51,
       "textEn": "In English, when there's a kicker, it's like that's the bad part to this goal and this challenge.",
       "textVi": "Trong tiếng Anh, khi có người đá bóng, đó là phần tệ nhất của bàn thắng và thử thách này.",
@@ -313,14 +313,14 @@
     {
       "index": 36,
       "start": 137.22,
-      "end": 142.74,
+      "end": 142.49,
       "textEn": "Conversation partner, your goal then is to prepare for that upcoming event.",
       "textVi": "Bạn đồng hành trò chuyện, mục tiêu của bạn là chuẩn bị cho sự kiện sắp tới.",
       "wordCount": 12
     },
     {
       "index": 37,
-      "start": 142.74,
+      "start": 142.49,
       "end": 147.74,
       "textEn": "When you set something far in the future, it's nice to work towards it.",
       "textVi": "Khi bạn đặt một điều gì đó ở tương lai xa, thật tuyệt khi hướng tới nó.",
@@ -808,7 +808,7 @@
       "id": "q5",
       "sentenceIndex": 36,
       "start": 137.22,
-      "end": 142.74,
+      "end": 142.49,
       "prompt": "Conversation partner, your goal then is to prepare for that ____ event.",
       "sentenceVi": "Bạn đồng hành trò chuyện, mục tiêu của bạn là chuẩn bị cho sự kiện sắp tới.",
       "answer": "upcoming",
@@ -881,5 +881,5 @@
       "pos": "n"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

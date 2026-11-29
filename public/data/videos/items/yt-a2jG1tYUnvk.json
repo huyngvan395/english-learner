@@ -8,7 +8,7 @@
   "durationSec": 200,
   "level": "B1",
   "topic": "Giao tiếp hàng ngày",
-  "sentenceCount": 53,
+  "sentenceCount": 54,
   "wpm": 189,
   "thumbnail": "https://i.ytimg.com/vi/a2jG1tYUnvk/hqdefault.jpg",
   "featured": false,
@@ -313,13 +313,21 @@
     {
       "index": 36,
       "start": 128.66,
-      "end": 133.67,
-      "textEn": "Good morning. For instance, the gentleman that just walked past me has very white.",
-      "textVi": "Chào buổi sáng. Ví dụ, người đàn ông vừa đi ngang qua tôi mặc rất trắng.",
-      "wordCount": 14
+      "end": 129.55,
+      "textEn": "Good morning.",
+      "textVi": "Chào buổi sáng.",
+      "wordCount": 2
     },
     {
       "index": 37,
+      "start": 130.05,
+      "end": 133.67,
+      "textEn": "For instance, the gentleman that just walked past me has very white.",
+      "textVi": "Ví dụ, người đàn ông vừa đi ngang qua tôi mặc rất trắng.",
+      "wordCount": 12
+    },
+    {
+      "index": 38,
       "start": 133.67,
       "end": 138.54,
       "textEn": "Hair up here, but he didn't have a beard, so he would not be able to.",
@@ -327,7 +335,7 @@
       "wordCount": 16
     },
     {
-      "index": 38,
+      "index": 39,
       "start": 138.54,
       "end": 141.28,
       "textEn": "To pull off the look of Santa Claus.",
@@ -335,7 +343,7 @@
       "wordCount": 8
     },
     {
-      "index": 39,
+      "index": 40,
       "start": 141.28,
       "end": 143.94,
       "textEn": "And I guess I would need a red suit and a red hat,",
@@ -343,7 +351,7 @@
       "wordCount": 13
     },
     {
-      "index": 40,
+      "index": 41,
       "start": 144.46,
       "end": 145.74,
       "textEn": "And I would have to be jolly.",
@@ -351,7 +359,7 @@
       "wordCount": 7
     },
     {
-      "index": 41,
+      "index": 42,
       "start": 146.48,
       "end": 150.29,
       "textEn": "I'm not going to put on weight in order to look like Santa Claus.",
@@ -359,7 +367,7 @@
       "wordCount": 14
     },
     {
-      "index": 42,
+      "index": 43,
       "start": 150.29,
       "end": 153.68,
       "textEn": "In fact, my plan is to do the opposite between now and Christmas.",
@@ -367,7 +375,7 @@
       "wordCount": 13
     },
     {
-      "index": 43,
+      "index": 44,
       "start": 154.27,
       "end": 157.14,
       "textEn": "It's to keep working out and to keep being healthy.",
@@ -375,7 +383,7 @@
       "wordCount": 10
     },
     {
-      "index": 44,
+      "index": 45,
       "start": 157.98,
       "end": 160.49,
       "textEn": "And fit and as fit as I can be.",
@@ -383,7 +391,7 @@
       "wordCount": 9
     },
     {
-      "index": 45,
+      "index": 46,
       "start": 160.49,
       "end": 162.69,
       "textEn": "So that's the question for today.",
@@ -391,7 +399,7 @@
       "wordCount": 6
     },
     {
-      "index": 46,
+      "index": 47,
       "start": 162.69,
       "end": 164.78,
       "textEn": "Again, welcome to all of you who aren't members.",
@@ -399,7 +407,7 @@
       "wordCount": 9
     },
     {
-      "index": 47,
+      "index": 48,
       "start": 164.78,
       "end": 168.19,
       "textEn": "Thank you for hanging out and just listening to me ramble a little bit.",
@@ -407,7 +415,7 @@
       "wordCount": 14
     },
     {
-      "index": 48,
+      "index": 49,
       "start": 168.2,
       "end": 173.2,
       "textEn": "If you are interested in becoming a member, there is a join button or a subscribe plus button.",
@@ -415,7 +423,7 @@
       "wordCount": 18
     },
     {
-      "index": 49,
+      "index": 50,
       "start": 173.21,
       "end": 176.08,
       "textEn": "Down there, and you can get some more information about that.",
@@ -423,7 +431,7 @@
       "wordCount": 11
     },
     {
-      "index": 50,
+      "index": 51,
       "start": 176.08,
       "end": 178.65,
       "textEn": "There's all kinds of little perks if you're a member.",
@@ -431,7 +439,7 @@
       "wordCount": 10
     },
     {
-      "index": 51,
+      "index": 52,
       "start": 178.65,
       "end": 182.25,
       "textEn": "Anyways, thanks to all of you who are members, and I look forward to greeting some.",
@@ -439,7 +447,7 @@
       "wordCount": 16
     },
     {
-      "index": 52,
+      "index": 53,
       "start": 182.25,
       "end": 184.0,
       "textEn": "Of you as members in the future.",
@@ -583,7 +591,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 48,
+      "sentenceIndex": 49,
       "start": 168.2,
       "end": 173.2,
       "prompt": "If you are interested in becoming a member, there is a join button or a ____ plus button.",
@@ -601,5 +609,5 @@
       "pos": "v"
     }
   ],
-  "timestampVersion": 2
+  "timestampVersion": 3
 }

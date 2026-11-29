@@ -8,7 +8,7 @@
   "durationSec": 69,
   "level": "B2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 17,
+  "sentenceCount": 18,
   "wpm": 146,
   "thumbnail": "https://i.ytimg.com/vi/XunabxHzMuM/hqdefault.jpg",
   "featured": false,
@@ -97,21 +97,29 @@
     {
       "index": 9,
       "start": 36.32,
-      "end": 40.63,
+      "end": 40.38,
       "textEn": "The more you explore, the more you unlock: Smarter technologies.",
       "textVi": "Bạn càng khám phá, bạn càng mở khóa nhiều hơn: Công nghệ thông minh hơn.",
       "wordCount": 10
     },
     {
       "index": 10,
-      "start": 40.63,
-      "end": 43.14,
-      "textEn": "Better upgrades. Stranger asteroids.",
-      "textVi": "Nâng cấp tốt hơn. Tiểu hành tinh lạ hơn.",
-      "wordCount": 4
+      "start": 40.38,
+      "end": 41.52,
+      "textEn": "Better upgrades.",
+      "textVi": "Nâng cấp tốt hơn.",
+      "wordCount": 2
     },
     {
       "index": 11,
+      "start": 41.52,
+      "end": 42.67,
+      "textEn": "Stranger asteroids.",
+      "textVi": "Tiểu hành tinh lạ hơn.",
+      "wordCount": 2
+    },
+    {
+      "index": 12,
       "start": 43.52,
       "end": 46.41,
       "textEn": "And your Birds won’t stay in one place forever!",
@@ -119,7 +127,7 @@
       "wordCount": 10
     },
     {
-      "index": 12,
+      "index": 13,
       "start": 47.12,
       "end": 51.16,
       "textEn": "Reach new star systems and push further into the depths of space.",
@@ -127,23 +135,23 @@
       "wordCount": 12
     },
     {
-      "index": 13,
+      "index": 14,
       "start": 51.84,
-      "end": 57.03,
+      "end": 56.78,
       "textEn": "Who knows what else you’ll find out there… So… what are you waiting for?",
       "textVi": "Ai biết được ngoài kia còn khám phá được gì nữa... Vậy... Còn chờ gì nữa?",
       "wordCount": 15
     },
     {
-      "index": 14,
-      "start": 57.03,
+      "index": 15,
+      "start": 56.78,
       "end": 59.43,
       "textEn": "These asteroids won’t mine themselves!",
       "textVi": "Những tiểu hành tinh này sẽ không tự khai thác được!",
       "wordCount": 6
     },
     {
-      "index": 15,
+      "index": 16,
       "start": 59.92,
       "end": 62.56,
       "textEn": "Star Birds is out now in Early Access!",
@@ -151,7 +159,7 @@
       "wordCount": 8
     },
     {
-      "index": 16,
+      "index": 17,
       "start": 62.56,
       "end": 65.19,
       "textEn": "Get it on Steam and start drilling!",
@@ -221,7 +229,7 @@
       "id": "q4",
       "sentenceIndex": 9,
       "start": 36.32,
-      "end": 40.63,
+      "end": 40.38,
       "prompt": "The more you ____, the more you unlock: Smarter technologies.",
       "sentenceVi": "Bạn càng khám phá, bạn càng mở khóa nhiều hơn: Công nghệ thông minh hơn.",
       "answer": "explore",
@@ -238,7 +246,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 11,
+      "sentenceIndex": 12,
       "start": 43.52,
       "end": 46.41,
       "prompt": "And your Birds won’t stay in one place ____!",
@@ -257,7 +265,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 15,
+      "sentenceIndex": 16,
       "start": 59.92,
       "end": 62.56,
       "prompt": "Star Birds is out now in Early ____!",
@@ -274,5 +282,6 @@
       "ipa": "/ˈæksɛs/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 3
 }
