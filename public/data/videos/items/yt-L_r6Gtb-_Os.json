@@ -8,7 +8,7 @@
   "durationSec": 159,
   "level": "B2",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 38,
+  "sentenceCount": 37,
   "wpm": 146,
   "thumbnail": "https://i.ytimg.com/vi/L_r6Gtb-_Os/hqdefault.jpg",
   "featured": false,
@@ -41,26 +41,26 @@
     {
       "index": 2,
       "start": 10.76,
-      "end": 14.96,
-      "textEn": "Showing how immigration policy slowly transformed from labor management to law.",
-      "textVi": "Cho thấy chính sách nhập cư dần chuyển từ quản lý lao động sang luật pháp.",
-      "wordCount": 11
+      "end": 15.8,
+      "textEn": "Showing how immigration policy slowly transformed from labor management to law enforcement.",
+      "textVi": "Cho thấy chính sách nhập cư dần chuyển từ quản lý lao động sang thực thi pháp luật.",
+      "wordCount": 12
     },
     {
       "index": 3,
-      "start": 14.96,
-      "end": 19.56,
-      "textEn": "Enforcement. What is particularly scary about this El.",
-      "textVi": "Thực thi. Điều gì đặc biệt đáng sợ về El.",
+      "start": 15.8,
+      "end": 20.24,
+      "textEn": "What is particularly scary about this El Nino?",
+      "textVi": "Điều gì đặc biệt đáng sợ về El Nino này?",
       "wordCount": 8
     },
     {
       "index": 4,
-      "start": 19.56,
+      "start": 20.24,
       "end": 23.92,
-      "textEn": "Nino? And it's full of questions.",
-      "textVi": "Nino? Và nó đầy những câu hỏi.",
-      "wordCount": 6
+      "textEn": "And it's full of questions.",
+      "textVi": "Và nó đầy những câu hỏi.",
+      "wordCount": 5
     },
     {
       "index": 5,
@@ -233,14 +233,14 @@
     {
       "index": 26,
       "start": 107.84,
-      "end": 114.4,
+      "end": 113.84,
       "textEn": "Ask questions, follow the answers to wherever they lead, understand how things connect and why they matter.",
       "textVi": "Hãy đặt câu hỏi, theo dõi câu trả lời đến bất cứ đâu chúng dẫn đến, hiểu cách mọi thứ kết nối với nhau và lý do tại sao chúng quan trọng.",
       "wordCount": 17
     },
     {
       "index": 27,
-      "start": 114.4,
+      "start": 113.84,
       "end": 115.6,
       "textEn": "That's Vox journalism.",
       "textVi": "Đó là báo chí Vox.",
@@ -265,14 +265,14 @@
     {
       "index": 30,
       "start": 123.25,
-      "end": 126.7,
+      "end": 126.07,
       "textEn": "And now all of that journalism is easier to access.",
       "textVi": "Và giờ đây, tất cả báo chí đó đều dễ tiếp cận hơn.",
       "wordCount": 10
     },
     {
       "index": 31,
-      "start": 126.7,
+      "start": 126.07,
       "end": 132.57,
       "textEn": "With the new Vox app, you can find all of our stories, podcasts, and videos in one place.",
       "textVi": "Với ứng dụng Vox mới, bạn có thể tìm thấy tất cả các câu chuyện, podcast và video của chúng tôi ở một nơi.",
@@ -305,21 +305,13 @@
     {
       "index": 35,
       "start": 146.45,
-      "end": 150.33,
-      "textEn": "We believe that journalism made for everyday curious people can make a.",
-      "textVi": "Chúng tôi tin rằng báo chí dành cho những người tò mò hàng ngày có thể tạo ra một.",
-      "wordCount": 12
+      "end": 152.69,
+      "textEn": "We believe that journalism made for everyday curious people can make a difference in building a better world.",
+      "textVi": "Chúng tôi tin rằng báo chí dành cho những người tò mò hàng ngày có thể tạo ra sự khác biệt trong việc xây dựng một thế giới tốt đẹp hơn.",
+      "wordCount": 18
     },
     {
       "index": 36,
-      "start": 150.33,
-      "end": 152.69,
-      "textEn": "Difference in building a better world.",
-      "textVi": "Sự khác biệt trong việc xây dựng một thế giới tốt đẹp hơn.",
-      "wordCount": 6
-    },
-    {
-      "index": 37,
       "start": 152.69,
       "end": 158.89,
       "textEn": "Stay curious, understand what matters, download the Vox app.",
@@ -351,14 +343,14 @@
       "id": "q2",
       "sentenceIndex": 2,
       "start": 10.76,
-      "end": 14.96,
-      "prompt": "Showing how ____ policy slowly transformed from labor management to law.",
-      "sentenceVi": "Cho thấy chính sách nhập cư dần chuyển từ quản lý lao động sang luật pháp.",
+      "end": 15.8,
+      "prompt": "Showing how ____ policy slowly transformed from labor management to law enforcement.",
+      "sentenceVi": "Cho thấy chính sách nhập cư dần chuyển từ quản lý lao động sang thực thi pháp luật.",
       "answer": "immigration",
       "options": [
-        "economist",
-        "tolerance",
-        "residence",
+        "precision",
+        "consideration",
+        "reservation",
         "immigration"
       ],
       "meaningVi": "nhập cư",
@@ -427,7 +419,7 @@
       "id": "q6",
       "sentenceIndex": 30,
       "start": 123.25,
-      "end": 126.7,
+      "end": 126.07,
       "prompt": "And now all of that ____ is easier to access.",
       "sentenceVi": "Và giờ đây, tất cả báo chí đó đều dễ tiếp cận hơn.",
       "answer": "journalism",
@@ -461,5 +453,6 @@
       "ipa": "/ˈhəʊpfl/",
       "pos": "adj"
     }
-  ]
+  ],
+  "timestampVersion": 2
 }

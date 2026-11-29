@@ -8,7 +8,7 @@
   "durationSec": 845,
   "level": "C1",
   "topic": "Tin tức & Văn hóa",
-  "sentenceCount": 188,
+  "sentenceCount": 187,
   "wpm": 167,
   "thumbnail": "https://i.ytimg.com/vi/n-gYFcVx-8Y/hqdefault.jpg",
   "featured": false,
@@ -73,18 +73,18 @@
     {
       "index": 6,
       "start": 25.33,
-      "end": 34.49,
-      "textEn": "What happened? Population Collapse.",
-      "textVi": "Chuyện gì đã xảy ra? Dân số sụp đổ.",
-      "wordCount": 4
+      "end": 26.06,
+      "textEn": "What happened?",
+      "textVi": "Chuyện gì đã xảy ra?",
+      "wordCount": 2
     },
     {
       "index": 7,
-      "start": 35.28,
+      "start": 33.12,
       "end": 39.2,
-      "textEn": "Germany was among the first countries to industrialize and so its fertility.",
-      "textVi": "Đức là một trong những quốc gia đầu tiên công nghiệp hóa và do đó có độ màu mỡ cao.",
-      "wordCount": 12
+      "textEn": "Population Collapse Germany was among the first countries to industrialize and so its fertility.",
+      "textVi": "Sự sụp đổ dân số Đức là một trong những quốc gia đầu tiên công nghiệp hóa và do đó tỷ lệ sinh của nước này cũng ảnh hưởng.",
+      "wordCount": 14
     },
     {
       "index": 8,
@@ -1441,21 +1441,13 @@
     {
       "index": 177,
       "start": 777.84,
-      "end": 780.05,
-      "textEn": "So if you think what we are doing is of value.",
-      "textVi": "Vậy nếu bạn nghĩ những gì chúng tôi làm là có giá trị.",
-      "wordCount": 11
+      "end": 782.56,
+      "textEn": "So if you think what we are doing is of value and you want to enable more in the future, the best.",
+      "textVi": "Vì vậy, nếu bạn nghĩ những gì chúng tôi đang làm có giá trị và bạn muốn thúc đẩy nhiều hơn nữa trong tương lai, thì hãy chọn điều tốt nhất.",
+      "wordCount": 22
     },
     {
       "index": 178,
-      "start": 780.05,
-      "end": 782.56,
-      "textEn": "And you want to enable more in the future, the best.",
-      "textVi": "Và bạn muốn tạo điều kiện cho nhiều hơn nữa trong tương lai, tốt nhất.",
-      "wordCount": 11
-    },
-    {
-      "index": 179,
       "start": 782.56,
       "end": 787.44,
       "textEn": "Way of doing so is to get one of our passion projects or limited editions from our Shop.",
@@ -1463,7 +1455,7 @@
       "wordCount": 18
     },
     {
-      "index": 180,
+      "index": 179,
       "start": 787.44,
       "end": 792.0,
       "textEn": "One of our personal favorites are our science posters, we made over 100 and.",
@@ -1471,7 +1463,7 @@
       "wordCount": 14
     },
     {
-      "index": 181,
+      "index": 180,
       "start": 792.0,
       "end": 795.76,
       "textEn": "Sold over half a million copies over the years – each of them created in.",
@@ -1479,7 +1471,7 @@
       "wordCount": 14
     },
     {
-      "index": 182,
+      "index": 181,
       "start": 795.76,
       "end": 800.08,
       "textEn": "Collaboration with leading experts and made with lots of attention to detail.",
@@ -1487,7 +1479,7 @@
       "wordCount": 12
     },
     {
-      "index": 183,
+      "index": 182,
       "start": 800.08,
       "end": 804.8,
       "textEn": "From a new type of map of evolution, to the incredible inner life of your cells we have.",
@@ -1495,7 +1487,7 @@
       "wordCount": 18
     },
     {
-      "index": 184,
+      "index": 183,
       "start": 804.8,
       "end": 810.4,
       "textEn": "Infographics about all sorts of topics – and just straight up beautiful art pieces.",
@@ -1503,7 +1495,7 @@
       "wordCount": 13
     },
     {
-      "index": 185,
+      "index": 184,
       "start": 810.4,
       "end": 815.52,
       "textEn": "There is loads more we are proud of, like Artbooks and journals and hoodies but you get the gist,",
@@ -1511,7 +1503,7 @@
       "wordCount": 19
     },
     {
-      "index": 186,
+      "index": 185,
       "start": 815.52,
       "end": 820.32,
       "textEn": "If you want to support our human made work and enable us to do projects that are economically.",
@@ -1519,7 +1511,7 @@
       "wordCount": 18
     },
     {
-      "index": 187,
+      "index": 186,
       "start": 820.32,
       "end": 826.41,
       "textEn": "Dumb ideas – like this video or all of human history in an hour – the kurzgesagt shop is open!",
@@ -1663,7 +1655,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 182,
+      "sentenceIndex": 181,
       "start": 795.76,
       "end": 800.08,
       "prompt": "____ with leading experts and made with lots of attention to detail.",
@@ -1680,5 +1672,6 @@
       "ipa": "/kəˌlæbəˈreɪʃn/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 2
 }

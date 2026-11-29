@@ -185,18 +185,18 @@
     {
       "index": 20,
       "start": 77.74,
-      "end": 88.02,
-      "textEn": "Let's go! Finding someone genuine and reliable to practise.",
-      "textVi": "Đi thôi! Tìm người chân thành và đáng tin cậy để luyện tập.",
-      "wordCount": 9
+      "end": 78.57,
+      "textEn": "Let's go!",
+      "textVi": "Đi thôi!",
+      "wordCount": 2
     },
     {
       "index": 21,
-      "start": 88.02,
+      "start": 84.32,
       "end": 91.81,
-      "textEn": "Speaking English with regularly is really hard.",
-      "textVi": "Nói tiếng Anh thường xuyên thật sự rất khó.",
-      "wordCount": 7
+      "textEn": "Finding someone genuine and reliable to practise speaking English with regularly is really hard.",
+      "textVi": "Tìm được người chân thành và đáng tin cậy để luyện nói tiếng Anh thường xuyên thật sự rất khó.",
+      "wordCount": 14
     },
     {
       "index": 22,
@@ -448,11 +448,11 @@
     },
     {
       "index": 53,
-      "start": 262.89,
+      "start": 267.68,
       "end": 268.99,
-      "textEn": "Bye. So I'm curious.",
-      "textVi": "Tạm biệt. Nên tôi tò mò.",
-      "wordCount": 4
+      "textEn": "So I'm curious.",
+      "textVi": "Nên tôi tò mò.",
+      "wordCount": 3
     },
     {
       "index": 54,
@@ -889,10 +889,10 @@
     {
       "id": "q3",
       "sentenceIndex": 21,
-      "start": 88.02,
+      "start": 84.32,
       "end": 91.81,
-      "prompt": "Speaking English with ____ is really hard.",
-      "sentenceVi": "Nói tiếng Anh thường xuyên thật sự rất khó.",
+      "prompt": "Finding someone genuine and reliable to practise speaking English with ____ is really hard.",
+      "sentenceVi": "Tìm được người chân thành và đáng tin cậy để luyện nói tiếng Anh thường xuyên thật sự rất khó.",
       "answer": "regularly",
       "options": [
         "originally",
@@ -1000,5 +1000,6 @@
       "ipa": "/fɔːrθ/",
       "pos": "v"
     }
-  ]
+  ],
+  "timestampVersion": 2
 }

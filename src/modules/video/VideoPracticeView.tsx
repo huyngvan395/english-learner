@@ -365,11 +365,18 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     jumpToSentence(sentenceIdx + 1, true);
   }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx]);
 
-  // Live subtitle time sync in Subtitles mode (container-scoped smooth scroll so page never jumps awkwardly on mobile)
+  // Live subtitle time sync in Subtitles mode (container-scoped smooth scroll; switches immediately at next sentence start)
   const handlePlayerTimeUpdate = useCallback(
     (timeSec: number) => {
       if (activeMode !== 'subtitles' || sentences.length === 0) return;
-      const foundIdx = sentences.findIndex((s) => timeSec >= s.start - 0.1 && timeSec <= s.end + 0.15);
+      let foundIdx = -1;
+      for (let i = sentences.length - 1; i >= 0; i -= 1) {
+        const s = sentences[i];
+        if (timeSec >= s.start - 0.05 && timeSec <= s.end + 0.15) {
+          foundIdx = i;
+          break;
+        }
+      }
       if (foundIdx !== -1 && foundIdx !== sentenceIdx) {
         setSentenceIdx(foundIdx);
         if (autoScrollSub) {

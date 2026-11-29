@@ -549,7 +549,12 @@ def _split_at_sentence_boundaries(text: str, start: float, end: float) -> List[T
     return out
 
 
-def _split_overlong_sentence(text: str, start: float, end: float, max_words: int = 20) -> List[Tuple[str, float, float]]:
+def _split_single_overlong_atom(text: str, start: float, end: float, max_words: int = 24) -> List[Tuple[str, float, float]]:
+    """
+    Only used when ONE single raw YouTube fragment itself has > max_words without
+    sentence-ending punctuation. Interpolates strictly inside that single fragment's
+    [start, end] window, never across multiple fragments.
+    """
     words = text.split()
     if len(words) <= max_words:
         return [(text, start, end)]
@@ -557,7 +562,7 @@ def _split_overlong_sentence(text: str, start: float, end: float, max_words: int
     chunks: List[str] = []
     remaining = words[:]
     while len(remaining) > max_words:
-        target = min(16, len(remaining) // 2 + 2)
+        target = min(18, len(remaining) // 2 + 2)
         best_idx = None
         for idx in range(min(max_words, len(remaining) - 4), 7, -1):
             w_prev = remaining[idx - 1]
@@ -579,67 +584,113 @@ def _split_overlong_sentence(text: str, start: float, end: float, max_words: int
             chunks.append(" ".join(remaining).strip())
 
     total_chars = max(1, sum(len(c) for c in chunks))
-    dur = max(0.5, end - start)
+    dur = max(0.3, end - start)
     out: List[Tuple[str, float, float]] = []
     cursor = start
     for idx, c in enumerate(chunks):
         frac = len(c) / total_chars
         seg_end = end if idx == len(chunks) - 1 else min(end, cursor + dur * frac)
         if seg_end <= cursor:
-            seg_end = cursor + 0.3
+            seg_end = min(end, cursor + 0.2)
         out.append((c, cursor, seg_end))
         cursor = seg_end
     return out
 
 
 def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    atoms: List[Tuple[str, float, float]] = []
+    """
+    Merge raw YouTube caption fragments into clean sentences strictly anchored to
+    original YouTube timestamps:
+      - sentence.start = first_frag["start"]
+      - sentence.end   = last_frag["start"] + last_frag["duration"] (clamped at next raw
+        fragment's start when YouTube's 2-line rolling display duration overlaps!)
+      - Intra-fragment punctuation splits interpolate ONLY inside that single fragment;
+        the next raw fragment always re-anchors to its exact real YouTube start.
+      - Final overlap pass ONLY clamps sentence[i].end = min(sentence[i].end, sentence[i+1].start)
+        and NEVER pushes sentence[i+1].start forward.
+    """
+    # Step 1: Clean raw fragments while preserving exact YouTube start/end
+    clean_frags: List[Tuple[str, float, float]] = []
     for sn in raw_snippets:
         txt = clean_caption_text(sn.get("text", ""))
         if not is_valid_english_text(txt):
             continue
         st = max(0.0, float(sn.get("start", 0.0)))
-        dur = max(0.3, float(sn.get("duration", 2.0)))
-        en = st + dur
-        atoms.extend(_split_at_sentence_boundaries(txt, st, en))
+        dur = max(0.25, float(sn.get("duration", 2.0)))
+        clean_frags.append((txt, st, st + dur))
+
+    if not clean_frags:
+        return []
+
+    # Step 2: Clamp overlapping 2-line screen display tails to next fragment's real start
+    # BEFORE splitting mid-fragment punctuation, so intra-fragment splits never drift past next_frag.start!
+    atoms: List[Tuple[str, float, float]] = []
+    for i, (txt, st, raw_end) in enumerate(clean_frags):
+        frag_end = raw_end
+        if i + 1 < len(clean_frags):
+            next_st = clean_frags[i + 1][1]
+            if next_st > st:
+                frag_end = min(raw_end, next_st)
+        frag_end = max(st + 0.2, frag_end)
+        atoms.extend(_split_at_sentence_boundaries(txt, st, frag_end))
 
     if not atoms:
         return []
 
+    # Step 3: Group atoms into sentences, keeping individual atom anchors intact
     merged: List[Tuple[str, float, float]] = []
-    buf_texts: List[str] = []
-    buf_start: Optional[float] = None
-    buf_end: float = 0.0
-    buf_words: int = 0
+    buf_atoms: List[Tuple[str, float, float]] = []
+    buf_words = 0
+
+    def emit_group(group: List[Tuple[str, float, float]]):
+        if not group:
+            return
+        combined = re.sub(r"\s+", " ", " ".join(a[0] for a in group)).strip()
+        if not combined or not is_valid_english_text(combined):
+            return
+        g_start = group[0][1]
+        g_end = max(group[-1][2], g_start + 0.25)
+        if len(group) == 1:
+            merged.extend(_split_single_overlong_atom(combined, g_start, g_end, max_words=24))
+        else:
+            merged.append((combined, g_start, g_end))
 
     def flush():
-        nonlocal buf_texts, buf_start, buf_end, buf_words
-        if not buf_texts or buf_start is None:
+        nonlocal buf_atoms, buf_words
+        if not buf_atoms:
             return
-        combined = re.sub(r"\s+", " ", " ".join(buf_texts)).strip()
-        if combined and is_valid_english_text(combined):
-            end_ts = max(buf_end, buf_start + 0.4)
-            merged.extend(_split_overlong_sentence(combined, buf_start, end_ts, max_words=20))
-        buf_texts = []
-        buf_start = None
-        buf_end = 0.0
+        # If multiple atoms accumulated past 22 words (unpunctuated stream), split at an ATOM
+        # boundary near midpoint so BOTH halves stay strictly anchored to real fragment timestamps!
+        if len(buf_atoms) >= 2 and buf_words > 22:
+            half_words = buf_words // 2
+            running = 0
+            split_at = 1
+            for idx, atom in enumerate(buf_atoms[:-1], start=1):
+                running += len(atom[0].split())
+                split_at = idx
+                if running >= half_words:
+                    break
+            emit_group(buf_atoms[:split_at])
+            emit_group(buf_atoms[split_at:])
+        else:
+            emit_group(buf_atoms)
+        buf_atoms = []
         buf_words = 0
 
     for txt, st, en in atoms:
         wcnt = len(txt.split())
-        if buf_start is not None:
-            gap = st - buf_end
+        if buf_atoms:
+            prev_end = buf_atoms[-1][2]
+            gap = st - prev_end
             projected_words = buf_words + wcnt
-            projected_dur = en - buf_start
-            if (gap >= 1.6 and buf_words >= 4) or (
+            projected_dur = en - buf_atoms[0][1]
+            # Always flush across real silence/music gaps (>= 1.8s) or comfortable dictation limits
+            if gap >= 1.8 or (gap >= 1.4 and buf_words >= 4) or (
                 buf_words >= 6 and (projected_words > 18 or projected_dur > 8.5)
             ):
                 flush()
 
-        if buf_start is None:
-            buf_start = st
-        buf_texts.append(txt)
-        buf_end = max(buf_end, en)
+        buf_atoms.append((txt, st, en))
         buf_words += wcnt
 
         last_tok = txt.split()[-1]
@@ -647,31 +698,27 @@ def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, An
         is_end_punct = bool(re.search(r"[.!?][\"'”’)\]]*$", last_tok))
         is_abbrev = clean_last.lower() in ABBREVIATIONS or bool(re.fullmatch(r"[A-Za-z]\.", clean_last))
         is_decimal = bool(re.search(r"\d\.$", clean_last))
-        if (is_end_punct and not is_abbrev and not is_decimal and buf_words >= 3) or buf_words >= 18 or (buf_end - buf_start) >= 8.2:
+        cur_dur = buf_atoms[-1][2] - buf_atoms[0][1]
+        if (is_end_punct and not is_abbrev and not is_decimal and buf_words >= 3) or buf_words >= 18 or cur_dur >= 8.2:
             flush()
 
     flush()
 
-    sentences: List[Dict[str, Any]] = []
-    for i, (txt, st, en) in enumerate(merged):
+    # Step 4: Format sentences preserving exact start; ONLY clamp end against next sentence's start!
+    raw_sentences: List[Dict[str, Any]] = []
+    for txt, st, en in merged:
         txt = re.sub(r"\s+", " ", txt).strip()
         if txt and txt[0].islower():
             txt = txt[0].upper() + txt[1:]
         if txt and txt[-1].isalnum():
             txt = txt + "."
-        if i + 1 < len(merged):
-            next_st = merged[i + 1][1]
-            if en > next_st + 0.15 and next_st > st + 0.4:
-                en = next_st
-        st_r = round(max(0.0, st), 2)
-        if sentences and st_r < sentences[-1]["start"]:
-            st_r = round(sentences[-1]["end"], 2)
-        en_r = round(max(st_r + 0.35, en), 2)
         wc = len(re.findall(r"[A-Za-z0-9']+", txt))
         if wc < 2:
             continue
-        sentences.append({
-            "index": len(sentences),
+        st_r = round(max(0.0, st), 2)
+        en_r = round(max(st_r + 0.2, en), 2)
+        raw_sentences.append({
+            "index": len(raw_sentences),
             "start": st_r,
             "end": en_r,
             "textEn": txt,
@@ -679,7 +726,14 @@ def normalize_sentences(raw_snippets: List[Dict[str, Any]]) -> List[Dict[str, An
             "wordCount": wc,
         })
 
-    return sentences
+    # Non-drifting overlap pass: ONLY clamp sentence[i].end <= sentence[i+1].start (NEVER push start forward!)
+    for i in range(len(raw_sentences) - 1):
+        cur = raw_sentences[i]
+        nxt_start = raw_sentences[i + 1]["start"]
+        if cur["end"] > nxt_start and nxt_start > cur["start"]:
+            cur["end"] = nxt_start
+
+    return raw_sentences
 
 
 def _parse_vtt_timestamp(raw: str) -> float:
@@ -1642,6 +1696,10 @@ def main():
     parser.add_argument("--player-client", type=str, default="", help="YouTube player_client list for yt-dlp (default: web,tv with cookies; android,web without cookies)")
     parser.add_argument("--cache-only", action="store_true", help="Rebuild catalog/channels without remote YouTube fetches")
     parser.add_argument("--verify-channels", action="store_true", help="Verify all selected channel URLs & refresh preview thumbnails without fetching transcripts")
+    parser.add_argument("--fix-timestamps", action="store_true", help="Repair drifted start/end timestamps on existing video JSONs while reusing Vietnamese translations from cache")
+    parser.add_argument("--video-id", type=str, default="", help="Optional specific video id(s) (e.g. yt-5ESnb5R1SBA) for --fix-timestamps")
+    parser.add_argument("--refetch-subs", action="store_true", help="With --fix-timestamps, force re-fetching raw subtitles from YouTube instead of using yt_transcripts_cache.json")
+    parser.add_argument("--force-fix", action="store_true", help="With --fix-timestamps, re-process even videos already marked timestampVersion >= 2")
     args = parser.parse_args()
 
     cookies_browser = args.cookies_from_browser.strip()
@@ -1763,6 +1821,7 @@ def main():
         }
         detail_payload = {
             **meta_row,
+            "timestampVersion": 2,
             "isManualCaption": is_manual,
             "cefrMetrics": cefr_dbg,
             "sentences": sentences,
@@ -1771,7 +1830,131 @@ def main():
         save_json_atomic(ITEMS_DIR / f"{video_id}.json", detail_payload)
         return meta_row
 
-    if not args.cache_only:
+    if args.fix_timestamps:
+        print("\n[2/4] Running --fix-timestamps repair (anchored YouTube timestamps, reusing existing VI translations)...")
+        wanted_vids = {v.strip() for v in args.video_id.split(",") if v.strip()}
+        selected_slugs = {c["slug"] for c in selected_channels}
+        item_files = sorted(ITEMS_DIR.glob("*.json"))
+        fixed_count = 0
+        skipped_done = 0
+        failed_count = 0
+
+        try:
+            for fp in item_files:
+                if args.max_videos > 0 and fixed_count >= args.max_videos:
+                    print(f"\n      Reached --limit={args.max_videos} cap for --fix-timestamps.")
+                    break
+                try:
+                    old_detail = json.loads(fp.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+
+                vid = old_detail.get("id", fp.stem)
+                yt_id = old_detail.get("youtubeId", "")
+                slug = old_detail.get("channelSlug", "")
+                if wanted_vids and vid not in wanted_vids and yt_id not in wanted_vids:
+                    continue
+                if args.channel.strip() and slug not in selected_slugs:
+                    continue
+                if args.tier != "all" and slug not in selected_slugs:
+                    continue
+                if not args.force_fix and int(old_detail.get("timestampVersion", 1)) >= 2:
+                    skipped_done += 1
+                    continue
+
+                # Seed translator cache with this video's existing VI translations so nothing is re-translated needlessly
+                with translator.lock:
+                    if old_detail.get("titleEn") and old_detail.get("titleVi"):
+                        translator.cache.setdefault(old_detail["titleEn"].strip(), old_detail["titleVi"].strip())
+                    for old_s in old_detail.get("sentences", []):
+                        en_k = (old_s.get("textEn") or "").strip()
+                        vi_v = (old_s.get("textVi") or "").strip()
+                        if en_k and vi_v:
+                            translator.cache.setdefault(en_k, vi_v)
+
+                # Obtain raw YouTube snippets (use local transcript cache unless --refetch-subs or missing)
+                raw_snippets: Optional[List[Dict[str, Any]]] = None
+                is_manual = bool(old_detail.get("isManualCaption", False))
+                sub_source = "CACHE"
+
+                cached_entry = transcript_cache.get(yt_id)
+                if not args.refetch_subs and isinstance(cached_entry, dict) and cached_entry.get("snippets"):
+                    raw_snippets = cached_entry["snippets"]
+                    is_manual = bool(cached_entry.get("isManual", is_manual))
+                else:
+                    if args.refetch_subs and yt_id in transcript_cache:
+                        del transcript_cache[yt_id]
+                    raw_snippets, is_manual, status, sub_source = fetch_english_transcript(
+                        api=yt_api,
+                        youtube_id=yt_id,
+                        transcript_cache=transcript_cache,
+                        rate_limit_state=rate_limit_state,
+                        player_clients=player_clients,
+                        cookies_from_browser=cookies_browser,
+                        cookie_file=cookie_file,
+                        proxy_url=proxy_url,
+                    )
+                    if status == "rate_limited":
+                        print(f"    ! [RATE-LIMIT] Stopped remote refetch on {vid}; checkpointing progress.")
+                        break
+
+                if not raw_snippets:
+                    failed_count += 1
+                    print(f"    ! [SKIP] {vid}: no raw transcript snippets available")
+                    continue
+
+                new_sentences = normalize_sentences(raw_snippets)
+                if len(new_sentences) < 12:
+                    failed_count += 1
+                    print(f"    ! [SKIP] {vid}: normalized too few sentences ({len(new_sentences)})")
+                    continue
+
+                # Translate ONLY sentences missing from cache
+                texts_en = [s["textEn"] for s in new_sentences]
+                missing_vi = sum(1 for t in texts_en if t.strip() not in translator.cache)
+                translated_vi = translator.translate_many(texts_en)
+                for s, vi in zip(new_sentences, translated_vi):
+                    s["textVi"] = vi
+
+                new_quiz_items = generate_quiz_items(yt_id, new_sentences, vocab_meta, target_min=6, target_max=10)
+                if len(new_quiz_items) < 4:
+                    # Preserve old quiz items with updated timestamps matched by prompt/sentence text
+                    new_quiz_items = old_detail.get("quizItems", [])
+
+                old_sents = old_detail.get("sentences", [])
+                old_end = old_sents[-1]["end"] if old_sents else 0.0
+                new_end = new_sentences[-1]["end"]
+
+                updated_detail = {
+                    **old_detail,
+                    "timestampVersion": 2,
+                    "isManualCaption": is_manual,
+                    "sentenceCount": len(new_sentences),
+                    "sentences": new_sentences,
+                    "quizItems": new_quiz_items,
+                }
+                save_json_atomic(fp, updated_detail)
+
+                if vid in catalog_by_id:
+                    catalog_by_id[vid]["sentenceCount"] = len(new_sentences)
+
+                fixed_count += 1
+                since_checkpoint += 1
+                print(
+                    f"    * [{fixed_count:03d}] {vid} | {sub_source:<6} | sents {len(old_sents)}->{len(new_sentences)} | "
+                    f"end {old_end:.2f}s->{new_end:.2f}s | newly_translated={missing_vi}"
+                )
+
+                if since_checkpoint >= CHECKPOINT_EVERY:
+                    do_checkpoint(f"fix-timestamps every {CHECKPOINT_EVERY}")
+        except KeyboardInterrupt:
+            print("\n[INTERRUPTED] Saving --fix-timestamps checkpoint before exit...")
+            do_checkpoint("fix-timestamps interrupt")
+
+        if since_checkpoint > 0:
+            do_checkpoint("fix-timestamps final")
+        print(f"      --fix-timestamps finished: repaired={fixed_count}, already_v2={skipped_done}, skipped_err={failed_count}")
+    elif not args.cache_only:
         print(f"\n[2/4] Scanning & collecting across {len(selected_channels)} channel(s)...")
         try:
             for c_idx, ch_cfg in enumerate(selected_channels, start=1):

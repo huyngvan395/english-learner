@@ -8,7 +8,7 @@
   "durationSec": 183,
   "level": "B2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 37,
+  "sentenceCount": 36,
   "wpm": 140,
   "thumbnail": "https://i.ytimg.com/vi/D0WQK7cMJn8/hqdefault.jpg",
   "featured": false,
@@ -184,11 +184,11 @@
     },
     {
       "index": 20,
-      "start": 94.14,
+      "start": 97.2,
       "end": 105.52,
-      "textEn": "How?! The Middle Kingdom Around 1800 China governs 300 to 400 million people, a third of the world's population,",
-      "textVi": "Làm sao vậy?! Trung Vương quốc Khoảng năm 1800, Trung Quốc quản lý từ 300 đến 400 triệu người, chiếm một phần ba dân số thế giới,",
-      "wordCount": 19
+      "textEn": "The Middle Kingdom Around 1800 China governs 300 to 400 million people, a third of the world's population,",
+      "textVi": "Trung Vương quốc Khoảng năm 1800, Trung Quốc cai trị từ 300 đến 400 triệu dân, chiếm một phần ba dân số thế giới,",
+      "wordCount": 18
     },
     {
       "index": 21,
@@ -273,21 +273,13 @@
     {
       "index": 31,
       "start": 152.39,
-      "end": 159.09,
-      "textEn": "They’re Manchu, descendants of horse-riding warriors from the north who smashed through the Great Wall in 1644,",
-      "textVi": "Họ là người Mãn Châu, hậu duệ của những chiến binh cưỡi ngựa từ phương Bắc đã phá vỡ Vạn Lý Trường Thành năm 1644,",
-      "wordCount": 19
+      "end": 160.72,
+      "textEn": "They’re Manchu, descendants of horse-riding warriors from the north who smashed through the Great Wall in 1644, realized the Chinese system.",
+      "textVi": "Họ là người Mãn Châu, hậu duệ của các chiến binh cưỡi ngựa từ phương Bắc đã phá vỡ Vạn Lý Trường Thành năm 1644, nhận ra hệ thống Trung Hoa.",
+      "wordCount": 23
     },
     {
       "index": 32,
-      "start": 159.09,
-      "end": 160.72,
-      "textEn": "Realized the Chinese system.",
-      "textVi": "Nhận ra hệ thống Trung Hoa.",
-      "wordCount": 4
-    },
-    {
-      "index": 33,
       "start": 160.72,
       "end": 166.8,
       "textEn": "Was too sophisticated to replace, and simply kept it running with themselves in charge.",
@@ -295,7 +287,7 @@
       "wordCount": 14
     },
     {
-      "index": 34,
+      "index": 33,
       "start": 166.8,
       "end": 169.87,
       "textEn": "Imagine this realm as a gravitational field.",
@@ -303,7 +295,7 @@
       "wordCount": 7
     },
     {
-      "index": 35,
+      "index": 34,
       "start": 169.87,
       "end": 172.8,
       "textEn": "At its center sits the emperor in Beijing,",
@@ -311,7 +303,7 @@
       "wordCount": 8
     },
     {
-      "index": 36,
+      "index": 35,
       "start": 172.8,
       "end": 176.91,
       "textEn": "Like a supermassive black hole, bending the fabric of society around him.",
@@ -399,10 +391,10 @@
     {
       "id": "q5",
       "sentenceIndex": 20,
-      "start": 94.14,
+      "start": 97.2,
       "end": 105.52,
-      "prompt": "How?! The Middle ____ Around 1800 China governs 300 to 400 million people, a third of the world's population,",
-      "sentenceVi": "Làm sao vậy?! Trung Vương quốc Khoảng năm 1800, Trung Quốc quản lý từ 300 đến 400 triệu người, chiếm một phần ba dân số thế giới,",
+      "prompt": "The Middle ____ Around 1800 China governs 300 to 400 million people, a third of the world's population,",
+      "sentenceVi": "Trung Vương quốc Khoảng năm 1800, Trung Quốc cai trị từ 300 đến 400 triệu dân, chiếm một phần ba dân số thế giới,",
       "answer": "Kingdom",
       "options": [
         "Vision",
@@ -417,7 +409,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 33,
+      "sentenceIndex": 32,
       "start": 160.72,
       "end": 166.8,
       "prompt": "Was too sophisticated to replace, and simply kept it running with themselves in ____.",
@@ -436,7 +428,7 @@
     },
     {
       "id": "q7",
-      "sentenceIndex": 36,
+      "sentenceIndex": 35,
       "start": 172.8,
       "end": 176.91,
       "prompt": "Like a supermassive black hole, bending the ____ of society around him.",
@@ -453,5 +445,6 @@
       "ipa": "/ˈfæbrɪk/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 2
 }

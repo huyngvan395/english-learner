@@ -8,7 +8,7 @@
   "durationSec": 183,
   "level": "A2",
   "topic": "Khoa học & Công nghệ",
-  "sentenceCount": 26,
+  "sentenceCount": 24,
   "wpm": 87,
   "thumbnail": "https://i.ytimg.com/vi/d0lXrqjM_m8/hqdefault.jpg",
   "featured": false,
@@ -105,21 +105,13 @@
     {
       "index": 10,
       "start": 71.83,
-      "end": 76.96,
-      "textEn": "98214 many.",
-      "textVi": "98214 nhiều.",
-      "wordCount": 2
+      "end": 85.12,
+      "textEn": "98214 many 80865 all high five 13 282 look at you.",
+      "textVi": "98214 nhiều 80865 tất cả đều high five 13 282 nhìn bạn kìa.",
+      "wordCount": 11
     },
     {
       "index": 11,
-      "start": 76.96,
-      "end": 85.12,
-      "textEn": "80865 all high five 13 282 look at you.",
-      "textVi": "80865 tất cả high five 13 282 nhìn bạn kìa.",
-      "wordCount": 9
-    },
-    {
-      "index": 12,
       "start": 85.12,
       "end": 92.48,
       "textEn": "36 bag of tricks 647 oh if you you go slow.",
@@ -127,23 +119,15 @@
       "wordCount": 11
     },
     {
-      "index": 13,
+      "index": 12,
       "start": 92.48,
-      "end": 97.6,
-      "textEn": "9384 then you will score.",
-      "textVi": "9384 rồi bạn sẽ ghi điểm.",
-      "wordCount": 5
-    },
-    {
-      "index": 14,
-      "start": 97.6,
       "end": 107.64,
-      "textEn": "46095 now let's dive 505 into more pie eight blue flying bats over two gold.",
-      "textVi": "46095 bây giờ hãy cùng khám phá thêm 505 về tám con dơi bay màu xanh trên hai chiếc vàng.",
-      "wordCount": 15
+      "textEn": "9384 then you will score 46095 now let's dive 505 into more pie eight blue flying bats over two gold.",
+      "textVi": "9384 vậy bạn sẽ ghi được 46095. Bây giờ hãy cùng lặn 505 vào nhiều hình hơn, tám con dơi bay màu xanh trên hai vàng.",
+      "wordCount": 20
     },
     {
-      "index": 15,
+      "index": 13,
       "start": 107.64,
       "end": 115.72,
       "textEn": "Cats 23 shoes 172 screws five well-dressed small dogs working 35-hour.",
@@ -151,7 +135,7 @@
       "wordCount": 13
     },
     {
-      "index": 16,
+      "index": 14,
       "start": 115.72,
       "end": 121.32,
       "textEn": "Jobs oh this song is so absurd just rhyming here random.",
@@ -159,7 +143,7 @@
       "wordCount": 11
     },
     {
-      "index": 17,
+      "index": 15,
       "start": 121.32,
       "end": 129.52,
       "textEn": "9481 can you taste your tongue 28481 it just can't be done.",
@@ -167,7 +151,7 @@
       "wordCount": 12
     },
     {
-      "index": 18,
+      "index": 16,
       "start": 129.52,
       "end": 134.96,
       "textEn": "17450 now close that door get those numbers in your brain and keep them.",
@@ -175,7 +159,7 @@
       "wordCount": 14
     },
     {
-      "index": 19,
+      "index": 17,
       "start": 134.96,
       "end": 148.4,
       "textEn": "Forever more 28 412 70 let's make a stew 1 193 85 2 1 1.",
@@ -183,7 +167,7 @@
       "wordCount": 15
     },
     {
-      "index": 20,
+      "index": 18,
       "start": 148.4,
       "end": 155.64,
       "textEn": "5559 now final run 644 622 948 look at you.",
@@ -191,7 +175,7 @@
       "wordCount": 10
     },
     {
-      "index": 21,
+      "index": 19,
       "start": 155.64,
       "end": 162.84,
       "textEn": "95493 3819 and W the P song.",
@@ -199,7 +183,7 @@
       "wordCount": 7
     },
     {
-      "index": 22,
+      "index": 20,
       "start": 164.08,
       "end": 168.4,
       "textEn": "2.0 thank you so much for watching I've also been debating making the Pi Song.",
@@ -207,7 +191,7 @@
       "wordCount": 16
     },
     {
-      "index": 23,
+      "index": 21,
       "start": 168.4,
       "end": 173.32,
       "textEn": "Sequels a bit of a tradition so if you want to see next year 300 digits of pi.",
@@ -215,7 +199,7 @@
       "wordCount": 18
     },
     {
-      "index": 24,
+      "index": 22,
       "start": 173.32,
       "end": 177.92,
       "textEn": "Leave a comment below that says pong 3.0 if there's enough traction maybe this.",
@@ -223,7 +207,7 @@
       "wordCount": 15
     },
     {
-      "index": 25,
+      "index": 23,
       "start": 177.92,
       "end": 184.52,
       "textEn": "Can be a yearly tradition where we're learning another 100 digits every single year peace.",
@@ -272,11 +256,11 @@
     },
     {
       "id": "q3",
-      "sentenceIndex": 14,
-      "start": 97.6,
+      "sentenceIndex": 12,
+      "start": 92.48,
       "end": 107.64,
-      "prompt": "46095 now let's ____ 505 into more pie eight blue flying bats over two gold.",
-      "sentenceVi": "46095 bây giờ hãy cùng khám phá thêm 505 về tám con dơi bay màu xanh trên hai chiếc vàng.",
+      "prompt": "9384 then you will score 46095 now let's ____ 505 into more pie eight blue flying bats over two gold.",
+      "sentenceVi": "9384 vậy bạn sẽ ghi được 46095. Bây giờ hãy cùng lặn 505 vào nhiều hình hơn, tám con dơi bay màu xanh trên hai vàng.",
       "answer": "dive",
       "options": [
         "revenue",
@@ -291,7 +275,7 @@
     },
     {
       "id": "q4",
-      "sentenceIndex": 16,
+      "sentenceIndex": 14,
       "start": 115.72,
       "end": 121.32,
       "prompt": "Jobs oh this song is so ____ just rhyming here random.",
@@ -310,7 +294,7 @@
     },
     {
       "id": "q5",
-      "sentenceIndex": 22,
+      "sentenceIndex": 20,
       "start": 164.08,
       "end": 168.4,
       "prompt": "2.0 thank you so much for watching I've also been debating ____ the Pi Song.",
@@ -329,7 +313,7 @@
     },
     {
       "id": "q6",
-      "sentenceIndex": 25,
+      "sentenceIndex": 23,
       "start": 177.92,
       "end": 184.52,
       "prompt": "Can be a ____ tradition where we're learning another 100 digits every single year peace.",
@@ -346,5 +330,6 @@
       "ipa": "/jˈɪrliː/",
       "pos": "adj"
     }
-  ]
+  ],
+  "timestampVersion": 2
 }

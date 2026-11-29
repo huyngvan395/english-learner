@@ -8,7 +8,7 @@
   "durationSec": 219,
   "level": "C1",
   "topic": "Kỹ năng & Phát triển",
-  "sentenceCount": 42,
+  "sentenceCount": 41,
   "wpm": 160,
   "thumbnail": "https://i.ytimg.com/vi/i9GrNjqPrm0/hqdefault.jpg",
   "featured": false,
@@ -233,21 +233,13 @@
     {
       "index": 26,
       "start": 142.4,
-      "end": 147.43,
-      "textEn": "Others are behaving as they are: why on earth - we wonder in a strangled way -",
-      "textVi": "Những người khác lại cư xử như vậy: tại sao trên đời này - chúng ta tự hỏi một cách nghẹt thở -",
-      "wordCount": 15
+      "end": 148.72,
+      "textEn": "Others are behaving as they are: why on earth - we wonder in a strangled way - have they once again.",
+      "textVi": "Những người khác lại cư xử như vậy: tại sao - chúng ta tự hỏi một cách nghẹt thở - lại một lần nữa như vậy.",
+      "wordCount": 19
     },
     {
       "index": 27,
-      "start": 147.43,
-      "end": 148.72,
-      "textEn": "Have they once again.",
-      "textVi": "Họ lại một lần nữa.",
-      "wordCount": 4
-    },
-    {
-      "index": 28,
       "start": 148.72,
       "end": 153.52,
       "textEn": "Mentioned something we implored them to leave alone, why are they being almost deliberately.",
@@ -255,7 +247,7 @@
       "wordCount": 14
     },
     {
-      "index": 29,
+      "index": 28,
       "start": 153.52,
       "end": 160.24,
       "textEn": "Slow or rude or surly, why is someone who should be kind and thoughtful suddenly so off-hand and.",
@@ -263,7 +255,7 @@
       "wordCount": 19
     },
     {
-      "index": 30,
+      "index": 29,
       "start": 160.24,
       "end": 161.33,
       "textEn": "Cruel. It’s our wide-eyed quest for sensible answers that ends up fanning our upheaval.",
@@ -271,7 +263,7 @@
       "wordCount": 16
     },
     {
-      "index": 31,
+      "index": 30,
       "start": 161.33,
       "end": 162.19,
       "textEn": "We should answer our bafflement with far greater simplicity and therapeutic rigour.",
@@ -279,7 +271,7 @@
       "wordCount": 12
     },
     {
-      "index": 32,
+      "index": 31,
       "start": 162.19,
       "end": 164.72,
       "textEn": "There aren’t any good reasons for the discord.",
@@ -287,7 +279,7 @@
       "wordCount": 9
     },
     {
-      "index": 33,
+      "index": 32,
       "start": 164.72,
       "end": 168.8,
       "textEn": "It’s just that our interlocutor is in a very bad way and.",
@@ -295,7 +287,7 @@
       "wordCount": 13
     },
     {
-      "index": 34,
+      "index": 33,
       "start": 168.8,
       "end": 175.36,
       "textEn": "Has concluded - not incorrectly alas - that they may well feel significantly better once we have.",
@@ -303,7 +295,7 @@
       "wordCount": 15
     },
     {
-      "index": 35,
+      "index": 34,
       "start": 175.36,
       "end": 181.92,
       "textEn": "Started to raise our voice, redden and call them horrible names we’ll later regret with intensity.",
@@ -311,7 +303,7 @@
       "wordCount": 17
     },
     {
-      "index": 36,
+      "index": 35,
       "start": 181.92,
       "end": 187.28,
       "textEn": "We should work out the clever game and refuse to play any further rounds of it;",
@@ -319,7 +311,7 @@
       "wordCount": 16
     },
     {
-      "index": 37,
+      "index": 36,
       "start": 187.28,
       "end": 192.24,
       "textEn": "Whether the invitee is our spouse, a stranger, our child or a colleague.",
@@ -327,7 +319,7 @@
       "wordCount": 13
     },
     {
-      "index": 38,
+      "index": 37,
       "start": 192.24,
       "end": 198.16,
       "textEn": "We’re not being kind by leaving them to it, we’re not being pacific or eerily grown up.",
@@ -335,7 +327,7 @@
       "wordCount": 19
     },
     {
-      "index": 39,
+      "index": 38,
       "start": 198.16,
       "end": 203.84,
       "textEn": "It’s just there is so much else that needs our attention: we have to hold on to our thoughts,",
@@ -343,7 +335,7 @@
       "wordCount": 20
     },
     {
-      "index": 40,
+      "index": 39,
       "start": 203.84,
       "end": 209.84,
       "textEn": "Repair our wounds, appease our turmoils and discover our own routes to happiness.",
@@ -351,7 +343,7 @@
       "wordCount": 13
     },
     {
-      "index": 41,
+      "index": 40,
       "start": 209.84,
       "end": 217.52,
       "textEn": "We must sidestep the many dragnets because we have so many other, truly more important things to do.",
@@ -495,7 +487,7 @@
     },
     {
       "id": "q8",
-      "sentenceIndex": 37,
+      "sentenceIndex": 36,
       "start": 187.28,
       "end": 192.24,
       "prompt": "Whether the invitee is our ____, a stranger, our child or a colleague.",
@@ -512,5 +504,6 @@
       "ipa": "/spaʊs/",
       "pos": "n"
     }
-  ]
+  ],
+  "timestampVersion": 2
 }
