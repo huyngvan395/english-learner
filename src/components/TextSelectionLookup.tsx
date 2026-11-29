@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  ArrowRight,
   BookOpen,
   Check,
   ExternalLink,
   Globe,
+  Lightbulb,
   Loader2,
   Sparkles,
   Star,
@@ -22,12 +24,19 @@ import {
 import { buildLemmaCandidates } from '../utils/lemmatizer';
 import { playWordAudio, speakText } from '../utils/speech';
 import {
+  aggregateMultiMeaningGroups,
   fetchOnlineDictDetails,
   generateAiBilingualExample,
   getCachedOnlineDictDetails,
   OnlineDictDetails,
 } from '../utils/onlineDictLookup';
 import { getEffectiveGeminiKey } from '../utils/geminiWritingService';
+import {
+  findContainingPhrase,
+  findExactPhraseEntry,
+  MatchedPhrase,
+  PhraseEntry,
+} from '../utils/phraseMatcher';
 import { QuickWordTarget, VocabQuickDetailModal } from './VocabQuickDetailModal';
 
 const CUSTOM_DECK_IDS = new Set(['listening-saved', 'writing-saved', 'reading-saved', 'vocab-saved']);
@@ -41,8 +50,11 @@ interface LookupState {
     right: number;
     width: number;
   };
-  source: 'internal' | 'relation' | 'online';
+  source: 'phrase' | 'internal' | 'relation' | 'online';
   loading: boolean;
+  phraseEntry: PhraseEntry | null;
+  contextPhrase: MatchedPhrase | null;
+  contextSentenceText: string;
   matchedEntry: SearchIndexEntry | null;
   fullWord: VocabWord | null;
   relationDetail: RelationDetailEntry | null;
@@ -99,7 +111,7 @@ function isEditableOrIgnoredTarget(node: Node | null): boolean {
 }
 
 export const TextSelectionLookup: React.FC = () => {
-  const { searchIndex, customWords, saveRelatedVocab, isVocabTextSaved } = useApp();
+  const { searchIndex, customWords, phrases, saveRelatedVocab, isVocabTextSaved } = useApp();
   const [lookup, setLookup] = useState<LookupState | null>(null);
   const [aiGenerating, setAiGenerating] = useState(false);
   const [fullModalTarget, setFullModalTarget] = useState<QuickWordTarget | null>(null);
@@ -183,6 +195,46 @@ export const TextSelectionLookup: React.FC = () => {
           width: rect.width,
         };
 
+        // Extract surrounding sentence/line text for contextual phrase detection
+        const containerEl =
+          range.startContainer.nodeType === Node.ELEMENT_NODE
+            ? (range.startContainer as HTMLElement)
+            : range.startContainer.parentElement;
+        const blockText = (
+          containerEl?.closest('p, li, blockquote, h1, h2, h3, h4, td, div')?.textContent || ''
+        )
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 260);
+
+        // TIER 0: Direct Phrase match (e.g. user highlighted "splash out" or "try something on")
+        const directPhrase = cleaned.includes(' ')
+          ? findExactPhraseEntry(cleaned, phrases)
+          : null;
+        if (directPhrase) {
+          setLookup({
+            selectedRaw: cleaned,
+            anchorRect,
+            source: 'phrase',
+            loading: false,
+            phraseEntry: directPhrase,
+            contextPhrase: null,
+            contextSentenceText: blockText,
+            matchedEntry: null,
+            fullWord: null,
+            relationDetail: null,
+            onlineData: null,
+            aiExample: null,
+          });
+          return;
+        }
+
+        // Check if highlighted single word belongs to a phrase in its surrounding sentence
+        const contextPhrase =
+          !cleaned.includes(' ') && blockText
+            ? findContainingPhrase(blockText, cleaned, undefined, phrases)
+            : null;
+
         // TIER 1: Instant internal 16-deck bank lookup + basic lemmatization (prefer standard decks over sparse custom entries)
         const candidates = buildLemmaCandidates(cleaned);
         const standardRows = searchIndex.filter((r) => !CUSTOM_DECK_IDS.has(r.deckId));
@@ -210,6 +262,9 @@ export const TextSelectionLookup: React.FC = () => {
             anchorRect,
             source: 'internal',
             loading: true,
+            phraseEntry: null,
+            contextPhrase,
+            contextSentenceText: blockText,
             matchedEntry,
             fullWord: null,
             relationDetail: null,
@@ -258,6 +313,9 @@ export const TextSelectionLookup: React.FC = () => {
             anchorRect,
             source: 'relation',
             loading: false,
+            phraseEntry: null,
+            contextPhrase,
+            contextSentenceText: blockText,
             matchedEntry: null,
             fullWord: customMatch,
             relationDetail: cachedRel,
@@ -273,6 +331,9 @@ export const TextSelectionLookup: React.FC = () => {
           anchorRect,
           source: 'online',
           loading: true,
+          phraseEntry: null,
+          contextPhrase,
+          contextSentenceText: blockText,
           matchedEntry: null,
           fullWord: customMatch,
           relationDetail: null,
@@ -316,28 +377,42 @@ export const TextSelectionLookup: React.FC = () => {
       document.removeEventListener('mouseup', inspectSelection);
       document.removeEventListener('touchend', inspectSelection);
     };
-  }, [searchIndex, customWords]);
+  }, [searchIndex, customWords, phrases]);
 
   if (!lookup && !fullModalTarget) return null;
 
-  // Derive display fields cleanly from Tier 1 or Tier 2
+  // Derive display fields cleanly from Phrase / Tier 1 / Tier 2 / Tier 3
   const displayWord =
+    lookup?.phraseEntry?.phrase ||
     lookup?.fullWord?.word ||
     lookup?.matchedEntry?.word ||
     lookup?.onlineData?.word ||
     lookup?.selectedRaw ||
     '';
 
+  const aggregatedLocal =
+    lookup && !lookup.phraseEntry
+      ? aggregateMultiMeaningGroups({
+          word: displayWord,
+          searchIndex,
+          customWords,
+          relationDetail: lookup.relationDetail,
+          onlineDetails: lookup.onlineData,
+        })
+      : null;
+
   const isLemmatizedMatch =
     Boolean(lookup) &&
     displayWord.toLowerCase() !== lookup!.selectedRaw.toLowerCase();
 
   const displayPos: WordPOS =
-    lookup?.fullWord?.pos ||
-    lookup?.matchedEntry?.partOfSpeech ||
-    lookup?.relationDetail?.pos ||
-    lookup?.onlineData?.pos ||
-    (displayWord.includes(' ') ? 'phrase' : 'n');
+    lookup?.phraseEntry
+      ? 'phrase'
+      : lookup?.fullWord?.pos ||
+        lookup?.matchedEntry?.partOfSpeech ||
+        lookup?.relationDetail?.pos ||
+        lookup?.onlineData?.pos ||
+        (displayWord.includes(' ') ? 'phrase' : 'n');
 
   const displayIpaUS =
     (lookup?.fullWord?.ipaUS && lookup.fullWord.ipaUS !== '/.../' ? lookup.fullWord.ipaUS : '') ||
@@ -355,11 +430,15 @@ export const TextSelectionLookup: React.FC = () => {
     '';
 
   const rawMeaning =
-    lookup?.fullWord?.meaning ||
-    lookup?.matchedEntry?.meaningVi ||
-    lookup?.relationDetail?.meaningVi ||
-    lookup?.onlineData?.meaningVi ||
-    '';
+    lookup?.phraseEntry
+      ? lookup.phraseEntry.meanings.map((m) => m.meaningVi).slice(0, 2).join('; ')
+      : aggregatedLocal && aggregatedLocal.allVietnameseGlosses.length > 0
+      ? aggregatedLocal.allVietnameseGlosses.slice(0, 3).join('; ')
+      : lookup?.fullWord?.meaning ||
+        lookup?.matchedEntry?.meaningVi ||
+        lookup?.relationDetail?.meaningVi ||
+        lookup?.onlineData?.meaningVi ||
+        '';
   const displayMeaning = rawMeaning.replace(/^\[[^\]]+\]\s*/, '').trim();
 
   const normCmp = (s?: string) => (s || '').trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase();
@@ -369,6 +448,7 @@ export const TextSelectionLookup: React.FC = () => {
     lookup?.onlineData?.definitionEn ||
     '';
   const rawDefVi =
+    lookup?.phraseEntry?.note ||
     lookup?.fullWord?.definitionVi?.trim() ||
     lookup?.relationDetail?.definitionVi?.trim() ||
     lookup?.onlineData?.definitionVi ||
@@ -376,12 +456,14 @@ export const TextSelectionLookup: React.FC = () => {
   const displayDefVi = rawDefVi && normCmp(rawDefVi) !== normCmp(displayDefEn) ? rawDefVi : '';
 
   const displayExampleEn =
+    lookup?.phraseEntry?.meanings?.[0]?.exampleEn ||
     lookup?.fullWord?.examples?.[0]?.en?.trim() ||
     lookup?.relationDetail?.exampleEn?.trim() ||
     lookup?.onlineData?.exampleEn ||
     lookup?.aiExample?.en ||
     '';
   const rawExampleVi =
+    lookup?.phraseEntry?.meanings?.[0]?.exampleVi ||
     lookup?.fullWord?.examples?.[0]?.vi?.trim() ||
     lookup?.relationDetail?.exampleVi?.trim() ||
     lookup?.onlineData?.exampleVi ||
@@ -416,19 +498,19 @@ export const TextSelectionLookup: React.FC = () => {
   const audioUrlUK =
     lookup?.fullWord?.audioUrlUK || lookup?.onlineData?.audioUrlUK || audioUrlUS;
 
-  const hasFullDetails = Boolean(
-    lookup?.matchedEntry ||
-      (lookup?.fullWord &&
-        (lookup.fullWord.synonyms.length > 0 ||
-          lookup.fullWord.antonyms.length > 0 ||
-          lookup.fullWord.wordFamily.length > 0 ||
-          lookup.fullWord.collocations.length > 0))
-  );
+  const hasFullDetails = Boolean(displayWord);
 
   const saved = displayWord ? isVocabTextSaved(displayWord) : false;
 
   const handleSave = () => {
     if (!lookup || !displayWord) return;
+    const examples = [];
+    if (lookup.contextSentenceText && lookup.contextSentenceText.length <= 180) {
+      examples.push({ en: lookup.contextSentenceText, vi: displayMeaning || '' });
+    }
+    if (displayExampleEn && !examples.some((e) => normCmp(e.en) === normCmp(displayExampleEn))) {
+      examples.push({ en: displayExampleEn, vi: displayExampleVi || displayMeaning });
+    }
     saveRelatedVocab({
       id: lookup.fullWord?.id || lookup.matchedEntry?.id,
       deckId: lookup.fullWord?.deckId || lookup.matchedEntry?.deckId,
@@ -439,18 +521,21 @@ export const TextSelectionLookup: React.FC = () => {
       meaning: displayMeaning || displayWord,
       definitionEn: displayDefEn,
       definitionVi: displayDefVi,
-      examples: displayExampleEn
-        ? [{ en: displayExampleEn, vi: displayExampleVi || displayMeaning }]
-        : [],
+      examples: examples.slice(0, 2),
     });
   };
 
   const handleOpenFullModal = () => {
-    if (!displayWord) return;
+    if (!displayWord || !lookup) return;
     setFullModalTarget({
       word: displayWord,
       pos: displayPos,
       fallbackMeaning: displayMeaning,
+      phraseEntry: lookup.phraseEntry || undefined,
+      contextPhrase: lookup.contextPhrase,
+      contextSentence: lookup.contextSentenceText
+        ? { en: lookup.contextSentenceText }
+        : null,
     });
     closeLookup();
   };
@@ -532,7 +617,12 @@ export const TextSelectionLookup: React.FC = () => {
             <span className="rounded-md border border-indigo-200 dark:border-indigo-400/35 bg-indigo-50 dark:bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-200">
               {POS_VI_BADGE[displayPos] || displayPos}
             </span>
-            {lookup.source === 'internal' ? (
+            {lookup.source === 'phrase' ? (
+              <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-200">
+                <Sparkles className="h-2.5 w-2.5" />
+                Cụm từ · {lookup.phraseEntry?.cefr}
+              </span>
+            ) : lookup.source === 'internal' ? (
               <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                 <BookOpen className="h-2.5 w-2.5" />
                 Kho từ chính
@@ -609,6 +699,38 @@ export const TextSelectionLookup: React.FC = () => {
 
       {/* Body */}
       <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-2.5 text-xs">
+        {lookup.contextPhrase && (
+          <div className="rounded-xl border border-amber-300 dark:border-amber-400/50 bg-amber-50/90 dark:bg-amber-950/35 px-3 py-2 space-y-1.5">
+            <div className="flex items-start gap-1.5">
+              <Lightbulb className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-extrabold text-amber-900 dark:text-amber-200 leading-snug">
+                  Trong câu nằm trong cụm: <span className="underline">&ldquo;{lookup.contextPhrase.entry.phrase}&rdquo;</span>
+                </p>
+                <p className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 mt-0.5 leading-snug">
+                  → {lookup.contextPhrase.entry.meanings[0]?.meaningVi}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setFullModalTarget({
+                  word: lookup.contextPhrase!.entry.phrase,
+                  phraseEntry: lookup.contextPhrase!.entry,
+                  contextSentence: lookup.contextSentenceText
+                    ? { en: lookup.contextSentenceText }
+                    : null,
+                });
+                closeLookup();
+              }}
+              className="inline-flex items-center gap-1 rounded-lg bg-amber-600 hover:bg-amber-700 px-2.5 py-1 text-[10px] font-extrabold text-white transition"
+            >
+              <span>Xem &amp; lưu cụm từ</span>
+              <ArrowRight className="h-3 w-3" />
+            </button>
+          </div>
+        )}
         {lookup.loading && !displayMeaning ? (
           <div className="flex items-center gap-2 py-3 text-slate-600 dark:text-slate-300 font-medium">
             <Loader2 className="h-4 w-4 animate-spin text-indigo-500 dark:text-indigo-400" />

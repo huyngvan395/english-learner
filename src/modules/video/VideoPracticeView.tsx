@@ -30,6 +30,11 @@ import { useApp } from '../../context/AppContext';
 import { formatVideoDuration, loadVideoDetail } from '../../utils/videoLoader';
 import { playCorrect, playFlip, playKeyTick, playSuccess, playWrong } from '../../lib/soundEffects';
 import { QuickWordTarget, VocabQuickDetailModal } from '../../components/VocabQuickDetailModal';
+import {
+  findContainingPhrase,
+  MatchedPhrase,
+  matchPhrasesInSentence,
+} from '../../utils/phraseMatcher';
 import { CEFR_BADGE_STYLES } from './VideoHub';
 import { YouTubePlayerBox, YouTubePlayerHandle } from './YouTubePlayerBox';
 
@@ -130,6 +135,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   const {
     videoProgress,
     customVideos,
+    phrases,
     markVideoSentenceCompleted,
     setVideoLastSentence,
     recordVideoQuizScore,
@@ -571,10 +577,59 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     markVideoSentenceCompleted(video.id, currentSentence.index, video.sentences.length, 'dictation');
   };
 
-  const handleLookupDictationWord = (rawToken: string) => {
+  // Detect phrasal verbs, idioms & collocations in the active sentence and subtitles list
+  const currentSentencePhrases = useMemo(() => {
+    if (!currentSentence || phrases.length === 0) return [];
+    return matchPhrasesInSentence(currentSentence.textEn, phrases);
+  }, [currentSentence, phrases]);
+
+  // In Dictation, show a phrase chip as soon as the sentence is revealed OR all key words of that phrase are unlocked
+  const visibleDictationPhrases = useMemo(() => {
+    if (currentSentencePhrases.length === 0) return [];
+    if (dictationRevealed) return currentSentencePhrases;
+    return currentSentencePhrases.filter((mp) =>
+      mp.keyTokenIndices.every((kIdx) => {
+        const st = dictationEval.states[kIdx];
+        return (st && st.status === 'correct') || revealedWordSet.has(kIdx);
+      })
+    );
+  }, [currentSentencePhrases, dictationRevealed, dictationEval.states, revealedWordSet]);
+
+  const subtitlesPhrasesMap = useMemo(() => {
+    const map = new Map<number, MatchedPhrase[]>();
+    if (activeMode !== 'subtitles' || phrases.length === 0) return map;
+    for (const s of sentences) {
+      const matched = matchPhrasesInSentence(s.textEn, phrases);
+      if (matched.length > 0) map.set(s.index, matched);
+    }
+    return map;
+  }, [activeMode, sentences, phrases]);
+
+  const handleLookupDictationWord = (
+    rawToken: string,
+    tokenIdx?: number,
+    sentenceOverride?: VideoSentence | null
+  ) => {
     const cleaned = cleanLookupWord(rawToken);
     if (!cleaned) return;
-    setQuickWordTarget({ word: cleaned });
+    const sent = sentenceOverride || currentSentence;
+    const contextPhrase = sent
+      ? findContainingPhrase(sent.textEn, cleaned, tokenIdx, phrases)
+      : null;
+    setQuickWordTarget({
+      word: cleaned,
+      contextPhrase,
+      contextSentence: sent ? { en: sent.textEn, vi: sent.textVi } : null,
+    });
+  };
+
+  const handleOpenPhraseChip = (matched: MatchedPhrase, sentenceOverride?: VideoSentence | null) => {
+    const sent = sentenceOverride || currentSentence;
+    setQuickWordTarget({
+      word: matched.entry.phrase,
+      phraseEntry: matched.entry,
+      contextSentence: sent ? { en: sent.textEn, vi: sent.textVi } : null,
+    });
   };
 
   // ================= SHADOWING WEB SPEECH API =================
@@ -962,7 +1017,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           <button
                             key={idx}
                             type="button"
-                            onClick={() => handleLookupDictationWord(st.token)}
+                            onClick={() => handleLookupDictationWord(st.token, idx)}
                             title="Bấm để tra nghĩa chi tiết & lưu vào Từ vựng của tôi"
                             className="min-h-[34px] rounded-lg border border-emerald-300 dark:border-emerald-500/45 bg-emerald-100/80 dark:bg-emerald-500/20 hover:border-emerald-500 hover:brightness-105 px-2 sm:px-2.5 py-1 text-[13px] sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-200 break-words transition active:scale-95 cursor-pointer"
                           >
@@ -975,7 +1030,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           <button
                             key={idx}
                             type="button"
-                            onClick={() => handleLookupDictationWord(st.token)}
+                            onClick={() => handleLookupDictationWord(st.token, idx)}
                             title="Từ đã hé lộ — bấm để tra nghĩa & lưu vào Từ vựng của tôi"
                             className="min-h-[34px] animate-hint-pop rounded-lg border border-sky-400 dark:border-sky-400/60 bg-sky-100 dark:bg-sky-500/20 hover:border-indigo-500 px-2 sm:px-2.5 py-1 text-[13px] sm:text-sm font-extrabold text-sky-900 dark:text-sky-200 break-words transition active:scale-95 cursor-pointer"
                           >
@@ -1017,6 +1072,35 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                     Chạm ô <span className="font-mono font-bold">____</span> để mở riêng 1 từ · Chạm từ đã mở để tra nghĩa &amp; lưu SRS.
                   </p>
+
+                  {/* Recognized Phrase Chips for Dictation (shown once phrase/sentence is unlocked) */}
+                  {visibleDictationPhrases.length > 0 && (
+                    <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-700 dark:text-amber-300 mr-0.5">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Cụm từ trong câu:
+                      </span>
+                      {visibleDictationPhrases.map((mp) => {
+                        const isPhraseSaved = isVocabTextSaved(mp.entry.phrase);
+                        return (
+                          <button
+                            key={mp.entry.id}
+                            type="button"
+                            onClick={() => handleOpenPhraseChip(mp)}
+                            title={`${mp.entry.meanings[0]?.meaningVi || ''} — Bấm để xem chi tiết & lưu SRS`}
+                            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-extrabold transition active:scale-95 ${
+                              isPhraseSaved
+                                ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/20 dark:text-emerald-200'
+                                : 'border-amber-300 bg-amber-50/90 text-amber-900 hover:bg-amber-100 dark:border-amber-400/45 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25'
+                            }`}
+                          >
+                            <span>{mp.entry.phrase}</span>
+                            {isPhraseSaved && <Check className="h-3 w-3 stroke-[3]" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {showDictationVi && (
                     <p className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm italic text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -1209,11 +1293,66 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                   </div>
                 </div>
 
-                {/* Main Shadowing Target Sentence (generous spacing, easy word tap or text selection) */}
+                {/* Main Shadowing Target Sentence (clickable words for instant lookup + phrase chips) */}
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/85 p-4 sm:p-5 space-y-3 select-text">
-                  <p className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
-                    {currentSentence.textEn}
-                  </p>
+                  <div className="flex flex-wrap gap-x-1.5 gap-y-1 text-base sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
+                    {currentSentence.textEn
+                      .trim()
+                      .split(/\s+/)
+                      .filter(Boolean)
+                      .map((tok, wIdx) => {
+                        const inPhrase = currentSentencePhrases.some((mp) =>
+                          mp.keyTokenIndices.includes(wIdx)
+                        );
+                        return (
+                          <button
+                            key={wIdx}
+                            type="button"
+                            onClick={() => {
+                              if (window.getSelection()?.toString().trim()) return;
+                              handleLookupDictationWord(tok, wIdx);
+                            }}
+                            title="Bấm để tra nghĩa chi tiết & lưu SRS"
+                            className={`rounded-md px-0.5 text-left transition cursor-pointer hover:bg-indigo-100 dark:hover:bg-indigo-500/25 ${
+                              inPhrase
+                                ? 'underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-amber-700 dark:hover:text-amber-300'
+                                : 'hover:text-indigo-700 dark:hover:text-cyan-300'
+                            }`}
+                          >
+                            {tok}
+                          </button>
+                        );
+                      })}
+                  </div>
+
+                  {currentSentencePhrases.length > 0 && (
+                    <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-700 dark:text-amber-300 mr-0.5">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Cụm từ trong câu:
+                      </span>
+                      {currentSentencePhrases.map((mp) => {
+                        const isPhraseSaved = isVocabTextSaved(mp.entry.phrase);
+                        return (
+                          <button
+                            key={mp.entry.id}
+                            type="button"
+                            onClick={() => handleOpenPhraseChip(mp)}
+                            title={`${mp.entry.meanings[0]?.meaningVi || ''} — Bấm để xem chi tiết & lưu SRS`}
+                            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-extrabold transition active:scale-95 ${
+                              isPhraseSaved
+                                ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/20 dark:text-emerald-200'
+                                : 'border-amber-300 bg-amber-50/90 text-amber-900 hover:bg-amber-100 dark:border-amber-400/45 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25'
+                            }`}
+                          >
+                            <span>{mp.entry.phrase}</span>
+                            {isPhraseSaved && <Check className="h-3 w-3 stroke-[3]" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   {showShadowVi && (
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic border-t border-slate-200 dark:border-slate-800 pt-2.5 leading-relaxed">
                       {currentSentence.textVi}
@@ -1584,6 +1723,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
               >
                 {sentences.map((s) => {
                   const isActive = s.index === sentenceIdx;
+                  const rowPhrases = subtitlesPhrasesMap.get(s.index) || [];
                   return (
                     <div
                       key={s.index}
@@ -1620,15 +1760,83 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           {formatVideoDuration(s.start)}
                         </span>
                         <div className="min-w-0 flex-1 space-y-1.5">
-                          <p
-                            className={`text-[14px] sm:text-[15px] leading-relaxed ${
-                              isActive
-                                ? 'font-bold text-indigo-950 dark:text-white'
-                                : 'font-medium text-slate-800 dark:text-slate-200'
-                            }`}
-                          >
-                            {s.textEn}
-                          </p>
+                          {isActive ? (
+                            <div className="flex flex-wrap gap-x-1 gap-y-0.5 text-[14px] sm:text-[15px] font-bold text-indigo-950 dark:text-white leading-relaxed">
+                              {s.textEn
+                                .trim()
+                                .split(/\s+/)
+                                .filter(Boolean)
+                                .map((tok, wIdx) => {
+                                  const inPhrase = rowPhrases.some((mp) =>
+                                    mp.keyTokenIndices.includes(wIdx)
+                                  );
+                                  return (
+                                    <span
+                                      key={wIdx}
+                                      role="button"
+                                      tabIndex={0}
+                                      onClick={(e) => {
+                                        if (window.getSelection()?.toString().trim()) return;
+                                        e.stopPropagation();
+                                        handleLookupDictationWord(tok, wIdx, s);
+                                      }}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                          e.stopPropagation();
+                                          handleLookupDictationWord(tok, wIdx, s);
+                                        }
+                                      }}
+                                      title="Chạm từ để tra nghĩa chi tiết"
+                                      className={`rounded px-0.5 transition hover:bg-indigo-200/70 dark:hover:bg-indigo-500/30 ${
+                                        inPhrase
+                                          ? 'underline decoration-amber-500 decoration-2 underline-offset-4'
+                                          : ''
+                                      }`}
+                                    >
+                                      {tok}
+                                    </span>
+                                  );
+                                })}
+                            </div>
+                          ) : (
+                            <p className="text-[14px] sm:text-[15px] leading-relaxed font-medium text-slate-800 dark:text-slate-200">
+                              {s.textEn}
+                            </p>
+                          )}
+
+                          {rowPhrases.length > 0 && (
+                            <div
+                              onClick={(e) => e.stopPropagation()}
+                              className="flex flex-wrap items-center gap-1 pt-0.5"
+                            >
+                              <span className="text-[10px] font-extrabold text-amber-700 dark:text-amber-300">
+                                Cụm từ:
+                              </span>
+                              {rowPhrases.map((mp) => {
+                                const isPhraseSaved = isVocabTextSaved(mp.entry.phrase);
+                                return (
+                                  <button
+                                    key={mp.entry.id}
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleOpenPhraseChip(mp, s);
+                                    }}
+                                    title={`${mp.entry.meanings[0]?.meaningVi || ''} — Bấm để xem chi tiết`}
+                                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-extrabold transition active:scale-95 ${
+                                      isPhraseSaved
+                                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200'
+                                        : 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25'
+                                    }`}
+                                  >
+                                    <span>{mp.entry.phrase}</span>
+                                    {isPhraseSaved && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+
                           {showSubVi && (
                             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-0.5 border-t border-slate-200/60 dark:border-slate-800/70">
                               {s.textVi}

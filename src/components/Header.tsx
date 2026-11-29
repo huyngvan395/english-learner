@@ -3,12 +3,10 @@ import {
   CheckCircle2,
   ChevronDown,
   Flame,
-  Loader2,
   Menu,
   Moon,
   Search,
   Sparkles,
-  Star,
   Sun,
   Target,
   Trophy,
@@ -20,9 +18,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
-import { SearchIndexEntry, VocabWord } from '../types';
-import { loadFullWord } from '../utils/vocabLoader';
-import { playWordAudio, speakText } from '../utils/speech';
+import { SearchIndexEntry } from '../types';
+import { speakText } from '../utils/speech';
 import {
   getCombo,
   getLoadedCustomSfxCount,
@@ -42,15 +39,16 @@ import {
   toggleKeyTickEnabled,
   toggleSoundEnabled,
 } from '../lib/soundEffects';
-import { VocabExtensionBlock } from './VocabExtensionBlock';
 import { BrandLogo } from './BrandLogo';
+import { QuickWordTarget, VocabQuickDetailModal } from './VocabQuickDetailModal';
+import { PhraseEntry, searchPhrases } from '../utils/phraseMatcher';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
-  const { searchIndex, customWords, profile, toggleSaveWord, isWordSaved } = useApp();
+  const { searchIndex, phrases, profile } = useApp();
   const { isDark, toggleTheme } = useTheme();
   const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
   const [soundVolume, setSoundVolumeState] = useState<number>(() => getSoundVolume());
@@ -113,81 +111,85 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   }, [soundPopoverOpen]);
   const [isOpen, setIsOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-  const [selectedEntry, setSelectedEntry] = useState<SearchIndexEntry | null>(null);
-  const [selectedFullWord, setSelectedFullWord] = useState<VocabWord | null>(null);
-  const [loadingDetail, setLoadingDetail] = useState(false);
+  const [quickModalTarget, setQuickModalTarget] = useState<QuickWordTarget | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const mobileInputRef = useRef<HTMLInputElement | null>(null);
-  const lookupReqIdRef = useRef(0);
 
-  // Close Quick Dictionary modal on Escape key
-  useEffect(() => {
-    if (!selectedEntry) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        lookupReqIdRef.current += 1;
-        setSelectedEntry(null);
-        setSelectedFullWord(null);
-        setLoadingDetail(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedEntry]);
-
-  const results = useMemo(() => {
+  // Deduplicated word search results (merges multi-POS entries of the same word into 1 rich row)
+  const wordResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    const exactOrPrefix: SearchIndexEntry[] = [];
-    const contains: SearchIndexEntry[] = [];
+    interface GroupedResult {
+      primary: SearchIndexEntry;
+      posList: string[];
+      meanings: string[];
+    }
+    const exactMap = new Map<string, GroupedResult>();
+    const containsMap = new Map<string, GroupedResult>();
+
+    const upsert = (map: Map<string, GroupedResult>, item: SearchIndexEntry) => {
+      const k = item.word.toLowerCase();
+      const existing = map.get(k);
+      if (existing) {
+        if (!existing.posList.includes(item.partOfSpeech)) {
+          existing.posList.push(item.partOfSpeech);
+        }
+        const cleanM = item.meaningVi.replace(/^\[[^\]]+\]\s*/, '').trim();
+        if (cleanM && !existing.meanings.some((m) => m.toLowerCase() === cleanM.toLowerCase())) {
+          existing.meanings.push(cleanM);
+        }
+      } else {
+        map.set(k, {
+          primary: item,
+          posList: [item.partOfSpeech],
+          meanings: [item.meaningVi.replace(/^\[[^\]]+\]\s*/, '').trim()].filter(Boolean),
+        });
+      }
+    };
+
     for (const item of searchIndex) {
       const wLower = item.word.toLowerCase();
       if (wLower.startsWith(q)) {
-        exactOrPrefix.push(item);
+        upsert(exactMap, item);
       } else if (wLower.includes(q) || item.meaningVi.toLowerCase().includes(q)) {
-        contains.push(item);
+        if (!exactMap.has(wLower)) upsert(containsMap, item);
       }
-      if (exactOrPrefix.length >= 10 && contains.length >= 10) break;
+      if (exactMap.size >= 10 && containsMap.size >= 10) break;
     }
-    return [...exactOrPrefix, ...contains].slice(0, 10);
+    return [...exactMap.values(), ...containsMap.values()].slice(0, 8);
   }, [query, searchIndex]);
 
-  const handleOpenEntry = async (entry: SearchIndexEntry) => {
-    const reqId = ++lookupReqIdRef.current;
-    setSelectedEntry(entry);
-    setSelectedFullWord(null);
+  // Curated Phrasal Verbs, Idioms & Collocations search results
+  const phraseResults = useMemo(() => {
+    if (!query.trim() || phrases.length === 0) return [];
+    return searchPhrases(query, 4, phrases);
+  }, [query, phrases]);
+
+  const handleOpenWordEntry = (entry: SearchIndexEntry) => {
     setIsOpen(false);
-
-    // Check customWords first (e.g., words saved from Listening)
-    const customMatch = customWords.find((w) => w.id === entry.id);
-    if (customMatch) {
-      setSelectedFullWord(customMatch);
-      setLoadingDetail(false);
-      return;
-    }
-
-    setLoadingDetail(true);
-    try {
-      const full = await loadFullWord(entry.deckId, entry.id);
-      if (lookupReqIdRef.current === reqId) {
-        setSelectedFullWord(full);
-      }
-    } catch {
-      if (lookupReqIdRef.current === reqId) {
-        setSelectedFullWord(null);
-      }
-    } finally {
-      if (lookupReqIdRef.current === reqId) {
-        setLoadingDetail(false);
-      }
-    }
+    setMobileSearchOpen(false);
+    setQuickModalTarget({
+      word: entry.word,
+      pos: entry.partOfSpeech,
+      fallbackMeaning: entry.meaningVi,
+    });
   };
 
-  const closeModal = () => {
-    lookupReqIdRef.current += 1;
-    setSelectedEntry(null);
-    setSelectedFullWord(null);
-    setLoadingDetail(false);
+  const handleOpenPhraseEntry = (entry: PhraseEntry) => {
+    setIsOpen(false);
+    setMobileSearchOpen(false);
+    setQuickModalTarget({
+      word: entry.phrase,
+      phraseEntry: entry,
+    });
+  };
+
+  const handleDirectLookupQuery = () => {
+    const clean = query.trim();
+    if (!clean) return;
+    setIsOpen(false);
+    setMobileSearchOpen(false);
+    setQuickModalTarget({ word: clean });
   };
 
   const goalPct = Math.min(
@@ -226,11 +228,25 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 type="text"
                 value={query}
                 onFocus={() => setIsOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && query.trim()) {
+                    e.preventDefault();
+                    if (phraseResults.length > 0 && query.trim().includes(' ')) {
+                      handleOpenPhraseEntry(phraseResults[0]);
+                    } else if (wordResults.length > 0) {
+                      handleOpenWordEntry(wordResults[0].primary);
+                    } else if (phraseResults.length > 0) {
+                      handleOpenPhraseEntry(phraseResults[0]);
+                    } else {
+                      handleDirectLookupQuery();
+                    }
+                  }
+                }}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setIsOpen(true);
                 }}
-                placeholder={`Tra từ điển nhanh (${searchIndex.length.toLocaleString('vi-VN')} từ Anh / Việt...)`}
+                placeholder={`Tra từ & cụm từ (${searchIndex.length.toLocaleString('vi-VN')} từ · ${phrases.length} cụm)...`}
                 className="w-full rounded-xl border border-slate-700/70 bg-slate-900/90 pl-10 pr-9 py-2 text-base md:text-sm text-slate-100 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition"
               />
               {query && (
@@ -246,31 +262,82 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 </button>
               )}
 
-              {/* Instant Dropdown powered by lightweight search-index.json */}
+              {/* Instant Dropdown powered by search-index.json + phrases.json */}
               {isOpen && query.trim().length > 0 && (
                 <div className="absolute left-0 right-0 top-12 z-50 rounded-2xl border border-slate-700/80 bg-[#111827] shadow-2xl overflow-hidden">
-                  {results.length === 0 ? (
-                    <div className="p-4 text-center text-sm text-slate-400">
-                      Không tìm thấy từ phù hợp với &ldquo;{query}&rdquo; trong chỉ mục {searchIndex.length.toLocaleString('vi-VN')} từ.
+                  {phraseResults.length === 0 && wordResults.length === 0 ? (
+                    <div className="p-4 text-center space-y-2">
+                      <p className="text-xs text-slate-400">
+                        Chưa có &ldquo;{query.trim()}&rdquo; trong chỉ mục nội bộ.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleDirectLookupQuery}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 text-xs font-bold text-white transition"
+                      >
+                        <Search className="h-3.5 w-3.5" />
+                        Tra từ điển mở rộng cho &ldquo;{query.trim()}&rdquo;
+                      </button>
                     </div>
                   ) : (
                     <div className="divide-y divide-slate-800/80 max-h-96 overflow-y-auto">
-                      {results.map((item) => (
+                      {phraseResults.map((ph) => (
+                        <button
+                          key={ph.id}
+                          type="button"
+                          onClick={() => handleOpenPhraseEntry(ph)}
+                          className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left bg-amber-500/5 hover:bg-amber-500/15 transition"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="font-bold text-amber-200">{ph.phrase}</span>
+                              <span className="rounded bg-amber-500/20 border border-amber-400/30 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                {ph.kind === 'phrasal-verb' ? 'Phrasal Verb' : ph.kind === 'idiom' ? 'Idiom' : 'Collocation'}
+                              </span>
+                              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">
+                                {ph.cefr}
+                              </span>
+                            </div>
+                            <p className="truncate text-xs text-slate-300 mt-0.5">
+                              {ph.meanings[0]?.meaningVi}
+                            </p>
+                          </div>
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              speakText(ph.phrase.replace(/\([^)]*\)/g, '').trim(), { accent: 'en-US' });
+                            }}
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-amber-300 hover:bg-amber-500 hover:text-slate-950 transition"
+                            title="Nghe phát âm cụm từ"
+                          >
+                            <Volume2 className="h-4 w-4" />
+                          </span>
+                        </button>
+                      ))}
+
+                      {wordResults.map(({ primary: item, posList, meanings }) => (
                         <button
                           key={item.id}
                           type="button"
-                          onClick={() => handleOpenEntry(item)}
+                          onClick={() => handleOpenWordEntry(item)}
                           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-slate-800/70 transition"
                         >
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1.5 flex-wrap">
                               <span className="font-bold text-slate-100">{item.word}</span>
-                              <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">
-                                {item.partOfSpeech}
-                              </span>
+                              {posList.map((p) => (
+                                <span
+                                  key={p}
+                                  className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300"
+                                >
+                                  {p}
+                                </span>
+                              ))}
                               <span className="font-mono text-xs text-slate-400">{item.ipaUS}</span>
                             </div>
-                            <p className="truncate text-xs text-slate-300 mt-0.5">{item.meaningVi}</p>
+                            <p className="truncate text-xs text-slate-300 mt-0.5">
+                              {meanings.slice(0, 3).join('; ')}
+                            </p>
                           </div>
                           <span
                             onClick={(e) => {
@@ -560,11 +627,25 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 type="text"
                 value={query}
                 onFocus={() => setIsOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && query.trim()) {
+                    e.preventDefault();
+                    if (phraseResults.length > 0 && query.trim().includes(' ')) {
+                      handleOpenPhraseEntry(phraseResults[0]);
+                    } else if (wordResults.length > 0) {
+                      handleOpenWordEntry(wordResults[0].primary);
+                    } else if (phraseResults.length > 0) {
+                      handleOpenPhraseEntry(phraseResults[0]);
+                    } else {
+                      handleDirectLookupQuery();
+                    }
+                  }
+                }}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setIsOpen(true);
                 }}
-                placeholder={`Tra từ điển nhanh (${searchIndex.length.toLocaleString('vi-VN')} từ)...`}
+                placeholder={`Tra từ & cụm từ (${searchIndex.length.toLocaleString('vi-VN')} từ)...`}
                 className="w-full rounded-xl border border-slate-700/80 bg-slate-900 pl-10 pr-9 py-2.5 text-base text-slate-100 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
               />
               {query && (
@@ -582,31 +663,76 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
 
               {isOpen && query.trim().length > 0 && (
                 <div className="absolute left-0 right-0 top-12 z-50 rounded-2xl border border-slate-700/80 bg-[#111827] shadow-2xl overflow-hidden">
-                  {results.length === 0 ? (
-                    <div className="p-4 text-center text-sm text-slate-400">
-                      Không tìm thấy từ phù hợp với &ldquo;{query}&rdquo;.
+                  {phraseResults.length === 0 && wordResults.length === 0 ? (
+                    <div className="p-4 text-center space-y-2">
+                      <p className="text-xs text-slate-400">
+                        Chưa có &ldquo;{query.trim()}&rdquo; trong chỉ mục nội bộ.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleDirectLookupQuery}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 text-xs font-bold text-white transition"
+                      >
+                        <Search className="h-3.5 w-3.5" />
+                        Tra từ điển mở rộng
+                      </button>
                     </div>
                   ) : (
                     <div className="divide-y divide-slate-800/80 max-h-[60dvh] overflow-y-auto">
-                      {results.map((item) => (
+                      {phraseResults.map((ph) => (
+                        <button
+                          key={ph.id}
+                          type="button"
+                          onClick={() => handleOpenPhraseEntry(ph)}
+                          className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left bg-amber-500/5 hover:bg-amber-500/15 transition"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="font-bold text-amber-200">{ph.phrase}</span>
+                              <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                {ph.kind === 'phrasal-verb' ? 'Phrasal Verb' : ph.kind === 'idiom' ? 'Idiom' : 'Collocation'}
+                              </span>
+                            </div>
+                            <p className="truncate text-xs text-slate-300 mt-0.5">
+                              {ph.meanings[0]?.meaningVi}
+                            </p>
+                          </div>
+                          <span
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              speakText(ph.phrase.replace(/\([^)]*\)/g, '').trim(), { accent: 'en-US' });
+                            }}
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-amber-300"
+                            title="Nghe phát âm cụm từ"
+                          >
+                            <Volume2 className="h-4 w-4" />
+                          </span>
+                        </button>
+                      ))}
+
+                      {wordResults.map(({ primary: item, posList, meanings }) => (
                         <button
                           key={item.id}
                           type="button"
-                          onClick={() => {
-                            handleOpenEntry(item);
-                            setMobileSearchOpen(false);
-                          }}
+                          onClick={() => handleOpenWordEntry(item)}
                           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-slate-800/70 transition"
                         >
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
+                            <div className="flex items-center gap-1.5 flex-wrap">
                               <span className="font-bold text-slate-100">{item.word}</span>
-                              <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">
-                                {item.partOfSpeech}
-                              </span>
+                              {posList.map((p) => (
+                                <span
+                                  key={p}
+                                  className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300"
+                                >
+                                  {p}
+                                </span>
+                              ))}
                               <span className="font-mono text-xs text-slate-400">{item.ipaUS}</span>
                             </div>
-                            <p className="truncate text-xs text-slate-300 mt-0.5">{item.meaningVi}</p>
+                            <p className="truncate text-xs text-slate-300 mt-0.5">
+                              {meanings.slice(0, 3).join('; ')}
+                            </p>
                           </div>
                           <span
                             onClick={(e) => {
@@ -634,147 +760,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="fixed inset-0 z-20" onClick={() => setIsOpen(false)} />
       )}
 
-      {/* Quick Dictionary Detail Modal (lazy-loads full card from deck JSON) */}
-      {selectedEntry && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4"
-          onClick={closeModal}
-        >
-          <div
-            className="w-full max-w-xl rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 sm:p-6 shadow-2xl max-h-[90dvh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h3 className="text-2xl font-extrabold text-white">{selectedEntry.word}</h3>
-                  <span className="rounded-md bg-indigo-500/20 border border-indigo-400/30 px-2 py-0.5 text-xs font-bold text-indigo-300">
-                    {selectedEntry.partOfSpeech}
-                  </span>
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      playWordAudio(selectedEntry.word, {
-                        accent: 'en-US',
-                        audioUrl: selectedFullWord?.audioUrlUS,
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600/80 px-2.5 py-1 text-slate-200 transition"
-                  >
-                    <Volume2 className="h-3.5 w-3.5 text-cyan-400" />
-                    <span className="font-semibold">US</span>
-                    <span className="font-mono text-slate-300">
-                      {selectedFullWord?.ipaUS || selectedEntry.ipaUS}
-                    </span>
-                  </button>
-                  {selectedFullWord?.ipaUK && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        playWordAudio(selectedEntry.word, {
-                          accent: 'en-GB',
-                          audioUrl: selectedFullWord.audioUrlUK,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600/80 px-2.5 py-1 text-slate-200 transition"
-                    >
-                      <Volume2 className="h-3.5 w-3.5 text-amber-400" />
-                      <span className="font-semibold">UK</span>
-                      <span className="font-mono text-slate-300">{selectedFullWord.ipaUK}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => toggleSaveWord(selectedEntry.id, selectedEntry.deckId)}
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl border transition ${
-                    isWordSaved(selectedEntry.id)
-                      ? 'border-amber-400/50 bg-amber-500/20 text-amber-300'
-                      : 'border-slate-700 bg-slate-800 text-slate-400 hover:text-amber-300'
-                  }`}
-                  title="Lưu vào Từ vựng của tôi"
-                >
-                  <Star className={`h-4 w-4 ${isWordSaved(selectedEntry.id) ? 'fill-amber-400' : ''}`} />
-                </button>
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-400 hover:text-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-4 rounded-xl bg-slate-900/80 border border-slate-700/60 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Nghĩa tiếng Việt</p>
-              <p className="mt-1 text-base font-bold text-sky-300">{selectedEntry.meaningVi}</p>
-              {selectedFullWord?.definitionEn && (
-                <p className="mt-2 text-xs text-slate-300">{selectedFullWord.definitionEn}</p>
-              )}
-              {selectedFullWord?.definitionVi &&
-                selectedFullWord.definitionVi.trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase() !==
-                  (selectedFullWord.definitionEn || '').trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase() && (
-                  <p className="mt-1 text-xs text-slate-400 italic">{selectedFullWord.definitionVi}</p>
-                )}
-            </div>
-
-            {loadingDetail ? (
-              <div className="mt-5 flex items-center justify-center gap-2 py-6 text-xs text-slate-400">
-                <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
-                Đang tải ví dụ &amp; collocations...
-              </div>
-            ) : (
-              selectedFullWord && (
-                <>
-                  {selectedFullWord.examples.length > 0 && (
-                    <div className="mt-4 space-y-2">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Ví dụ song ngữ</p>
-                      {selectedFullWord.examples.map((ex, i) => (
-                        <div key={i} className="rounded-xl bg-slate-900/60 border border-slate-800 p-3">
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="text-sm text-slate-100 leading-relaxed">{ex.en}</p>
-                            <button
-                              type="button"
-                              onClick={() => speakText(ex.en, { accent: 'en-US' })}
-                              className="shrink-0 text-slate-400 hover:text-indigo-400"
-                              title="Nghe câu ví dụ"
-                            >
-                              <Volume2 className="h-4 w-4" />
-                            </button>
-                          </div>
-                          {ex.vi &&
-                            ex.vi.trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase() !==
-                              ex.en.trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase() && (
-                              <p className="mt-1 text-xs text-slate-400">{ex.vi}</p>
-                            )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="mt-4">
-                    <VocabExtensionBlock
-                      synonyms={selectedFullWord.synonyms}
-                      antonyms={selectedFullWord.antonyms}
-                      wordFamily={selectedFullWord.wordFamily}
-                      collocations={selectedFullWord.collocations}
-                      relationMeanings={selectedFullWord.relationMeanings}
-                      defaultOpen
-                      onQuickLookup={handleOpenEntry}
-                    />
-                  </div>
-                </>
-              )
-            )}
-          </div>
-        </div>
-      )}
+      {/* Unified Multi-Meaning & Phrase Quick Dictionary Modal */}
+      <VocabQuickDetailModal
+        target={quickModalTarget}
+        onClose={() => setQuickModalTarget(null)}
+        onSelectAnotherWord={(next) => setQuickModalTarget(next)}
+      />
     </>
   );
 };

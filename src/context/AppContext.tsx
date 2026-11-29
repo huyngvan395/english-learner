@@ -25,6 +25,7 @@ import {
   WrongQuestionRecord,
 } from '../types';
 import { loadVocabSearchIndex } from '../utils/vocabLoader';
+import { loadPhrases, PhraseEntry } from '../utils/phraseMatcher';
 import { playSave, playSuccess } from '../lib/soundEffects';
 import { useAuth } from './AuthContext';
 import {
@@ -98,6 +99,7 @@ interface AppContextValue {
   customWords: VocabWord[];
   searchIndex: SearchIndexEntry[];
   searchIndexLoading: boolean;
+  phrases: PhraseEntry[];
   notes: UserNote[];
   attempts: AttemptRecord[];
   profile: UserProfileStats;
@@ -191,6 +193,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
   const [rawSearchIndex, setRawSearchIndex] = useState<SearchIndexEntry[]>([]);
   const [searchIndexLoading, setSearchIndexLoading] = useState(true);
+  const [phrases, setPhrases] = useState<PhraseEntry[]>([]);
 
   const [notes, setNotes] = useState<UserNote[]>(() =>
     safeLoad(STORAGE_KEYS.NOTES, [])
@@ -252,6 +255,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       })
       .finally(() => {
         if (mounted) setSearchIndexLoading(false);
+      });
+    loadPhrases()
+      .then((list) => {
+        if (mounted) setPhrases(list);
+      })
+      .catch(() => {
+        // Silent fallback if phrases dataset unavailable
       });
     return () => {
       mounted = false;
@@ -864,21 +874,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           (w) => w.id === targetId || w.word.toLowerCase() === normalized
         );
         if (existingIdx >= 0) {
-          // Enrich an existing sparse customWord if richer hydrated IPA/definition/examples arrived
+          // Enrich/update an existing customWord with newly chosen contextual meaning or video example
           const cur = prev[existingIdx];
+          const incomingEx = item.examples && item.examples.length > 0 ? item.examples : [];
+          const mergedEx = [...cur.examples];
+          for (const ex of incomingEx) {
+            if (ex.en && !mergedEx.some((m) => m.en.toLowerCase() === ex.en.toLowerCase())) {
+              mergedEx.unshift(ex);
+            }
+          }
           const enriched: VocabWord = {
             ...cur,
+            pos: item.pos || cur.pos,
             ipaUS: cur.ipaUS && cur.ipaUS !== '/.../' ? cur.ipaUS : item.ipaUS || cur.ipaUS,
             ipaUK: cur.ipaUK && cur.ipaUK !== '/.../' ? cur.ipaUK : item.ipaUK || item.ipaUS || cur.ipaUK,
-            meaning: cur.meaning && cur.meaning !== cur.word ? cur.meaning : item.meaning.trim() || cur.meaning,
-            definitionEn: cur.definitionEn || item.definitionEn || '',
-            definitionVi: cur.definitionVi || item.definitionVi || '',
-            examples:
-              cur.examples && cur.examples.length > 0 && cur.examples[0]?.en
-                ? cur.examples
-                : item.examples && item.examples.length > 0
-                ? item.examples
-                : [],
+            meaning: item.meaning.trim() || cur.meaning,
+            definitionEn: item.definitionEn || cur.definitionEn || '',
+            definitionVi: item.definitionVi || cur.definitionVi || '',
+            examples: mergedEx.slice(0, 4),
           };
           const next = [...prev];
           next[existingIdx] = enriched;
@@ -1309,6 +1322,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         customWords,
         searchIndex,
         searchIndexLoading,
+        phrases,
         notes,
         attempts,
         profile,

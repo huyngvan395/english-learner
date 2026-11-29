@@ -1,5 +1,21 @@
-import { WordPOS } from '../types';
+import { SearchIndexEntry, VocabWord, WordPOS } from '../types';
 import { getEffectiveGeminiKey, getSavedGeminiModel } from './geminiWritingService';
+import { buildLemmaCandidates } from './lemmatizer';
+import { RelationDetailEntry } from './vocabLoader';
+
+export interface OnlineSenseItem {
+  definitionEn: string;
+  definitionVi?: string;
+  exampleEn?: string;
+  exampleVi?: string;
+  synonyms: string[];
+}
+
+export interface OnlinePosMeaningGroup {
+  rawPos: string; // e.g. 'verb', 'noun', 'adjective', 'adverb'
+  pos: WordPOS;
+  senses: OnlineSenseItem[];
+}
 
 export interface OnlineDictDetails {
   word: string;
@@ -13,13 +29,258 @@ export interface OnlineDictDetails {
   exampleVi: string;
   audioUrlUS?: string;
   audioUrlUK?: string;
+  meaningGroups?: OnlinePosMeaningGroup[];
+}
+
+export interface AggregatedPosGroup {
+  posKey: string; // 'v' | 'n' | 'adj' | 'adv' | 'phrase' | raw POS string
+  pos: WordPOS;
+  labelVi: string;
+  internalMeaningsVi: string[];
+  matchedEntries: SearchIndexEntry[];
+  onlineSenses: OnlineSenseItem[];
 }
 
 const VALID_POS = new Set<string>(['n', 'v', 'adj', 'adv', 'phrase']);
+const LOCAL_CACHE_KEY = 'tmh_dict_api_cache_v2';
+const MAX_LOCAL_CACHE_ITEMS = 180;
 
 // Session-level RAM caches so repeated lookups never re-hit external APIs
 const detailsCache = new Map<string, OnlineDictDetails>();
 const inFlightRequests = new Map<string, Promise<OnlineDictDetails>>();
+
+let localCacheHydrated = false;
+
+function hydrateLocalCacheOnce(): void {
+  if (localCacheHydrated || typeof window === 'undefined') return;
+  localCacheHydrated = true;
+  try {
+    const raw = window.localStorage.getItem(LOCAL_CACHE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as Record<string, OnlineDictDetails>;
+    if (parsed && typeof parsed === 'object') {
+      for (const [k, v] of Object.entries(parsed)) {
+        if (v && typeof v.word === 'string') {
+          detailsCache.set(k, v);
+        }
+      }
+    }
+  } catch {
+    // Ignore corrupted storage
+  }
+}
+
+function persistLocalCache(key: string, value: OnlineDictDetails): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = window.localStorage.getItem(LOCAL_CACHE_KEY);
+    const store: Record<string, OnlineDictDetails> = raw ? JSON.parse(raw) : {};
+    // Move/insert as most recent
+    delete store[key];
+    store[key] = value;
+    const keys = Object.keys(store);
+    if (keys.length > MAX_LOCAL_CACHE_ITEMS) {
+      for (const oldKey of keys.slice(0, keys.length - MAX_LOCAL_CACHE_ITEMS)) {
+        delete store[oldKey];
+      }
+    }
+    window.localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(store));
+  } catch {
+    // Fail-silent on quota / private mode
+  }
+}
+
+export const POS_DISPLAY_VI: Record<string, string> = {
+  v: 'Động từ (v)',
+  verb: 'Động từ (v)',
+  n: 'Danh từ (n)',
+  noun: 'Danh từ (n)',
+  adj: 'Tính từ (adj)',
+  adjective: 'Tính từ (adj)',
+  adv: 'Trạng từ (adv)',
+  adverb: 'Trạng từ (adv)',
+  phrase: 'Cụm từ',
+  preposition: 'Giới từ (prep)',
+  conjunction: 'Liên từ (conj)',
+  pronoun: 'Đại từ (pron)',
+  interjection: 'Thán từ (interj)',
+  exclamation: 'Thán từ',
+  determiner: 'Từ hạn định',
+};
+
+export function getPosLabelVi(rawPos: string): string {
+  const key = (rawPos || '').toLowerCase().trim();
+  return POS_DISPLAY_VI[key] || POS_DISPLAY_VI[normalizeWordPos(key)] || rawPos;
+}
+
+/**
+ * Split semicolon/slash separated Vietnamese glosses into clean deduplicated items
+ * (e.g. "vận hành, điều hành; chạy" -> ["vận hành, điều hành", "chạy"]).
+ */
+export function splitMeaningGlosses(raw?: string): string[] {
+  if (!raw) return [];
+  const cleaned = raw.replace(/^\[[^\]]+\]\s*/, '').trim();
+  if (!cleaned) return [];
+  const parts = cleaned
+    .split(/\s*[;/]\s*/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const p of parts) {
+    const k = p.toLowerCase();
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+const CUSTOM_DECK_IDS = new Set(['listening-saved', 'writing-saved', 'reading-saved', 'vocab-saved']);
+
+/**
+ * Aggregate ALL matching entries & POS groups for a word from our ~11,000-word internal
+ * dictionary (`searchIndex`), `customWords`, `relationDetail`, and optional async `onlineDetails`.
+ */
+export function aggregateMultiMeaningGroups(params: {
+  word: string;
+  searchIndex: SearchIndexEntry[];
+  customWords?: VocabWord[];
+  relationDetail?: RelationDetailEntry | null;
+  onlineDetails?: OnlineDictDetails | null;
+  preferredPos?: string;
+}): {
+  matchedEntries: SearchIndexEntry[];
+  groups: AggregatedPosGroup[];
+  allVietnameseGlosses: string[];
+} {
+  const { word, searchIndex, customWords = [], relationDetail, onlineDetails, preferredPos } = params;
+  const clean = word.trim().toLowerCase();
+  if (!clean) return { matchedEntries: [], groups: [], allVietnameseGlosses: [] };
+
+  const candidates = buildLemmaCandidates(clean);
+  const standardRows = searchIndex.filter((r) => !CUSTOM_DECK_IDS.has(r.deckId));
+
+  // Collect ALL entries matching the best candidate (exact first, then lemma)
+  let matchedEntries: SearchIndexEntry[] = [];
+  for (const cand of candidates) {
+    const hits = standardRows.filter((r) => r.word.toLowerCase() === cand);
+    if (hits.length > 0) {
+      matchedEntries = hits;
+      break;
+    }
+  }
+
+  // Fallback to customWords / full searchIndex if not in standard decks
+  if (matchedEntries.length === 0) {
+    for (const cand of candidates) {
+      const hits = searchIndex.filter((r) => r.word.toLowerCase() === cand);
+      if (hits.length > 0) {
+        matchedEntries = hits;
+        break;
+      }
+    }
+  }
+
+  const groupMap = new Map<string, AggregatedPosGroup>();
+
+  const ensureGroup = (posKey: string, pos: WordPOS): AggregatedPosGroup => {
+    const existing = groupMap.get(posKey);
+    if (existing) return existing;
+    const g: AggregatedPosGroup = {
+      posKey,
+      pos,
+      labelVi: getPosLabelVi(posKey),
+      internalMeaningsVi: [],
+      matchedEntries: [],
+      onlineSenses: [],
+    };
+    groupMap.set(posKey, g);
+    return g;
+  };
+
+  const pushGloss = (group: AggregatedPosGroup, rawMeaning?: string) => {
+    const glosses = splitMeaningGlosses(rawMeaning);
+    for (const gl of glosses) {
+      if (!group.internalMeaningsVi.some((x) => x.toLowerCase() === gl.toLowerCase())) {
+        group.internalMeaningsVi.push(gl);
+      }
+    }
+  };
+
+  // 1) Internal dictionary entries (all POS & all decks)
+  for (const row of matchedEntries) {
+    const p = normalizeWordPos(row.partOfSpeech);
+    const g = ensureGroup(p, p);
+    g.matchedEntries.push(row);
+    pushGloss(g, row.meaningVi);
+  }
+
+  // 2) Custom words (user saved)
+  for (const cw of customWords) {
+    if (candidates.includes(cw.word.toLowerCase())) {
+      const p = normalizeWordPos(cw.pos);
+      const g = ensureGroup(p, p);
+      pushGloss(g, cw.meaning);
+    }
+  }
+
+  // 3) Relation detail entry
+  if (relationDetail?.meaningVi) {
+    const p = normalizeWordPos(relationDetail.pos);
+    const g = ensureGroup(p, p);
+    pushGloss(g, relationDetail.meaningVi);
+  }
+
+  // 4) Async dictionaryapi.dev meaningGroups enrichment
+  if (onlineDetails?.meaningGroups && onlineDetails.meaningGroups.length > 0) {
+    for (const og of onlineDetails.meaningGroups) {
+      const key = VALID_POS.has(og.pos) && ['noun', 'verb', 'adjective', 'adverb'].includes(og.rawPos)
+        ? og.pos
+        : og.rawPos || og.pos;
+      const g = ensureGroup(key, og.pos);
+      for (const sense of og.senses) {
+        if (
+          sense.definitionEn &&
+          !g.onlineSenses.some((s) => s.definitionEn.toLowerCase() === sense.definitionEn.toLowerCase())
+        ) {
+          g.onlineSenses.push(sense);
+        }
+      }
+    }
+  } else if (onlineDetails?.meaningVi && groupMap.size === 0) {
+    const p = normalizeWordPos(onlineDetails.pos);
+    const g = ensureGroup(p, p);
+    pushGloss(g, onlineDetails.meaningVi);
+  }
+
+  const pref = preferredPos ? normalizeWordPos(preferredPos) : null;
+  const posPriority: Record<string, number> = { v: 1, n: 2, adj: 3, adv: 4, phrase: 5 };
+  const groups = Array.from(groupMap.values()).sort((a, b) => {
+    if (pref) {
+      if (a.pos === pref && b.pos !== pref) return -1;
+      if (b.pos === pref && a.pos !== pref) return 1;
+    }
+    const pa = posPriority[a.posKey] ?? 10;
+    const pb = posPriority[b.posKey] ?? 10;
+    return pa - pb;
+  });
+
+  const allVietnameseGlosses: string[] = [];
+  const seenVi = new Set<string>();
+  for (const g of groups) {
+    for (const vi of g.internalMeaningsVi) {
+      const k = vi.toLowerCase();
+      if (!seenVi.has(k)) {
+        seenVi.add(k);
+        allVietnameseGlosses.push(vi);
+      }
+    }
+  }
+
+  return { matchedEntries, groups, allVietnameseGlosses };
+}
 
 export function normalizeWordPos(raw?: string, fallback: WordPOS = 'n'): WordPOS {
   const s = (raw || '').toLowerCase().trim();
@@ -81,25 +342,29 @@ export async function translateEnToViFast(text: string): Promise<string> {
 }
 
 export function getCachedOnlineDictDetails(word: string, preferredPos?: string): OnlineDictDetails | null {
+  hydrateLocalCacheOnce();
   const key = `${word.trim().toLowerCase()}|${preferredPos ? normalizeWordPos(preferredPos) : ''}`;
   return detailsCache.get(key) || detailsCache.get(`${word.trim().toLowerCase()}|`) || null;
 }
 
 /**
- * Fetch IPA (US/UK), POS-aware English definition, example sentence, and audio from
- * `dictionaryapi.dev` + fast Vietnamese translations for meaning, definition, and example.
- * Results are cached in a session-level `Map` with in-flight request deduplication.
+ * Fetch IPA (US/UK), ALL POS meaning groups with numbered definitions, examples & synonyms from
+ * `dictionaryapi.dev` + fast Vietnamese translations.
+ * Results are cached in BOTH RAM and `localStorage` (`tmh_dict_api_cache_v2`) with in-flight deduplication.
+ * Completely fail-silent when offline or word is not found.
  */
 export async function fetchOnlineDictDetails(
   term: string,
   preferredPos?: string
 ): Promise<OnlineDictDetails> {
+  hydrateLocalCacheOnce();
   const cleanTerm = term.trim();
   const normalizedPos = preferredPos ? normalizeWordPos(preferredPos) : '';
   const cacheKey = `${cleanTerm.toLowerCase()}|${normalizedPos}`;
+  const baseKey = `${cleanTerm.toLowerCase()}|`;
 
-  const cached = detailsCache.get(cacheKey);
-  if (cached) return cached;
+  const cached = detailsCache.get(cacheKey) || (detailsCache.get(baseKey)?.meaningGroups ? detailsCache.get(baseKey) : undefined);
+  if (cached && cached.meaningGroups) return cached;
 
   const existing = inFlightRequests.get(cacheKey);
   if (existing) return existing;
@@ -129,6 +394,7 @@ export async function fetchOnlineDictDetails(
       : 'phrase';
     let definitionEn = '';
     let exampleEn = '';
+    const meaningGroupsMap = new Map<string, OnlinePosMeaningGroup>();
 
     if (Array.isArray(dictJson) && dictJson[0]) {
       // Collect phonetics across all returned dictionary entries
@@ -156,14 +422,47 @@ export async function fetchOnlineDictDetails(
       if (!ipaUK) ipaUK = ipaUS;
       if (!ipaUS) ipaUS = ipaUK;
 
-      // Pick the best meaning block (prefer matching POS if provided)
+      // Collect ALL POS meanings across all entries returned by dictionaryapi.dev
       const allMeanings: Array<{
         partOfSpeech?: string;
-        definitions?: Array<{ definition?: string; example?: string }>;
+        synonyms?: string[];
+        definitions?: Array<{ definition?: string; example?: string; synonyms?: string[] }>;
       }> = [];
       for (const entry of dictJson) {
         if (Array.isArray(entry?.meanings)) {
           allMeanings.push(...entry.meanings);
+        }
+      }
+
+      for (const m of allMeanings) {
+        const rawPos = (m.partOfSpeech || '').toLowerCase().trim();
+        if (!rawPos) continue;
+        const normP = normalizeWordPos(rawPos, pos);
+        let group = meaningGroupsMap.get(rawPos);
+        if (!group) {
+          group = { rawPos, pos: normP, senses: [] };
+          meaningGroupsMap.set(rawPos, group);
+        }
+        const groupSyns = Array.isArray(m.synonyms)
+          ? m.synonyms.filter((s) => typeof s === 'string' && s.trim()).slice(0, 5)
+          : [];
+        const defs = Array.isArray(m.definitions) ? m.definitions : [];
+        for (const d of defs) {
+          const defText = typeof d?.definition === 'string' ? d.definition.trim() : '';
+          if (!defText) continue;
+          if (group.senses.some((s) => s.definitionEn.toLowerCase() === defText.toLowerCase())) {
+            continue;
+          }
+          const defSyns = Array.isArray(d?.synonyms)
+            ? d.synonyms.filter((s) => typeof s === 'string' && s.trim()).slice(0, 4)
+            : [];
+          const mergedSyns = Array.from(new Set([...defSyns, ...(group.senses.length === 0 ? groupSyns : [])])).slice(0, 5);
+          group.senses.push({
+            definitionEn: defText,
+            exampleEn: typeof d?.example === 'string' && d.example.trim() ? d.example.trim() : undefined,
+            synonyms: mergedSyns,
+          });
+          if (group.senses.length >= 6) break;
         }
       }
 
@@ -178,14 +477,12 @@ export async function fetchOnlineDictDetails(
         if (defs[0]?.definition) {
           definitionEn = defs[0].definition.trim();
         }
-        // Prefer the first definition that includes a real example sentence
         const withExample = defs.find((d) => typeof d?.example === 'string' && d.example.trim());
         if (withExample?.example) {
           exampleEn = withExample.example.trim();
         }
       }
 
-      // If preferred POS block had no example, scan other meanings for a valid example
       if (!exampleEn) {
         for (const m of allMeanings) {
           const defs = Array.isArray(m.definitions) ? m.definitions : [];
@@ -198,7 +495,9 @@ export async function fetchOnlineDictDetails(
       }
     }
 
-    // Translate English definition & example in parallel
+    const meaningGroups = Array.from(meaningGroupsMap.values()).filter((g) => g.senses.length > 0);
+
+    // Translate primary English definition & example in parallel
     const [definitionVi, exampleVi] = await Promise.all([
       definitionEn ? translateEnToViFast(definitionEn) : Promise.resolve(''),
       exampleEn ? translateEnToViFast(exampleEn) : Promise.resolve(''),
@@ -216,11 +515,13 @@ export async function fetchOnlineDictDetails(
       exampleVi: normCmp(exampleVi) !== normCmp(exampleEn) ? exampleVi : '',
       audioUrlUS,
       audioUrlUK,
+      meaningGroups,
     };
 
     detailsCache.set(cacheKey, result);
-    if (!detailsCache.has(`${cleanTerm.toLowerCase()}|`)) {
-      detailsCache.set(`${cleanTerm.toLowerCase()}|`, result);
+    detailsCache.set(baseKey, result);
+    if (meaningGroups.length > 0 || result.meaningVi || result.ipaUS) {
+      persistLocalCache(baseKey, result);
     }
     return result;
   })();
