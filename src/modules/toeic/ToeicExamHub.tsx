@@ -365,8 +365,8 @@ export const ToeicExamHub: React.FC = () => {
     );
   }
 
-  // Active Exam Runner View
-  if (activeTest) {
+  // Active Exam Runner View (strictly bound to routeTestId so Back never flashes stale state)
+  if (routeTestId && activeTest && activeTest.data.id === routeTestId) {
     return (
       <ToeicTestRunner
         test={activeTest.data}
@@ -379,8 +379,8 @@ export const ToeicExamHub: React.FC = () => {
     );
   }
 
-  // Active Drill Runner View
-  if (activeDrill) {
+  // Active Drill Runner View (strictly bound to routeDrillId)
+  if (routeDrillId && !routeTestId && activeDrill && activeDrill.id === routeDrillId) {
     return (
       <ToeicDrillRunner
         drill={activeDrill}

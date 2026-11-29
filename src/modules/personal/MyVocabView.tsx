@@ -272,7 +272,7 @@ export const MyVocabView: React.FC = () => {
       return;
     }
     if (searchIndexLoading) return;
-    if (studyWords && studyWords.length > 0) {
+    if (urlMode && studyWords && studyWords.length > 0) {
       if (studyMode !== urlMode) setStudyMode(urlMode);
       return;
     }
@@ -329,7 +329,7 @@ export const MyVocabView: React.FC = () => {
     );
   }
 
-  if (studyWords && studyWords.length > 0) {
+  if (urlMode && studyWords && studyWords.length > 0) {
     if (studyMode === 'active-recall' && activeRecallTopic) {
       return (
         <div className="space-y-4">

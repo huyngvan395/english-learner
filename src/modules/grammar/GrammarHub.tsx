@@ -125,7 +125,7 @@ const GrammarOverview: React.FC<GrammarOverviewProps> = ({ catalog, loading, err
               Ngữ Pháp TOEIC Từ Cơ Bản Đến 990
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-              Mỗi chuyên đề gồm bảng công thức, dấu hiệu nhận biết 3 giây, bẫy kinh điển ETS và 12 bài tập thực hành giải thích 3 lớp.
+              Mỗi chuyên đề gồm bảng công thức, dấu hiệu nhận biết 3 giây, bẫy kinh điển ETS và 12–13 bài tập thực hành giải thích 3 lớp.
             </p>
           </div>
 
@@ -231,17 +231,17 @@ const GrammarOverview: React.FC<GrammarOverviewProps> = ({ catalog, loading, err
         <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 text-center space-y-2">
           <Award className="mx-auto h-10 w-10 text-violet-500" />
           <p className="text-base font-extrabold text-slate-900 dark:text-white">
-            Chặng Nâng cao (800–990) — Sắp cập nhật ở Phần 2!
+            Chưa có chuyên đề ngữ pháp nào trong bộ lọc này
           </p>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            8 chuyên đề nâng cao (Mệnh đề quan hệ, Câu điều kiện, Đảo ngữ, Giả định, Liên từ nâng cao, Rút gọn mệnh đề...) đang sẵn sàng bổ sung tiếp theo.
+            Hãy chuyển sang &ldquo;Tất cả lộ trình&rdquo; để xem toàn bộ {catalog.length} chuyên đề ngữ pháp TOEIC từ Cơ bản đến 990.
           </p>
           <button
             type="button"
             onClick={() => setStageFilter('all')}
             className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
           >
-            Xem 8 chuyên đề Cơ bản &amp; Trung cấp
+            Xem toàn bộ chuyên đề
           </button>
         </div>
       ) : (

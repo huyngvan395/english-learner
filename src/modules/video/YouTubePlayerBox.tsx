@@ -1,5 +1,6 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import {
+  Languages,
   Pause,
   Play,
   Repeat,
@@ -102,7 +103,10 @@ interface YouTubePlayerBoxProps {
   canNext: boolean;
   onTimeUpdate?: (timeSec: number) => void;
   onSegmentEnd?: () => void;
+  onPlayingChange?: (playing: boolean) => void;
   sentenceLabel?: string;
+  showSubVi?: boolean;
+  onToggleSubVi?: () => void;
 }
 
 const PLAYBACK_RATES = [0.75, 0.8, 1, 1.2];
@@ -125,7 +129,10 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
       canNext,
       onTimeUpdate,
       onSegmentEnd,
+      onPlayingChange,
       sentenceLabel,
+      showSubVi,
+      onToggleSubVi,
     },
     ref
   ) => {
@@ -139,6 +146,11 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
     const [rate, setRate] = useState(1);
     const [volume, setVolume] = useState(100);
     const [muted, setMuted] = useState(false);
+
+    // Sync playing status to parent (used by slim mobile mini-bar in Dictation mode)
+    useEffect(() => {
+      onPlayingChange?.(isPlaying);
+    }, [isPlaying, onPlayingChange]);
 
     // Keep latest props accessible inside polling loop without re-creating player
     const configRef = useRef({
@@ -476,8 +488,8 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
           )}
         </div>
 
-        {/* Custom Controls Deck */}
-        <div className="p-3 sm:p-4 space-y-3 bg-slate-50/90 dark:bg-[#0F172A]/95 border-t border-slate-200 dark:border-slate-800">
+        {/* Custom Controls Deck (Compact & Thumb-Friendly on Mobile 360px-430px) */}
+        <div className="p-2.5 sm:p-4 space-y-2 sm:space-y-3 bg-slate-50/90 dark:bg-[#0F172A]/95 border-t border-slate-200 dark:border-slate-800">
           {/* Scrubber + Timestamps */}
           <div className="space-y-1">
             <input
@@ -501,15 +513,17 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
             </div>
           </div>
 
-          {/* Primary Transport Buttons + Speed Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
+          {/* Primary Transport Buttons + Speed / Volume / EN-VI Toggle */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
+            {/* Row 1 on Mobile: 5 Core Thumb-Friendly Transport Buttons */}
+            <div className="grid grid-cols-5 sm:flex items-center gap-1.5">
               <button
                 type="button"
                 disabled={!canPrev}
                 onClick={onPrevSentence}
                 title="Câu trước (←)"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
+                aria-label="Câu trước"
+                className="flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
               >
                 <SkipBack className="h-4 w-4" />
               </button>
@@ -518,7 +532,8 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
                 type="button"
                 onClick={onReplaySentence}
                 title="Nghe lại câu hiện tại (Ctrl)"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-indigo-600 dark:text-cyan-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition active:scale-95"
+                aria-label="Nghe lại câu hiện tại"
+                className="flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-indigo-600 dark:text-cyan-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition active:scale-95"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -527,7 +542,8 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
                 type="button"
                 onClick={handleTogglePlayClick}
                 title="Phát / Dừng (Space)"
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow hover:brightness-110 transition active:scale-95"
+                aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
+                className="flex min-h-[42px] sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow hover:brightness-110 transition active:scale-95"
               >
                 {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
               </button>
@@ -536,7 +552,9 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
                 type="button"
                 onClick={onToggleLoop}
                 title="Lặp 1 câu"
-                className={`flex h-10 w-10 items-center justify-center rounded-xl border transition active:scale-95 ${
+                aria-label="Bật hoặc tắt lặp câu hiện tại"
+                aria-pressed={loopSegment}
+                className={`flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition active:scale-95 ${
                   loopSegment
                     ? 'border-amber-400 bg-amber-100 text-amber-800 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300'
                     : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -550,41 +568,62 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
                 disabled={!canNext}
                 onClick={onNextSentence}
                 title="Câu sau (→)"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
+                aria-label="Câu sau"
+                className="flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
               >
                 <SkipForward className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Volume + Playback Rate Switcher */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-2 py-1">
-                <button
-                  type="button"
-                  onClick={() => setMuted((m) => !m)}
-                  title={muted ? 'Bật âm thanh video' : 'Tắt tiếng video'}
-                  className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition"
-                >
-                  {muted || volume === 0 ? (
-                    <VolumeX className="h-3.5 w-3.5 text-rose-500" />
-                  ) : (
-                    <Volume2 className="h-3.5 w-3.5" />
-                  )}
-                </button>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={muted ? 0 : volume}
-                  onChange={(e) => {
-                    const next = Number(e.target.value);
-                    setVolume(next);
-                    if (next > 0 && muted) setMuted(false);
-                  }}
-                  aria-label="Âm lượng video"
-                  className="hidden sm:block w-14 h-1 accent-indigo-600 dark:accent-indigo-400 cursor-pointer"
-                />
+            {/* Row 2 on Mobile: Volume + EN/VI Toggle + Speed Switcher */}
+            <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-1.5">
+                <div className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-2.5 py-1">
+                  <button
+                    type="button"
+                    onClick={() => setMuted((m) => !m)}
+                    title={muted ? 'Bật âm thanh video' : 'Tắt tiếng video'}
+                    aria-label={muted ? 'Bật âm thanh video' : 'Tắt tiếng video'}
+                    className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition"
+                  >
+                    {muted || volume === 0 ? (
+                      <VolumeX className="h-4 w-4 text-rose-500" />
+                    ) : (
+                      <Volume2 className="h-4 w-4" />
+                    )}
+                  </button>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={muted ? 0 : volume}
+                    onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setVolume(next);
+                      if (next > 0 && muted) setMuted(false);
+                    }}
+                    aria-label="Âm lượng video"
+                    className="hidden sm:block w-14 h-1 accent-indigo-600 dark:accent-indigo-400 cursor-pointer"
+                  />
+                </div>
+
+                {onToggleSubVi && (
+                  <button
+                    type="button"
+                    onClick={onToggleSubVi}
+                    title={showSubVi ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}
+                    aria-pressed={Boolean(showSubVi)}
+                    className={`min-h-[36px] inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold transition active:scale-95 ${
+                      showSubVi
+                        ? 'border-cyan-400 bg-cyan-50 text-cyan-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-200'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    <Languages className="h-3.5 w-3.5" />
+                    <span>VI</span>
+                  </button>
+                )}
               </div>
 
               <div className="flex items-center rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-0.5">
@@ -593,7 +632,7 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
                     key={r}
                     type="button"
                     onClick={() => setRate(r)}
-                    className={`px-2 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                    className={`min-h-[32px] px-2 py-1 rounded-lg text-[11px] font-bold transition ${
                       rate === r
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'

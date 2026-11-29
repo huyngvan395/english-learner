@@ -115,12 +115,16 @@ export const VocabHub: React.FC = () => {
     );
   }
 
-  if (activeDeck) {
+  if (deckId && activeDeck && activeDeck.id === deckId) {
     return (
       <DeckStudyView
         deck={activeDeck}
         initialTopicId={topicId}
-        onBack={() => navigate('/vocabulary')}
+        onBack={() => {
+          setActiveDeck(null);
+          setLoadError(null);
+          navigate('/vocabulary');
+        }}
       />
     );
   }

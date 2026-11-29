@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { VocabWord } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { speakText } from '../../utils/speech';
+import { playWordAudio } from '../../utils/speech';
 import { playCorrect, playFlip, playSuccess, playWrong } from '../../lib/soundEffects';
 
 export type QuizModeType = 'meaning' | 'listening' | 'cloze' | 'matching';
@@ -61,6 +61,13 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
   const [wrongPair, setWrongPair] = useState<{ left: string; right: string } | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [matchingMistakes, setMatchingMistakes] = useState(0);
+  const wrongPairTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (wrongPairTimerRef.current) window.clearTimeout(wrongPairTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setQIdx(0);
@@ -76,6 +83,10 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
     setSelectedLeft(null);
     setSelectedRight(null);
     setMatchedIds([]);
+    if (wrongPairTimerRef.current) {
+      window.clearTimeout(wrongPairTimerRef.current);
+      wrongPairTimerRef.current = null;
+    }
     setWrongPair(null);
     setElapsedSec(0);
     setMatchingMistakes(0);
@@ -92,10 +103,14 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
 
   const currentWord = quizItems[qIdx];
 
-  // Auto-speak in Listening quiz mode
+  // Auto-speak in Listening quiz mode (prefers studio MP3 audio with TTS fallback)
   useEffect(() => {
     if (mode === 'listening' && currentWord && !finished) {
-      speakText(currentWord.word, { accent: 'en-US', rate: 0.95 });
+      playWordAudio(currentWord.word, {
+        accent: 'en-US',
+        rate: 0.95,
+        audioUrl: currentWord.audioUrlUS || currentWord.audioUrlUK,
+      });
     }
   }, [mode, qIdx, currentWord?.id, finished]);
 
@@ -204,7 +219,9 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
       playWrong();
       setMatchingMistakes((m) => m + 1);
       setWrongPair({ left: leftId, right: rightId });
-      window.setTimeout(() => {
+      if (wrongPairTimerRef.current) window.clearTimeout(wrongPairTimerRef.current);
+      wrongPairTimerRef.current = window.setTimeout(() => {
+        wrongPairTimerRef.current = null;
         setWrongPair(null);
         setSelectedLeft(null);
         setSelectedRight(null);
@@ -298,7 +315,8 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
                   type="button"
                   disabled={isMatched}
                   onClick={() => {
-                    speakText(w.word, { accent: 'en-US' });
+                    if (wrongPair) return;
+                    playWordAudio(w.word, { accent: 'en-US', audioUrl: w.audioUrlUS || w.audioUrlUK });
                     setSelectedLeft(w.id);
                     attemptMatch(w.id, selectedRight);
                   }}
@@ -335,6 +353,7 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
                   type="button"
                   disabled={isMatched}
                   onClick={() => {
+                    if (wrongPair) return;
                     setSelectedRight(w.id);
                     attemptMatch(selectedLeft, w.id);
                   }}
@@ -421,7 +440,12 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
               <span className="font-mono">{currentWord.ipaUS}</span>
               <button
                 type="button"
-                onClick={() => speakText(currentWord.word, { accent: 'en-US' })}
+                onClick={() =>
+                  playWordAudio(currentWord.word, {
+                    accent: 'en-US',
+                    audioUrl: currentWord.audioUrlUS || currentWord.audioUrlUK,
+                  })
+                }
                 className="rounded-lg bg-slate-800 p-1.5 text-cyan-400 hover:bg-indigo-600 hover:text-white transition"
               >
                 <Volume2 className="h-3.5 w-3.5" />
@@ -440,7 +464,13 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => speakText(currentWord.word, { accent: 'en-US', rate: 1.0 })}
+              onClick={() =>
+                playWordAudio(currentWord.word, {
+                  accent: 'en-US',
+                  rate: 1.0,
+                  audioUrl: currentWord.audioUrlUS || currentWord.audioUrlUK,
+                })
+              }
               className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-glow hover:from-blue-500 hover:to-indigo-500 transition active:scale-95"
             >
               <Volume2 className="h-5 w-5" />
@@ -448,7 +478,13 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
             </button>
             <button
               type="button"
-              onClick={() => speakText(currentWord.word, { accent: 'en-GB', rate: 0.75 })}
+              onClick={() =>
+                playWordAudio(currentWord.word, {
+                  accent: 'en-GB',
+                  rate: 0.75,
+                  audioUrl: currentWord.audioUrlUK || currentWord.audioUrlUS,
+                })
+              }
               className="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-800 px-5 py-3.5 text-sm font-bold text-slate-200 hover:border-cyan-500/50 transition"
             >
               <Volume2 className="h-4 w-4 text-amber-400" />

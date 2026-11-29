@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   BookOpenCheck,
@@ -34,6 +34,7 @@ const VALID_TABS: StudyTab[] = ['active-recall', 'flashcard', 'meaning', 'listen
 
 export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopicId, onBack }) => {
   const { vocabProgress, toggleSaveWord, isWordSaved } = useApp();
+  const { deckId: routeDeckId } = useParams<{ deckId?: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -54,8 +55,9 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
   const activeTab: StudyTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : 'active-recall';
   const [mobileTopicsOpen, setMobileTopicsOpen] = useState(false);
 
-  // Normalize /vocabulary/:deckId -> /vocabulary/:deckId/:topicId on mount
+  // Normalize /vocabulary/:deckId -> /vocabulary/:deckId/:topicId ONLY when still inside this deck route
   useEffect(() => {
+    if (routeDeckId !== deck.id) return;
     if (!initialTopicId || !topics.some((t) => t.id === initialTopicId)) {
       const qs = searchParams.toString();
       navigate(
@@ -63,7 +65,7 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
         { replace: true }
       );
     }
-  }, [deck.id, initialTopicId, topics, navigate, searchParams]);
+  }, [routeDeckId, deck.id, initialTopicId, topics, navigate, searchParams]);
 
   const activeTopicIndex = Math.max(
     0,
@@ -125,7 +127,7 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 transition shrink-0"
+              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl px-1.5 py-1 text-xs font-bold text-sky-400 hover:text-sky-300 active:scale-95 transition shrink-0"
             >
               <ArrowLeft className="h-4 w-4" />
               <span className="sm:hidden">Kho thẻ</span>
@@ -316,6 +318,7 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
             deckTitle={deck.title}
             hasNextTopic={activeTopicIndex + 1 < topics.length}
             onGoNextTopic={handleGoNextTopic}
+            onBackToDecks={onBack}
           />
         )}
 

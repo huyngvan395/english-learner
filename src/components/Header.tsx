@@ -118,6 +118,22 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const mobileInputRef = useRef<HTMLInputElement | null>(null);
+  const lookupReqIdRef = useRef(0);
+
+  // Close Quick Dictionary modal on Escape key
+  useEffect(() => {
+    if (!selectedEntry) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        lookupReqIdRef.current += 1;
+        setSelectedEntry(null);
+        setSelectedFullWord(null);
+        setLoadingDetail(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedEntry]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -137,6 +153,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   }, [query, searchIndex]);
 
   const handleOpenEntry = async (entry: SearchIndexEntry) => {
+    const reqId = ++lookupReqIdRef.current;
     setSelectedEntry(entry);
     setSelectedFullWord(null);
     setIsOpen(false);
@@ -145,21 +162,29 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     const customMatch = customWords.find((w) => w.id === entry.id);
     if (customMatch) {
       setSelectedFullWord(customMatch);
+      setLoadingDetail(false);
       return;
     }
 
     setLoadingDetail(true);
     try {
       const full = await loadFullWord(entry.deckId, entry.id);
-      setSelectedFullWord(full);
+      if (lookupReqIdRef.current === reqId) {
+        setSelectedFullWord(full);
+      }
     } catch {
-      setSelectedFullWord(null);
+      if (lookupReqIdRef.current === reqId) {
+        setSelectedFullWord(null);
+      }
     } finally {
-      setLoadingDetail(false);
+      if (lookupReqIdRef.current === reqId) {
+        setLoadingDetail(false);
+      }
     }
   };
 
   const closeModal = () => {
+    lookupReqIdRef.current += 1;
     setSelectedEntry(null);
     setSelectedFullWord(null);
     setLoadingDetail(false);

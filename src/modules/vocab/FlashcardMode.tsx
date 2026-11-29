@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -24,11 +24,13 @@ interface FlashcardModeProps {
 
 function highlightKeyword(sentence: string, keyword: string): React.ReactNode {
   const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!escaped) return sentence;
   const root = escaped.length > 5 ? escaped.slice(0, -1) : escaped;
   const regex = new RegExp(`(${root}[a-zA-Z]*)`, 'gi');
   const parts = sentence.split(regex);
+  // With a single capturing group, split() places every matched token at odd indices cleanly (avoids /g lastIndex bug)
   return parts.map((part, idx) =>
-    regex.test(part) ? (
+    idx % 2 === 1 ? (
       <span key={idx} className="font-bold text-cyan-300 underline decoration-cyan-400/60 underline-offset-2">
         {part}
       </span>
@@ -69,6 +71,20 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
   const [accent, setAccent] = useState<AccentType>('en-US');
   const [speed, setSpeed] = useState<number>(1.0);
   const [requeueToast, setRequeueToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  // Sync queue cleanly if words prop changes without remounting (e.g. MyVocabView updates)
+  useEffect(() => {
+    setQueue(initialQueue);
+    setIndex((prev) => (initialQueue.length > 0 ? Math.min(prev, initialQueue.length - 1) : 0));
+    setFlipped(false);
+  }, [initialQueue]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   // Sync ?card=<1-based> in URL so F5 keeps the exact flashcard
   useEffect(() => {
@@ -124,10 +140,12 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
     markWordStatus(current.id, status);
     setFlipped(false);
 
-    // Spaced repetition inside current session: re-insert forgotten/vague cards 2-3 positions ahead
+    // Spaced repetition inside current session: re-insert forgotten/vague cards 2-4 positions ahead (capped to prevent infinite queue bloat)
     if (status === 'forgotten' || status === 'vague') {
       const offset = status === 'forgotten' ? 2 : 4;
       setQueue((prev) => {
+        const upcoming = prev.slice(index + 1);
+        if (upcoming.some((w) => w.id === current.id)) return prev;
         const next = [...prev];
         const insertAt = Math.min(next.length, index + 1 + offset);
         next.splice(insertAt, 0, current);
@@ -138,7 +156,11 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
           ? `SRS: "${current.word}" sẽ lặp lại sau 2 thẻ để củng cố trí nhớ!`
           : `SRS: "${current.word}" sẽ lặp lại sớm trong phiên ôn này.`
       );
-      window.setTimeout(() => setRequeueToast(null), 2600);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = window.setTimeout(() => {
+        toastTimerRef.current = null;
+        setRequeueToast(null);
+      }, 2600);
     }
 
     if (index + 1 < queue.length) {

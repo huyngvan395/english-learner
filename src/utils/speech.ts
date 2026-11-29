@@ -63,6 +63,14 @@ export function pickVoice(accent: AccentType = 'en-US', gender?: 'male' | 'femal
 }
 
 export function stopSpeaking(): void {
+  if (activeWordAudio) {
+    try {
+      activeWordAudio.pause();
+    } catch {
+      // Ignore audio pause errors
+    }
+    activeWordAudio = null;
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }

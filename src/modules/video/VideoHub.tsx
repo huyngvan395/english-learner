@@ -16,6 +16,7 @@ import {
   Mic,
   Play,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Star,
   Subtitles,
@@ -43,8 +44,17 @@ const PAGE_SIZE = 24;
 
 type VideoSortOption = 'newest' | 'wpm_asc' | 'duration_asc';
 type ChannelSortOption = 'most_videos' | 'famous_first' | 'alpha';
+type AccentFilterOption = 'ALL' | 'US' | 'UK' | 'AU' | 'CA';
 
 const CEFR_FILTERS: ('Tất cả' | VideoCefrLevel)[] = ['Tất cả', 'A1', 'A2', 'B1', 'B2', 'C1'];
+
+const ACCENT_FILTERS: { id: AccentFilterOption; label: string }[] = [
+  { id: 'ALL', label: 'Tất cả giọng' },
+  { id: 'US', label: 'Mỹ (US)' },
+  { id: 'UK', label: 'Anh (UK)' },
+  { id: 'AU', label: 'Úc (AU)' },
+  { id: 'CA', label: 'Canada (CA)' },
+];
 
 const CEFR_ORDER: Record<VideoCefrLevel, number> = {
   A1: 1,
@@ -142,11 +152,13 @@ const VideoCatalogHome: React.FC = () => {
   const [query, setQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<'Tất cả' | VideoCefrLevel>('Tất cả');
   const [topicFilter, setTopicFilter] = useState('Tất cả');
+  const [accentFilter, setAccentFilter] = useState<AccentFilterOption>('ALL');
   const [sortBy, setSortBy] = useState<VideoSortOption>('newest');
   const [onlyMyVideos, setOnlyMyVideos] = useState(false);
   const [selectedChannel, setSelectedChannel] = useState<string | null>(
     () => searchParams.get('channel') || null
   );
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [pasteModalOpen, setPasteModalOpen] = useState(false);
 
@@ -181,7 +193,13 @@ const VideoCatalogHome: React.FC = () => {
   // Reset pagination to first 24 cards whenever any filter or sort changes
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [query, levelFilter, topicFilter, sortBy, onlyMyVideos, selectedChannel]);
+  }, [query, levelFilter, topicFilter, accentFilter, sortBy, onlyMyVideos, selectedChannel]);
+
+  const channelBySlug = useMemo(() => {
+    const map = new Map<string, VideoChannelMeta>();
+    for (const ch of channels) map.set(ch.slug, ch);
+    return map;
+  }, [channels]);
 
   const allVideos: VideoCatalogItem[] = useMemo(() => {
     const customAsCatalog: VideoCatalogItem[] = customVideos.map((cv) => ({
@@ -264,10 +282,17 @@ const VideoCatalogHome: React.FC = () => {
     }
   };
 
+  const activeAdvancedFilterCount =
+    (topicFilter !== 'Tất cả' ? 1 : 0) +
+    (accentFilter !== 'ALL' ? 1 : 0) +
+    (sortBy !== 'newest' ? 1 : 0) +
+    (selectedChannel ? 1 : 0);
+
   const hasActiveFilter =
     Boolean(query.trim()) ||
     levelFilter !== 'Tất cả' ||
     topicFilter !== 'Tất cả' ||
+    accentFilter !== 'ALL' ||
     onlyMyVideos ||
     Boolean(selectedChannel) ||
     sortBy !== 'newest';
@@ -278,6 +303,16 @@ const VideoCatalogHome: React.FC = () => {
       if (levelFilter !== 'Tất cả' && v.level !== levelFilter) return false;
       if (topicFilter !== 'Tất cả' && v.topic !== topicFilter) return false;
       if (selectedChannel && v.channelSlug !== selectedChannel) return false;
+      if (accentFilter !== 'ALL') {
+        const chMeta = channelBySlug.get(v.channelSlug);
+        const code = (chMeta?.accentCode || '').toUpperCase();
+        const accentLabel = (chMeta?.accent || '').toLowerCase();
+        const matchesAccent =
+          code === accentFilter ||
+          (accentFilter === 'US' && (code === 'INTL' || accentLabel.includes('mỹ'))) ||
+          (accentFilter === 'UK' && (code === 'INTL' || accentLabel.includes('anh')));
+        if (!matchesAccent) return false;
+      }
       if (onlyMyVideos && !myVideoIds.has(v.id)) return false;
       if (q) {
         const hay = `${v.titleEn} ${v.titleVi} ${v.channel} ${v.topic} ${v.level}`.toLowerCase();
@@ -288,14 +323,25 @@ const VideoCatalogHome: React.FC = () => {
 
     const sorted = [...matched];
     if (sortBy === 'wpm_asc') {
-      sorted.sort((a, b) => (a.wpm - b.wpm) || (CEFR_ORDER[a.level] - CEFR_ORDER[b.level]));
+      sorted.sort((a, b) => a.wpm - b.wpm || CEFR_ORDER[a.level] - CEFR_ORDER[b.level]);
     } else if (sortBy === 'duration_asc') {
       sorted.sort((a, b) => a.durationSec - b.durationSec);
     } else {
       sorted.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
     }
     return sorted;
-  }, [allVideos, query, levelFilter, topicFilter, selectedChannel, onlyMyVideos, myVideoIds, sortBy]);
+  }, [
+    allVideos,
+    query,
+    levelFilter,
+    topicFilter,
+    accentFilter,
+    selectedChannel,
+    onlyMyVideos,
+    myVideoIds,
+    sortBy,
+    channelBySlug,
+  ]);
 
   // Lightweight Discovery shelves (capped tightly so DOM never explodes at 1,000+ videos)
   const exploreVideos = useMemo(() => {
@@ -337,9 +383,19 @@ const VideoCatalogHome: React.FC = () => {
 
     const sorted = [...list];
     if (channelSort === 'most_videos') {
-      sorted.sort((a, b) => (b.videoCount - a.videoCount) || ((a.tier === 'famous' ? 0 : 1) - (b.tier === 'famous' ? 0 : 1)) || a.name.localeCompare(b.name));
+      sorted.sort(
+        (a, b) =>
+          b.videoCount - a.videoCount ||
+          (a.tier === 'famous' ? 0 : 1) - (b.tier === 'famous' ? 0 : 1) ||
+          a.name.localeCompare(b.name)
+      );
     } else if (channelSort === 'famous_first') {
-      sorted.sort((a, b) => ((a.tier === 'famous' ? 0 : 1) - (b.tier === 'famous' ? 0 : 1)) || (b.videoCount - a.videoCount) || a.name.localeCompare(b.name));
+      sorted.sort(
+        (a, b) =>
+          (a.tier === 'famous' ? 0 : 1) - (b.tier === 'famous' ? 0 : 1) ||
+          b.videoCount - a.videoCount ||
+          a.name.localeCompare(b.name)
+      );
     } else {
       sorted.sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -352,7 +408,7 @@ const VideoCatalogHome: React.FC = () => {
   );
 
   const scrollExplore = (dir: -1 | 1) => {
-    exploreScrollRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    exploreScrollRef.current?.scrollBy({ left: dir * 300, behavior: 'smooth' });
   };
 
   const openVideo = (vid: string, mode: VideoPracticeMode = 'dictation') => {
@@ -368,6 +424,7 @@ const VideoCatalogHome: React.FC = () => {
     setQuery('');
     setLevelFilter('Tất cả');
     setTopicFilter('Tất cả');
+    setAccentFilter('ALL');
     setSortBy('newest');
     setOnlyMyVideos(false);
     handleSelectChannel(null, false);
@@ -378,13 +435,14 @@ const VideoCatalogHome: React.FC = () => {
     const doneCount = prog?.completedSentences?.length || 0;
     const pct = Math.min(100, Math.round((doneCount / Math.max(1, v.sentenceCount)) * 100));
     const isFav = Boolean(prog?.favorite);
+    const chMeta = channelBySlug.get(v.channelSlug);
 
     return (
       <div
         key={v.id}
         onClick={() => openVideo(v.id, prog?.lastMode || 'dictation')}
-        className={`group cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-400 dark:hover:border-indigo-500/60 shadow-card hover:shadow-lg transition-all overflow-hidden flex flex-col ${
-          compactWidth ? 'w-[270px] sm:w-[290px] shrink-0' : 'w-full'
+        className={`group cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-400 dark:hover:border-indigo-500/60 shadow-card hover:shadow-lg transition-all overflow-hidden flex flex-col min-w-0 ${
+          compactWidth ? 'w-[252px] sm:w-[290px] shrink-0' : 'w-full'
         }`}
       >
         {/* 16:9 Thumbnail */}
@@ -395,19 +453,26 @@ const VideoCatalogHome: React.FC = () => {
             loading="lazy"
             className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
 
-          {/* Top Left CEFR Badge */}
-          <span
-            className={`absolute top-2.5 left-2.5 rounded-lg border px-2 py-0.5 text-[11px] font-extrabold backdrop-blur-sm ${
-              CEFR_BADGE_STYLES[v.level]
-            }`}
-          >
-            {v.level}
-          </span>
+          {/* Top Left CEFR + Accent Badges */}
+          <div className="absolute top-2 left-2 flex items-center gap-1.5">
+            <span
+              className={`rounded-lg border px-2 py-0.5 text-[11px] font-extrabold backdrop-blur-sm ${
+                CEFR_BADGE_STYLES[v.level]
+              }`}
+            >
+              {v.level}
+            </span>
+            {chMeta?.accentCode && (
+              <span className="rounded-md bg-slate-950/70 border border-white/15 px-1.5 py-0.5 text-[10px] font-bold text-slate-100 backdrop-blur-sm">
+                {chMeta.accentCode}
+              </span>
+            )}
+          </div>
 
           {/* Top Right Favorite / Delete Custom */}
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+          <div className="absolute top-2 right-2 flex items-center gap-1.5">
             {v.isCustom && (
               <button
                 type="button"
@@ -438,12 +503,12 @@ const VideoCatalogHome: React.FC = () => {
             </button>
           </div>
 
-          {/* Bottom Duration & Sentence Pill */}
-          <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-bold text-white">
-            <span className="rounded-md bg-slate-950/75 px-2 py-0.5 backdrop-blur-sm">
+          {/* Bottom Duration & Sentence/WPM Pill */}
+          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold text-white">
+            <span className="truncate rounded-md bg-slate-950/75 px-2 py-0.5 backdrop-blur-sm">
               {v.sentenceCount} câu · {v.wpm} WPM
             </span>
-            <span className="rounded-md bg-slate-950/80 px-2 py-0.5 font-mono backdrop-blur-sm">
+            <span className="shrink-0 rounded-md bg-slate-950/80 px-2 py-0.5 font-mono backdrop-blur-sm">
               {formatVideoDuration(v.durationSec)}
             </span>
           </div>
@@ -460,24 +525,26 @@ const VideoCatalogHome: React.FC = () => {
         </div>
 
         {/* Card Body */}
-        <div className="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
-          <div className="space-y-1">
-            <h4 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition">
+        <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2 min-w-0">
+          <div className="space-y-1 min-w-0">
+            <h4 className="text-[13px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition">
               {v.titleEn}
             </h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">{v.titleVi}</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+              {v.titleVi}
+            </p>
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/90 text-[11px]">
-            <span className="truncate font-semibold text-slate-600 dark:text-slate-300">
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/90 text-[11px] min-w-0">
+            <span className="truncate font-semibold text-slate-600 dark:text-slate-300 min-w-0">
               {v.channel}
             </span>
             {pct > 0 ? (
-              <span className="shrink-0 font-extrabold text-emerald-600 dark:text-emerald-400">
+              <span className="shrink-0 whitespace-nowrap font-extrabold text-emerald-600 dark:text-emerald-400">
                 {pct}% ({doneCount}/{v.sentenceCount})
               </span>
             ) : (
-              <span className="shrink-0 text-slate-500 dark:text-slate-400 truncate max-w-[125px]">
+              <span className="shrink-0 whitespace-nowrap text-slate-500 dark:text-slate-400 truncate max-w-[112px]">
                 {v.topic}
               </span>
             )}
@@ -488,8 +555,8 @@ const VideoCatalogHome: React.FC = () => {
   };
 
   const renderPaginatedGrid = (items: VideoCatalogItem[], remaining: number) => (
-    <div className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
         {items.map((v) => renderVideoCard(v, false))}
       </div>
 
@@ -498,7 +565,7 @@ const VideoCatalogHome: React.FC = () => {
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-2xl border border-indigo-200 dark:border-indigo-500/40 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-indigo-700 dark:text-indigo-200 shadow-sm transition active:scale-95"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl border border-indigo-200 dark:border-indigo-500/40 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-indigo-700 dark:text-indigo-200 shadow-sm transition active:scale-95"
           >
             <ChevronDown className="h-4 w-4" />
             Xem thêm {Math.min(PAGE_SIZE, remaining)} video (còn {remaining} video)
@@ -509,37 +576,39 @@ const VideoCatalogHome: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
-      {/* ================= TOP SEARCH, FILTER, SORT & ACTION BAR ================= */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gradient-to-br dark:from-[#16203A] dark:via-[#111827] dark:to-[#0F172A] p-4 sm:p-6 shadow-card space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/35 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-              <Film className="h-3.5 w-3.5" />
-              {allVideos.length} video · {channels.length} kênh YouTube chuẩn CEFR A1–C1
+    <div className="space-y-5 sm:space-y-6 min-w-0">
+      {/* ================= TOP SEARCH, COMPACT MOBILE FILTERS & ACTION BAR ================= */}
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gradient-to-br dark:from-[#16203A] dark:via-[#111827] dark:to-[#0F172A] p-3.5 sm:p-6 shadow-card space-y-3 sm:space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/35 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-bold text-indigo-700 dark:text-indigo-300">
+              <Film className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                {allVideos.length} video · {channels.length} kênh CEFR A1–C1
+              </span>
             </div>
-            <h2 className="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Kho Video Luyện Tập YouTube
             </h2>
-            <p className="mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <p className="hidden sm:block mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               Đủ 4 giọng Anh – Mỹ – Úc – Canada chuẩn TOEIC Listening: Dictation từng câu, Shadowing, Quiz &amp; Phụ đề song ngữ.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setOnlyMyVideos((v) => !v)}
-              className={`min-h-[42px] inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+              className={`min-h-[40px] sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 sm:px-3.5 py-2 text-xs font-bold transition active:scale-95 ${
                 onlyMyVideos
                   ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
                   : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
               }`}
             >
-              <Bookmark className="h-3.5 w-3.5" />
-              Video của tôi
+              <Bookmark className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Video của tôi</span>
               {myVideoIds.size > 0 && (
-                <span className="rounded-full bg-indigo-600 text-white px-1.5 py-0.5 text-[10px] font-extrabold">
+                <span className="rounded-full bg-indigo-600 text-white px-1.5 py-0.5 text-[10px] font-extrabold shrink-0">
                   {myVideoIds.size}
                 </span>
               )}
@@ -548,45 +617,66 @@ const VideoCatalogHome: React.FC = () => {
             <button
               type="button"
               onClick={() => setPasteModalOpen(true)}
-              className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-4 py-2 text-xs font-extrabold text-white shadow-glow hover:brightness-110 transition active:scale-95"
+              className="min-h-[40px] sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-3 sm:px-4 py-2 text-xs font-extrabold text-white shadow-glow hover:brightness-110 transition active:scale-95"
             >
-              <Link2 className="h-4 w-4" />
-              Dán link YouTube
+              <Link2 className="h-4 w-4 shrink-0" />
+              <span className="truncate">Dán link YouTube</span>
             </button>
           </div>
         </div>
 
-        {/* Search Box + Sort Selector + Level & Topic Filter Chips */}
-        <div className="space-y-3 pt-1">
-          <div className="flex flex-col sm:flex-row gap-2.5">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+        {/* Search + Mobile Collapsible Filter Trigger + Desktop Sort */}
+        <div className="space-y-2.5 sm:space-y-3">
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 min-w-0">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm tên video, chủ đề hoặc 24 kênh (BBC, TED-Ed, VOA, Lucy, mmmEnglish, Bob...)..."
-                className="w-full rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120]/85 pl-10 pr-10 py-2.5 text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                placeholder="Tìm video, chủ đề hoặc 24 kênh..."
+                className="w-full min-h-[42px] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120]/85 pl-9 pr-9 py-2 text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                  aria-label="Xóa từ khóa"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            {/* Sort Dropdown */}
-            <div className="relative shrink-0 flex items-center">
+            {/* Mobile Filter Drawer Toggle Button (< sm) */}
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((v) => !v)}
+              aria-expanded={mobileFiltersOpen}
+              className={`sm:hidden shrink-0 min-h-[42px] inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition active:scale-95 ${
+                mobileFiltersOpen || activeAdvancedFilterCount > 0
+                  ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              <span>Lọc</span>
+              {activeAdvancedFilterCount > 0 && (
+                <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-black text-white">
+                  {activeAdvancedFilterCount}
+                </span>
+              )}
+            </button>
+
+            {/* Desktop Sort Dropdown (sm+) */}
+            <div className="hidden sm:flex relative shrink-0 items-center">
               <ArrowDownUp className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-indigo-500 dark:text-sky-400" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as VideoSortOption)}
                 aria-label="Sắp xếp video"
-                className="w-full sm:w-auto min-h-[42px] rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120]/85 pl-9 pr-8 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none cursor-pointer"
+                className="min-h-[42px] rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120]/85 pl-9 pr-8 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none cursor-pointer"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -597,26 +687,92 @@ const VideoCatalogHome: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            {/* Level Pills */}
+          {/* Always-visible compact CEFR Quick Strip (smooth horizontal scroll on Mobile) */}
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-0.5 px-0.5">
+            <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">
+              CEFR:
+            </span>
+            {CEFR_FILTERS.map((lv) => {
+              const active = levelFilter === lv;
+              return (
+                <button
+                  key={lv}
+                  type="button"
+                  onClick={() => setLevelFilter(lv)}
+                  className={`shrink-0 min-h-[36px] sm:min-h-[34px] rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                    active
+                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
+                      : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {lv}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Secondary Filters: Accent + Topic + Channel + Mobile Sort (Collapsible on < sm, Always Open on sm+) */}
+          <div
+            className={`${
+              mobileFiltersOpen ? 'block space-y-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800' : 'hidden'
+            } sm:block sm:space-y-2.5 sm:pt-0 sm:border-t-0`}
+          >
+            {/* Mobile-only Sort + Quick Channel Select */}
+            <div className="grid grid-cols-1 gap-2 sm:hidden">
+              <div className="relative">
+                <ArrowDownUp className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-indigo-500" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as VideoSortOption)}
+                  aria-label="Sắp xếp video"
+                  className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B1120] pl-9 pr-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none"
+                >
+                  {SORT_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      Sắp xếp: {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="relative">
+                <Tv className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-indigo-500" />
+                <select
+                  value={selectedChannel || ''}
+                  onChange={(e) => handleSelectChannel(e.target.value || null, false)}
+                  aria-label="Chọn kênh YouTube"
+                  className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B1120] pl-9 pr-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none"
+                >
+                  <option value="">Tất cả {channels.length} kênh YouTube</option>
+                  {channels.map((ch) => (
+                    <option key={ch.slug} value={ch.slug}>
+                      {ch.name} ({ch.videoCount} video · {ch.accent || ch.accentCode})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Accent Filter Row (US / UK / AU / CA) */}
             <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5">
-              <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">
-                Trình độ:
+              <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">
+                <Globe className="h-3 w-3 text-indigo-500" />
+                Giọng:
               </span>
-              {CEFR_FILTERS.map((lv) => {
-                const active = levelFilter === lv;
+              {ACCENT_FILTERS.map((ac) => {
+                const active = accentFilter === ac.id;
                 return (
                   <button
-                    key={lv}
+                    key={ac.id}
                     type="button"
-                    onClick={() => setLevelFilter(lv)}
-                    className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                    onClick={() => setAccentFilter(ac.id)}
+                    className={`shrink-0 min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-bold transition active:scale-95 ${
                       active
-                        ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                        : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                        ? 'border border-indigo-400 bg-indigo-50 text-indigo-800 dark:border-indigo-400/60 dark:bg-indigo-500/20 dark:text-indigo-200'
+                        : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
-                    {lv}
+                    {ac.label}
                   </button>
                 );
               })}
@@ -624,6 +780,9 @@ const VideoCatalogHome: React.FC = () => {
 
             {/* Topic Pills */}
             <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5">
+              <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-0.5">
+                Chủ đề:
+              </span>
               {TOPIC_FILTERS.map((tp) => {
                 const active = topicFilter === tp;
                 return (
@@ -631,7 +790,7 @@ const VideoCatalogHome: React.FC = () => {
                     key={tp}
                     type="button"
                     onClick={() => setTopicFilter(tp)}
-                    className={`shrink-0 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${
+                    className={`shrink-0 min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-bold transition active:scale-95 ${
                       active
                         ? 'border border-cyan-400 bg-cyan-50 text-cyan-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-200'
                         : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -647,7 +806,7 @@ const VideoCatalogHome: React.FC = () => {
       </section>
 
       {loading ? (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-12 flex items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 flex items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
           <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
           Đang tải kho video luyện tập...
         </div>
@@ -662,13 +821,13 @@ const VideoCatalogHome: React.FC = () => {
 
           {/* ================= CONTINUE WATCHING + 4 PRACTICE MODES ================= */}
           {!hasActiveFilter && continueWatching && (
-            <section className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+            <section className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
               {/* Continue Watching Card */}
-              <div className="xl:col-span-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 sm:p-5 shadow-card flex flex-col sm:flex-row gap-4 items-stretch">
+              <div className="xl:col-span-6 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-3.5 sm:p-5 shadow-card flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-stretch">
                 <div
                   onClick={() => openVideo(continueWatching.video.id, continueWatching.lastMode)}
                   data-preserve-dark="true"
-                  className="relative sm:w-52 shrink-0 aspect-video sm:aspect-auto rounded-2xl overflow-hidden bg-slate-900 cursor-pointer group"
+                  className="relative sm:w-52 shrink-0 aspect-video sm:aspect-auto rounded-xl sm:rounded-2xl overflow-hidden bg-slate-900 cursor-pointer group"
                 >
                   <img
                     src={continueWatching.video.thumbnail}
@@ -689,7 +848,7 @@ const VideoCatalogHome: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5 sm:gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-sky-400">
@@ -700,11 +859,11 @@ const VideoCatalogHome: React.FC = () => {
                         {continueWatching.pct}%
                       </span>
                     </div>
-                    <h3 className="mt-1 text-base font-extrabold text-slate-900 dark:text-white line-clamp-2 leading-snug">
+                    <h3 className="mt-1 text-sm sm:text-base font-extrabold text-slate-900 dark:text-white line-clamp-2 leading-snug">
                       {continueWatching.video.titleEn}
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
-                      {continueWatching.video.channel} · {continueWatching.done}/{continueWatching.video.sentenceCount} câu đã hoàn thành
+                      {continueWatching.video.channel} · {continueWatching.done}/{continueWatching.video.sentenceCount} câu
                     </p>
                   </div>
 
@@ -729,7 +888,7 @@ const VideoCatalogHome: React.FC = () => {
               </div>
 
               {/* 4 Modes Quick Intro Cards */}
-              <div className="xl:col-span-6 grid grid-cols-2 gap-3">
+              <div className="xl:col-span-6 grid grid-cols-2 gap-2.5 sm:gap-3">
                 {MODE_INTRO_CARDS.map((m) => {
                   const Icon = m.icon;
                   return (
@@ -737,19 +896,19 @@ const VideoCatalogHome: React.FC = () => {
                       key={m.id}
                       type="button"
                       onClick={() => openVideo(continueWatching.video.id, m.id)}
-                      className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-400 dark:hover:border-indigo-500/60 p-3.5 sm:p-4 text-left shadow-card transition flex flex-col justify-between gap-2"
+                      className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-400 dark:hover:border-indigo-500/60 p-3 sm:p-4 text-left shadow-card transition flex flex-col justify-between gap-1.5 sm:gap-2 active:scale-[0.98]"
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2">
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${m.accent} text-white shadow-sm`}
+                          className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${m.accent} text-white shadow-sm`}
                         >
                           <Icon className="h-4 w-4" />
                         </span>
-                        <span className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition">
+                        <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition truncate">
                           {m.title}
                         </span>
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-snug line-clamp-2">
                         {m.desc}
                       </p>
                     </button>
@@ -764,24 +923,24 @@ const VideoCatalogHome: React.FC = () => {
             <section className="space-y-4">
               {/* Rich Selected Channel Banner */}
               {activeChannelMeta ? (
-                <div className="rounded-3xl border border-indigo-200 dark:border-indigo-500/35 bg-gradient-to-r from-indigo-50 via-white to-sky-50 dark:from-[#16203A] dark:via-[#111827] dark:to-[#0F172A] p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5 min-w-0">
+                <div className="rounded-2xl sm:rounded-3xl border border-indigo-200 dark:border-indigo-500/35 bg-gradient-to-r from-indigo-50 via-white to-sky-50 dark:from-[#16203A] dark:via-[#111827] dark:to-[#0F172A] p-3.5 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                  <div className="flex items-center gap-3 min-w-0">
                     {activeChannelMeta.sampleThumbnail ? (
                       <img
                         src={activeChannelMeta.sampleThumbnail}
                         alt={activeChannelMeta.name}
-                        className="h-16 w-24 sm:h-20 sm:w-32 rounded-2xl object-cover shrink-0 bg-slate-900 border border-slate-200 dark:border-slate-700"
+                        className="h-14 w-20 sm:h-20 sm:w-32 rounded-xl sm:rounded-2xl object-cover shrink-0 bg-slate-900 border border-slate-200 dark:border-slate-700"
                       />
                     ) : (
-                      <div className="h-16 w-24 sm:h-20 sm:w-32 rounded-2xl shrink-0 bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white">
-                        <Tv className="h-7 w-7" />
+                      <div className="h-14 w-20 sm:h-20 sm:w-32 rounded-xl sm:rounded-2xl shrink-0 bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white">
+                        <Tv className="h-6 w-6" />
                       </div>
                     )}
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {activeChannelMeta.tier === 'famous' && (
                           <span className="rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-400/40 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
-                            ★ Kênh nổi tiếng
+                            ★ Nổi tiếng
                           </span>
                         )}
                         {activeChannelMeta.accent && (
@@ -798,11 +957,11 @@ const VideoCatalogHome: React.FC = () => {
                           {activeChannelMeta.levelRange || activeChannelMeta.dominantLevel}
                         </span>
                       </div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
+                      <h3 className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
                         {activeChannelMeta.name}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-slate-400">
-                        Đang hiển thị <b className="text-indigo-700 dark:text-sky-300">{filteredVideos.length} video</b>
+                        <b className="text-indigo-700 dark:text-sky-300">{filteredVideos.length} video</b>
                         {activeChannelMeta.avgDurationSec > 0 && (
                           <> · TB {formatVideoDuration(activeChannelMeta.avgDurationSec)} · {activeChannelMeta.avgWpm || 135} WPM</>
                         )}
@@ -813,7 +972,7 @@ const VideoCatalogHome: React.FC = () => {
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="shrink-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition"
+                    className="w-full sm:w-auto shrink-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition active:scale-95"
                   >
                     <X className="h-3.5 w-3.5" />
                     Xem tất cả kênh
@@ -833,7 +992,7 @@ const VideoCatalogHome: React.FC = () => {
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition"
+                    className="min-h-[38px] inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition"
                   >
                     <X className="h-3.5 w-3.5" />
                     Xóa bộ lọc
@@ -842,7 +1001,7 @@ const VideoCatalogHome: React.FC = () => {
               )}
 
               {filteredVideos.length === 0 ? (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 text-center space-y-2">
+                <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-8 sm:p-10 text-center space-y-2">
                   <Film className="mx-auto h-10 w-10 text-slate-400" />
                   <p className="text-base font-bold text-slate-900 dark:text-white">
                     {activeChannelMeta && activeChannelMeta.videoCount === 0
@@ -850,7 +1009,7 @@ const VideoCatalogHome: React.FC = () => {
                       : 'Chưa tìm thấy video nào khớp bộ lọc'}
                   </p>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    Hãy thử đổi trình độ, chủ đề hoặc bấm <b>&ldquo;Dán link YouTube&rdquo;</b> để tạo ngay bài học từ bất kỳ video nào!
+                    Hãy thử đổi trình độ, giọng đọc, chủ đề hoặc bấm <b>&ldquo;Dán link YouTube&rdquo;</b> để tạo bài học ngay!
                   </p>
                 </div>
               ) : (
@@ -858,19 +1017,19 @@ const VideoCatalogHome: React.FC = () => {
               )}
             </section>
           ) : (
-            <div className="space-y-8">
-              {/* 1. Khám phá (Horizontal Scroll Shelf — tightly capped at 18 cards for fast DOM) */}
-              <section className="space-y-3">
+            <div className="space-y-7 sm:space-y-8">
+              {/* 1. Khám phá (Horizontal Scroll Shelf — capped at 18 cards for light DOM) */}
+              <section className="space-y-2.5 sm:space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
                       Khám phá
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Lướt chọn nhanh các bài học đa dạng trình độ A1–C1
+                      Lướt ngang chọn nhanh bài học đa dạng trình độ A1–C1
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="hidden sm:flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => scrollExplore(-1)}
@@ -892,9 +1051,13 @@ const VideoCatalogHome: React.FC = () => {
 
                 <div
                   ref={exploreScrollRef}
-                  className="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1"
+                  className="flex gap-3 sm:gap-3.5 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1 snap-x snap-mandatory"
                 >
-                  {exploreVideos.map((v) => renderVideoCard(v, true))}
+                  {exploreVideos.map((v) => (
+                    <div key={v.id} className="snap-start">
+                      {renderVideoCard(v, true)}
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -907,14 +1070,14 @@ const VideoCatalogHome: React.FC = () => {
                       Video nổi bật
                     </h3>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
                     {featuredVideos.map((v) => renderVideoCard(v, false))}
                   </div>
                 </section>
               )}
 
-              {/* 3. Tất cả bài học (Paginated 24/page with Load More — scales smoothly to 1,000+ videos) */}
-              <section className="space-y-3.5">
+              {/* 3. Tất cả bài học (Paginated 24/page with Load More) */}
+              <section className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-cyan-500" />
@@ -922,7 +1085,7 @@ const VideoCatalogHome: React.FC = () => {
                       Tất cả bài học
                     </h3>
                     <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-slate-600 dark:text-slate-300">
-                      Đang hiện {paginatedVideos.length}/{filteredVideos.length} video
+                      {paginatedVideos.length}/{filteredVideos.length} video
                     </span>
                   </div>
                 </div>
@@ -930,13 +1093,13 @@ const VideoCatalogHome: React.FC = () => {
               </section>
 
               {/* 4. Theo kênh YouTube (24 Curated Channels with Search, Level Filter & Sort) */}
-              <section className="space-y-4 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card">
+              <section className="space-y-3.5 sm:space-y-4 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-3.5 sm:p-6 shadow-card">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">
                       <Tv className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
                           Theo kênh YouTube
@@ -946,7 +1109,7 @@ const VideoCatalogHome: React.FC = () => {
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Bấm vào bất kỳ kênh nào để lọc &amp; cuộn lên toàn bộ video của kênh đó
+                        Bấm kênh bất kỳ để lọc &amp; cuộn lên toàn bộ video
                       </p>
                     </div>
                   </div>
@@ -960,7 +1123,7 @@ const VideoCatalogHome: React.FC = () => {
                         value={channelQuery}
                         onChange={(e) => setChannelQuery(e.target.value)}
                         placeholder="Tìm kênh hoặc giọng (Anh, Mỹ, Úc, Canada)..."
-                        className="w-full sm:w-64 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120] pl-8 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+                        className="w-full sm:w-64 min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120] pl-8 pr-8 py-2 text-base sm:text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
                       />
                       {channelQuery && (
                         <button
@@ -977,7 +1140,7 @@ const VideoCatalogHome: React.FC = () => {
                       value={channelSort}
                       onChange={(e) => setChannelSort(e.target.value as ChannelSortOption)}
                       aria-label="Sắp xếp kênh YouTube"
-                      className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120] px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none cursor-pointer"
+                      className="min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0B1120] px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none cursor-pointer"
                     >
                       <option value="most_videos">Nhiều video nhất</option>
                       <option value="famous_first">Kênh nổi tiếng trước</option>
@@ -989,7 +1152,7 @@ const VideoCatalogHome: React.FC = () => {
                 {/* Channel Level Filter Chips */}
                 <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5">
                   <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">
-                    Lọc kênh theo trình độ:
+                    Trình độ kênh:
                   </span>
                   {CEFR_FILTERS.map((lv) => {
                     const active = channelLevelFilter === lv;
@@ -998,7 +1161,7 @@ const VideoCatalogHome: React.FC = () => {
                         key={lv}
                         type="button"
                         onClick={() => setChannelLevelFilter(lv)}
-                        className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                        className={`shrink-0 min-h-[34px] rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                           active
                             ? 'bg-indigo-600 text-white shadow-sm'
                             : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
@@ -1016,23 +1179,23 @@ const VideoCatalogHome: React.FC = () => {
                     Không tìm thấy kênh YouTube nào khớp bộ lọc hiện tại.
                   </p>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                     {filteredChannels.map((ch) => (
                       <button
                         key={ch.slug}
                         type="button"
                         onClick={() => handleSelectChannel(ch.slug, true)}
-                        className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0B1120]/70 hover:bg-white dark:hover:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500/60 p-3 text-left transition flex items-center gap-3"
+                        className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0B1120]/70 hover:bg-white dark:hover:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500/60 p-3 text-left transition flex items-center gap-3 active:scale-[0.99] min-w-0"
                       >
                         {ch.sampleThumbnail ? (
                           <img
                             src={ch.sampleThumbnail}
                             alt={ch.name}
                             loading="lazy"
-                            className="h-16 w-24 rounded-xl object-cover shrink-0 bg-slate-900"
+                            className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover shrink-0 bg-slate-900"
                           />
                         ) : (
-                          <div className="h-16 w-24 rounded-xl shrink-0 bg-gradient-to-br from-slate-800 to-indigo-950 flex flex-col items-center justify-center text-slate-300 gap-1">
+                          <div className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl shrink-0 bg-gradient-to-br from-slate-800 to-indigo-950 flex flex-col items-center justify-center text-slate-300 gap-1">
                             <Tv className="h-5 w-5 text-indigo-400" />
                             <span className="text-[9px] font-bold uppercase tracking-wider">
                               {ch.accentCode || 'EN'}

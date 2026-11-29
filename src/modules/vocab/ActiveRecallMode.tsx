@@ -32,6 +32,7 @@ interface ActiveRecallModeProps {
   deckTitle: string;
   hasNextTopic: boolean;
   onGoNextTopic: () => void;
+  onBackToDecks?: () => void;
   /** When true (e.g. Từ vựng của tôi review session), includes all words in topic.words and shows session progress bar */
   sessionMode?: boolean;
   sessionLabel?: string;
@@ -185,6 +186,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
   deckTitle,
   hasNextTopic,
   onGoNextTopic,
+  onBackToDecks,
   sessionMode = false,
   sessionLabel,
   onSwitchToFlashcard,
@@ -627,6 +629,16 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
               <RotateCcw className="h-4 w-4" />
               {sessionMode ? 'Ôn gõ lại phiên này' : 'Luyện gõ lại toàn bộ chủ đề'}
             </button>
+            {!sessionMode && onBackToDecks && (
+              <button
+                type="button"
+                onClick={onBackToDecks}
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-2xl border border-sky-400/40 bg-sky-500/15 hover:bg-sky-500/25 px-5 py-3 text-sm font-bold text-sky-200 transition active:scale-95"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Quay lại Kho thẻ
+              </button>
+            )}
             {sessionMode && onExitSession && (
               <button
                 type="button"

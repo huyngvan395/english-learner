@@ -15,8 +15,11 @@ import {
   Loader2,
   Mic,
   MicOff,
+  Pause,
   Play,
   RotateCcw,
+  SkipBack,
+  SkipForward,
   Sparkles,
   Star,
   Subtitles,
@@ -156,11 +159,15 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
   const playerRef = useRef<YouTubePlayerHandle | null>(null);
   const dictationInputRef = useRef<HTMLInputElement | null>(null);
+  const dictationCardRef = useRef<HTMLDivElement | null>(null);
+  const subtitlesListRef = useRef<HTMLDivElement | null>(null);
   const subtitleRowRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const autoAdvanceTimerRef = useRef<number | null>(null);
 
   // Shared active sentence pointer
   const [sentenceIdx, setSentenceIdx] = useState(0);
   const [loopSingle, setLoopSingle] = useState(false);
+  const [playerIsPlaying, setPlayerIsPlaying] = useState(false);
 
   // Dictation state
   const [dictationInput, setDictationInput] = useState('');
@@ -188,11 +195,43 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   const [showSubVi, setShowSubVi] = useState(true);
   const [autoScrollSub, setAutoScrollSub] = useState(true);
 
-  // Load video detail JSON
+  const clearAutoAdvanceTimer = useCallback(() => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+  }, []);
+
+  // Stop speech recognition & pending timers cleanly on unmount
+  useEffect(() => {
+    return () => {
+      clearAutoAdvanceTimer();
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch {
+          // Ignore
+        }
+      }
+    };
+  }, [clearAutoAdvanceTimer]);
+
+  // Load video detail JSON & reset all per-video session state cleanly
   useEffect(() => {
     let mounted = true;
+    clearAutoAdvanceTimer();
     setLoading(true);
     setError(null);
+    setDictationInput('');
+    setDictationRevealed(false);
+    setDictationSubmitted(false);
+    setRevealedWordIndices([]);
+    setSpokenTranscript('');
+    setSpeechError(null);
+    setQuizIndex(0);
+    setQuizAnswers({});
+    setQuizFinished(false);
+
     loadVideoDetail(videoId, customVideos)
       .then((detail) => {
         if (!mounted) return;
@@ -215,10 +254,11 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     return () => {
       mounted = false;
     };
-  }, [videoId, customVideos]);
+  }, [videoId, customVideos, clearAutoAdvanceTimer]);
 
   // Reset per-mode defaults smoothly when switching tabs
   useEffect(() => {
+    clearAutoAdvanceTimer();
     setLoopSingle(activeMode === 'shadowing');
     if (recognitionRef.current) {
       try {
@@ -228,7 +268,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       }
       setIsRecording(false);
     }
-  }, [activeMode]);
+  }, [activeMode, clearAutoAdvanceTimer]);
 
   // Persist last studied pointer cleanly
   useEffect(() => {
@@ -266,6 +306,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   const jumpToSentence = useCallback(
     (nextIdx: number, shouldPlay = true) => {
       if (!video || nextIdx < 0 || nextIdx >= video.sentences.length) return;
+      clearAutoAdvanceTimer();
       setSentenceIdx(nextIdx);
       setDictationInput('');
       setDictationRevealed(false);
@@ -278,11 +319,11 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       if (shouldPlay && target) {
         playerRef.current?.playSegment(target.start, activeMode === 'subtitles' ? null : target.end);
       }
-      if (activeMode === 'dictation') {
+      if (activeMode === 'dictation' && window.innerWidth >= 768) {
         window.setTimeout(() => dictationInputRef.current?.focus(), 60);
       }
     },
-    [video, activeMode]
+    [video, activeMode, clearAutoAdvanceTimer]
   );
 
   const handleReplayCurrent = useCallback(() => {
@@ -324,7 +365,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     jumpToSentence(sentenceIdx + 1, true);
   }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx]);
 
-  // Live subtitle time sync in Subtitles mode
+  // Live subtitle time sync in Subtitles mode (container-scoped smooth scroll so page never jumps awkwardly on mobile)
   const handlePlayerTimeUpdate = useCallback(
     (timeSec: number) => {
       if (activeMode !== 'subtitles' || sentences.length === 0) return;
@@ -332,10 +373,14 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       if (foundIdx !== -1 && foundIdx !== sentenceIdx) {
         setSentenceIdx(foundIdx);
         if (autoScrollSub) {
-          subtitleRowRefs.current[foundIdx]?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest',
-          });
+          const rowEl = subtitleRowRefs.current[foundIdx];
+          const containerEl = subtitlesListRef.current;
+          if (rowEl && containerEl) {
+            const targetTop = Math.max(0, rowEl.offsetTop - containerEl.offsetTop - 12);
+            containerEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+          } else {
+            rowEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         }
       }
     },
@@ -371,7 +416,9 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       setDictationSubmitted(true);
       markVideoSentenceCompleted(video.id, currentSentence.index, video.sentences.length, 'dictation');
       if (autoAdvance && sentenceIdx + 1 < video.sentences.length) {
-        window.setTimeout(() => {
+        clearAutoAdvanceTimer();
+        autoAdvanceTimerRef.current = window.setTimeout(() => {
+          autoAdvanceTimerRef.current = null;
           jumpToSentence(sentenceIdx + 1, true);
         }, 700);
       }
@@ -395,7 +442,11 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       setDictationRevealed(true);
       markVideoSentenceCompleted(video.id, currentSentence.index, video.sentences.length, 'dictation');
       if (autoAdvance && sentenceIdx + 1 < video.sentences.length) {
-        window.setTimeout(() => jumpToSentence(sentenceIdx + 1, true), 650);
+        clearAutoAdvanceTimer();
+        autoAdvanceTimerRef.current = window.setTimeout(() => {
+          autoAdvanceTimerRef.current = null;
+          jumpToSentence(sentenceIdx + 1, true);
+        }, 650);
       }
     } else {
       playWrong();
@@ -597,36 +648,49 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     ? Math.max(1, Math.round(currentSentence.end - currentSentence.start))
     : 0;
 
+  const activeViVisible =
+    activeMode === 'dictation'
+      ? showDictationVi
+      : activeMode === 'shadowing'
+      ? showShadowVi
+      : showSubVi;
+
+  const handleToggleActiveVi = () => {
+    if (activeMode === 'dictation') setShowDictationVi((v) => !v);
+    else if (activeMode === 'shadowing') setShowShadowVi((v) => !v);
+    else setShowSubVi((v) => !v);
+  };
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5 sm:space-y-4 min-w-0">
       {/* ================= TOP HEADER BAR ================= */}
-      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3.5 sm:px-5 py-3.5 shadow-card space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 sm:px-5 py-2.5 sm:py-3.5 shadow-card space-y-2.5 sm:space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => navigate('/videos')}
-              className="shrink-0 min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:border-indigo-400 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+              className="shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:border-indigo-400 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition"
             >
               <ArrowLeft className="h-4 w-4" />
-              Video
+              <span>Video</span>
             </button>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                 <span
-                  className={`shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${
+                  className={`shrink-0 rounded-md border px-1.5 sm:px-2 py-0.5 text-[10px] font-extrabold ${
                     CEFR_BADGE_STYLES[video.level]
                   }`}
                 >
                   {video.level}
                 </span>
-                <h2 className="truncate text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                <h2 className="truncate text-[13px] sm:text-base font-extrabold text-slate-900 dark:text-white">
                   {video.titleEn}
                 </h2>
               </div>
               <p className="truncate text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                {video.channel} · {video.wpm} WPM · {video.topic}
+                {video.channel} · {video.wpm} WPM
               </p>
             </div>
           </div>
@@ -634,19 +698,20 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
           <button
             type="button"
             onClick={() => toggleFavoriteVideo(video.id)}
-            className={`shrink-0 min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+            aria-label={isFav ? 'Bỏ lưu video' : 'Lưu video'}
+            className={`shrink-0 min-h-[40px] min-w-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-1.5 text-xs font-bold active:scale-95 transition ${
               isFav
                 ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
                 : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-500'
             }`}
           >
-            <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-500 text-amber-500' : ''}`} />
+            <Star className={`h-4 w-4 ${isFav ? 'fill-amber-500 text-amber-500' : ''}`} />
             <span className="hidden sm:inline">{isFav ? 'Đã lưu' : 'Lưu video'}</span>
           </button>
         </div>
 
         {/* 4 Practice Mode Tabs (single-row horizontal scroll on Mobile) */}
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 -mx-0.5 px-0.5">
           {MODE_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeMode === tab.id;
@@ -655,7 +720,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveMode(tab.id)}
-                className={`shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                className={`shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-xl px-3 sm:px-3.5 py-2 text-xs font-extrabold transition active:scale-95 ${
                   active
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
                     : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/85 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -678,10 +743,14 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
         </div>
       </div>
 
-      {/* ================= 2-COLUMN WORKSPACE (Sticky Video Left, Interactive Panel Right) ================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
-        {/* LEFT COLUMN: Sticky Custom YouTube Player + Overall Progress */}
-        <div className="lg:col-span-5 sticky top-14 md:top-16 lg:top-20 z-20 space-y-3">
+      {/* ================= 2-COLUMN WORKSPACE (Smart Sticky Video Left, Interactive Panel Right) ================= */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-5 items-start">
+        {/* LEFT COLUMN: On Mobile Dictation, player stays non-sticky so virtual keyboard never gets blocked; on Subtitles/Shadowing/Quiz & Desktop, stays cleanly sticky */}
+        <div
+          className={`lg:col-span-5 ${
+            activeMode === 'dictation' ? 'lg:sticky lg:top-20' : 'sticky top-14 md:top-16 lg:top-20 z-20'
+          } space-y-3`}
+        >
           <YouTubePlayerBox
             ref={playerRef}
             youtubeId={video.youtubeId}
@@ -702,6 +771,9 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                 : sentenceIdx + 1 < sentences.length
             }
             onTimeUpdate={handlePlayerTimeUpdate}
+            onPlayingChange={setPlayerIsPlaying}
+            showSubVi={activeMode !== 'quiz' ? activeViVisible : undefined}
+            onToggleSubVi={activeMode !== 'quiz' ? handleToggleActiveVi : undefined}
             sentenceLabel={
               activeMode === 'quiz'
                 ? `Quiz ${quizIndex + 1}/${quizItems.length}`
@@ -730,16 +802,67 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
         <div className="lg:col-span-7 min-w-0 space-y-4">
           {/* ================= MODE 1: DICTATION ================= */}
           {activeMode === 'dictation' && currentSentence && (
-            <div className="space-y-4">
-              <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-4 sm:p-5 shadow-card space-y-4">
+            <div className="space-y-3.5 sm:space-y-4">
+              {/* Slim Sticky Mobile Audio Bar (keeps replay/play/prev/next reachable when virtual keyboard pops up!) */}
+              <div className="lg:hidden sticky top-14 z-20 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/35 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md px-2.5 py-2 shadow-md flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="shrink-0 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 px-2 py-1 text-[11px] font-extrabold text-indigo-800 dark:text-indigo-200">
+                    Câu {sentenceIdx + 1}/{sentences.length}
+                  </span>
+                  <span className="truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {progressPct}%
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    disabled={sentenceIdx <= 0}
+                    onClick={handlePrev}
+                    aria-label="Câu trước"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-35 active:scale-95 transition"
+                  >
+                    <SkipBack className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReplayCurrent}
+                    className="min-h-[36px] inline-flex items-center gap-1 rounded-xl border border-cyan-300 dark:border-cyan-500/40 bg-cyan-50 dark:bg-cyan-500/15 px-2.5 py-1 text-xs font-extrabold text-cyan-800 dark:text-cyan-200 active:scale-95 transition"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Nghe lại
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => playerRef.current?.togglePlay()}
+                    aria-label={playerIsPlaying ? 'Tạm dừng' : 'Phát'}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm active:scale-95 transition"
+                  >
+                    {playerIsPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={sentenceIdx + 1 >= sentences.length}
+                    onClick={handleNext}
+                    aria-label="Câu sau"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-35 active:scale-95 transition"
+                  >
+                    <SkipForward className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                ref={dictationCardRef}
+                className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-3.5 sm:p-5 shadow-card space-y-3.5 sm:space-y-4 scroll-mt-28"
+              >
                 {/* Sentence Header & Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                     <span className="rounded-lg bg-indigo-100 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-400/35 px-2.5 py-1 text-xs font-extrabold text-indigo-800 dark:text-indigo-200">
                       Câu {sentenceIdx + 1}/{sentences.length}
                     </span>
                     <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      {currentSentence.wordCount} từ · {currentDurSec} giây
+                      {currentSentence.wordCount} từ · {currentDurSec}s
                     </span>
                     {completedSet.has(currentSentence.index) && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
@@ -763,7 +886,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                     <button
                       type="button"
                       onClick={() => setShowDictationVi((v) => !v)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"
+                      className="min-h-[34px] inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"
                     >
                       {showDictationVi ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       Dịch Việt
@@ -772,7 +895,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                 </div>
 
                 {/* Word-by-Word Live Grading & Interactive Reveal Slots */}
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/80 p-3.5 sm:p-4 space-y-2.5">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/80 p-3 sm:p-4 space-y-2.5">
                   <div className="flex flex-wrap gap-1.5 leading-relaxed">
                     {dictationEval.states.map((st, idx) => {
                       const isIndividuallyRevealed = revealedWordSet.has(idx);
@@ -783,7 +906,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             type="button"
                             onClick={() => handleLookupDictationWord(st.token)}
                             title="Bấm để tra nghĩa chi tiết & lưu vào Từ vựng của tôi"
-                            className="rounded-lg border border-emerald-300 dark:border-emerald-500/45 bg-emerald-100/80 dark:bg-emerald-500/20 hover:border-emerald-500 hover:brightness-105 px-2.5 py-1 text-sm font-extrabold text-emerald-800 dark:text-emerald-200 transition active:scale-95 cursor-pointer"
+                            className="min-h-[34px] rounded-lg border border-emerald-300 dark:border-emerald-500/45 bg-emerald-100/80 dark:bg-emerald-500/20 hover:border-emerald-500 hover:brightness-105 px-2 sm:px-2.5 py-1 text-[13px] sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-200 break-words transition active:scale-95 cursor-pointer"
                           >
                             {st.token}
                           </button>
@@ -796,7 +919,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             type="button"
                             onClick={() => handleLookupDictationWord(st.token)}
                             title="Từ đã hé lộ — bấm để tra nghĩa & lưu vào Từ vựng của tôi"
-                            className="animate-hint-pop rounded-lg border border-sky-400 dark:border-sky-400/60 bg-sky-100 dark:bg-sky-500/20 hover:border-indigo-500 px-2.5 py-1 text-sm font-extrabold text-sky-900 dark:text-sky-200 transition active:scale-95 cursor-pointer"
+                            className="min-h-[34px] animate-hint-pop rounded-lg border border-sky-400 dark:border-sky-400/60 bg-sky-100 dark:bg-sky-500/20 hover:border-indigo-500 px-2 sm:px-2.5 py-1 text-[13px] sm:text-sm font-extrabold text-sky-900 dark:text-sky-200 break-words transition active:scale-95 cursor-pointer"
                           >
                             {st.token}
                           </button>
@@ -809,7 +932,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             type="button"
                             onClick={() => handleRevealSingleSlot(idx, false)}
                             title="Đang gõ chưa khớp — bấm để hé lộ riêng từ này"
-                            className="rounded-lg border border-rose-300 dark:border-rose-500/50 bg-rose-100/80 dark:bg-rose-500/20 hover:border-amber-400 px-2.5 py-1 text-sm font-bold text-rose-700 dark:text-rose-200 transition active:scale-95 cursor-pointer"
+                            className="min-h-[34px] rounded-lg border border-rose-300 dark:border-rose-500/50 bg-rose-100/80 dark:bg-rose-500/20 hover:border-amber-400 px-2 sm:px-2.5 py-1 text-[13px] sm:text-sm font-bold text-rose-700 dark:text-rose-200 break-words transition active:scale-95 cursor-pointer"
                           >
                             {st.typed || '___'}
                           </button>
@@ -821,39 +944,48 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           type="button"
                           onClick={() => handleRevealSingleSlot(idx, false)}
                           title="Bấm để mở riêng từ này"
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-mono font-bold select-none transition active:scale-95 cursor-pointer ${
+                          className={`min-h-[34px] rounded-lg border px-2 sm:px-2.5 py-1 text-xs font-mono font-bold select-none transition active:scale-95 cursor-pointer ${
                             dictationSubmitted
                               ? 'border-amber-300 dark:border-amber-500/45 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:border-amber-500'
                               : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-400 dark:text-slate-500 hover:border-indigo-400 hover:text-indigo-500 dark:hover:text-sky-300'
                           }`}
                         >
-                          {'_'.repeat(Math.min(8, Math.max(3, normalizeToken(st.token).length)))}
+                          {'_'.repeat(Math.min(7, Math.max(3, normalizeToken(st.token).length)))}
                         </button>
                       );
                     })}
                   </div>
 
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Mẹo: Bấm trực tiếp vào ô gạch <span className="font-mono font-bold">_____</span> để mở riêng từ đó · Bấm vào từ đã mở để tra nghĩa &amp; lưu SRS.
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                    Chạm ô <span className="font-mono font-bold">____</span> để mở riêng 1 từ · Chạm từ đã mở để tra nghĩa &amp; lưu SRS.
                   </p>
 
                   {showDictationVi && (
-                    <p className="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm italic text-slate-600 dark:text-slate-400">
+                    <p className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm italic text-slate-600 dark:text-slate-400 leading-relaxed">
                       <Languages className="inline h-3.5 w-3.5 mr-1 text-cyan-500" />
                       {currentSentence.textVi}
                     </p>
                   )}
                 </div>
 
-                {/* Typing Form */}
-                <form onSubmit={handleDictationSubmit} className="space-y-3">
+                {/* Virtual-Keyboard-First Typing Form */}
+                <form onSubmit={handleDictationSubmit} className="space-y-2.5 sm:space-y-3">
                   <input
                     ref={dictationInputRef}
                     type="text"
+                    enterKeyHint="done"
                     autoComplete="off"
                     autoCorrect="off"
+                    autoCapitalize="off"
                     spellCheck={false}
                     value={dictationInput}
+                    onFocus={() => {
+                      if (window.innerWidth < 768) {
+                        window.setTimeout(() => {
+                          dictationCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 180);
+                      }
+                    }}
                     onKeyDown={(e) => {
                       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
                         playKeyTick();
@@ -861,7 +993,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                     }}
                     onChange={(e) => handleDictationInputChange(e.target.value)}
                     placeholder="Nghe câu hiện tại và gõ lại tiếng Anh..."
-                    className={`w-full rounded-2xl border-2 px-4 py-3 text-base font-semibold transition focus:outline-none ${
+                    className={`w-full min-h-[48px] rounded-2xl border-2 px-3.5 sm:px-4 py-2.5 sm:py-3 text-base font-semibold transition focus:outline-none ${
                       dictationRevealed
                         ? 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-100'
                         : dictationSubmitted && !dictationEval.allMatched
@@ -870,40 +1002,40 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                     }`}
                   />
 
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
+                    <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
                       <button
                         type="button"
                         onClick={handleReplayCurrent}
-                        className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition active:scale-95"
+                        className="min-h-[42px] inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition active:scale-95"
                       >
-                        <Volume2 className="h-4 w-4 text-cyan-500" />
-                        Nghe lại
+                        <Volume2 className="h-4 w-4 text-cyan-500 shrink-0" />
+                        <span className="truncate">Nghe lại</span>
                       </button>
 
                       <button
                         type="button"
                         disabled={dictationRevealed}
                         onClick={handleRevealNextWord}
-                        className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl border border-sky-300 dark:border-sky-500/45 bg-sky-50 dark:bg-sky-500/15 disabled:opacity-40 px-3 py-2 text-xs font-bold text-sky-800 dark:text-sky-200 hover:brightness-105 transition active:scale-95"
+                        className="min-h-[42px] inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-sky-300 dark:border-sky-500/45 bg-sky-50 dark:bg-sky-500/15 disabled:opacity-40 px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-bold text-sky-800 dark:text-sky-200 hover:brightness-105 transition active:scale-95"
                       >
-                        <Lightbulb className="h-4 w-4 text-amber-500 dark:text-amber-400" />
-                        Hiện 1 từ
+                        <Lightbulb className="h-4 w-4 text-amber-500 dark:text-amber-400 shrink-0" />
+                        <span className="truncate">Hiện 1 từ</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleRevealSentence}
-                        className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-500/45 bg-amber-50 dark:bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-800 dark:text-amber-200 hover:brightness-105 transition active:scale-95"
+                        className="min-h-[42px] inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-amber-300 dark:border-amber-500/45 bg-amber-50 dark:bg-amber-500/15 px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-bold text-amber-800 dark:text-amber-200 hover:brightness-105 transition active:scale-95"
                       >
-                        <Eye className="h-4 w-4" />
-                        Hiện cả câu
+                        <Eye className="h-4 w-4 shrink-0" />
+                        <span className="truncate">Hiện câu</span>
                       </button>
                     </div>
 
                     <button
                       type="submit"
-                      className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:brightness-110 transition active:scale-95"
+                      className="w-full sm:w-auto min-h-[44px] sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-sm hover:brightness-110 transition active:scale-95"
                     >
                       {dictationRevealed ? (
                         <>
@@ -988,10 +1120,10 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
           {/* ================= MODE 2: SHADOWING ================= */}
           {activeMode === 'shadowing' && currentSentence && (
-            <div className="space-y-4">
-              <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+            <div className="space-y-3.5 sm:space-y-4">
+              <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-3.5 sm:p-6 shadow-card space-y-3.5 sm:space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center justify-between sm:justify-start gap-2">
                     <span className="rounded-lg bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-400/35 px-2.5 py-1 text-xs font-extrabold text-emerald-800 dark:text-emerald-200">
                       Shadowing • Câu {sentenceIdx + 1}/{sentences.length}
                     </span>
@@ -1000,14 +1132,14 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                     </span>
                   </div>
 
-                  {/* Loop Pause Gap Selector */}
-                  <div className="flex items-center gap-1 flex-wrap">
+                  {/* Loop Pause Gap Selector (horizontal scroll on narrow mobile) */}
+                  <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5">
                     {SHADOWING_PAUSES.map((p) => (
                       <button
                         key={p.ms}
                         type="button"
                         onClick={() => setShadowPauseMs(p.ms)}
-                        className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                        className={`shrink-0 min-h-[34px] rounded-lg px-2.5 py-1 text-[11px] font-bold transition active:scale-95 ${
                           shadowPauseMs === p.ms
                             ? 'bg-indigo-600 text-white'
                             : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -1019,48 +1151,48 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                   </div>
                 </div>
 
-                {/* Main Shadowing Target Sentence */}
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/85 p-5 space-y-3">
-                  <p className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
+                {/* Main Shadowing Target Sentence (generous spacing, easy word tap or text selection) */}
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/85 p-4 sm:p-5 space-y-3 select-text">
+                  <p className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
                     {currentSentence.textEn}
                   </p>
                   {showShadowVi && (
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic border-t border-slate-200 dark:border-slate-800 pt-2.5">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic border-t border-slate-200 dark:border-slate-800 pt-2.5 leading-relaxed">
                       {currentSentence.textVi}
                     </p>
                   )}
                 </div>
 
                 {/* Action Row: Replay + Record Speech API + Toggle Vi */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={handleReplayCurrent}
-                      className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:brightness-110 transition active:scale-95"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-3 sm:px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:brightness-110 transition active:scale-95"
                     >
-                      <Play className="h-4 w-4 fill-white" />
-                      Phát &amp; Lặp câu
+                      <Play className="h-4 w-4 fill-white shrink-0" />
+                      <span className="truncate">Phát &amp; Lặp</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleToggleSpeechRecognition}
-                      className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                      className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 sm:px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
                         isRecording
                           ? 'border-rose-500 bg-rose-600 text-white animate-pulse shadow-glow'
                           : 'border-emerald-300 dark:border-emerald-500/45 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 hover:brightness-105'
                       }`}
                     >
-                      {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-                      {isRecording ? 'Đang nghe... (Bấm dừng)' : 'Ghi âm & Chấm phát âm'}
+                      {isRecording ? <MicOff className="h-4 w-4 shrink-0" /> : <Mic className="h-4 w-4 shrink-0" />}
+                      <span className="truncate">{isRecording ? 'Dừng ghi âm' : 'Chấm phát âm'}</span>
                     </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setShowShadowVi((v) => !v)}
-                    className="min-h-[40px] inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300"
+                    className="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300"
                   >
                     {showShadowVi ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                     {showShadowVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt'}
@@ -1168,7 +1300,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           playerRef.current?.playSegment(currentQuiz.start, currentQuiz.end);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/35 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-200 hover:brightness-105 transition"
+                      className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/35 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-200 hover:brightness-105 active:scale-95 transition"
                     >
                       <Volume2 className="h-4 w-4" />
                       Nghe đoạn câu hỏi
@@ -1182,9 +1314,9 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                     const letters = ['A', 'B', 'C', 'D'];
 
                     return (
-                      <div className="space-y-4">
-                        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/85 p-4 sm:p-5">
-                          <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                      <div className="space-y-3.5 sm:space-y-4">
+                        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120]/85 p-3.5 sm:p-5">
+                          <p className="text-[15px] sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
                             {currentQuiz.prompt.split('____').map((part, idx, arr) => (
                               <React.Fragment key={idx}>
                                 {part}
@@ -1229,12 +1361,12 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                                 type="button"
                                 disabled={isAnswered}
                                 onClick={() => handleSelectQuizOption(opt)}
-                                className={`min-h-[48px] flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm font-bold transition active:scale-[0.98] ${cls}`}
+                                className={`w-full min-h-[48px] flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm font-bold transition active:scale-[0.98] ${cls}`}
                               >
                                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">
                                   {letters[oi] || oi + 1}
                                 </span>
-                                <span className="truncate">{opt}</span>
+                                <span className="whitespace-normal break-words leading-snug">{opt}</span>
                               </button>
                             );
                           })}
@@ -1242,9 +1374,9 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
                         {/* Explanation + Save to My Vocab */}
                         {isAnswered && (
-                          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-500/35 bg-indigo-50/70 dark:bg-indigo-950/25 p-4 space-y-3">
-                            <div className="flex flex-wrap items-start justify-between gap-2">
-                              <div>
+                          <div className="rounded-2xl border border-indigo-200 dark:border-indigo-500/35 bg-indigo-50/70 dark:bg-indigo-950/25 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                              <div className="min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <span className="text-base font-extrabold text-indigo-800 dark:text-sky-300">
                                     {currentQuiz.answer}
@@ -1258,7 +1390,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                                     {currentQuiz.pos}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-sm font-bold text-slate-800 dark:text-white">
+                                <p className="mt-1 text-sm font-bold text-slate-800 dark:text-white leading-snug">
                                   {currentQuiz.meaningVi}
                                 </p>
                               </div>
@@ -1281,7 +1413,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                                     ],
                                   })
                                 }
-                                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                                className={`w-full sm:w-auto min-h-[40px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                                   isSaved
                                     ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
                                     : 'border-indigo-300 dark:border-indigo-400/40 bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-200 hover:brightness-105'
@@ -1292,19 +1424,19 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                               </button>
                             </div>
 
-                            <p className="text-xs sm:text-sm italic text-slate-600 dark:text-slate-300 border-t border-indigo-200/80 dark:border-indigo-500/20 pt-2">
+                            <p className="text-xs sm:text-sm italic text-slate-600 dark:text-slate-300 border-t border-indigo-200/80 dark:border-indigo-500/20 pt-2 leading-relaxed">
                               {currentQuiz.sentenceVi}
                             </p>
                           </div>
                         )}
 
                         {/* Quiz Navigation */}
-                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                           <button
                             type="button"
                             disabled={quizIndex === 0}
                             onClick={handlePrev}
-                            className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 disabled:opacity-35 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200"
+                            className="min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 disabled:opacity-35 px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition"
                           >
                             ← Câu trước
                           </button>
@@ -1313,7 +1445,6 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             <div className="flex items-center gap-2">
                               <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
                                 <Sparkles className="h-4 w-4" />
-                                Điểm:{' '}
                                 {
                                   quizItems.filter(
                                     (q) =>
@@ -1330,7 +1461,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                                   setQuizIndex(0);
                                   setQuizFinished(false);
                                 }}
-                                className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white"
+                                className="min-h-[42px] inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white active:scale-95 transition"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" />
                                 Làm lại
@@ -1341,7 +1472,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                               type="button"
                               disabled={quizIndex + 1 >= quizItems.length}
                               onClick={handleNext}
-                              className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 disabled:opacity-35 px-4 py-2 text-xs font-extrabold text-white"
+                              className="min-h-[42px] rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 disabled:opacity-35 px-4 py-2 text-xs font-extrabold text-white active:scale-95 transition"
                             >
                               Câu tiếp →
                             </button>
@@ -1357,19 +1488,19 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
           {/* ================= MODE 4: INTERACTIVE SUBTITLES ================= */}
           {activeMode === 'subtitles' && (
-            <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-4 sm:p-5 shadow-card space-y-3.5">
+            <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-3.5 sm:p-5 shadow-card space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    Phụ đề song ngữ tương tác ({sentences.length} câu)
+                    Phụ đề song ngữ ({sentences.length} câu)
                   </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Bấm bất kỳ câu nào để nhảy tới mốc thời gian · Bôi đen từ tiếng Anh để tra nghĩa &amp; lưu SRS
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                    Chạm câu để nhảy mốc · Bôi đen từ tiếng Anh để tra nghĩa &amp; lưu SRS
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
+                  <label className="min-h-[34px] inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={autoScrollSub}
@@ -1381,15 +1512,18 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                   <button
                     type="button"
                     onClick={() => setShowSubVi((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"
+                    className="min-h-[34px] inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300"
                   >
                     <Languages className="h-3.5 w-3.5 text-cyan-500" />
-                    {showSubVi ? 'Ẩn dịch Việt' : 'Hiện dịch Việt'}
+                    {showSubVi ? 'Ẩn Việt' : 'Hiện Việt'}
                   </button>
                 </div>
               </div>
 
-              <div className="space-y-2 max-h-[68dvh] overflow-y-auto pr-1">
+              <div
+                ref={subtitlesListRef}
+                className="relative space-y-2 max-h-[52dvh] lg:max-h-[68dvh] overflow-y-auto pr-1"
+              >
                 {sentences.map((s) => {
                   const isActive = s.index === sentenceIdx;
                   return (
@@ -1411,13 +1545,13 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           playerRef.current?.seekTo(s.start, true);
                         }
                       }}
-                      className={`w-full cursor-pointer rounded-2xl border p-3.5 text-left transition select-text ${
+                      className={`w-full min-h-[52px] cursor-pointer rounded-2xl border p-3 sm:p-3.5 text-left transition select-text ${
                         isActive
                           ? 'border-indigo-400 bg-indigo-50/90 dark:border-indigo-400/60 dark:bg-indigo-500/15 shadow-sm'
                           : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 hover:border-indigo-300 dark:hover:border-slate-700'
                       }`}
                     >
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-start gap-2.5 sm:gap-3">
                         <span
                           className={`mt-0.5 shrink-0 rounded-lg px-2 py-0.5 font-mono text-[11px] font-bold select-none ${
                             isActive
@@ -1427,9 +1561,9 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                         >
                           {formatVideoDuration(s.start)}
                         </span>
-                        <div className="min-w-0 flex-1 space-y-1">
+                        <div className="min-w-0 flex-1 space-y-1.5">
                           <p
-                            className={`text-sm sm:text-[15px] leading-relaxed ${
+                            className={`text-[14px] sm:text-[15px] leading-relaxed ${
                               isActive
                                 ? 'font-bold text-indigo-950 dark:text-white'
                                 : 'font-medium text-slate-800 dark:text-slate-200'
@@ -1438,7 +1572,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             {s.textEn}
                           </p>
                           {showSubVi && (
-                            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-0.5 border-t border-slate-200/60 dark:border-slate-800/70">
                               {s.textVi}
                             </p>
                           )}
