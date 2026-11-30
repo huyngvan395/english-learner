@@ -57,18 +57,34 @@ export const IeltsTestsBankPage: React.FC = () => {
     };
   }, []);
 
+  const readyUnified = useMemo(
+    () => unifiedCatalog.filter((u) => u.status === 'ready'),
+    [unifiedCatalog]
+  );
+
+  const fullTestCount = useMemo(
+    () => readyUnified.filter((u) => u.hasReading && u.hasListening).length,
+    [readyUnified]
+  );
+
+  const singleSkillCount = useMemo(
+    () => readyUnified.filter((u) => !(u.hasReading && u.hasListening)).length,
+    [readyUnified]
+  );
+
   const availableYears = useMemo(() => {
     const yrs = Array.from(
       new Set([
-        ...unifiedCatalog.map((u) => String(u.year)),
-        ...catalog.map((c) => String(c.year)),
+        ...readyUnified.map((u) => String(u.year)),
+        ...catalog.filter((c) => c.status === 'ready' && c.skill === 'writing').map((c) => String(c.year)),
       ])
     ).sort((a, b) => Number(b) - Number(a));
     return yrs;
-  }, [unifiedCatalog, catalog]);
+  }, [readyUnified, catalog]);
 
-  const filteredUnified = useMemo(() => {
-    return unifiedCatalog.filter((item) => {
+  const filteredFullTests = useMemo(() => {
+    return readyUnified.filter((item) => {
+      if (!(item.hasReading && item.hasListening)) return false;
       if (seriesFilter !== 'all' && item.series !== seriesFilter) return false;
       if (moduleFilter !== 'all' && item.module !== moduleFilter) return false;
       if (yearFilter !== 'all' && String(item.year) !== yearFilter) return false;
@@ -77,13 +93,37 @@ export const IeltsTestsBankPage: React.FC = () => {
       if (skillFilter === 'writing') return false;
       return true;
     });
-  }, [unifiedCatalog, seriesFilter, moduleFilter, skillFilter, yearFilter]);
+  }, [readyUnified, seriesFilter, moduleFilter, skillFilter, yearFilter]);
 
-  const filteredExtra = useMemo(() => {
-    const unifiedIds = new Set(unifiedCatalog.map((u) => u.id));
-    return catalog.filter((item) => {
-      // Avoid duplicating unified Full Test cards that are already featured above
-      if (unifiedIds.has(item.id) && item.status === 'ready') return false;
+  const filteredSingleAndWriting = useMemo(() => {
+    const singleItems: IeltsCatalogItem[] = readyUnified
+      .filter((item) => !(item.hasReading && item.hasListening))
+      .map((item) => {
+        const skill: IeltsSkill = item.hasReading ? 'reading' : 'listening';
+        const qCount = item.hasReading
+          ? item.readingQuestionCount || item.questionCount
+          : item.listeningQuestionCount || item.questionCount;
+        return {
+          id: item.id,
+          title: item.title,
+          series: item.series,
+          bookLabel: item.source,
+          year: item.year,
+          skill,
+          moduleType: item.module === 'General' ? 'General Training' : 'Academic',
+          difficulty: item.difficulty,
+          questionCount: qCount,
+          durationMinutes: skill === 'reading' ? (qCount >= 35 ? 60 : 20) : 30,
+          topics: item.topics || [],
+          status: 'ready',
+          file: item.file,
+        };
+      });
+
+    const writingItems = catalog.filter((item) => item.skill === 'writing' && item.status === 'ready');
+    const combined = [...writingItems, ...singleItems];
+
+    return combined.filter((item) => {
       if (seriesFilter !== 'all' && item.series !== seriesFilter) return false;
       if (skillFilter !== 'all' && item.skill !== skillFilter) return false;
       if (yearFilter !== 'all' && String(item.year) !== yearFilter) return false;
@@ -93,7 +133,7 @@ export const IeltsTestsBankPage: React.FC = () => {
       }
       return true;
     });
-  }, [catalog, unifiedCatalog, seriesFilter, moduleFilter, skillFilter, yearFilter]);
+  }, [readyUnified, catalog, seriesFilter, moduleFilter, skillFilter, yearFilter]);
 
   const bestBandBySkillTest = useMemo(() => {
     const map = new Map<string, number>();
@@ -119,13 +159,13 @@ export const IeltsTestsBankPage: React.FC = () => {
               Kho đề thi IELTS (Cambridge &amp; Actual)
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-              Dữ liệu đề thi chuẩn hóa trong <code className="rounded bg-violet-100/80 dark:bg-violet-950/60 px-1.5 py-0.5 text-violet-800 dark:text-violet-300 font-semibold">public/data/ielts/catalog.json</code> — hỗ trợ đầy đủ 40 câu Reading (3 Passages) &amp; 40 câu Listening (4 Parts), cả chế độ Luyện tập từng câu lẫn Thi thử bấm giờ quy đổi Band 1.0–9.0.
+              Tuyển tập bộ đề IELTS Academic (Cambridge &amp; Recent Actual) chuẩn cấu trúc 40 câu Reading (3 Passages) &amp; 40 câu Listening (4 Parts), hỗ trợ cả chế độ Luyện tập từng câu lẫn Thi thử bấm giờ quy đổi Band 1.0–9.0.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0 text-xs font-bold flex-wrap">
             <span className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-200">
-              {unifiedCatalog.length} bộ Full Test sẵn sàng (
-              {unifiedCatalog.reduce((s, u) => s + u.questionCount, 0)} câu)
+              {fullTestCount} Full Test • {singleSkillCount} đề chuyên sâu (
+              {readyUnified.reduce((s, u) => s + u.questionCount, 0)} câu)
             </span>
           </div>
         </div>
@@ -263,14 +303,14 @@ export const IeltsTestsBankPage: React.FC = () => {
         <div className="rounded-2xl border border-rose-300 bg-rose-50 dark:border-rose-500/40 dark:bg-rose-950/30 p-6 text-sm text-rose-800 dark:text-rose-200">
           {error}
         </div>
-      ) : filteredUnified.length === 0 && filteredExtra.length === 0 ? (
+      ) : filteredFullTests.length === 0 && filteredSingleAndWriting.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-10 text-center text-sm text-slate-600 dark:text-slate-400">
           Không tìm thấy đề thi nào khớp bộ lọc hiện tại.
         </div>
       ) : (
         <div className="space-y-6">
           {/* Unified Full Tests (Reading 40 + Listening 40) */}
-          {filteredUnified.length > 0 && (
+          {filteredFullTests.length > 0 && (
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -280,7 +320,7 @@ export const IeltsTestsBankPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {filteredUnified.map((item) => {
+                {filteredFullTests.map((item) => {
                   const bestR = bestBandBySkillTest.get(`reading:${item.id}`);
                   const bestL = bestBandBySkillTest.get(`listening:${item.id}`);
 
@@ -408,16 +448,17 @@ export const IeltsTestsBankPage: React.FC = () => {
             </section>
           )}
 
-          {/* Writing Bank & Roadmap Catalog */}
-          {filteredExtra.length > 0 && (
+          {/* IELTS Writing Bank & Focused Single-Skill Tests (100% Playable) */}
+          {filteredSingleAndWriting.length > 0 && (
             <section className="space-y-3">
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-200">
-                Kho IELTS Writing &amp; Lộ trình bộ đề Cambridge 10–21
-              </h2>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-200">
+                  Kho IELTS Writing AI &amp; Đề luyện chuyên sâu ({filteredSingleAndWriting.length} đề sẵn sàng)
+                </h2>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                {filteredExtra.map((item) => {
+                {filteredSingleAndWriting.map((item) => {
                   const best = bestBandBySkillTest.get(`${item.skill}:${item.id}`);
-                  const isReady = item.status === 'ready';
                   const SkillIcon =
                     item.skill === 'reading'
                       ? FileText
@@ -436,11 +477,7 @@ export const IeltsTestsBankPage: React.FC = () => {
                   return (
                     <div
                       key={`${item.skill}-${item.id}`}
-                      className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition ${
-                        isReady
-                          ? 'border-slate-200 bg-white hover:border-indigo-400 shadow-sm dark:border-slate-700/80 dark:bg-[#111827] dark:hover:border-indigo-500/50 dark:shadow-card'
-                          : 'border-slate-200/80 bg-slate-50/80 dark:border-slate-800/80 dark:bg-slate-950/60 opacity-80'
-                      }`}
+                      className="rounded-2xl border border-slate-200 bg-white hover:border-indigo-400 shadow-sm dark:border-slate-700/80 dark:bg-[#111827] dark:hover:border-indigo-500/50 dark:shadow-card p-5 flex flex-col justify-between gap-4 transition"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -454,7 +491,7 @@ export const IeltsTestsBankPage: React.FC = () => {
                             </span>
                           </div>
 
-                          {best !== undefined ? (
+                          {best !== undefined && (
                             <span
                               className={`rounded-lg border px-2 py-0.5 text-[11px] font-black ${getBandBadgeStyle(
                                 best
@@ -462,11 +499,7 @@ export const IeltsTestsBankPage: React.FC = () => {
                             >
                               Best Band {best.toFixed(1)}
                             </span>
-                          ) : !isReady ? (
-                            <span className="rounded-md bg-slate-200/80 dark:bg-slate-800/90 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-400">
-                              Sắp cập nhật
-                            </span>
-                          ) : null}
+                          )}
                         </div>
 
                         <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">
@@ -489,7 +522,8 @@ export const IeltsTestsBankPage: React.FC = () => {
                             {item.topics.map((tp) => (
                               <span
                                 key={tp}
-                                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                                className="max-w-[240px] truncate rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                                title={tp}
                               >
                                 {tp}
                               </span>
@@ -498,31 +532,25 @@ export const IeltsTestsBankPage: React.FC = () => {
                         )}
                       </div>
 
-                      {isReady ? (
-                        <div className="flex items-center gap-2 pt-2.5 border-t border-slate-200/80 dark:border-slate-800/80">
+                      <div className="flex items-center gap-2 pt-2.5 border-t border-slate-200/80 dark:border-slate-800/80">
+                        <Link
+                          to={practiceUrl}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3 py-2 text-xs font-extrabold text-white transition"
+                        >
+                          <GraduationCap className="h-3.5 w-3.5" />
+                          {item.skill === 'writing' ? 'Mở IELTS Writing' : 'Luyện tập'}
+                        </Link>
+                        {item.skill !== 'writing' && (
                           <Link
-                            to={practiceUrl}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3 py-2 text-xs font-extrabold text-white transition"
+                            to={examUrl}
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3 py-2 text-xs font-extrabold text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-200 transition"
                           >
-                            <GraduationCap className="h-3.5 w-3.5" />
-                            {item.skill === 'writing' ? 'Mở IELTS Writing' : 'Luyện tập'}
+                            <Timer className="h-3.5 w-3.5" />
+                            Thi thử
+                            <ArrowRight className="h-3 w-3" />
                           </Link>
-                          {item.skill !== 'writing' && (
-                            <Link
-                              to={examUrl}
-                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3 py-2 text-xs font-extrabold text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-200 transition"
-                            >
-                              <Timer className="h-3.5 w-3.5" />
-                              Thi thử
-                              <ArrowRight className="h-3 w-3" />
-                            </Link>
-                          )}
-                        </div>
-                      ) : (
-                        <div className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-500">
-                          Dùng <code className="text-slate-700 dark:text-slate-400">collect_ielts_tests.py --import-dir</code> để nạp thêm đề PDF/TXT.
-                        </div>
-                      )}
+                        )}
+                      </div>
                     </div>
                   );
                 })}

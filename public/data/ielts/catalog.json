@@ -127,8 +127,13 @@
     "readingQuestionCount": 40,
     "listeningQuestionCount": 40,
     "questionCount": 80,
-    "difficulty": "Standard (Band 6.5–8.0)",
-    "topics": [],
+    "difficulty": "Band 6.5–8.0",
+    "topics": [
+      "Green roofs",
+      "The growth mindset",
+      "Alfred Wegener: science, exploration and the theory of continental drift",
+      "Victor Hugo"
+    ],
     "status": "ready",
     "file": "tests/cambridge-18-test-4.json"
   },
@@ -153,6 +158,106 @@
     ],
     "status": "ready",
     "file": "tests/ielts-up-academic-test-1.json"
+  },
+  {
+    "id": "mini-ielts-1524-why-do-we-touch-strangers-so-much-a",
+    "title": "Actual Reading — Why Do We Touch Strangers So Much? A History Of The Handshake Offers Clues",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1524,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 14,
+    "listeningQuestionCount": 0,
+    "questionCount": 14,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Why Do We Touch Strangers So Much? A History Of The Handshake Offers Clues"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1524-why-do-we-touch-strangers-so-much-a.json"
+  },
+  {
+    "id": "mini-ielts-1529-fear-of-the-unknown",
+    "title": "Actual Reading — Fear of the Unknown",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1529,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 14,
+    "listeningQuestionCount": 0,
+    "questionCount": 14,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Fear of the Unknown"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1529-fear-of-the-unknown.json"
+  },
+  {
+    "id": "mini-ielts-1532-a-new-stage-in-the-study-and-teachin",
+    "title": "Actual Reading — A new stage in the study and teaching of history",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1532,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 14,
+    "listeningQuestionCount": 0,
+    "questionCount": 14,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "A new stage in the study and teaching of history"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1532-a-new-stage-in-the-study-and-teachin.json"
+  },
+  {
+    "id": "mini-ielts-1535-when-people-are-deaf-to-music",
+    "title": "Actual Reading — When people are deaf’ to music",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1535,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 14,
+    "listeningQuestionCount": 0,
+    "questionCount": 14,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "When people are deaf’ to music"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1535-when-people-are-deaf-to-music.json"
+  },
+  {
+    "id": "mini-ielts-1538-yawning",
+    "title": "Actual Reading — Yawning",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1538,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 14,
+    "listeningQuestionCount": 0,
+    "questionCount": 14,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Yawning"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1538-yawning.json"
   },
   {
     "id": "mini-ielts-1541-pacific-navigation-and-voyaging",
@@ -193,6 +298,206 @@
     ],
     "status": "ready",
     "file": "tests/mini-ielts-1518-australian-artist-margaret-preston.json"
+  },
+  {
+    "id": "mini-ielts-1526-what-is-the-secret-of-a-long-life",
+    "title": "Actual Reading — What is the secret of a long life?",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1526,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "What is the secret of a long life?"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1526-what-is-the-secret-of-a-long-life.json"
+  },
+  {
+    "id": "mini-ielts-1527-fishbourne-roman-palace",
+    "title": "Actual Reading — Fishbourne Roman Palace",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1527,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Fishbourne Roman Palace"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1527-fishbourne-roman-palace.json"
+  },
+  {
+    "id": "mini-ielts-1528-insect-decision-making",
+    "title": "Actual Reading — Insect decision-making",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1528,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Insect decision-making"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1528-insect-decision-making.json"
+  },
+  {
+    "id": "mini-ielts-1530-developmental-tasks-of-normal-adoles",
+    "title": "Actual Reading — Developmental Tasks of Normal Adolescence",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1530,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Developmental Tasks of Normal Adolescence"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1530-developmental-tasks-of-normal-adoles.json"
+  },
+  {
+    "id": "mini-ielts-1531-the-ecological-importance-of-bees",
+    "title": "Actual Reading — The Ecological Importance of Bees",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1531,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "The Ecological Importance of Bees"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1531-the-ecological-importance-of-bees.json"
+  },
+  {
+    "id": "mini-ielts-1533-answers-underground",
+    "title": "Actual Reading — Answers Underground",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1533,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Answers Underground"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1533-answers-underground.json"
+  },
+  {
+    "id": "mini-ielts-1536-katherine-mansfield",
+    "title": "Actual Reading — Katherine Mansfield",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1536,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Katherine Mansfield"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1536-katherine-mansfield.json"
+  },
+  {
+    "id": "mini-ielts-1537-australian-parrots-and-their-adaptat",
+    "title": "Actual Reading — Australian parrots and their adaptation to habitat change",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1537,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "Australian parrots and their adaptation to habitat change"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1537-australian-parrots-and-their-adaptat.json"
+  },
+  {
+    "id": "mini-ielts-1539-how-to-find-your-way-out-of-a-food-d",
+    "title": "Actual Reading — How to find your way out of a food desert",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1539,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "How to find your way out of a food desert"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1539-how-to-find-your-way-out-of-a-food-d.json"
+  },
+  {
+    "id": "mini-ielts-1540-the-dingo-debate",
+    "title": "Actual Reading — The dingo debate",
+    "source": "Mini-IELTS Actual",
+    "series": "Recent Actual",
+    "year": 2025,
+    "testNumber": 1540,
+    "module": "Academic",
+    "hasReading": true,
+    "hasListening": false,
+    "readingQuestionCount": 13,
+    "listeningQuestionCount": 0,
+    "questionCount": 13,
+    "difficulty": "Band 6.5–7.5",
+    "topics": [
+      "The dingo debate"
+    ],
+    "status": "ready",
+    "file": "tests/mini-ielts-1540-the-dingo-debate.json"
   },
   {
     "id": "ielts-up-academic-test-2",

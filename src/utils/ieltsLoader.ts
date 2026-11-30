@@ -24,7 +24,7 @@ export async function loadIeltsUnifiedCatalog(
     cache: 'no-store',
   });
   if (!res.ok) {
-    throw new Error(`Không thể tải public/data/ielts/catalog.json (HTTP ${res.status})`);
+    throw new Error(`Không thể tải danh mục đề thi IELTS (HTTP ${res.status})`);
   }
   const data = (await res.json()) as IeltsUnifiedCatalogItem[];
   unifiedCatalogCache = Array.isArray(data) ? data : [];
@@ -162,7 +162,7 @@ export async function loadIeltsCatalog(forceRefresh = false): Promise<IeltsCatal
     // Fallback cleanly to legacy catalog if unified catalog.json is missing
   }
 
-  // 2. Append IELTS Writing Bank & coming-soon roadmap entries from legacy ielts-catalog.json
+  // 2. Append ready IELTS Writing Bank from ielts-catalog.json (never expose coming-soon placeholders)
   try {
     const res = await fetch(`/data/ielts/ielts-catalog.json?t=${Date.now()}`, {
       cache: 'no-store',
@@ -170,9 +170,9 @@ export async function loadIeltsCatalog(forceRefresh = false): Promise<IeltsCatal
     if (res.ok) {
       const legacy = (await res.json()) as IeltsCatalogItem[];
       for (const leg of legacy) {
+        if (leg.status !== 'ready') continue;
         const key = `${leg.skill}:${leg.id}`;
-        // Skip old mini-sample duplicates if full unified tests are loaded, keep Writing + coming-soon
-        if (leg.skill === 'writing' || leg.status === 'coming-soon' || items.length === 0) {
+        if (leg.skill === 'writing' || items.length === 0) {
           if (!seenSkillKeys.has(key)) {
             items.push(leg);
             seenSkillKeys.add(key);
