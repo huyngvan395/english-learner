@@ -7,6 +7,7 @@ import { AppProvider } from './context/AppContext';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { AuthModal } from './components/AuthModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { TextSelectionLookup } from './components/TextSelectionLookup';
 import { VocabHub } from './modules/vocab/VocabHub';
 import { GrammarHub } from './modules/grammar/GrammarHub';
@@ -92,37 +93,46 @@ const AppShell: React.FC = () => {
         <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
 
         <main className="flex-1 w-full max-w-[1680px] min-w-0 px-3 pt-3.5 pb-6 sm:px-5 sm:pt-6 lg:px-6 lg:pt-6">
-          <Routes>
-            <Route path="/" element={<RootRedirect />} />
+          <ErrorBoundary resetKey={pathname}>
+            <Routes>
+              <Route path="/" element={<RootRedirect />} />
 
-            <Route path="/vocabulary" element={<VocabHub />} />
-            <Route path="/vocabulary/:deckId" element={<VocabHub />} />
-            <Route path="/vocabulary/:deckId/:topicId" element={<VocabHub />} />
+              <Route path="/vocabulary" element={<VocabHub />} />
+              <Route path="/vocabulary/:deckId" element={<VocabHub />} />
+              <Route path="/vocabulary/:deckId/:topicId" element={<VocabHub />} />
 
-            <Route path="/grammar" element={<GrammarHub />} />
-            <Route path="/grammar/:topicId" element={<GrammarHub />} />
+              <Route path="/grammar" element={<GrammarHub />} />
+              <Route path="/grammar/:topicId" element={<GrammarHub />} />
 
-            <Route path="/videos" element={<VideoHub />} />
-            <Route path="/videos/:videoId" element={<VideoHub />} />
+              <Route path="/videos" element={<VideoHub />} />
+              <Route path="/videos/:videoId" element={<VideoHub />} />
 
-            <Route path="/tests" element={<ToeicExamHub />} />
-            <Route path="/tests/:testId" element={<ToeicExamHub />} />
+              <Route path="/tests" element={<ToeicExamHub />} />
+              <Route path="/tests/:testId" element={<ToeicExamHub />} />
 
-            <Route path="/reading" element={<Navigate to="/reading/part-5" replace />} />
-            <Route path="/reading/:part" element={<ReadingHub />} />
+              <Route path="/reading" element={<Navigate to="/reading/part-5" replace />} />
+              <Route
+                path="/reading/:part"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="TOEIC Reading">
+                    <ReadingHub />
+                  </ErrorBoundary>
+                }
+              />
 
-            <Route path="/listening" element={<Navigate to="/listening/part-1" replace />} />
-            <Route path="/listening/:part" element={<ListeningHub />} />
+              <Route path="/listening" element={<Navigate to="/listening/part-1" replace />} />
+              <Route path="/listening/:part" element={<ListeningHub />} />
 
-            <Route path="/writing" element={<Navigate to="/writing/translation" replace />} />
-            <Route path="/writing/:mode" element={<WritingHub />} />
+              <Route path="/writing" element={<Navigate to="/writing/translation" replace />} />
+              <Route path="/writing/:mode" element={<WritingHub />} />
 
-            <Route path="/my-vocabulary" element={<MyVocabView />} />
-            <Route path="/notes" element={<MyNotesView />} />
-            <Route path="/stats" element={<AnalyticsView />} />
+              <Route path="/my-vocabulary" element={<MyVocabView />} />
+              <Route path="/notes" element={<MyNotesView />} />
+              <Route path="/stats" element={<AnalyticsView />} />
 
-            <Route path="*" element={<Navigate to="/vocabulary" replace />} />
-          </Routes>
+              <Route path="*" element={<Navigate to="/vocabulary" replace />} />
+            </Routes>
+          </ErrorBoundary>
         </main>
       </div>
       <AuthModal />

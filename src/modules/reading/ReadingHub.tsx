@@ -59,22 +59,22 @@ export const ReadingHub: React.FC = () => {
     {
       id: 5 as const,
       label: 'Part 5: Incomplete Sentences',
-      sub: meta
-        ? `${meta.part5.totalQuestions} câu • ${meta.part5.topics.length} chuyên đề • Phân trang 10 câu/trang`
+      sub: meta?.part5
+        ? `${meta.part5.totalQuestions ?? 0} câu • ${meta.part5.topics?.length ?? 9} chuyên đề • Phân trang 10 câu/trang`
         : 'Đang tải kho câu hỏi Part 5...',
     },
     {
       id: 6 as const,
       label: 'Part 6: Text Completion',
-      sub: meta
-        ? `${meta.part6.totalPassages} đoạn văn (${meta.part6.totalQuestions} câu) • Đủ dạng Điền câu`
+      sub: meta?.part6
+        ? `${meta.part6.totalPassages ?? 0} đoạn văn (${meta.part6.totalQuestions ?? 0} câu) • Đủ dạng Điền câu`
         : 'Đang tải kho đoạn văn Part 6...',
     },
     {
       id: 7 as const,
       label: 'Part 7: Reading Comprehension',
-      sub: meta
-        ? `${meta.part7.totalSets} bộ (${meta.part7.singleCount} Single, ${meta.part7.doubleCount} Double, ${meta.part7.tripleCount} Triple • ${meta.part7.totalQuestions} câu)`
+      sub: meta?.part7
+        ? `${meta.part7.totalSets ?? 0} bộ (${meta.part7.singleCount ?? 0} Single, ${meta.part7.doubleCount ?? 0} Double, ${meta.part7.tripleCount ?? 0} Triple • ${meta.part7.totalQuestions ?? 0} câu)`
         : 'Đang tải kho bài đọc Part 7...',
     },
   ];

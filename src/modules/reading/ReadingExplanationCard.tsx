@@ -40,7 +40,13 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const isCorrect = userAnswer === correctAnswer;
-  const hasEvidence = Boolean(onLocateEvidence && explanation.proof.evidenceSentenceId);
+  const safeProof = explanation?.proof;
+  const safeClassification = explanation?.classification;
+  const safeTranslation = explanation?.translation;
+  const safeWrongAnalysis = explanation?.wrongOptionsAnalysis;
+  const safeTakeaways = explanation?.keyTakeaways;
+  const safeParaphrases = Array.isArray(safeTakeaways?.paraphrases) ? safeTakeaways.paraphrases : [];
+  const hasEvidence = Boolean(onLocateEvidence && safeProof?.evidenceSentenceId);
 
   // Close popup cleanly on Esc key without shifting page scroll
   useEffect(() => {
@@ -57,11 +63,11 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
   }, [modalOpen]);
 
   const handleLocateFromAny = () => {
-    if (!onLocateEvidence || !explanation.proof.evidenceSentenceId) return;
+    if (!onLocateEvidence || !safeProof?.evidenceSentenceId) return;
     setModalOpen(false);
     onLocateEvidence(
-      explanation.proof.evidencePassageIndex ?? 0,
-      explanation.proof.evidenceSentenceId
+      safeProof.evidencePassageIndex ?? 0,
+      safeProof.evidenceSentenceId
     );
   };
 
@@ -149,11 +155,11 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                   1. Phân loại &amp; Dấu hiệu nhận biết
                 </div>
                 <p className="mt-1.5 text-sm font-bold text-white">
-                  {explanation.classification.category}
+                  {safeClassification?.category || 'Phân tích câu hỏi TOEIC Reading'}
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   <span className="font-semibold text-blue-200">Dấu hiệu: </span>
-                  {explanation.classification.signal}
+                  {safeClassification?.signal || '—'}
                 </p>
               </div>
 
@@ -165,7 +171,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                 </div>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
                   <span className="font-semibold text-cyan-200">Dịch câu: </span>
-                  {explanation.translation.questionVi}
+                  {safeTranslation?.questionVi || '—'}
                 </p>
                 <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
                   {OPTION_KEYS.map((k) => (
@@ -178,7 +184,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                       }`}
                     >
                       <span className="font-extrabold mr-1.5">({k})</span>
-                      {explanation.translation.optionsVi[k]}
+                      {safeTranslation?.optionsVi?.[k] || '—'}
                     </div>
                   ))}
                 </div>
@@ -191,11 +197,11 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                   3. Chứng minh đáp án đúng &amp; Dẫn chứng
                 </div>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  {explanation.proof.explanation}
+                  {safeProof?.explanation || '—'}
                 </p>
-                {explanation.proof.evidenceQuote && (
+                {safeProof?.evidenceQuote && (
                   <blockquote className="mt-2 rounded-lg border-l-4 border-amber-400 bg-amber-500/10 px-3 py-2 text-xs italic text-amber-100">
-                    &ldquo;{explanation.proof.evidenceQuote}&rdquo;
+                    &ldquo;{safeProof.evidenceQuote}&rdquo;
                   </blockquote>
                 )}
 
@@ -365,7 +371,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                           {k}
                         </span>
                         <span className={right ? 'text-emerald-200 font-medium' : 'text-slate-300'}>
-                          {explanation.wrongOptionsAnalysis[k]}
+                          {safeWrongAnalysis?.[k] || '—'}
                         </span>
                       </li>
                     );
@@ -379,7 +385,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                   <Lightbulb className="h-4 w-4" />
                   5. Ghi nhớ cốt lõi, Bẫy thường gặp &amp; Bảng Paraphrase
                 </div>
-                {explanation.applyRule && (
+                {explanation?.applyRule && (
                   <div className="rounded-xl border border-emerald-500/35 bg-gradient-to-r from-emerald-950/40 to-teal-950/30 px-3.5 py-2.5 flex items-start gap-2">
                     <Sparkles className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
                     <div className="text-xs">
@@ -399,7 +405,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                       Công thức / Cấu trúc ăn điểm
                     </p>
                     <p className="mt-1 font-mono text-xs text-white">
-                      {explanation.keyTakeaways.formula}
+                      {safeTakeaways?.formula || '—'}
                     </p>
                   </div>
                   <div className="rounded-lg bg-slate-900/80 border border-slate-800 p-2.5">
@@ -407,12 +413,12 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                       Bẫy ETS thường gặp
                     </p>
                     <p className="mt-1 text-xs text-slate-300">
-                      {explanation.keyTakeaways.commonTrap}
+                      {safeTakeaways?.commonTrap || '—'}
                     </p>
                   </div>
                 </div>
 
-                {explanation.keyTakeaways.paraphrases.length > 0 && (
+                {safeParaphrases.length > 0 && (
                   <div className="overflow-x-auto rounded-lg border border-slate-800">
                     <table className="w-full text-left text-xs">
                       <thead className="bg-slate-900/90 text-slate-400 uppercase text-[10px]">
@@ -428,7 +434,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-800 bg-slate-950/40">
-                        {explanation.keyTakeaways.paraphrases.map((p, idx) => (
+                        {safeParaphrases.map((p, idx) => (
                           <tr key={idx}>
                             <td className="px-3 py-2 font-semibold text-amber-200">
                               {p.textInPassage}
@@ -450,7 +456,7 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
                 targetType="reading"
                 targetId={questionId}
                 title={questionLabel}
-                subtitle={explanation.classification.category}
+                subtitle={safeClassification?.category || questionLabel}
                 placeholder="Ghi chú lại công thức hoặc lỗi sai của câu này để ôn lại..."
               />
             </div>
