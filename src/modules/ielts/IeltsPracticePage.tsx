@@ -529,7 +529,7 @@ export const IeltsPracticePage: React.FC = () => {
               type="button"
               onClick={() => handleCheckSingle(q)}
               disabled={!currentVal.trim()}
-              className="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 transition-colors"
+              className="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white disabled:bg-slate-200 disabled:text-slate-600 dark:disabled:bg-slate-800 dark:disabled:text-slate-400 disabled:cursor-not-allowed transition-colors"
             >
               Kiểm tra
             </button>
@@ -571,7 +571,7 @@ export const IeltsPracticePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setModalQuestionId(q.id)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-xs"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-sm"
               >
                 <Lightbulb className="w-3.5 h-3.5" />
                 Xem giải thích chi tiết
@@ -636,7 +636,7 @@ export const IeltsPracticePage: React.FC = () => {
           </div>
           <Link
             to="/ielts/tests"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
           >
             Kho đề thi IELTS
             <ArrowRight className="w-4 h-4" />
@@ -716,7 +716,7 @@ export const IeltsPracticePage: React.FC = () => {
                 active
                   ? activeSkill === 'reading'
                     ? 'border-indigo-500 bg-indigo-600 text-white shadow-md'
-                    : 'border-cyan-600 bg-cyan-600 text-white shadow-md'
+                    : 'border-cyan-700 bg-cyan-700 text-white shadow-md'
                   : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-slate-700'
               }`}
             >
@@ -724,7 +724,9 @@ export const IeltsPracticePage: React.FC = () => {
                 <span
                   className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                     active
-                      ? 'bg-white/20 text-white'
+                      ? activeSkill === 'reading'
+                        ? 'bg-indigo-800/80 dark:bg-indigo-950/60 text-white'
+                        : 'bg-cyan-900/80 dark:bg-cyan-950/60 text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                   }`}
                 >
@@ -759,7 +761,7 @@ export const IeltsPracticePage: React.FC = () => {
       ) : (
         <div className="space-y-5">
           {/* 3-Step Strategy Box (Collapsible) */}
-          <section className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/30 to-white dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 overflow-hidden shadow-xs">
+          <section className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-white via-indigo-50/30 to-white dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 overflow-hidden shadow-sm">
             <button
               type="button"
               onClick={() => setStrategyOpen((v) => !v)}
@@ -887,7 +889,7 @@ export const IeltsPracticePage: React.FC = () => {
                       >
                         <span>Đoạn {idx + 1}</span>
                         <span
-                          className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] ${
                             active ? 'bg-white/20 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                           }`}
                         >
@@ -933,7 +935,7 @@ export const IeltsPracticePage: React.FC = () => {
               {/* Split Screen: Left Passage, Right Questions */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 {/* Passage Column */}
-                <article className="lg:col-span-7 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-xs">
+                <article className="lg:col-span-7 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-sm">
                   <div className="border-b border-slate-100 dark:border-slate-800 pb-3 space-y-1">
                     <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                       Academic Passage • {currentPassage.topic}
@@ -1055,14 +1057,14 @@ export const IeltsPracticePage: React.FC = () => {
                         }}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                           active
-                            ? 'bg-cyan-600 text-white'
+                            ? 'bg-cyan-700 text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
                         <span>Bài nghe {idx + 1}</span>
                         <span
-                          className={`px-1.5 rounded-full text-[10px] ${
-                            active ? 'bg-white/20 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] ${
+                            active ? 'bg-cyan-900/80 dark:bg-cyan-950/60 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                           }`}
                         >
                           {dCorrect}/{d.questions.length}
@@ -1105,21 +1107,21 @@ export const IeltsPracticePage: React.FC = () => {
               </div>
 
               {/* Sticky TTS Audio Player */}
-              <div className="rounded-2xl border border-cyan-200 dark:border-cyan-900/60 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950 text-white p-4 sm:p-5 shadow-md space-y-3">
+              <div className="rounded-2xl border border-cyan-200 dark:border-cyan-900/60 bg-gradient-to-r from-cyan-50 via-white to-sky-50 dark:from-slate-900 dark:via-slate-900 dark:to-cyan-950 text-slate-900 dark:text-white p-4 sm:p-5 shadow-sm dark:shadow-md space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                    <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
                       <Volume2 className="w-3.5 h-3.5" />
                       Web Speech TTS Studio • {currentListeningDrill.accentLabel}
                     </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-white truncate">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
                       {currentListeningDrill.title}
                     </h3>
-                    <p className="text-xs text-slate-300">{currentListeningDrill.context}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">{currentListeningDrill.context}</p>
                   </div>
 
                   {/* Playback Rate */}
-                  <div className="flex items-center gap-1 bg-white/10 rounded-xl p-1 self-start sm:self-center shrink-0">
+                  <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-transparent rounded-xl p-1 self-start sm:self-center shrink-0">
                     {PLAYBACK_RATES.map((r) => (
                       <button
                         key={r}
@@ -1127,8 +1129,8 @@ export const IeltsPracticePage: React.FC = () => {
                         onClick={() => handleRateChange(r)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                           playbackRate === r
-                            ? 'bg-cyan-500 text-slate-950'
-                            : 'text-slate-200 hover:bg-white/10'
+                            ? 'bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 shadow-sm'
+                            : 'text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-white/10'
                         }`}
                       >
                         {r}x
@@ -1143,7 +1145,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.step(-1)}
-                      className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 dark:border-transparent dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition-colors"
                       title="Lùi 1 lượt thoại"
                     >
                       <SkipBack className="w-4 h-4" />
@@ -1151,7 +1153,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.togglePlay()}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white dark:bg-cyan-500 dark:hover:bg-cyan-400 dark:text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition-colors"
                     >
                       {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                       {isPlaying ? 'Tạm dừng' : 'Phát bài nghe'}
@@ -1159,7 +1161,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.step(1)}
-                      className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 dark:border-transparent dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition-colors"
                       title="Tiến 1 lượt thoại"
                     >
                       <SkipForward className="w-4 h-4" />
@@ -1167,7 +1169,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.playFrom(0)}
-                      className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 dark:border-transparent dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition-colors"
                       title="Phát lại từ đầu"
                     >
                       <RotateCcw className="w-4 h-4" />
@@ -1186,9 +1188,9 @@ export const IeltsPracticePage: React.FC = () => {
                         setCurrentLineIdx(idx);
                         controllerRef.current?.playFrom(idx);
                       }}
-                      className="flex-1 accent-cyan-400 cursor-pointer"
+                      className="flex-1 accent-cyan-600 dark:accent-cyan-400 cursor-pointer"
                     />
-                    <span className="text-xs font-mono text-cyan-200 shrink-0">
+                    <span className="text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-200 shrink-0">
                       Câu {Math.min(currentLineIdx + 1, currentListeningDrill.script.length)} /{' '}
                       {currentListeningDrill.script.length}
                       {currentListeningDrill.script[currentLineIdx]
@@ -1201,7 +1203,7 @@ export const IeltsPracticePage: React.FC = () => {
 
               {/* Optional Map Diagram (Part 2 Map Labelling) */}
               {currentListeningDrill.mapLayout && (
-                <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3 shadow-xs">
+                <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3 shadow-sm">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
                       <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -1270,7 +1272,7 @@ export const IeltsPracticePage: React.FC = () => {
 
                 {/* Annotated Audio Script Panel */}
                 {showScript && (
-                  <aside className="lg:col-span-6 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3 shadow-xs">
+                  <aside className="lg:col-span-6 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3 shadow-sm">
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800 flex-wrap">
                       <h4 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                         <FileText className="w-4 h-4 text-cyan-600" />

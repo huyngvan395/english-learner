@@ -29,10 +29,16 @@ interface WritingEvaluationPanelProps {
 }
 
 function getVerdictStyle(verdict: WritingSubmissionRecord['evaluation']['verdictLabel']): string {
-  if (verdict === 'Xuất sắc') return 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200';
-  if (verdict === 'Tốt') return 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200';
-  if (verdict === 'Khá ổn') return 'border-amber-400/50 bg-amber-500/20 text-amber-200';
-  return 'border-rose-400/50 bg-rose-500/20 text-rose-200';
+  if (verdict === 'Xuất sắc') {
+    return 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200';
+  }
+  if (verdict === 'Tốt') {
+    return 'border-cyan-300 bg-cyan-50 text-cyan-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-200';
+  }
+  if (verdict === 'Khá ổn') {
+    return 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/20 dark:text-amber-200';
+  }
+  return 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-200';
 }
 
 function getScoreBarColor(score: number, isIelts = false): string {
@@ -51,14 +57,18 @@ function getScoreBarColor(score: number, isIelts = false): string {
 function getErrorBadgeColor(errorType: string): string {
   const lower = errorType.toLowerCase();
   if (lower.includes('word-by-word') || lower.includes('diễn đạt')) {
-    return 'bg-violet-500/20 border-violet-400/40 text-violet-200';
+    return 'bg-violet-50 border-violet-300 text-violet-800 dark:bg-violet-500/20 dark:border-violet-400/40 dark:text-violet-200';
   }
-  if (lower.includes('giới từ')) return 'bg-amber-500/20 border-amber-400/40 text-amber-200';
+  if (lower.includes('giới từ')) {
+    return 'bg-amber-50 border-amber-300 text-amber-800 dark:bg-amber-500/20 dark:border-amber-400/40 dark:text-amber-200';
+  }
   if (lower.includes('từ loại') || lower.includes('từ vựng')) {
-    return 'bg-cyan-500/20 border-cyan-400/40 text-cyan-200';
+    return 'bg-cyan-50 border-cyan-300 text-cyan-800 dark:bg-cyan-500/20 dark:border-cyan-400/40 dark:text-cyan-200';
   }
-  if (lower.includes('chính tả')) return 'bg-pink-500/20 border-pink-400/40 text-pink-200';
-  return 'bg-rose-500/20 border-rose-400/40 text-rose-200';
+  if (lower.includes('chính tả')) {
+    return 'bg-pink-50 border-pink-300 text-pink-800 dark:bg-pink-500/20 dark:border-pink-400/40 dark:text-pink-200';
+  }
+  return 'bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-500/20 dark:border-rose-400/40 dark:text-rose-200';
 }
 
 export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({

@@ -298,7 +298,7 @@ export const VocabExtensionBlock: React.FC<VocabExtensionBlockProps> = ({
                                 {wf.word}
                               </span>
                               <span
-                                className={`rounded border px-1.5 py-0.2 text-[10px] font-extrabold uppercase ${posCls}`}
+                                className={`rounded border px-1.5 py-0.5 text-[10px] font-extrabold uppercase ${posCls}`}
                               >
                                 {wf.pos}
                               </span>

@@ -161,8 +161,11 @@ export function formatIeltsCorrectAnswer(question: IeltsQuestion): string {
 }
 
 export function getBandBadgeStyle(band: number): string {
-  if (band >= 7.5) return 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200';
-  if (band >= 6.5) return 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200';
-  if (band >= 5.5) return 'border-amber-400/50 bg-amber-500/20 text-amber-200';
-  return 'border-rose-400/50 bg-rose-500/20 text-rose-200';
+  if (band >= 7.5)
+    return 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-200';
+  if (band >= 6.5)
+    return 'border-cyan-300 bg-cyan-50 text-cyan-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-200';
+  if (band >= 5.5)
+    return 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/20 dark:text-amber-200';
+  return 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-200';
 }

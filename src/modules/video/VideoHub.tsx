@@ -1195,8 +1195,8 @@ const VideoCatalogHome: React.FC = () => {
                             className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover shrink-0 bg-slate-900"
                           />
                         ) : (
-                          <div className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl shrink-0 bg-gradient-to-br from-slate-800 to-indigo-950 flex flex-col items-center justify-center text-slate-300 gap-1">
-                            <Tv className="h-5 w-5 text-indigo-400" />
+                          <div className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl shrink-0 bg-gradient-to-br from-indigo-100 to-slate-200 dark:from-slate-800 dark:to-indigo-950 flex flex-col items-center justify-center text-slate-700 dark:text-slate-300 gap-1">
+                            <Tv className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                             <span className="text-[9px] font-bold uppercase tracking-wider">
                               {ch.accentCode || 'EN'}
                             </span>

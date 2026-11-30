@@ -270,8 +270,8 @@ export const IeltsReadingView: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-12 flex items-center justify-center gap-3 text-slate-300">
-        <Loader2 className="h-5 w-5 animate-spin text-violet-400" />
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1E293B] p-12 flex items-center justify-center gap-3 text-slate-600 dark:text-slate-300 shadow-card">
+        <Loader2 className="h-5 w-5 animate-spin text-violet-600 dark:text-violet-400" />
         Đang tải bài thi Computer-Delivered IELTS Reading...
       </div>
     );
@@ -279,7 +279,7 @@ export const IeltsReadingView: React.FC = () => {
 
   if (error || !test || !currentPassage) {
     return (
-      <div className="rounded-2xl border border-rose-500/40 bg-rose-950/30 p-6 text-sm text-rose-200">
+      <div className="rounded-2xl border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/30 p-6 text-sm text-rose-800 dark:text-rose-200">
         {error || 'Không tìm thấy dữ liệu đề IELTS Reading.'}
       </div>
     );
@@ -288,18 +288,18 @@ export const IeltsReadingView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Top Computer-Delivered Control Bar */}
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#191A38] via-[#111827] to-[#0F172A] p-4 sm:p-5 shadow-card space-y-3.5">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-indigo-50/35 to-violet-50/40 dark:from-[#191A38] dark:via-[#111827] dark:to-[#0F172A] p-4 sm:p-5 shadow-card space-y-3.5">
         <div className="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-violet-500/20 border border-violet-400/35 px-2 py-0.5 text-[11px] font-extrabold text-violet-200">
+              <span className="rounded-md bg-violet-100 dark:bg-violet-500/20 border border-violet-300 dark:border-violet-400/35 px-2 py-0.5 text-[11px] font-extrabold text-violet-800 dark:text-violet-200">
                 Computer-Delivered IELTS Reading
               </span>
-              <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
+              <span className="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-300">
                 {test.bookLabel} • {test.year} • {test.difficulty}
               </span>
             </div>
-            <h1 className="mt-1.5 text-lg sm:text-xl font-extrabold text-white truncate">
+            <h1 className="mt-1.5 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
               {test.title}
             </h1>
           </div>
@@ -311,7 +311,7 @@ export const IeltsReadingView: React.FC = () => {
                 value={test.id}
                 onChange={(e) => navigate(`/ielts/reading/${e.target.value}${mode === 'exam' ? '?mode=exam' : ''}`)}
                 aria-label="Chọn đề IELTS Reading"
-                className="max-w-[250px] sm:max-w-[290px] truncate rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 focus:border-indigo-400 focus:outline-none"
+                className="max-w-[250px] sm:max-w-[290px] truncate rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:outline-none"
               >
                 {readingCatalog.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -322,14 +322,14 @@ export const IeltsReadingView: React.FC = () => {
             )}
 
             {/* Mode Switcher */}
-            <div className="flex items-center rounded-xl bg-slate-900 p-1 border border-slate-700/80">
+            <div className="flex items-center rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700/80">
               <button
                 type="button"
                 onClick={() => setMode('practice')}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   mode === 'practice'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <GraduationCap className="h-3.5 w-3.5" />
@@ -340,8 +340,8 @@ export const IeltsReadingView: React.FC = () => {
                 onClick={() => setMode('exam')}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   mode === 'exam'
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-amber-500 text-slate-950 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <Timer className="h-3.5 w-3.5" />
@@ -353,8 +353,8 @@ export const IeltsReadingView: React.FC = () => {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-mono font-extrabold ${
                   secondsLeft <= 300
-                    ? 'border-rose-500/50 bg-rose-500/20 text-rose-200'
-                    : 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                    ? 'border-rose-300 dark:border-rose-500/50 bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-200'
+                    : 'border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300'
                 }`}
               >
                 <Clock className="h-3.5 w-3.5" />
@@ -381,7 +381,7 @@ export const IeltsReadingView: React.FC = () => {
                   setSecondsLeft((test.durationMinutes || 60) * 60);
                   startTimeRef.current = Date.now();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-xs font-bold text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-white transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Làm lại đề
@@ -392,7 +392,7 @@ export const IeltsReadingView: React.FC = () => {
 
         {/* Band Score Summary Banner after submit */}
         {scoreSummary && (
-          <div className="rounded-2xl border border-emerald-500/35 bg-emerald-950/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-2xl border border-emerald-300 dark:border-emerald-500/35 bg-emerald-50/90 dark:bg-emerald-950/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
                 className={`flex h-14 w-16 flex-col items-center justify-center rounded-xl border-2 font-black ${getBandBadgeStyle(
@@ -403,11 +403,11 @@ export const IeltsReadingView: React.FC = () => {
                 <span className="text-xl leading-none">{scoreSummary.bandScore.toFixed(1)}</span>
               </div>
               <div>
-                <p className="text-sm font-extrabold text-white flex items-center gap-1.5">
-                  <Award className="h-4 w-4 text-amber-400" />
+                <p className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Award className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                   Kết quả: {scoreSummary.correct}/{scoreSummary.total} câu đúng (quy đổi {scoreSummary.scaledOutOf40}/40 câu chuẩn IELTS)
                 </p>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                   Bấm <strong>Xem giải thích chi tiết</strong> hoặc <strong>Dẫn chứng</strong> ở từng câu để tự cuộn và tô sáng câu bằng chứng trên bài đọc.
                 </p>
               </div>
@@ -416,7 +416,7 @@ export const IeltsReadingView: React.FC = () => {
         )}
 
         {/* Passage Tabs + Reading Tools */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-200 dark:border-slate-800/80">
           <div className="flex flex-wrap items-center gap-1.5">
             {test.passages.map((p, idx) => {
               const pQs = allQuestions.filter((x) => x.group.passageOrPartIndex === idx);
@@ -424,19 +424,26 @@ export const IeltsReadingView: React.FC = () => {
                 const v = answers[question.id];
                 return Array.isArray(v) ? v.length > 0 : Boolean(typeof v === 'string' && v.trim());
               }).length;
+              const isActive = activePassageIdx === idx;
               return (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => setActivePassageIdx(idx)}
                   className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
-                    activePassageIdx === idx
+                    isActive
                       ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                      : 'border border-slate-700/70 bg-slate-900 text-slate-300 hover:text-white'
+                      : 'border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <span>Passage {p.passageNumber}</span>
-                  <span className="rounded bg-black/25 px-1.5 py-0.5 text-[10px]">
+                  <span
+                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                      isActive
+                        ? 'bg-black/25 text-white'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
                     {pDone}/{pQs.length}
                   </span>
                 </button>
@@ -451,9 +458,9 @@ export const IeltsReadingView: React.FC = () => {
               onMouseDown={(e) => e.preventDefault()}
               onClick={handleHighlightSelectedPhrase}
               title="Bôi đen cụm từ hoặc câu tiếng Anh rồi bấm nút này để tô vàng trực tiếp"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-1.5 text-xs font-bold text-amber-200 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-400/45 bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-200 transition"
             >
-              <Highlighter className="h-3.5 w-3.5" />
+              <Highlighter className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
               Highlight đoạn bôi đen
             </button>
             <button
@@ -461,8 +468,8 @@ export const IeltsReadingView: React.FC = () => {
               onClick={() => setHighlightMode((v) => !v)}
               className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
                 highlightMode
-                  ? 'border-amber-400 bg-amber-500/25 text-amber-100'
-                  : 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white'
+                  ? 'border-amber-400 bg-amber-100 dark:bg-amber-500/25 text-amber-950 dark:text-amber-100'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Highlighter className="h-3.5 w-3.5" />
@@ -476,7 +483,7 @@ export const IeltsReadingView: React.FC = () => {
                   setPhraseHighlights((prev) => ({ ...prev, [currentPassage.id]: [] }));
                 }}
                 title="Xóa toàn bộ highlight ở Passage này"
-                className="rounded-xl border border-slate-700 bg-slate-800 p-1.5 text-slate-400 hover:text-rose-300"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 transition"
               >
                 <Eraser className="h-3.5 w-3.5" />
               </button>
@@ -487,8 +494,8 @@ export const IeltsReadingView: React.FC = () => {
                 onClick={() => setShowTranslation((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
                   showTranslation
-                    ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
-                    : 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white'
+                    ? 'border-cyan-400 dark:border-cyan-400/50 bg-cyan-50 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-200'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Languages className="h-3.5 w-3.5" />
@@ -500,14 +507,14 @@ export const IeltsReadingView: React.FC = () => {
       </div>
 
       {/* Mobile Sticky 2-Tab Switcher */}
-      <div className="xl:hidden sticky top-14 md:top-16 z-20 rounded-2xl border border-slate-700/80 bg-[#0F172A]/95 backdrop-blur-md p-1.5 shadow-lg grid grid-cols-2 gap-1.5">
+      <div className="xl:hidden sticky top-14 md:top-16 z-20 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md p-1.5 shadow-lg grid grid-cols-2 gap-1.5">
         <button
           type="button"
           onClick={() => setMobileTab('passage')}
           className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition ${
             mobileTab === 'passage'
               ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'
-              : 'text-slate-400 hover:text-white'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
           }`}
         >
           <BookOpen className="h-4 w-4" />
@@ -519,7 +526,7 @@ export const IeltsReadingView: React.FC = () => {
           className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition ${
             mobileTab === 'questions'
               ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'
-              : 'text-slate-400 hover:text-white'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
           }`}
         >
           <HelpCircle className="h-4 w-4" />
@@ -534,31 +541,31 @@ export const IeltsReadingView: React.FC = () => {
           ref={passageContainerRef}
           className={`${
             mobileTab === 'passage' ? 'block' : 'hidden xl:block'
-          } xl:col-span-6 rounded-3xl border border-slate-700/80 bg-[#1E293B] p-5 sm:p-6 shadow-card xl:h-[76vh] xl:overflow-y-auto space-y-4`}
+          } xl:col-span-6 rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1E293B] p-5 sm:p-6 shadow-card xl:h-[76vh] xl:overflow-y-auto space-y-4`}
         >
-          <div className="border-b border-slate-700/70 pb-3 space-y-1">
+          <div className="border-b border-slate-200 dark:border-slate-700/70 pb-3 space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-md bg-cyan-500/15 border border-cyan-500/30 px-2 py-0.5 text-[11px] font-bold text-cyan-300">
+              <span className="rounded-md bg-cyan-50 dark:bg-cyan-500/15 border border-cyan-200 dark:border-cyan-500/30 px-2 py-0.5 text-[11px] font-bold text-cyan-800 dark:text-cyan-300">
                 Reading Passage {currentPassage.passageNumber} • {currentPassage.topic}
               </span>
-              <span className="text-[11px] text-slate-400">
-                Bôi đen bất kỳ từ tiếng Anh nào để tra từ điển tức thì
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                Bôi đen từ để tra nghĩa hoặc cả câu để dịch nhanh
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
+            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
               {currentPassage.title}
             </h2>
             {currentPassage.subtitle && (
-              <p className="text-xs sm:text-sm italic text-slate-300">{currentPassage.subtitle}</p>
+              <p className="text-xs sm:text-sm italic text-slate-600 dark:text-slate-300">{currentPassage.subtitle}</p>
             )}
           </div>
 
-          <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-slate-100">
+          <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-100">
             {currentPassage.paragraphs.map((para) => (
               <div key={para.id} className="space-y-1.5">
                 <p className="leading-7">
                   {para.label && (
-                    <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-md bg-indigo-500/25 border border-indigo-400/35 text-xs font-black text-indigo-200 align-middle">
+                    <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-md bg-indigo-100 dark:bg-indigo-500/25 border border-indigo-300 dark:border-indigo-400/35 text-xs font-black text-indigo-800 dark:text-indigo-200 align-middle">
                       {para.label}
                     </span>
                   )}
@@ -571,7 +578,7 @@ export const IeltsReadingView: React.FC = () => {
                         id={`ielts-ev-${s.id}`}
                         onClick={() => highlightMode && toggleReadingHighlight(currentPassage.id, s.id)}
                         className={`transition ${
-                          highlightMode ? 'cursor-pointer hover:bg-amber-400/20 rounded' : ''
+                          highlightMode ? 'cursor-pointer hover:bg-amber-200/70 dark:hover:bg-amber-400/20 rounded' : ''
                         } ${
                           isEv
                             ? 'evidence-highlight-active rounded px-0.5'
@@ -586,7 +593,7 @@ export const IeltsReadingView: React.FC = () => {
                   })}
                 </p>
                 {showTranslation && (
-                  <div className="rounded-xl border border-cyan-500/25 bg-cyan-950/25 px-3.5 py-2 text-xs text-cyan-100/90 leading-relaxed">
+                  <div className="rounded-xl border border-cyan-200 dark:border-cyan-500/25 bg-cyan-50/80 dark:bg-cyan-950/25 px-3.5 py-2 text-xs text-cyan-900 dark:text-cyan-100/90 leading-relaxed">
                     {para.sentences.map((s) => s.vi || '').join(' ')}
                   </div>
                 )}
@@ -599,24 +606,24 @@ export const IeltsReadingView: React.FC = () => {
         <div
           className={`${
             mobileTab === 'questions' ? 'block' : 'hidden xl:block'
-          } xl:col-span-6 rounded-3xl border border-slate-700/80 bg-[#111827] p-4 sm:p-5 shadow-card xl:h-[76vh] xl:overflow-y-auto space-y-5`}
+          } xl:col-span-6 rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-4 sm:p-5 shadow-card xl:h-[76vh] xl:overflow-y-auto space-y-5`}
         >
           {visibleGroups.map((group) => (
             <div key={group.id} className="space-y-3">
-              <div className="rounded-2xl border border-indigo-500/30 bg-indigo-950/25 p-3.5 space-y-1.5">
+              <div className="rounded-2xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-950/25 p-3.5 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-extrabold text-white">{group.title}</h3>
+                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{group.title}</h3>
                   {group.wordLimit && (
-                    <span className="rounded-md bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-[10px] font-black text-amber-200 uppercase">
+                    <span className="rounded-md bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-400/40 px-2 py-0.5 text-[10px] font-black text-amber-900 dark:text-amber-200 uppercase">
                       {group.wordLimit}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">{group.instruction}</p>
+                <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">{group.instruction}</p>
 
                 {/* Shared options box for Matching Headings / Features */}
                 {group.sharedOptions && group.sharedOptions.length > 0 && (
-                  <div className="mt-2 rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-1 text-xs text-slate-200">
+                  <div className="mt-2 rounded-xl border border-indigo-200/80 dark:border-slate-800 bg-white dark:bg-slate-950/75 p-3 space-y-1 text-xs text-slate-800 dark:text-slate-200">
                     {group.sharedOptions.map((opt) => (
                       <p key={opt.key} className="leading-relaxed">
                         {opt.label}
@@ -653,8 +660,8 @@ export const IeltsReadingView: React.FC = () => {
       </div>
 
       {/* Bottom Computer-Delivered Question Navigator Palette */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111827] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs font-bold text-slate-400">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-3 shadow-card flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
           Bảng điều hướng câu hỏi ({answeredCount}/{allQuestions.length} đã trả lời):
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -665,13 +672,14 @@ export const IeltsReadingView: React.FC = () => {
               : Boolean(typeof v === 'string' && v.trim());
             const revealed = submitted || Boolean(revealedIds[question.id]);
             const ok = revealed && isIeltsAnswerCorrect(question, group.type, v);
-            let cls = 'border-slate-700 bg-slate-900 text-slate-400 hover:text-white';
+            let cls =
+              'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-indigo-400 hover:text-slate-900 dark:hover:text-white';
             if (revealed) {
               cls = ok
-                ? 'border-emerald-500 bg-emerald-500/20 text-emerald-200'
-                : 'border-rose-500 bg-rose-500/20 text-rose-200';
+                ? 'border-emerald-500 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200'
+                : 'border-rose-500 bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-200';
             } else if (hasAns) {
-              cls = 'border-indigo-400 bg-indigo-600/35 text-white';
+              cls = 'border-indigo-500 bg-indigo-600 text-white';
             }
             return (
               <button
