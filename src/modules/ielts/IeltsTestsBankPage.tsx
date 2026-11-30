@@ -293,7 +293,11 @@ export const IeltsTestsBankPage: React.FC = () => {
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="rounded-md bg-emerald-500/20 border border-emerald-400/35 px-2 py-0.5 text-[11px] font-extrabold text-emerald-200">
-                              FULL TEST • {item.questionCount} CÂU
+                              {item.hasReading && item.hasListening
+                                ? `FULL TEST • ${item.questionCount} CÂU`
+                                : item.hasReading
+                                ? `READING • ${item.questionCount} CÂU`
+                                : `LISTENING • ${item.questionCount} CÂU`}
                             </span>
                             <span className="rounded-md bg-violet-500/20 border border-violet-400/30 px-2 py-0.5 text-[11px] font-bold text-violet-200">
                               {item.source} • Test {item.testNumber}

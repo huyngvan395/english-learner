@@ -16,8 +16,15 @@ __pycache__/
 .venv/
 venv/
 
-# Crawler cache, raw dumps & personal browser session profiles (NEVER commit!)
+# Crawler cache, raw dumps, local PDFs & heavy audio (NEVER commit!)
 scripts/cache/
+scripts/input_pdfs/
+*.pdf
+public/data/ielts/audio/
+*.mp3
+*.wav
+*.m4a
+*.ogg
 
 # Editor / OS
 .vscode/*

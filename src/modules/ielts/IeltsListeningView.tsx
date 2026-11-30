@@ -342,8 +342,8 @@ export const IeltsListeningView: React.FC = () => {
     <div className="space-y-4">
       {/* Top Bar */}
       <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#10243C] via-[#111827] to-[#0F172A] p-4 sm:p-5 shadow-card space-y-3.5">
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-          <div className="min-w-0">
+        <div className="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-cyan-500/20 border border-cyan-400/35 px-2 py-0.5 text-[11px] font-extrabold text-cyan-200">
                 Computer-Delivered IELTS Listening
@@ -357,13 +357,13 @@ export const IeltsListeningView: React.FC = () => {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             {listeningCatalog.length > 1 && (
               <select
                 value={test.id}
                 onChange={(e) => navigate(`/ielts/listening/${e.target.value}${mode === 'exam' ? '?mode=exam' : ''}`)}
                 aria-label="Chọn đề IELTS Listening"
-                className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 focus:border-cyan-400 focus:outline-none"
+                className="max-w-[250px] sm:max-w-[290px] truncate rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 focus:border-cyan-400 focus:outline-none"
               >
                 {listeningCatalog.map((item) => (
                   <option key={item.id} value={item.id}>
