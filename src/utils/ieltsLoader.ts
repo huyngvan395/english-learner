@@ -4,6 +4,8 @@ import {
   IeltsListeningTest,
   IeltsReadingTest,
   IeltsUnifiedCatalogItem,
+  IeltsWritingTask,
+  WritingPromptItem,
 } from '../types';
 
 let unifiedCatalogCache: IeltsUnifiedCatalogItem[] | null = null;
@@ -13,8 +15,7 @@ const readingTestCache = new Map<string, IeltsReadingTest>();
 const listeningTestCache = new Map<string, IeltsListeningTest>();
 
 /**
- * Load unified IELTS Full-Test catalog from public/data/ielts/catalog.json
- * (generated & validated by scripts/collect_ielts_tests.py).
+ * Load unified IELTS Full-Test catalog.
  */
 export async function loadIeltsUnifiedCatalog(
   forceRefresh = false
@@ -252,4 +253,88 @@ export async function loadIeltsListeningTest(testId: string): Promise<IeltsListe
   const data = (await res.json()) as IeltsListeningTest;
   listeningTestCache.set(testId, data);
   return data;
+}
+
+function ieltsWritingTaskToPrompt(
+  full: IeltsFullTest,
+  taskKey: 'task1' | 'task2',
+  task: IeltsWritingTask
+): WritingPromptItem {
+  const isTask1 = taskKey === 'task1';
+  const defaultChecklist = isTask1
+    ? [
+        'Viết câu mở bài Paraphrase lại đề bài, không chép nguyên văn.',
+        'Có đoạn Overview nổi bật nêu 2–3 xu hướng/điểm đáng chú ý nhất (không chèn số liệu chi tiết vào Overview).',
+        'Nhóm và so sánh số liệu có chọn lọc trong 2 đoạn Body với từ vựng mô tả xu hướng chính xác.',
+        'Đạt tối thiểu 150 từ trong 20 phút, văn phong học thuật khách quan.',
+      ]
+    : [
+        'Trả lời trực diện toàn bộ yêu cầu đề bài và nêu rõ quan điểm (Thesis) ở Mở bài.',
+        'Mỗi đoạn Body có 1 luận điểm chính (Topic Sentence) kèm giải thích và ví dụ cụ thể.',
+        'Sử dụng linh hoạt câu phức, liên từ học thuật và collocations chuẩn Band 7.0+.',
+        'Đạt tối thiểu 250 từ trong 40 phút và có Kết bài tóm gọn lập luận.',
+      ];
+
+  const visualDesc = task.visualData?.description
+    ? `\n\n[${task.visualData.caption}]\n${task.visualData.description}`
+    : '';
+
+  return {
+    id: task.id || `${full.id}-writing-${taskKey}`,
+    mode: 'ielts',
+    ieltsTask: taskKey,
+    ieltsSubtype: task.subtype || (isTask1 ? 'Academic Task 1' : 'Academic Essay Task 2'),
+    difficulty: 'Nâng cao',
+    title: `${full.title} — ${isTask1 ? 'Writing Task 1' : 'Writing Task 2'}: ${task.title}`,
+    category: `${full.source} • Test ${full.testNumber}`,
+    sourceLanguage: 'en',
+    passage: `${task.prompt}${visualDesc}`,
+    dataTable:
+      task.visualData?.headers && task.visualData?.rows
+        ? {
+            title: task.visualData.caption,
+            headers: task.visualData.headers,
+            rows: task.visualData.rows,
+          }
+        : undefined,
+    outlineHints: task.outline || [],
+    instructions: isTask1
+      ? `Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least ${task.wordTarget || 150} words (${task.timeMinutes || 20} minutes).`
+      : `Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least ${task.wordTarget || 250} words (${task.timeMinutes || 40} minutes).`,
+    checklist: task.checklist && task.checklist.length > 0 ? task.checklist : defaultChecklist,
+    vocabHints: (task.sampleVocab || []).map((v) => ({
+      phrase: v.word,
+      meaningVi: v.meaningVi,
+      pos: v.pos,
+    })),
+    recommendedWords: {
+      min: task.wordTarget || (isTask1 ? 150 : 250),
+      max: isTask1 ? 210 : 330,
+    },
+    recommendedMinutes: task.timeMinutes || (isTask1 ? 20 : 40),
+  };
+}
+
+/**
+ * Load Writing Task 1 & Task 2 directly from a specific 4-skill IELTS Full Test JSON.
+ */
+export async function loadIeltsTestWritingSuite(testId: string): Promise<{
+  test: IeltsFullTest;
+  prompts: WritingPromptItem[];
+  modelAnswersByPromptId: Record<string, string>;
+}> {
+  const full = await loadIeltsFullTest(testId);
+  if (!full.writing?.task1 || !full.writing?.task2) {
+    throw new Error(`Đề "${full.title}" chưa có dữ liệu IELTS Writing Task 1 & Task 2.`);
+  }
+  const p1 = ieltsWritingTaskToPrompt(full, 'task1', full.writing.task1);
+  const p2 = ieltsWritingTaskToPrompt(full, 'task2', full.writing.task2);
+  return {
+    test: full,
+    prompts: [p1, p2],
+    modelAnswersByPromptId: {
+      [p1.id]: full.writing.task1.modelAnswer || '',
+      [p2.id]: full.writing.task2.modelAnswer || '',
+    },
+  };
 }

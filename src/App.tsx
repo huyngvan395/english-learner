@@ -21,6 +21,7 @@ import { IeltsPracticePage } from './modules/ielts/IeltsPracticePage';
 import { IeltsTestsBankPage } from './modules/ielts/IeltsTestsBankPage';
 import { IeltsReadingView } from './modules/ielts/IeltsReadingView';
 import { IeltsListeningView } from './modules/ielts/IeltsListeningView';
+import { IeltsSpeakingView } from './modules/ielts/IeltsSpeakingView';
 import { MyVocabView } from './modules/personal/MyVocabView';
 import { MyNotesView } from './modules/personal/MyNotesView';
 import { AnalyticsView } from './modules/analytics/AnalyticsView';
@@ -182,6 +183,30 @@ const AppShell: React.FC = () => {
                 element={
                   <ErrorBoundary resetKey={pathname} sectionName="IELTS Listening">
                     <IeltsListeningView />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/speaking"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Speaking">
+                    <IeltsSpeakingView />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/speaking/:testId"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Speaking">
+                    <IeltsSpeakingView />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/writing/:testId"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Writing">
+                    <WritingHub forcedMode="ielts" />
                   </ErrorBoundary>
                 }
               />

@@ -3040,5 +3040,221 @@
         ]
       }
     ]
+  },
+  "writing": {
+    "task1": {
+      "title": "Household Weekly Spending on Food & Transport (2000 vs 2024)",
+      "subtype": "Comparative Table",
+      "prompt": "The table below shows the average weekly expenditure (in USD) of households in four income brackets on groceries, dining out, public transport, and private vehicles in 2000 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visualData": {
+        "type": "table",
+        "caption": "Average Weekly Household Spending by Income Group (USD)",
+        "headers": [
+          "Category",
+          "Low Income (2000 → 2024)",
+          "Middle Income (2000 → 2024)",
+          "High Income (2000 → 2024)"
+        ],
+        "rows": [
+          [
+            "Groceries",
+            "$65 → $98",
+            "$110 → $155",
+            "$145 → $195"
+          ],
+          [
+            "Dining Out",
+            "$15 → $32",
+            "$42 → $88",
+            "$95 → $185"
+          ],
+          [
+            "Public Transport",
+            "$18 → $29",
+            "$22 → $31",
+            "$14 → $19"
+          ],
+          [
+            "Private Vehicles",
+            "$30 → $48",
+            "$78 → $112",
+            "$130 → $178"
+          ]
+        ]
+      },
+      "wordTarget": 150,
+      "timeMinutes": 20,
+      "outline": [
+        "Introduction: Paraphrase đề bài — bảng so sánh chi tiêu hàng tuần của 3 nhóm thu nhập cho thực phẩm và đi lại (2000 vs 2024).",
+        "Overview: Chi tiêu tăng ở mọi hạng mục; thực phẩm thiết yếu (Groceries) luôn chiếm phần lớn ở nhóm thu nhập thấp, còn nhóm thu nhập cao chứng kiến chi tiêu ăn ngoài (Dining Out) tăng gần gấp đôi.",
+        "Body 1 (Thực phẩm — Groceries & Dining Out): So sánh tốc độ tăng của Dining Out (nhóm trung lưu và cao lưu tăng hơn gấp đôi) so với Groceries.",
+        "Body 2 (Đi lại — Public Transport vs Private Vehicles): Xe cá nhân ngốn chi phí cao hơn hẳn phương tiện công cộng ở cả 3 nhóm, chênh lệch rõ nhất ở nhóm thu nhập cao."
+      ],
+      "sampleVocab": [
+        {
+          "word": "allocate a larger share to",
+          "pos": "phrase",
+          "meaningVi": "phân bổ tỷ trọng lớn hơn cho"
+        },
+        {
+          "word": "nearly double over the period",
+          "pos": "phrase",
+          "meaningVi": "tăng gần gấp đôi trong giai đoạn này"
+        },
+        {
+          "word": "discretionary spending",
+          "pos": "phrase",
+          "meaningVi": "chi tiêu không thiết yếu (tùy ý)"
+        },
+        {
+          "word": "by a considerable margin",
+          "pos": "phrase",
+          "meaningVi": "với cách biệt đáng kể"
+        }
+      ],
+      "modelAnswer": "The table compares average weekly household expenditure in US dollars across three income brackets on food and transport categories in 2000 and 2024.\n\nOverall, spending rose across all four categories and income tiers over the 24-year period. Groceries remained the single largest outlay for low- and middle-income households, whereas high-income families saw dining out surge almost to the level of supermarket food.\n\nIn the food sector, grocery costs increased steadily by roughly 35% to 50% across all groups, reaching $98, $155, and $195 per week in 2024 for low-, middle-, and high-income families, respectively. Dining out recorded much steeper proportional growth: middle-income spending more than doubled from $42 to $88, while affluent households nearly doubled theirs from $95 to $185.\n\nRegarding transport, private vehicles consistently exceeded public transit by a considerable margin. By 2024, high-income households spent $178 weekly on private cars compared with just $19 on public transport, whereas low-income earners showed the smallest gap ($48 versus $29)."
+    },
+    "task2": {
+      "title": "Algorithms & AI in Everyday Decision-Making",
+      "subtype": "Advantages vs. Disadvantages Essay",
+      "prompt": "Nowadays, people increasingly rely on computer algorithms and artificial intelligence to make decisions ranging from shopping and navigation to healthcare and recruitment. Do the advantages of this trend outweigh the disadvantages?",
+      "wordTarget": 250,
+      "timeMinutes": 40,
+      "outline": [
+        "Introduction: Paraphrase xu hướng phụ thuộc thuật toán/AI; nêu rõ lập trường lợi ích vượt trội NẾU có giám sát minh bạch của con người.",
+        "Body 1 (Bất lợi / Rủi ro): Thiên vị dữ liệu lịch sử (algorithmic bias) trong tuyển dụng/tín dụng, giảm tư duy phản biện và nguy cơ xâm phạm quyền riêng tư.",
+        "Body 2 (Lợi ích vượt trội): Tốc độ xử lý dữ liệu khổng lồ, giảm sai sót chủ quan trong chẩn đoán y khoa sớm, tối ưu giao thông và tiết kiệm thời gian hàng ngày.",
+        "Conclusion: Tóm gọn: rủi ro hoàn toàn kiểm soát được nhờ quy định kiểm toán AI, nên lợi ích dài hạn vẫn lớn hơn bất lợi."
+      ],
+      "sampleVocab": [
+        {
+          "word": "algorithmic bias",
+          "pos": "phrase",
+          "meaningVi": "thiên vị thuật toán"
+        },
+        {
+          "word": "data-driven precision",
+          "pos": "phrase",
+          "meaningVi": "độ chính xác dựa trên dữ liệu"
+        },
+        {
+          "word": "human oversight",
+          "pos": "phrase",
+          "meaningVi": "sự giám sát của con người"
+        },
+        {
+          "word": "erode critical judgment",
+          "pos": "phrase",
+          "meaningVi": "làm xói mòn khả năng phán đoán phản biện"
+        }
+      ],
+      "modelAnswer": "Algorithmic systems and artificial intelligence now guide countless everyday choices, from choosing a fastest commute to screening medical scans and job applications. Although unchecked automation introduces genuine ethical risks, I believe the overall advantages decisively outweigh the drawbacks provided proper human oversight is maintained.\n\nAdmittedly, delegating decisions to software carries notable pitfalls. Algorithms trained on flawed historical records can perpetuate hidden biases in hiring or lending, unfairly disadvantaging certain applicants. Furthermore, excessive reliance on automated recommendations may gradually erode human critical judgment and raise legitimate concerns regarding personal data privacy.\n\nNevertheless, the practical benefits of AI-assisted decision-making are transformative. In healthcare, diagnostic models can analyse thousands of radiology images within seconds, detecting subtle anomalies earlier than fatigued human eyes alone. In daily life, intelligent navigation and logistics platforms cut travel times, reduce fuel consumption, and personalize learning resources at scale. Crucially, unlike human bias—which is often unconscious and difficult to audit—algorithmic errors can be systematically tested, measured, and corrected through transparent regulation.\n\nIn conclusion, while algorithmic bias and privacy threats demand strict safeguards, the efficiency, scalability, and life-saving accuracy offered by AI clearly outweigh its disadvantages when algorithms serve as decision-support tools rather than unaccountable authorities."
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topic": "Technology, Nature & Food",
+      "introEn": "Hello! Let's start with a few questions about technology, food, and nature in your daily life.",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c19t1-sp1-q1",
+          "question": "Which mobile app do you rely on most during a typical day?",
+          "followUpHintVi": "Chọn 1 app quen thuộc (bản đồ, học tiếng Anh, ghi chú) và nêu lý do cụ thể.",
+          "sampleAnswer": "Definitely my map and transit app. Since traffic in my city can be unpredictable, checking live routes saves me from getting stuck in gridlock every morning."
+        },
+        {
+          "id": "c19t1-sp1-q2",
+          "question": "Do you prefer buying fresh produce at local markets or supermarkets?",
+          "followUpHintVi": "So sánh sự tươi ngon/giá cả ở chợ truyền thống với sự tiện lợi/an toàn ở siêu thị.",
+          "sampleAnswer": "I actually lean toward local morning markets for fruit and vegetables because the produce is noticeably fresher and seasonal, though I still use supermarkets for dry goods."
+        },
+        {
+          "id": "c19t1-sp1-q3",
+          "question": "Do you enjoy spending time in parks or natural areas?",
+          "followUpHintVi": "Nêu cảm xúc khi hòa mình vào thiên nhiên và tần suất bạn đi.",
+          "sampleAnswer": "Very much so. Even twenty minutes walking beneath trees clears my head far better than scrolling on a screen, so I make a point of visiting a park every weekend."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "get stuck in gridlock",
+          "meaningVi": "bị kẹt cứng trong tắc đường"
+        },
+        {
+          "phrase": "lean toward",
+          "meaningVi": "nghiêng về lựa chọn nào đó"
+        },
+        {
+          "phrase": "make a point of doing sth",
+          "meaningVi": "chủ động duy trì thói quen làm gì"
+        }
+      ]
+    },
+    "part2": {
+      "topic": "A Piece of Technology That Helped You Solve a Problem",
+      "prompt": "Describe a piece of technology or an app that recently helped you solve a practical problem.",
+      "bullets": [
+        "what the technology or app is",
+        "what problem you were facing",
+        "how you used it to solve the issue"
+      ],
+      "endingLine": "and explain how you felt about relying on technology in that situation.",
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "sampleNotes": [
+        "What: Spaced-repetition vocabulary & pronunciation app",
+        "Problem: Kept forgetting academic collocations before mock exams",
+        "How: Daily 15-min active recall sessions + audio shadowing",
+        "Feeling: Impressed by consistency, though human practice still matters"
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "a real game-changer",
+          "meaningVi": "nhân tố thay đổi cuộc chơi"
+        },
+        {
+          "phrase": "keep track of",
+          "meaningVi": "theo dõi tiến độ"
+        },
+        {
+          "phrase": "hit a plateau",
+          "meaningVi": "chạm ngưỡng chững lại khi học"
+        }
+      ],
+      "modelAnswer": "A piece of technology that proved to be a real game-changer for me recently is a spaced-repetition learning app I started using a few months ago. At the time, I had hit a plateau with my English vocabulary—I would look up dozens of academic words while reading, only to forget almost all of them a week later.\n\nInstead of passively highlighting lists in a notebook, I used the app to schedule short fifteen-minute review sessions right before my memory faded. It also let me listen to natural British and American pronunciation and record my own sentences. Within about a month, words that used to feel completely unfamiliar began popping into my head naturally during conversations.\n\nHonestly, I felt both relieved and motivated. It reminded me that smart tools work best when they reinforce small daily habits rather than promising overnight shortcuts."
+    },
+    "part3": {
+      "topic": "Trust in Technology & Future of Agriculture",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c19t1-sp3-q1",
+          "question": "Why are some people hesitant to trust advice given by artificial intelligence?",
+          "followUpHintVi": "Phân tích tâm lý thiếu sự đồng cảm (empathy), nỗi sợ hộp đen (lack of transparency) và trách nhiệm khi sai sót.",
+          "sampleAnswer": "I think it largely boils down to transparency and accountability. When a human doctor or advisor makes a recommendation, we can read their empathy and ask why; with an algorithm, people often feel uneasy trusting a 'black box' they cannot question."
+        },
+        {
+          "id": "c19t1-sp3-q2",
+          "question": "How can modern technology help cities produce food more sustainably?",
+          "followUpHintVi": "Nhắc tới nông nghiệp thẳng đứng (vertical farming), tưới tiêu cảm biến và giảm khí thải vận chuyển.",
+          "sampleAnswer": "Innovations like indoor vertical farming and sensor-guided irrigation allow cities to grow leafy greens right where consumers live, slashing water usage and cutting the carbon footprint of long-distance freight."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "boil down to",
+          "meaningVi": "quy chung lại là do"
+        },
+        {
+          "phrase": "carbon footprint",
+          "meaningVi": "dấu chân carbon / lượng phát thải"
+        },
+        {
+          "phrase": "transparency and accountability",
+          "meaningVi": "tính minh bạch và trách nhiệm giải trình"
+        }
+      ]
+    }
   }
 }

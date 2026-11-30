@@ -3793,5 +3793,289 @@
         ]
       }
     ]
+  },
+  "writing": {
+    "task1": {
+      "title": "Percentage of Population Living in Cities in Four Asian Countries (1970–2040)",
+      "subtype": "Line Graph (Past & Projections)",
+      "prompt": "The graph below gives information about the percentage of the population in four Asian countries living in cities from 1970 to 2020, with predictions for 2030 and 2040. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visualData": {
+        "type": "chart-summary",
+        "caption": "Percentage of the Population Living in Cities (%, 1970–2040)",
+        "description": "Line graph tracking urban population shares across four Southeast Asian nations from 1970 to 2020 with projections for 2030 and 2040 (Cambridge IELTS 18 Test 1, p. 29).",
+        "headers": [
+          "Country",
+          "1970",
+          "1990",
+          "2000",
+          "2010",
+          "2020",
+          "2030 (proj.)",
+          "2040 (proj.)"
+        ],
+        "rows": [
+          [
+            "Malaysia",
+            "30%",
+            "45%",
+            "60%",
+            "71%",
+            "76%",
+            "81%",
+            "83%"
+          ],
+          [
+            "Indonesia",
+            "14%",
+            "25%",
+            "30%",
+            "43%",
+            "52%",
+            "60%",
+            "64%"
+          ],
+          [
+            "Philippines",
+            "32%",
+            "49%",
+            "46%",
+            "42%",
+            "46%",
+            "51%",
+            "56%"
+          ],
+          [
+            "Thailand",
+            "18%",
+            "30%",
+            "30%",
+            "32%",
+            "33%",
+            "41%",
+            "50%"
+          ]
+        ]
+      },
+      "wordTarget": 150,
+      "timeMinutes": 20,
+      "outline": [
+        "Introduction: Paraphrase đề bài — biểu đồ đường mô tả tỷ lệ dân số sống ở đô thị tại Malaysia, Indonesia, Philippines và Thái Lan từ 1970–2020 cùng dự báo đến 2040.",
+        "Overview: Cả 4 quốc gia đều có xu hướng đô thị hóa tăng mạnh về dài hạn; Malaysia luôn dẫn đầu từ 1980 trở đi (dự kiến vượt 80%), còn Indonesia tăng trưởng ngoạn mục nhất để vượt qua Philippines và Thái Lan.",
+        "Body 1 (Malaysia & Indonesia): Malaysia tăng đều từ 30% (1970) lên 76% (2020) và dự kiến đạt ~83% năm 2040. Indonesia khởi điểm thấp nhất (14%) nhưng bứt phá vượt Thái Lan năm 2000 và vượt Philippines năm 2010, dự báo đạt 64% năm 2040.",
+        "Body 2 (Philippines & Thailand): Philippines dẫn đầu năm 1970 (32%), đạt đỉnh 49% (1990) rồi giảm nhẹ về 42% (2010) trước khi tăng lại lên dự kiến 56%. Thái Lan đi ngang quanh 30–33% giai đoạn 1990–2020 rồi dự kiến nhảy vọt lên 50% vào 2040."
+      ],
+      "sampleVocab": [
+        {
+          "word": "urbanisation rate",
+          "pos": "phrase",
+          "meaningVi": "tỷ lệ đô thị hóa"
+        },
+        {
+          "word": "is projected to reach",
+          "pos": "phrase",
+          "meaningVi": "được dự báo sẽ chạm mức"
+        },
+        {
+          "word": "overtake both countries",
+          "pos": "phrase",
+          "meaningVi": "vượt qua cả hai quốc gia"
+        },
+        {
+          "word": "experience a temporary dip",
+          "pos": "phrase",
+          "meaningVi": "trải qua giai đoạn sụt giảm tạm thời"
+        },
+        {
+          "word": "plateau around",
+          "pos": "phrase",
+          "meaningVi": "đi ngang quanh mức"
+        }
+      ],
+      "modelAnswer": "The line graph illustrates the proportion of people residing in urban areas across Malaysia, Indonesia, the Philippines, and Thailand between 1970 and 2020, together with projections for 2030 and 2040.\n\nOverall, all four Asian nations are expected to experience substantial urbanisation over the seventy-year period. Malaysia is set to remain by far the most urbanised country, while Indonesia exhibits the sharpest rise from the lowest starting point, eventually overtaking both Thailand and the Philippines.\n\nIn 1970, Malaysia stood at 30%, slightly behind the Philippines (32%), before climbing steadily to 60% in 2000 and 76% in 2020; its urban share is projected to exceed 83% by 2040. Indonesia recorded an even steeper trajectory: starting at just 14%, it surpassed Thailand around 2000 (30%) and overtook the Philippines by 2010 (43%), and is forecast to reach roughly 64% by 2040.\n\nBy contrast, the Philippines peaked early at 49% in 1990, dipped to 42% in 2010, and is predicted to recover gradually to 56% in 2040. Thailand's urban population rose from 18% to 30% by 1990, plateaued near 30–33% for three decades, and is expected to surge to 50% by 2040."
+    },
+    "task2": {
+      "title": "The Primary Aim of Science: Improving People's Lives",
+      "subtype": "Opinion Essay (To what extent do you agree or disagree?)",
+      "prompt": "The most important aim of science should be to improve people's lives. To what extent do you agree or disagree with this statement?",
+      "wordTarget": 250,
+      "timeMinutes": 40,
+      "outline": [
+        "Introduction: Paraphrase nhận định mục tiêu tối thượng của khoa học là cải thiện đời sống con người; nêu lập trường đồng ý phần lớn, song nhấn mạnh nghiên cứu cơ bản (pure science) và bảo vệ hệ sinh thái cũng thiết yếu.",
+        "Body 1 (Đồng ý — Khoa học ứng dụng trực tiếp nâng cao đời sống): Y học (vaccine, kháng sinh), nông nghiệp năng suất cao, năng lượng sạch và viễn thông cứu sống hàng tỷ người và xóa giảm đói nghèo.",
+        "Body 2 (Góc nhìn mở rộng — Giá trị của nghiên cứu cơ bản & sinh thái): Khoa học không nên chỉ chạy theo lợi ích ngắn hạn cho con người; nghiên cứu thuần túy (vật lý lượng tử, thiên văn) và bảo tồn đa dạng sinh học cuối cùng lại nuôi dưỡng chính sự tồn vong của nhân loại.",
+        "Conclusion: Khẳng định cải thiện cuộc sống con người là đích đến nhân văn hàng đầu của khoa học, miễn là đi kèm tôn trọng tự nhiên và nuôi dưỡng nghiên cứu nền tảng."
+      ],
+      "sampleVocab": [
+        {
+          "word": "alleviate human suffering",
+          "pos": "phrase",
+          "meaningVi": "làm giảm bớt nỗi khổ của con người"
+        },
+        {
+          "word": "fundamental research",
+          "pos": "phrase",
+          "meaningVi": "nghiên cứu cơ bản / thuần túy"
+        },
+        {
+          "word": "practical breakthroughs",
+          "pos": "phrase",
+          "meaningVi": "những đột phá mang tính ứng dụng"
+        },
+        {
+          "word": "ecological equilibrium",
+          "pos": "phrase",
+          "meaningVi": "cân bằng sinh thái"
+        }
+      ],
+      "modelAnswer": "Whether elevating human well-being should stand as the foremost objective of scientific endeavour is a compelling philosophical question. While I strongly agree that improving people's lives should be science's primary goal, I also believe pure curiosity-driven research and environmental stewardship must remain integral parts of that mission.\n\nThe strongest case for prioritising human welfare is that scientific progress is largely funded by societies facing urgent material challenges. Breakthroughs in medicine—such as vaccines, antibiotics, and diagnostic imaging—have dramatically extended life expectancy and alleviated immense human suffering. Likewise, advances in clean water filtration, renewable energy, and resilient agriculture directly combat poverty and hunger. When scientific talent is directed toward tangible human needs rather than weapons or trivial commercial gadgets, its positive impact on global prosperity is undeniable.\n\nNevertheless, defining 'improving lives' too narrowly can inadvertently stifle discovery. Many transformative technologies—including electricity, GPS, and modern computing—originated from fundamental research pursued simply to understand how the universe works, with no immediate practical payoff in sight. Equally important, science must look beyond short-term human comfort to protect biodiversity and planetary climate stability, since human flourishing ultimately depends on ecological equilibrium.\n\nIn conclusion, improving human lives rightly deserves to be the overarching aim of science. However, achieving that aim sustainably requires governments and institutions to balance applied welfare-oriented research with long-term basic science and environmental protection."
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topic": "Paying Bills",
+      "introEn": "Now, in Part 1, let's talk about paying bills.",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t1-sp1-q1",
+          "question": "What kinds of bills do you have to pay?",
+          "followUpHintVi": "Liệt kê các hóa đơn quen thuộc (tiền điện, nước, internet, thuê nhà, gói điện thoại) một cách tự nhiên.",
+          "sampleAnswer": "Like most adults living independently, I pay regular utility bills—electricity, water, and high-speed internet—alongside my monthly apartment rent and mobile phone plan."
+        },
+        {
+          "id": "c18t1-sp1-q2",
+          "question": "How do you usually pay your bills – in cash or by another method? Why?",
+          "followUpHintVi": "Nêu phương thức thanh toán (chuyển khoản ngân hàng, ví điện tử, auto-debit) + lý do tiện lợi và dễ kiểm soát.",
+          "sampleAnswer": "I almost exclusively pay through mobile banking apps and automatic debits. It saves me from queuing at payment counters and keeps a tidy digital record of my monthly expenses."
+        },
+        {
+          "id": "c18t1-sp1-q3",
+          "question": "Have you ever forgotten to pay a bill? Why or why not?",
+          "followUpHintVi": "Kể 1 tình huống nhỏ (hoặc giải thích nhờ đặt lịch nhắc / trừ tự động nên chưa từng quên).",
+          "sampleAnswer": "Once, a couple of years ago, I completely overlooked my internet bill during a hectic exam week, and my Wi-Fi got cut off right in the middle of an online call. Since then, I've set calendar reminders for every due date."
+        },
+        {
+          "id": "c18t1-sp1-q4",
+          "question": "Is there anything you could do to make your bills cheaper? Why or why not?",
+          "followUpHintVi": "Nêu giải pháp thực tế (dùng thiết bị tiết kiệm điện, tắt điều hòa/đèn, hủy gói đăng ký không dùng).",
+          "sampleAnswer": "Definitely. I could trim my electricity bill by switching off appliances at the wall instead of leaving them on standby, and I really ought to cancel a couple of streaming subscriptions I barely touch."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "utility bills",
+          "meaningVi": "hóa đơn điện, nước, gas thiết yếu"
+        },
+        {
+          "phrase": "automatic debit",
+          "meaningVi": "trích nợ tự động hàng tháng"
+        },
+        {
+          "phrase": "leave appliances on standby",
+          "meaningVi": "để thiết bị điện ở chế độ chờ"
+        },
+        {
+          "phrase": "trim my monthly expenses",
+          "meaningVi": "cắt giảm chi phí hàng tháng"
+        }
+      ]
+    },
+    "part2": {
+      "topic": "Some Food or Drink That You Learned to Prepare",
+      "prompt": "Describe some food or drink that you learned to prepare.",
+      "bullets": [
+        "what food or drink you learned to prepare",
+        "when and where you learned to prepare this",
+        "how you learned to prepare this"
+      ],
+      "endingLine": "and explain how you felt about learning to prepare this food or drink.",
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "sampleNotes": [
+        "What: Vietnamese iced milk coffee (cà phê sữa đá) / traditional Pho or spring rolls",
+        "When & Where: During university lockdown, in my grandmother's kitchen",
+        "How: Watched step-by-step, measured exact ratios, failed twice before getting it right",
+        "Feeling: Proud, comforting ritual, loves making it for friends"
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "from scratch",
+          "meaningVi": "tự tay làm từ nguyên liệu thô ban đầu"
+        },
+        {
+          "phrase": "trial and error",
+          "meaningVi": "thử nghiệm và rút kinh nghiệm từ lỗi sai"
+        },
+        {
+          "phrase": "hit the sweet spot",
+          "meaningVi": "đạt độ cân bằng hoàn hảo"
+        },
+        {
+          "phrase": "a comforting ritual",
+          "meaningVi": "thói quen nhỏ mang lại cảm giác ấm áp"
+        }
+      ],
+      "modelAnswer": "A dish I genuinely enjoyed learning to prepare from scratch is traditional Vietnamese fresh spring rolls, known as goi cuon. I first picked it up about three years ago during a long holiday back at my grandmother's house.\n\nAlthough spring rolls look deceptively simple on a restaurant menu, mastering the rice paper took plenty of trial and error. My grandmother patiently showed me how to dip each translucent sheet into warm water for just two seconds so it softens without tearing, then layer crisp herbs, vermicelli noodles, and poached shrimp tightly enough that the roll holds its shape. My first four attempts looked hilariously lopsided, yet by the end of the afternoon I finally hit the sweet spot.\n\nLearning to make them gave me a tremendous sense of pride and connection to my family roots. Now, whenever friends come over for dinner, preparing a platter together has become my favourite way to host."
+    },
+    "part3": {
+      "topic": "Young People and Cooking / Working as a Chef",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t1-sp3-q1",
+          "question": "What kinds of things can children learn to cook?",
+          "followUpHintVi": "Bắt đầu từ món an toàn không dùng lửa (salad, sandwich, trộn nguyên liệu) rồi nâng dần lên nấu đơn giản.",
+          "sampleAnswer": "Younger kids can safely start with no-heat tasks like assembling sandwiches, washing vegetables, or whisking dressings. As they reach their early teens, they can easily progress to staple meals like omelettes, stir-fries, or pasta."
+        },
+        {
+          "id": "c18t1-sp3-q2",
+          "question": "Do you think it is important for children to learn to cook?",
+          "followUpHintVi": "Nhấn mạnh tính tự lập, hiểu dinh dưỡng và tránh phụ thuộc đồ ăn nhanh chế biến sẵn.",
+          "sampleAnswer": "Absolutely. Cooking is a core life skill that nurtures independence and nutritional awareness. Children who know how to prepare balanced meals are far less likely to rely heavily on ultra-processed takeaways later in life."
+        },
+        {
+          "id": "c18t1-sp3-q3",
+          "question": "Do you think young people should learn to cook at home or at school?",
+          "followUpHintVi": "Kết hợp cả hai: gia đình truyền văn hóa ẩm thực, trường học đảm bảo nền tảng vệ sinh & dinh dưỡng đồng đều.",
+          "sampleAnswer": "Ideally both. Learning at home passes down family recipes and warmth, whereas school cooking classes guarantee that every student—even those whose parents work long hours—gains basic food safety and budgeting skills."
+        },
+        {
+          "id": "c18t1-sp3-q4",
+          "question": "How enjoyable do you think it would be to work as a professional chef?",
+          "followUpHintVi": "Cân bằng giữa niềm đam mê sáng tạo món ăn và áp lực cường độ cao, làm việc cuối tuần/đêm muộn.",
+          "sampleAnswer": "It strikes me as deeply rewarding creatively, yet notoriously gruelling in practice. Commercial kitchens demand relentless speed, long evening shifts, and nerves of steel during dinner rushes."
+        },
+        {
+          "id": "c18t1-sp3-q5",
+          "question": "What skills does a person need to be a great chef?",
+          "followUpHintVi": "Vị giác tinh tế, quản lý thời gian, khả năng lãnh đạo đội ngũ bếp và giữ sự nhất quán.",
+          "sampleAnswer": "Beyond a refined palate and solid knife technique, a top chef needs sharp time management, calm leadership under pressure, and the discipline to maintain consistent quality across hundreds of plates every night."
+        },
+        {
+          "id": "c18t1-sp3-q6",
+          "question": "How much influence do celebrity or TV chefs have on what ordinary people cook?",
+          "followUpHintVi": "Có ảnh hưởng lớn trong việc tạo cảm hứng thử nguyên liệu mới, nhưng bữa ăn thường ngày vẫn chịu chi phối bởi thời gian & ngân sách.",
+          "sampleAnswer": "They definitely spark enthusiasm for exotic ingredients and restaurant-style techniques—especially through short social media videos. Still, on busy weeknights, most households fall back on quick, budget-friendly staples."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "ultra-processed takeaways",
+          "meaningVi": "đồ ăn mua sẵn chế biến sâu"
+        },
+        {
+          "phrase": "notoriously gruelling",
+          "meaningVi": "nổi tiếng khắc nghiệt và vất vả"
+        },
+        {
+          "phrase": "a refined palate",
+          "meaningVi": "vị giác tinh tế"
+        },
+        {
+          "phrase": "nerves of steel",
+          "meaningVi": "tinh thần thép chịu áp lực cao"
+        }
+      ]
+    }
   }
 }

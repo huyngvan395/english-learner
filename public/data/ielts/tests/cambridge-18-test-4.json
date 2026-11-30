@@ -3312,5 +3312,220 @@
     "Alfred Wegener: science, exploration and the theory of continental drift",
     "Victor Hugo"
   ],
-  "series": "Cambridge"
+  "series": "Cambridge",
+  "writing": {
+    "task1": {
+      "title": "Green Roof Coverage in Four Major Cities (2010–2024)",
+      "subtype": "Table & Growth Analysis",
+      "prompt": "The table below shows the total area of green roofs (in hectares) and the percentage of new commercial buildings required to include green roofs in four cities between 2010 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visualData": {
+        "type": "table",
+        "caption": "Urban Green Roof Area (Hectares) in Four Cities (2010–2024)",
+        "headers": [
+          "City",
+          "2010 (ha)",
+          "2017 (ha)",
+          "2024 (ha)",
+          "Policy Mandate (2024)"
+        ],
+        "rows": [
+          [
+            "Stuttgart",
+            "180",
+            "245",
+            "320",
+            "Mandatory since 1986"
+          ],
+          [
+            "Toronto",
+            "45",
+            "130",
+            "240",
+            "Mandatory for >2,000 m²"
+          ],
+          [
+            "Singapore",
+            "38",
+            "110",
+            "215",
+            "Co-funded up to 50%"
+          ],
+          [
+            "Tokyo",
+            "55",
+            "105",
+            "165",
+            "Mandatory for >1,000 m²"
+          ]
+        ]
+      },
+      "wordTarget": 150,
+      "timeMinutes": 20,
+      "outline": [
+        "Introduction: Paraphrase bảng diện tích mái nhà xanh (hecta) ở 4 thành phố lớn giai đoạn 2010–2024.",
+        "Overview: Cả 4 thành phố đều mở rộng mạnh; Stuttgart luôn đứng đầu nhờ chính sách sớm từ 1986, còn Toronto và Singapore tăng nhanh nhất (hơn 5 lần).",
+        "Body 1 (Stuttgart & Tokyo): Stuttgart tăng đều từ 180 lên 320 ha; Tokyo tăng đúng gấp 3 từ 55 lên 165 ha.",
+        "Body 2 (Tăng tốc mạnh nhất — Toronto & Singapore): Toronto vọt từ 45 lên 240 ha; Singapore tăng gần 5,7 lần (38 → 215 ha) nhờ cơ chế đồng tài trợ 50%."
+      ],
+      "sampleVocab": [
+        {
+          "word": "maintain a clear lead",
+          "pos": "phrase",
+          "meaningVi": "duy trì vị trí dẫn đầu rõ rệt"
+        },
+        {
+          "word": "fivefold expansion",
+          "pos": "phrase",
+          "meaningVi": "mức mở rộng gấp năm lần"
+        },
+        {
+          "word": "regulatory mandate",
+          "pos": "phrase",
+          "meaningVi": "quy định bắt buộc của chính quyền"
+        },
+        {
+          "word": "financial incentives",
+          "pos": "phrase",
+          "meaningVi": "ưu đãi tài chính"
+        }
+      ],
+      "modelAnswer": "The table tracks the expansion of urban green roof coverage in hectares across Stuttgart, Toronto, Singapore, and Tokyo between 2010 and 2024, alongside each city's policy framework.\n\nOverall, green roof area expanded substantially in all four cities. Stuttgart maintained a clear lead throughout due to its long-standing mandate, whereas Toronto and Singapore recorded the fastest proportional gains, each growing more than fivefold.\n\nStuttgart began well ahead at 180 hectares in 2010 and climbed steadily to 320 hectares by 2024. Tokyo also progressed consistently, tripling its coverage from 55 hectares to 165 hectares over the fourteen-year span.\n\nBy contrast, Toronto and Singapore saw explosive growth after introducing strong regulations and financial incentives. Toronto surged from 45 hectares in 2010 to 240 hectares in 2024, overtaking Tokyo to rank second. Similarly, backed by 50% government co-funding, Singapore's green roof footprint rose nearly sixfold from 38 to 215 hectares."
+    },
+    "task2": {
+      "title": "Growth Mindset & Effort vs. Natural Talent in Achieving Success",
+      "subtype": "Opinion Essay",
+      "prompt": "Some people believe that achieving extraordinary success in academics, sports, or business depends mainly on natural talent, while others argue that perseverance and a willingness to learn from failure matter far more. Discuss both views and give your own opinion.",
+      "wordTarget": 250,
+      "timeMinutes": 40,
+      "outline": [
+        "Introduction: Paraphrase tranh luận giữa tài năng bẩm sinh (natural aptitude) và tư duy phát triển/nỗ lực (growth mindset); nêu lập trường nỗ lực có phương pháp quyết định lâu dài.",
+        "Body 1 (Vai trò của tài năng bẩm sinh): Tạo lợi thế khởi điểm ở các lĩnh vực đỉnh cao (thể thao Olympic, âm nhạc cổ điển, toán học trừu tượng).",
+        "Body 2 (Sức mạnh của kiên trì & Growth Mindset — quan điểm chính): Tài năng không rèn luyện sẽ sớm chững lại; người có growth mindset xem thất bại là dữ liệu cải tiến, liên tục thích nghi và bứt phá bền vững.",
+        "Conclusion: Tài năng có thể mở cánh cửa đầu tiên, nhưng kỷ luật và tinh thần học hỏi suốt đời mới quyết định người đi xa nhất."
+      ],
+      "sampleVocab": [
+        {
+          "word": "innate aptitude",
+          "pos": "phrase",
+          "meaningVi": "năng khiếu bẩm sinh"
+        },
+        {
+          "word": "deliberate practice",
+          "pos": "phrase",
+          "meaningVi": "luyện tập có chủ đích"
+        },
+        {
+          "word": "treat setbacks as feedback",
+          "pos": "phrase",
+          "meaningVi": "xem thất bại như phản hồi để cải thiện"
+        },
+        {
+          "word": "sustained excellence",
+          "pos": "phrase",
+          "meaningVi": "sự xuất sắc bền vững"
+        }
+      ],
+      "modelAnswer": "Whether remarkable achievement stems primarily from innate talent or relentless perseverance remains a classic debate across education, athletics, and entrepreneurship. While natural aptitude undeniably grants an early head start, I am convinced that sustained effort and a growth mindset play the decisive role in long-term success.\n\nThose who emphasise talent point to elite domains such as Olympic athletics, classical music, and theoretical mathematics. Certain individuals possess biological or cognitive advantages—such as exceptional height, spatial reasoning, or pitch recognition—that cannot be replicated purely through hard work. At the absolute pinnacle of competition, such natural gifts often separate champions from the rest.\n\nNevertheless, for the vast majority of human endeavours, talent without discipline quickly stagnates. Individuals who believe their abilities are fixed tend to avoid difficult challenges for fear of exposing weakness. Conversely, people who cultivate a growth mindset treat setbacks as constructive feedback, engage in deliberate practice, and steadily refine their strategies over years. Countless entrepreneurs, scientists, and writers overcame early rejections precisely because resilience enabled them to outlast more naturally gifted peers.\n\nIn conclusion, natural talent may open the first door, yet perseverance, adaptability, and continuous learning ultimately determine how far a person travels. Schools and workplaces should therefore reward effort and thoughtful improvement above innate labels."
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topic": "Reading, Hobbies & Personal Growth",
+      "introEn": "Let's chat about your reading habits, hobbies, and how you approach learning new things.",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t4-sp1-q1",
+          "question": "Do you enjoy reading books or articles in your free time?",
+          "followUpHintVi": "Nêu thể loại yêu thích (tâm lý học, khoa học phổ thông, tiểu thuyết) và thói quen đọc.",
+          "sampleAnswer": "Yes, I read for about twenty minutes every night before bed. I'm mostly drawn to non-fiction books on psychology and history because they help me see everyday behaviour from a fresh angle."
+        },
+        {
+          "id": "c18t4-sp1-q2",
+          "question": "How do you usually react when you make a mistake while learning something new?",
+          "followUpHintVi": "Thể hiện tư duy growth mindset một cách tự nhiên, chân thực.",
+          "sampleAnswer": "I'll admit I feel slightly frustrated for a few minutes, but I quickly jot down what went wrong so I don't repeat the same slip twice. Honestly, mistakes usually teach me faster than easy wins."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "see sth from a fresh angle",
+          "meaningVi": "nhìn nhận điều gì từ góc độ mới mẻ"
+        },
+        {
+          "phrase": "jot down",
+          "meaningVi": "ghi chú nhanh lại"
+        },
+        {
+          "phrase": "easy wins",
+          "meaningVi": "những thành công dễ dàng"
+        }
+      ]
+    },
+    "part2": {
+      "topic": "A Difficult Goal You Achieved Through Persistence",
+      "prompt": "Describe a challenging goal you set for yourself and managed to achieve through persistence.",
+      "bullets": [
+        "what the goal was",
+        "why it was difficult for you at first",
+        "what steps you took to accomplish it"
+      ],
+      "endingLine": "and explain what achieving this goal taught you about yourself.",
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "sampleNotes": [
+        "Goal: Completing my first 10km charity run / or reaching Band 7.0 mock score",
+        "Difficult: Out of breath after 2km initially, tempted to quit",
+        "Steps: Built a 12-week progressive plan, tracked pace 3x/week",
+        "Lesson: Consistency beats short bursts of motivation"
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "hit a wall",
+          "meaningVi": "gặp ngưỡng mệt mỏi/bế tắc"
+        },
+        {
+          "phrase": "break a goal into bite-sized milestones",
+          "meaningVi": "chia nhỏ mục tiêu thành các cột mốc vừa sức"
+        },
+        {
+          "phrase": "pay off in the long run",
+          "meaningVi": "đem lại trái ngọt về lâu dài"
+        }
+      ],
+      "modelAnswer": "A challenging personal goal I'm really proud of achieving was finishing my first ten-kilometre city run last year. When I first laced up my running shoes, I could barely jog two kilometres without gasping for air, and there were plenty of mornings when I felt tempted to throw in the towel.\n\nTo avoid burning out, I broke the target into bite-sized milestones using a twelve-week training schedule. Three mornings a week, I ran at a steady, conversational pace and gradually added half a kilometre each week. Tracking every small gain kept me accountable even on rainy days.\n\nCrossing the finish line without stopping felt exhilarating. More than physical fitness, the experience proved to me that steady, unglamorous consistency always pays off in the long run."
+    },
+    "part3": {
+      "topic": "Mindset, Failure & Urban Green Spaces",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t4-sp3-q1",
+          "question": "Why are many people afraid of failing in front of others?",
+          "followUpHintVi": "Liên hệ áp lực xã hội, mạng xã hội chỉ khoe thành công và cách giáo dục đánh đồng lỗi sai với kém cỏi.",
+          "sampleAnswer": "Much of it stems from social comparison—especially on social media, where everyone curates polished highlights while hiding their struggles. When schools also penalise mistakes heavily, people start viewing failure as a personal flaw rather than a normal part of learning."
+        },
+        {
+          "id": "c18t4-sp3-q2",
+          "question": "What benefits do green spaces like parks and rooftop gardens bring to crowded cities?",
+          "followUpHintVi": "Giảm hiệu ứng đảo nhiệt đô thị, thoát nước mưa, cải thiện sức khỏe tinh thần và đa dạng sinh học.",
+          "sampleAnswer": "They serve as the lungs of a city. Aside from absorbing rainwater and cooling down urban heat islands, accessible green spaces noticeably reduce resident stress and bring pollinators and birds back into built-up neighbourhoods."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "urban heat island",
+          "meaningVi": "hiệu ứng đảo nhiệt đô thị"
+        },
+        {
+          "phrase": "curate polished highlights",
+          "meaningVi": "chỉ chọn lọc khoe những khoảnh khắc hoàn hảo"
+        },
+        {
+          "phrase": "the lungs of a city",
+          "meaningVi": "lá phổi xanh của thành phố"
+        }
+      ]
+    }
+  }
 }

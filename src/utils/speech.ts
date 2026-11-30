@@ -1,7 +1,7 @@
 // Smart Web Speech API Engine supporting US/UK voices, Male/Female voice selection,
 // multi-line sequential playback, rate control, single-line playback, and future MP3 audioUrl hook.
 
-export type AccentType = 'en-US' | 'en-GB';
+export type AccentType = 'en-US' | 'en-GB' | 'en-AU';
 
 export interface SpeakOptions {
   accent?: AccentType;

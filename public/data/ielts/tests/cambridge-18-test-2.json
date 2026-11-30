@@ -3707,5 +3707,275 @@
         ]
       }
     ]
+  },
+  "writing": {
+    "task1": {
+      "title": "Number of US Households by Annual Income (2007, 2011 and 2015)",
+      "subtype": "Grouped Bar Chart",
+      "prompt": "The chart below shows the number of households in the US by their annual income in 2007, 2011 and 2015. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visualData": {
+        "type": "chart-summary",
+        "caption": "Number of US Households (in millions), by Annual Income (2007, 2011, 2015)",
+        "description": "Grouped bar chart comparing the number of US households (in millions) across five annual income brackets in 2007, 2011, and 2015 (Cambridge IELTS 18 Test 2, p. 52).",
+        "headers": [
+          "Annual Income Bracket",
+          "2007 (millions)",
+          "2011 (millions)",
+          "2015 (millions)"
+        ],
+        "rows": [
+          [
+            "Less than $25,000",
+            "25.2",
+            "28.8",
+            "28.0"
+          ],
+          [
+            "$25,000–$49,999",
+            "27.0",
+            "29.8",
+            "28.7"
+          ],
+          [
+            "$50,000–$74,999",
+            "20.9",
+            "21.1",
+            "21.0"
+          ],
+          [
+            "$75,000–$99,999",
+            "14.5",
+            "14.0",
+            "15.2"
+          ],
+          [
+            "$100,000 or more",
+            "29.5",
+            "27.8",
+            "33.3"
+          ]
+        ]
+      },
+      "wordTarget": 150,
+      "timeMinutes": 20,
+      "outline": [
+        "Introduction: Paraphrase đề bài — biểu đồ cột so sánh số hộ gia đình Mỹ (triệu hộ) theo 5 bậc thu nhập hàng năm vào 2007, 2011 và 2015.",
+        "Overview: Bậc thu nhập cao nhất ($100,000+) lớn nhất vào năm 2007 và bứt phá mạnh nhất năm 2015 (~33.3 triệu); năm 2011 ghi nhận dịch chuyển xuống hai nhóm thu nhập thấp nhất, trong khi nhóm $75,000–$99,999 luôn ít hộ nhất.",
+        "Body 1 (Nhóm cao nhất & hai nhóm thấp nhất): $100,000+ giảm từ ~29.5M (2007) xuống ~27.8M (2011) rồi vọt lên đỉnh ~33.3M (2015). Ngược lại, nhóm dưới $25,000 và $25,000–$49,999 cùng đạt đỉnh năm 2011 (~28.8M và ~29.8M) trước khi hạ nhẹ vào 2015.",
+        "Body 2 (Hai nhóm trung lưu ổn định): Nhóm $50,000–$74,999 gần như bất biến ở mức ~21M trong cả 3 năm; nhóm $75,000–$99,999 luôn thấp nhất, dao động hẹp từ ~14M đến ~15.2M."
+      ],
+      "sampleVocab": [
+        {
+          "word": "income bracket",
+          "pos": "phrase",
+          "meaningVi": "bậc / khung thu nhập"
+        },
+        {
+          "word": "rebound sharply",
+          "pos": "phrase",
+          "meaningVi": "phục hồi tăng bật mạnh mẽ"
+        },
+        {
+          "word": "remain virtually static",
+          "pos": "phrase",
+          "meaningVi": "gần như đứng yên không đổi"
+        },
+        {
+          "word": "dip temporarily",
+          "pos": "phrase",
+          "meaningVi": "sụt giảm tạm thời"
+        },
+        {
+          "word": "constitute the smallest cohort",
+          "pos": "phrase",
+          "meaningVi": "tạo thành nhóm quy mô nhỏ nhất"
+        }
+      ],
+      "modelAnswer": "The bar chart compares the number of American households, measured in millions, across five annual income brackets in 2007, 2011, and 2015.\n\nOverall, households earning $100,000 or more formed the largest segment in both 2007 and 2015, peaking sharply at the end of the period. In contrast, the two lowest income brackets expanded noticeably in 2011 before edging down, whereas the $75,000–$99,999 bracket consistently represented the smallest group.\n\nIn 2007, roughly 29.5 million households earned $100,000 or more, slightly ahead of the $25,000–$49,999 (27 million) and under-$25,000 (about 25 million) tiers. By 2011, this pattern briefly reversed: top-earning households dipped to approximately 27.8 million, while the two lower-income groups rose to peaks of nearly 30 million and 29 million, respectively. Four years later, however, the highest bracket rebounded strongly to over 33 million, while both lower brackets declined modestly by around one million each.\n\nMeanwhile, the two middle-upper tiers showed minimal fluctuation. Households earning $50,000–$74,999 remained virtually static at roughly 21 million across all three years, and the $75,000–$99,999 bracket stayed lowest throughout, hovering between 14 and 15 million."
+    },
+    "task2": {
+      "title": "Broadening University Education vs. Focusing Strictly on a Main Qualification",
+      "subtype": "Discussion & Opinion Essay",
+      "prompt": "Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion.",
+      "wordTarget": 250,
+      "timeMinutes": 40,
+      "outline": [
+        "Introduction: Paraphrase hai quan điểm học đại học: học thêm môn phụ rộng mở vs. dồn toàn lực cho chuyên ngành lấy bằng; nêu lập trường ủng hộ chuyên sâu chuyên ngành chính nhưng vẫn dành 15–20% tín chỉ cho môn liên ngành.",
+        "Body 1 (Quan điểm tập trung tuyệt đối vào bằng cấp chuyên ngành): Các ngành kỹ thuật, y khoa, luật đòi hỏi kiến thức chuyên môn sâu; tập trung toàn thời gian giúp đạt GPA cao, tốt nghiệp đúng hạn và sẵn sàng vào nghề.",
+        "Body 2 (Quan điểm học thêm môn ngoài chuyên ngành — góc nhìn cân bằng): Thị trường lao động hiện đại đề cao tư duy liên ngành (ví dụ kỹ sư biết kinh tế/tâm lý học, bác sĩ biết truyền thông); môn tự chọn giúp mở rộng sáng tạo và tránh kiệt sức học thuật.",
+        "Conclusion: Chuyên môn lõi vẫn là ưu tiên số một, nhưng bổ sung có chọn lọc các môn bổ trợ giúp sinh viên toàn diện và thích nghi tốt hơn."
+      ],
+      "sampleVocab": [
+        {
+          "word": "interdisciplinary perspective",
+          "pos": "phrase",
+          "meaningVi": "góc nhìn liên ngành"
+        },
+        {
+          "word": "dilute academic focus",
+          "pos": "phrase",
+          "meaningVi": "làm loãng sự tập trung học thuật"
+        },
+        {
+          "word": "specialised mastery",
+          "pos": "phrase",
+          "meaningVi": "sự tinh thông chuyên sâu"
+        },
+        {
+          "word": "well-rounded graduate",
+          "pos": "phrase",
+          "meaningVi": "sinh viên tốt nghiệp phát triển toàn diện"
+        }
+      ],
+      "modelAnswer": "University students often debate whether they should branch out into elective subjects alongside their major or devote their entire effort to earning their primary qualification. While specialised mastery is undeniably essential for career readiness, I believe combining a rigorous core major with carefully chosen supplementary subjects produces far more adaptable graduates.\n\nThose who advocate concentrating exclusively on one's main discipline make a practical argument. Demanding fields such as medicine, civil engineering, and law require thousands of hours of technical study, laboratory work, and exam preparation. Spreading energy across unrelated modules risks diluting academic focus, lowering grades, and leaving graduates underprepared for licensing exams or competitive entry-level roles.\n\nOn the other hand, exploring subjects beyond one's main qualification offers substantial intellectual and professional advantages. Modern workplace problems rarely fit neatly inside a single academic silo: a computer scientist who takes courses in ethics or psychology designs more humane software, while a literature graduate with basic data literacy commands stronger career prospects. Furthermore, studying a secondary passion—such as a foreign language or economics—broadens critical thinking, sparks creativity, and keeps university life intellectually stimulating.\n\nIn conclusion, students should certainly treat their core qualification as their top priority. Nevertheless, allocating a modest portion of university credits to complementary subjects equips young people with both deep expertise and the interdisciplinary agility demanded by today's rapidly changing economy."
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topic": "Science",
+      "introEn": "Now let's talk about science.",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t2-sp1-q1",
+          "question": "Did you like studying science when you were at school? Why or why not?",
+          "followUpHintVi": "Nêu rõ môn thích/không thích (Sinh học, Vật lý, Hóa học) và lý do thực hành vs. lý thuyết.",
+          "sampleAnswer": "I had mixed feelings about it. I genuinely loved biology and physics whenever we ran practical experiments in the lab, but memorising dense chemistry equations for written exams was honestly a bit of a chore."
+        },
+        {
+          "id": "c18t2-sp1-q2",
+          "question": "What do you remember about your science teachers at school?",
+          "followUpHintVi": "Nhớ lại 1 thầy/cô ấn tượng (cách giảng thú vị, ví dụ đời sống, sự kiên nhẫn).",
+          "sampleAnswer": "I vividly remember my tenth-grade physics teacher. He had a knack for explaining tricky laws of motion using everyday examples like bicycles and footballs, which made his lessons fly by."
+        },
+        {
+          "id": "c18t2-sp1-q3",
+          "question": "How interested are you in science now? Why or why not?",
+          "followUpHintVi": "Chia sẻ mức độ quan tâm hiện tại (đọc tin công nghệ, sức khỏe, vũ trụ, AI).",
+          "sampleAnswer": "Actually, I'm much more curious about science now than I was as a teenager. Without exam pressure hanging over me, I really enjoy reading accessible articles about neuroscience, clean energy, and space discoveries."
+        },
+        {
+          "id": "c18t2-sp1-q4",
+          "question": "What do you think has been an important recent scientific development? Why?",
+          "followUpHintVi": "Chọn 1 thành tựu nổi bật (mRNA vaccines, AI hỗ trợ y tế, pin năng lượng tái tạo) và nêu tác động.",
+          "sampleAnswer": "I'd single out mRNA vaccine technology. Not only did it save millions of lives during the pandemic, but researchers are now adapting it to develop targeted treatments for cancer and other tough diseases."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "have a knack for",
+          "meaningVi": "có năng khiếu đặc biệt trong việc"
+        },
+        {
+          "phrase": "a bit of a chore",
+          "meaningVi": "hơi nhàm chán / cực nhọc"
+        },
+        {
+          "phrase": "single out",
+          "meaningVi": "chọn nêu bật riêng một ví dụ"
+        },
+        {
+          "phrase": "targeted treatments",
+          "meaningVi": "phương pháp điều trị nhắm đích"
+        }
+      ]
+    },
+    "part2": {
+      "topic": "A Tourist Attraction in Your Country That You Would Recommend",
+      "prompt": "Describe a tourist attraction in your country that you would recommend.",
+      "bullets": [
+        "what the tourist attraction is",
+        "where in your country this tourist attraction is",
+        "what visitors can see and do at this tourist attraction"
+      ],
+      "endingLine": "and explain why you would recommend this tourist attraction.",
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "sampleNotes": [
+        "What: Hoi An Ancient Town (UNESCO Heritage site)",
+        "Where: Central coast of Vietnam, near Da Nang",
+        "See & Do: Yellow heritage shophouses, glowing silk lanterns at night, boat ride on Thu Bon River, tailoring & street food",
+        "Why recommend: Peaceful, walkable, rich cultural atmosphere without feeling rushed"
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "steeped in history",
+          "meaningVi": "đậm đà chiều sâu lịch sử"
+        },
+        {
+          "phrase": "picturesque pedestrian lanes",
+          "meaningVi": "những con phố đi bộ đẹp như tranh"
+        },
+        {
+          "phrase": "soak up the atmosphere",
+          "meaningVi": "tận hưởng trọn vẹn bầu không khí"
+        },
+        {
+          "phrase": "cater to all tastes",
+          "meaningVi": "chiều lòng mọi gu du lịch"
+        }
+      ],
+      "modelAnswer": "One tourist attraction in Vietnam that I always recommend to overseas friends is Hoi An Ancient Town, located on the central coast about thirty minutes south of Da Nang. Once a thriving sixteenth-century trading port, the old quarter is steeped in history and retains a wonderfully tranquil charm.\n\nVisitors can wander through picturesque pedestrian lanes lined with mustard-yellow timber shophouses, Japanese wooden bridges, and centuries-old assembly halls. As dusk falls, the entire town transforms into a sea of glowing silk lanterns reflected on the Thu Bon River. Aside from sightseeing, travellers can take a hands-on cooking class, cycle out to lush rice paddies and nearby beaches, or sample iconic local specialities like cao lau noodles.\n\nI would wholeheartedly recommend Hoi An because it caters to almost every kind of traveller—history buffs, food lovers, and photographers alike—while allowing you to slow down and truly soak up the local culture."
+    },
+    "part3": {
+      "topic": "Museums and Art Galleries / The Holiday Industry",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t2-sp3-q1",
+          "question": "What are the most popular museums and art galleries where you live?",
+          "followUpHintVi": "Nêu 1–2 bảo tàng/phòng trưng bày tiêu biểu và lý do thu hút cả khách nội địa lẫn quốc tế.",
+          "sampleAnswer": "In my city, the Ethnology Museum and the Fine Arts Museum consistently draw the biggest crowds because they showcase both traditional craftsmanship and striking contemporary Vietnamese paintings."
+        },
+        {
+          "id": "c18t2-sp3-q2",
+          "question": "Do you believe that all museums and art galleries should be free?",
+          "followUpHintVi": "Trả lời cân bằng: miễn phí khu trưng bày thường trực cho người dân/học sinh, thu phí nhẹ cho triển lãm đặc biệt để duy trì bảo tồn.",
+          "sampleAnswer": "Ideally, permanent national collections should be free for students and local residents so culture never becomes an elitist privilege. However, charging modest fees for special touring exhibitions is a sensible way to help fund restoration work."
+        },
+        {
+          "id": "c18t2-sp3-q3",
+          "question": "What kinds of things make a museum or art gallery an interesting place to visit?",
+          "followUpHintVi": "Kể chuyện hấp dẫn (storytelling), trải nghiệm tương tác đa phương tiện thay vì chỉ đặt tủ kính chữ nhỏ.",
+          "sampleAnswer": "Great storytelling makes all the difference. Interactive displays, audio guides with real human voices, and thoughtfully lit layouts pull visitors into the era far better than endless glass cases with tiny labels."
+        },
+        {
+          "id": "c18t2-sp3-q4",
+          "question": "Why, do you think, do some people book package holidays rather than travelling independently?",
+          "followUpHintVi": "Tiết kiệm thời gian lên lịch trình, dự đoán rõ chi phí, cảm giác an toàn khi đi cùng gia đình hoặc người lớn tuổi.",
+          "sampleAnswer": "Convenience and peace of mind are the biggest draws. For busy families or older travellers, having flights, transfers, hotels, and guided tours bundled at a predictable price removes the stress of logistics and language barriers."
+        },
+        {
+          "id": "c18t2-sp3-q5",
+          "question": "Would you say that large numbers of tourists cause problems for local people?",
+          "followUpHintVi": "Phân tích mặt trái của overtourism (tăng giá thuê nhà, tắc nghẽn, mất bản sắc) bên cạnh nguồn thu kinh tế.",
+          "sampleAnswer": "When tourism goes unmanaged, yes—overtourism can push up housing rents, clog narrow streets, and turn authentic neighbourhoods into identical souvenir zones, even though local businesses benefit financially."
+        },
+        {
+          "id": "c18t2-sp3-q6",
+          "question": "What sort of impact can large holiday resorts have on the environment?",
+          "followUpHintVi": "Tiêu thụ lượng nước & điện khổng lồ, phát quang bờ biển/rừng ngập mặn và rác thải nhựa.",
+          "sampleAnswer": "Mega-resorts often clear coastal habitats, consume huge volumes of freshwater and energy for pools and air-conditioning, and generate substantial plastic waste unless strict eco-certification rules are enforced."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "peace of mind",
+          "meaningVi": "sự an tâm thoải mái"
+        },
+        {
+          "phrase": "overtourism",
+          "meaningVi": "tình trạng quá tải du lịch"
+        },
+        {
+          "phrase": "elitist privilege",
+          "meaningVi": "đặc quyền dành riêng cho giới thượng lưu"
+        },
+        {
+          "phrase": "eco-certification rules",
+          "meaningVi": "quy chuẩn chứng nhận sinh thái"
+        }
+      ]
+    }
   }
 }

@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowLeft,
   BookOpen,
   CheckCircle2,
   Clock,
@@ -16,6 +17,7 @@ import {
   Loader2,
   Mail,
   MessageSquareQuote,
+  Mic,
   Pause,
   PenTool,
   Play,
@@ -26,6 +28,7 @@ import {
 } from 'lucide-react';
 import {
   GeminiModelId,
+  IeltsFullTest,
   WritingDifficulty,
   WritingMeta,
   WritingMode,
@@ -35,6 +38,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { playSuccess } from '../../lib/soundEffects';
 import { loadWritingMeta, loadWritingPromptsByMode } from '../../utils/writingLoader';
+import { loadIeltsTestWritingSuite } from '../../utils/ieltsLoader';
 import {
   evaluateWritingWithGemini,
   getEffectiveGeminiKey,
@@ -114,14 +118,20 @@ function serializeWritingModeSlug(mode: WritingMode): string {
   return mode === 'toeic-email' ? 'email' : mode;
 }
 
-export const WritingHub: React.FC = () => {
+export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode }) => {
   const { writingHistory, saveWritingSubmission } = useApp();
-  const { mode: modeParam } = useParams<{ mode?: string }>();
+  const { mode: modeParam, testId: routeTestId } = useParams<{ mode?: string; testId?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const validMode = parseWritingModeParam(modeParam);
+  const validMode = forcedMode || parseWritingModeParam(modeParam);
   const mode: WritingMode = validMode || 'translation';
+  const linkedIeltsTestId =
+    mode === 'ielts' ? routeTestId || searchParams.get('testId') || '' : '';
+
+  const [linkedIeltsTest, setLinkedIeltsTest] = useState<IeltsFullTest | null>(null);
+  const [modelAnswersByPromptId, setModelAnswersByPromptId] = useState<Record<string, string>>({});
+  const [showModelAnswer, setShowModelAnswer] = useState(false);
 
   const setMode = (nextMode: WritingMode) => {
     navigate(`/writing/${serializeWritingModeSlug(nextMode)}`);
@@ -217,17 +227,36 @@ export const WritingHub: React.FC = () => {
     };
   }, []);
 
-  // Lazy-load prompts for active mode (except custom)
+  // Lazy-load prompts for active mode (or test-specific IELTS Task 1 & Task 2 when testId is set)
   useEffect(() => {
     if (mode === 'custom') {
       setLoadingPrompts(false);
       setLoadError(null);
+      setLinkedIeltsTest(null);
+      setModelAnswersByPromptId({});
       return;
     }
     let mounted = true;
     setLoadingPrompts(true);
     setLoadError(null);
-    loadWritingPromptsByMode(mode, meta || undefined)
+
+    const loaderPromise = linkedIeltsTestId
+      ? loadIeltsTestWritingSuite(linkedIeltsTestId).then((suite) => {
+          if (mounted) {
+            setLinkedIeltsTest(suite.test);
+            setModelAnswersByPromptId(suite.modelAnswersByPromptId);
+          }
+          return suite.prompts;
+        })
+      : loadWritingPromptsByMode(mode, meta || undefined).then((list) => {
+          if (mounted) {
+            setLinkedIeltsTest(null);
+            setModelAnswersByPromptId({});
+          }
+          return list;
+        });
+
+    loaderPromise
       .then((list) => {
         if (mounted) {
           setPrompts(list);
@@ -250,7 +279,7 @@ export const WritingHub: React.FC = () => {
     return () => {
       mounted = false;
     };
-  }, [mode, meta]);
+  }, [mode, meta, linkedIeltsTestId]);
 
   const filteredPrompts = useMemo(() => {
     if (mode === 'translation') {
@@ -282,6 +311,7 @@ export const WritingHub: React.FC = () => {
     setGradeError(null);
     setShowHints(false);
     setShowOutline(false);
+    setShowModelAnswer(false);
 
     // Load latest submission on this prompt if available
     const samePromptHistory = writingHistory.filter((h) => h.promptId === activePromptKey);
@@ -677,6 +707,41 @@ export const WritingHub: React.FC = () => {
       {/* Prompt Picker Strip (for non-custom modes) */}
       {mode !== 'custom' && (
         <div className="rounded-2xl border border-slate-800 bg-[#111827] p-3.5 sm:p-4 space-y-3 overflow-hidden">
+          {linkedIeltsTest && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-violet-300 bg-violet-50 dark:border-violet-500/35 dark:bg-violet-950/30 px-3.5 py-2.5">
+              <div className="flex items-center gap-2 text-xs font-extrabold text-violet-900 dark:text-violet-200">
+                <GraduationCap className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
+                <span>
+                  Bộ đề thi 4 kỹ năng: {linkedIeltsTest.title} — Writing Task 1 &amp; Task 2
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {linkedIeltsTest.speaking && (
+                  <Link
+                    to={`/ielts/speaking/${linkedIeltsTest.id}`}
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 text-[11px] font-extrabold text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200 transition"
+                  >
+                    <Mic className="h-3 w-3" />
+                    Chuyển sang Speaking
+                  </Link>
+                )}
+                <Link
+                  to="/writing/ielts"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 transition"
+                >
+                  Xem toàn bộ kho Writing
+                </Link>
+                <Link
+                  to="/ielts/tests"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 transition"
+                >
+                  <ArrowLeft className="h-3 w-3" />
+                  Kho đề IELTS
+                </Link>
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
               <BookOpen className="h-4 w-4 text-indigo-400" />
@@ -1026,6 +1091,38 @@ export const WritingHub: React.FC = () => {
                   ))}
                 </ul>
               </div>
+
+              {/* Collapsible Band 8.0 Model Answer (when opening from a 4-skill IELTS Full Test) */}
+              {modelAnswersByPromptId[currentPrompt.id] && (
+                <div className="rounded-2xl border border-emerald-300 dark:border-emerald-500/35 bg-emerald-50/60 dark:bg-emerald-950/20 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowModelAnswer((v) => !v)}
+                    className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-extrabold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/60 dark:hover:bg-emerald-500/10 transition"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                      Bài viết mẫu Band 8.0 (Model Answer — tham khảo sau khi viết)
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                      {showModelAnswer ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" /> Ẩn bài mẫu
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5" /> Xem bài mẫu
+                        </>
+                      )}
+                    </span>
+                  </button>
+                  {showModelAnswer && (
+                    <div className="border-t border-emerald-200 dark:border-emerald-500/25 px-4 py-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line bg-white/80 dark:bg-slate-950/50">
+                      {modelAnswersByPromptId[currentPrompt.id]}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Collapsible IELTS Band 7.0+ Outline Hints */}
               {currentPrompt.outlineHints && currentPrompt.outlineHints.length > 0 && (

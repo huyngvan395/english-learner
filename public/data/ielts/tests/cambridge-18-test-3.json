@@ -3875,5 +3875,215 @@
         ]
       }
     ]
+  },
+  "writing": {
+    "task1": {
+      "title": "Public Transport vs. Electric Car Commuting (2015–2025)",
+      "subtype": "Trend Table",
+      "prompt": "The table below shows the percentage of daily commuters using four modes of transport in a European metropolitan area between 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visualData": {
+        "type": "table",
+        "caption": "Share of Daily Commuters by Transport Mode (%, 2015–2025)",
+        "headers": [
+          "Mode of Transport",
+          "2015",
+          "2020",
+          "2025"
+        ],
+        "rows": [
+          [
+            "Petrol / Diesel Cars",
+            "52%",
+            "41%",
+            "26%"
+          ],
+          [
+            "Electric Vehicles (EVs)",
+            "2%",
+            "9%",
+            "21%"
+          ],
+          [
+            "Metro & Bus",
+            "36%",
+            "38%",
+            "40%"
+          ],
+          [
+            "Cycling & Walking",
+            "10%",
+            "12%",
+            "13%"
+          ]
+        ]
+      },
+      "wordTarget": 150,
+      "timeMinutes": 20,
+      "outline": [
+        "Introduction: Paraphrase bảng tỷ lệ người đi làm hàng ngày theo 4 phương tiện giai đoạn 2015–2025.",
+        "Overview: Xe chạy xăng/dầu giảm một nửa và mất ngôi đầu vào tay tàu điện/xe buýt; xe điện (EV) tăng vọt hơn 10 lần.",
+        "Body 1 (Sự đảo chiều giữa xe xăng và giao thông công cộng): Xe xăng giảm mạnh 52% → 26%, còn Metro & Bus tăng ổn định lên 40% trở thành phương tiện phổ biến nhất.",
+        "Body 2 (Xe điện & Di chuyển xanh): EV tăng từ 2% lên 21%; đi bộ & xe đạp tăng đều từ 10% lên 13%."
+      ],
+      "sampleVocab": [
+        {
+          "word": "halve over the decade",
+          "pos": "phrase",
+          "meaningVi": "giảm một nửa trong một thập kỷ"
+        },
+        {
+          "word": "tenfold increase",
+          "pos": "phrase",
+          "meaningVi": "mức tăng gấp mười lần"
+        },
+        {
+          "word": "reclaim the top spot",
+          "pos": "phrase",
+          "meaningVi": "vươn lên chiếm vị trí dẫn đầu"
+        },
+        {
+          "word": "gradual upward drift",
+          "pos": "phrase",
+          "meaningVi": "xu hướng tăng dần ổn định"
+        }
+      ],
+      "modelAnswer": "The table compares the proportion of daily commuters travelling by four transport modes in a European metropolitan area in 2015, 2020, and 2025.\n\nOverall, reliance on conventional petrol and diesel cars halved over the decade, allowing public transit to become the dominant commuting choice. Meanwhile, electric vehicles experienced a dramatic tenfold expansion.\n\nIn 2015, petrol and diesel cars accounted for slightly over half of all journeys (52%), well ahead of metro and bus services at 36%. By 2025, however, conventional car usage had fallen sharply to 26%, while public transport climbed steadily to 40%, securing the largest share.\n\nThe most striking proportional growth occurred in electric vehicles, which rose from a negligible 2% in 2015 to 9% in 2020 and 21% in 2025. Cycling and walking also registered a modest but consistent upward trend, edging up from 10% to 13% across the period."
+    },
+    "task2": {
+      "title": "Streaming Students by Ability vs. Mixed-Ability Classrooms",
+      "subtype": "Discussion & Opinion Essay",
+      "prompt": "Some educators argue that secondary school students should be grouped into classes according to their academic ability, whereas others believe mixed-ability classrooms benefit all learners more. Discuss both views and give your own opinion.",
+      "wordTarget": 250,
+      "timeMinutes": 40,
+      "outline": [
+        "Introduction: Paraphrase hai mô hình lớp phân trình độ vs. lớp hỗn hợp trình độ; nêu lập trường ủng hộ lớp hỗn hợp ở bậc phổ thông kèm hỗ trợ phân hóa theo từng môn lõi.",
+        "Body 1 (Lợi ích của phân lớp theo năng lực): Giáo viên dễ điều chỉnh tốc độ giảng dạy, học sinh giỏi không bị chán và học sinh yếu nhận được hướng dẫn căn bản.",
+        "Body 2 (Ưu điểm vượt trội của lớp hỗn hợp): Tránh tâm lý dán nhãn tự ti (stigmatisation), khuyến khích học hỏi ngang hàng (peer tutoring) và phản ánh đúng môi trường xã hội đa dạng.",
+        "Conclusion: Lớp hỗn hợp kết hợp nhóm hỗ trợ linh hoạt ở Toán/Ngoại ngữ là giải pháp công bằng và hiệu quả nhất."
+      ],
+      "sampleVocab": [
+        {
+          "word": "academic streaming",
+          "pos": "phrase",
+          "meaningVi": "phân lớp theo trình độ học lực"
+        },
+        {
+          "word": "peer-assisted learning",
+          "pos": "phrase",
+          "meaningVi": "học tập hỗ trợ lẫn nhau giữa bạn bè"
+        },
+        {
+          "word": "self-fulfilling prophecy",
+          "pos": "phrase",
+          "meaningVi": "lời tiên tri tự ứng nghiệm (bị dán nhãn kém nên tự ti)"
+        },
+        {
+          "word": "differentiated instruction",
+          "pos": "phrase",
+          "meaningVi": "giảng dạy phân hóa theo nhu cầu"
+        }
+      ],
+      "modelAnswer": "Whether secondary schools should group learners by academic ability or keep classrooms mixed has long sparked debate among educators. Although ability streaming simplifies lesson pacing, I believe mixed-ability classrooms—supported by targeted tutoring—deliver better academic and social outcomes overall.\n\nAdvocates of streaming contend that students learn at markedly different speeds. Placing high-achievers together enables teachers to introduce advanced concepts without holding anyone back, while learners who struggle with fundamentals can receive slower, more structured guidance tailored to their level.\n\nHowever, rigid ability grouping carries serious psychological and educational drawbacks. Students placed in lower sets frequently internalise negative labels, creating a self-fulfilling prophecy that lowers expectations and widens achievement gaps. By contrast, mixed-ability classes foster peer-assisted learning: stronger pupils deepen their own mastery by explaining concepts to classmates, while less confident learners benefit from positive role models and higher classroom standards. Furthermore, collaborating with peers of varied strengths mirrors real-world workplaces far more accurately than segregated classrooms.\n\nIn conclusion, while flexible extra support is helpful in subjects like mathematics, maintaining inclusive mixed-ability classes nurtures both academic resilience and social empathy across the student body."
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topic": "Transport, Learning & Science",
+      "introEn": "Let's begin by talking about how you travel around and your experiences with learning.",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t3-sp1-q1",
+          "question": "What form of transport do you use most frequently?",
+          "followUpHintVi": "Nêu phương tiện chính + lý do (linh hoạt, chi phí hợp lý, tiết kiệm thời gian).",
+          "sampleAnswer": "I ride my motorbike for short errands around town, but whenever I travel across the city during rush hour, I prefer taking the bus or metro so I can read instead of fighting traffic."
+        },
+        {
+          "id": "c18t3-sp1-q2",
+          "question": "Did you enjoy science subjects when you were at school?",
+          "followUpHintVi": "Nhắc tới 1 môn cụ thể (Vật lý, Hóa học, Sinh học) và kỷ niệm làm thí nghiệm.",
+          "sampleAnswer": "I was particularly fond of physics and biology whenever we got to run hands-on lab experiments, though memorising long chemical formulas was definitely not my strong suit."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "not my strong suit",
+          "meaningVi": "không phải sở trường của tôi"
+        },
+        {
+          "phrase": "hands-on experiments",
+          "meaningVi": "thí nghiệm thực hành trực tiếp"
+        },
+        {
+          "phrase": "fight traffic",
+          "meaningVi": "vật lộn với kẹt xe"
+        }
+      ]
+    },
+    "part2": {
+      "topic": "A Teacher Who Inspired You",
+      "prompt": "Describe a teacher or mentor who had a positive influence on your learning.",
+      "bullets": [
+        "who this person was and what they taught",
+        "what made their teaching style effective",
+        "how they helped you overcome a difficulty"
+      ],
+      "endingLine": "and explain how their guidance still influences you today.",
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "sampleNotes": [
+        "Who: High school English teacher (Ms. Lan)",
+        "Style: Interactive debates, real-world articles instead of dry drills",
+        "Helped: Encouraged me to speak without fear of making mistakes",
+        "Today: Still approach new challenges with curiosity and patience"
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "spark my curiosity",
+          "meaningVi": "khơi dậy sự tò mò học hỏi"
+        },
+        {
+          "phrase": "create a judgment-free space",
+          "meaningVi": "tạo không gian an toàn không phán xét"
+        },
+        {
+          "phrase": "leave an indelible mark",
+          "meaningVi": "để lại dấu ấn khó phai"
+        }
+      ],
+      "modelAnswer": "A mentor who left an indelible mark on my education was my high school English teacher, Ms. Lan. Before entering her class, I used to dread speaking aloud because I was terrified of mispronouncing words or making grammar slips.\n\nWhat set her apart was her ability to create a genuinely judgment-free space. Instead of drilling endless grammar worksheets, she brought in short documentaries, newspaper editorials, and lively class debates. Whenever a student stumbled over a sentence, she listened patiently and reframed mistakes as stepping stones rather than failures.\n\nHer encouragement completely transformed my confidence and sparked my curiosity in international affairs. Even today, whenever I tackle a daunting new skill, I hear her reminding me that progress always comes before perfection."
+    },
+    "part3": {
+      "topic": "Education Reform & Innovation",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "c18t3-sp3-q1",
+          "question": "What qualities make an outstanding teacher in the twenty-first century?",
+          "followUpHintVi": "Kết hợp chuyên môn vững + khả năng truyền cảm hứng, thích ứng công nghệ và đồng cảm.",
+          "sampleAnswer": "Beyond mastering their subject, great modern teachers act as facilitators who cultivate curiosity and emotional resilience. Information is now a click away, so guiding students to question sources and think independently matters far more than lecturing."
+        },
+        {
+          "id": "c18t3-sp3-q2",
+          "question": "Why do some brilliant inventions fail to become commercially successful?",
+          "followUpHintVi": "Nhắc tới chi phí sản xuất, thời điểm thị trường (timing), và thói quen người tiêu dùng.",
+          "sampleAnswer": "Technical brilliance alone rarely guarantees adoption. An invention might arrive ahead of its time before supporting infrastructure exists, or simply cost too much to manufacture at scale compared with familiar alternatives."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "act as a facilitator",
+          "meaningVi": "đóng vai trò người dẫn dắt hỗ trợ"
+        },
+        {
+          "phrase": "ahead of its time",
+          "meaningVi": "đi trước thời đại"
+        },
+        {
+          "phrase": "manufacture at scale",
+          "meaningVi": "sản xuất đại trà quy mô lớn"
+        }
+      ]
+    }
   }
 }

@@ -65,8 +65,8 @@ export const IeltsOverviewPage: React.FC = () => {
       detail: 'Part 1 (Giới thiệu) • Part 2 (Cue Card 2p) • Part 3 (Thảo luận sâu)',
       icon: Mic,
       color: 'from-emerald-50 via-white to-teal-50/70 border-emerald-200 text-emerald-700 dark:from-emerald-500/20 dark:via-slate-900/80 dark:to-teal-500/15 dark:border-emerald-500/35 dark:text-emerald-300',
-      to: '/videos',
-      cta: 'Luyện Shadowing phát âm',
+      to: '/ielts/speaking',
+      cta: 'Mở phòng thi Speaking AI',
     },
   ];
 

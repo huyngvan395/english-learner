@@ -20,6 +20,7 @@ import {
   Library,
   LogIn,
   LogOut,
+  Mic,
   NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
@@ -290,6 +291,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'IELTS Writing',
       sublabel: 'Task 1 & Task 2 • Chấm Band 9.0',
       icon: PenTool,
+      badge: 'AI',
+    },
+    {
+      to: '/ielts/speaking',
+      label: 'IELTS Speaking',
+      sublabel: 'Part 1–3 • Thu âm & Chấm AI',
+      icon: Mic,
       badge: 'AI',
     },
   ];

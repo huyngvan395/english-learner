@@ -2946,5 +2946,267 @@
         ]
       }
     ]
+  },
+  "writing": {
+    "task1": {
+      "title": "Renewable Energy Share in Electricity Generation (2005–2025)",
+      "subtype": "Table & Trend Comparison",
+      "prompt": "The table below compares the percentage of total electricity generated from renewable energy sources in five countries between 2005 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visualData": {
+        "type": "table",
+        "caption": "Share of Electricity Generated from Renewables (%, 2005–2025)",
+        "headers": [
+          "Country",
+          "2005",
+          "2015",
+          "2025",
+          "Primary Source (2025)"
+        ],
+        "rows": [
+          [
+            "Norway",
+            "96%",
+            "97%",
+            "98%",
+            "Hydropower"
+          ],
+          [
+            "Germany",
+            "10%",
+            "29%",
+            "56%",
+            "Wind & Solar"
+          ],
+          [
+            "United Kingdom",
+            "4%",
+            "25%",
+            "51%",
+            "Offshore Wind"
+          ],
+          [
+            "Japan",
+            "9%",
+            "15%",
+            "28%",
+            "Solar & Hydro"
+          ],
+          [
+            "United States",
+            "9%",
+            "13%",
+            "26%",
+            "Wind & Solar"
+          ]
+        ]
+      },
+      "wordTarget": 150,
+      "timeMinutes": 20,
+      "outline": [
+        "Introduction: Paraphrase đề bài — bảng so sánh tỷ trọng điện năng tái tạo ở 5 quốc gia giai đoạn 2005–2025.",
+        "Overview: Tất cả 5 nước đều tăng; Na Uy luôn dẫn đầu tuyệt đối (~96–98%) nhờ thủy điện, trong khi Anh và Đức có bước nhảy vọt ấn tượng nhất.",
+        "Body 1 (Nhóm dẫn đầu & tăng trưởng đột phá): Na Uy ổn định gần 100%; Đức tăng hơn 5 lần (10% → 56%), Anh tăng gần 13 lần (4% → 51%) nhờ điện gió ngoài khơi.",
+        "Body 2 (Nhóm tăng trưởng vừa phải): Nhật Bản (9% → 28%) và Mỹ (9% → 26%) có xuất phát điểm tương đồng và tăng gần gấp 3 trong hai thập kỷ."
+      ],
+      "sampleVocab": [
+        {
+          "word": "account for",
+          "pos": "phrase",
+          "meaningVi": "chiếm tỷ trọng"
+        },
+        {
+          "word": "experience a dramatic surge",
+          "pos": "phrase",
+          "meaningVi": "trải qua cú tăng vọt mạnh mẽ"
+        },
+        {
+          "word": "remain virtually unchanged",
+          "pos": "phrase",
+          "meaningVi": "gần như giữ nguyên không đổi"
+        },
+        {
+          "word": "outpace",
+          "pos": "v",
+          "meaningVi": "vượt tốc độ tăng trưởng của"
+        },
+        {
+          "word": "over a two-decade span",
+          "pos": "phrase",
+          "meaningVi": "trong khoảng thời gian hai thập kỷ"
+        }
+      ],
+      "modelAnswer": "The table illustrates the proportion of electricity produced from renewable sources across five nations—Norway, Germany, the United Kingdom, Japan, and the United States—in 2005, 2015, and 2025.\n\nOverall, every country recorded a rise in renewable power generation over the twenty-year period. While Norway consistently dominated the chart at nearly full renewable capacity, Germany and the UK achieved the sharpest expansions, surpassing the 50% mark by 2025.\n\nNorway relied overwhelmingly on hydropower throughout the period, edging up slightly from 96% in 2005 to 98% in 2025. By contrast, Germany and the United Kingdom began from modest bases of 10% and 4%, respectively, before surging to 56% and 51% twenty years later. Offshore wind became the UK's backbone, whereas Germany combined wind and solar capacity.\n\nJapan and the United States followed noticeably more moderate trajectories. Starting identically at 9% in 2005, Japan reached 28% by 2025, narrowly ahead of the US at 26%, roughly tripling their initial shares over the two decades."
+    },
+    "task2": {
+      "title": "Public Funding: Climate Adaptation vs. Economic Growth",
+      "subtype": "Discussion & Opinion Essay",
+      "prompt": "Some people argue that governments should prioritise investing in climate-resilient infrastructure, even if it slows short-term economic growth. Others believe that boosting economic productivity must come first so nations can afford environmental solutions later. Discuss both views and give your own opinion.",
+      "wordTarget": 250,
+      "timeMinutes": 40,
+      "outline": [
+        "Introduction: Paraphrase 2 luồng quan điểm; nêu rõ lập trường nghiêng về đầu tư hạ tầng chống biến đổi khí hậu sớm để bảo vệ tăng trưởng dài hạn.",
+        "Body 1 (Quan điểm ưu tiên kinh tế trước): Tăng trưởng tạo nguồn thu thuế, việc làm và ngân sách R&D cho công nghệ xanh; đặc biệt cấp thiết với các nước đang phát triển.",
+        "Body 2 (Quan điểm ưu tiên hạ tầng khí hậu — quan điểm chính): Thiệt hại từ lũ lụt, hạn hán và sụp đổ chuỗi cung ứng tốn kém gấp nhiều lần chi phí phòng ngừa; hạ tầng xanh tự nó cũng tạo việc làm bền vững.",
+        "Conclusion: Khẳng định hai mục tiêu không loại trừ nhau, nhưng đầu tư chống chịu khí hậu sớm là nền móng kinh tế khôn ngoan nhất."
+      ],
+      "sampleVocab": [
+        {
+          "word": "climate-resilient infrastructure",
+          "pos": "phrase",
+          "meaningVi": "hạ tầng chống chịu biến đổi khí hậu"
+        },
+        {
+          "word": "short-sighted approach",
+          "pos": "phrase",
+          "meaningVi": "cách tiếp cận thiển cận"
+        },
+        {
+          "word": "mitigate catastrophic losses",
+          "pos": "phrase",
+          "meaningVi": "giảm thiểu tổn thất thảm khốc"
+        },
+        {
+          "word": "fiscal capacity",
+          "pos": "phrase",
+          "meaningVi": "năng lực tài chính công"
+        },
+        {
+          "word": "mutually reinforcing",
+          "pos": "adj",
+          "meaningVi": "bổ trợ lẫn nhau"
+        }
+      ],
+      "modelAnswer": "Whether national budgets should prioritise climate-resilient infrastructure or immediate economic expansion has become a defining policy dilemma. Although strong economic productivity undeniably expands a country's financial capacity, I believe investing early in climate resilience is far more prudent for long-term prosperity.\n\nProponents of putting economic growth first argue that environmental transition requires substantial capital. Without thriving industries and stable tax revenues, governments—particularly in developing economies—struggle to finance renewable grids, flood barriers, or green research. From this perspective, accelerating industrial output today builds the wealth and technological innovation needed to solve ecological challenges tomorrow.\n\nHowever, postponing climate adaptation until economies mature is increasingly short-sighted. Extreme weather events such as coastal flooding, prolonged droughts, and heatwaves already inflict billions of dollars in damage annually, disrupting supply chains and eroding hard-won economic gains. Conversely, proactive investments in seawalls, sustainable urban drainage, and resilient public transport do not merely prevent catastrophic losses; they also stimulate job creation in engineering, construction, and clean technology. In this sense, climate resilience and economic vitality are mutually reinforcing rather than mutually exclusive.\n\nIn conclusion, while economic productivity provides vital resources, delaying climate-resilient infrastructure exposes nations to far steeper future costs. Governments should therefore integrate resilience directly into their core economic development strategies."
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topic": "Cities, Architecture & Daily Routine",
+      "introEn": "Good morning. Let's talk about the city or town where you live and your daily routines.",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "a25t1-sp1-q1",
+          "question": "Do you live in a big city or a small town, and what do you like most about it?",
+          "followUpHintVi": "Nêu rõ nơi sống + 1–2 điểm thích nổi bật + ví dụ ngắn (ẩm thực, không gian xanh, tiện nghi).",
+          "sampleAnswer": "I currently live in a bustling metropolitan city, and what appeals to me most is the vibrant blend of traditional street life and modern convenience. Within ten minutes of my apartment, I can grab a local coffee or visit a peaceful riverside park."
+        },
+        {
+          "id": "a25t1-sp1-q2",
+          "question": "Are there many historic buildings in your hometown?",
+          "followUpHintVi": "Đề cập kiến trúc cổ/di sản + ý nghĩa văn hóa hoặc cảm giác khi đi ngang qua.",
+          "sampleAnswer": "Yes, quite a few. The old quarter still preserves century-old temples and colonial-style facades, which give the city a genuine sense of continuity amid rapid urban development."
+        },
+        {
+          "id": "a25t1-sp1-q3",
+          "question": "How important is getting enough sleep in your daily schedule?",
+          "followUpHintVi": "Liên hệ trực tiếp hiệu suất học tập/làm việc và thói quen đi ngủ của bạn.",
+          "sampleAnswer": "It's absolutely crucial for me. Whenever I burn the midnight oil and sleep fewer than six hours, my concentration plummets the next day, so I try to stick to a consistent bedtime."
+        },
+        {
+          "id": "a25t1-sp1-q4",
+          "question": "What do you usually do to unwind after a demanding day?",
+          "followUpHintVi": "Dùng động từ tự nhiên (unwind, recharge, switch off) + mô tả ngắn hoạt động.",
+          "sampleAnswer": "I normally go for a brisk evening walk without my phone, or listen to a light podcast while cooking dinner. It helps me switch off mentally and recharge."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "a vibrant blend of",
+          "meaningVi": "sự pha trộn sống động giữa"
+        },
+        {
+          "phrase": "burn the midnight oil",
+          "meaningVi": "thức khuya học/làm việc"
+        },
+        {
+          "phrase": "switch off mentally",
+          "meaningVi": "ngắt kết nối công việc để thư giãn đầu óc"
+        },
+        {
+          "phrase": "a genuine sense of continuity",
+          "meaningVi": "cảm giác kế thừa lịch sử chân thực"
+        }
+      ]
+    },
+    "part2": {
+      "topic": "An Impressive Building or Structure",
+      "prompt": "Describe an impressive building or historic structure you have visited or would like to visit.",
+      "bullets": [
+        "where it is located",
+        "what it looks like and how old it is",
+        "what makes its design or history special"
+      ],
+      "endingLine": "and explain why this building left such a strong impression on you.",
+      "prepSeconds": 60,
+      "speakSeconds": 120,
+      "sampleNotes": [
+        "Where: Imperial City of Hue (Central Vietnam) / or Roman Pantheon",
+        "Look: Ancient stone walls, mossy gates, symmetrical courtyards",
+        "Special: Built to endure tropical storms + blends architecture with nature",
+        "Impression: Timeless craftsmanship vs disposable modern glass towers"
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "stand the test of time",
+          "meaningVi": "bền bỉ vượt qua thử thách của thời gian"
+        },
+        {
+          "phrase": "architectural marvel",
+          "meaningVi": "kỳ quan kiến trúc"
+        },
+        {
+          "phrase": "in stark contrast to",
+          "meaningVi": "trái ngược hoàn toàn với"
+        },
+        {
+          "phrase": "leave a lasting impression",
+          "meaningVi": "để lại ấn tượng sâu đậm"
+        }
+      ],
+      "modelAnswer": "One historic structure that truly left a lasting impression on me is the Imperial Citadel in Hue, located in central Vietnam. I visited it about two years ago during a family trip, and I was immediately struck by its sheer scale and quiet dignity.\n\nConstructed in the early nineteenth century, the complex is surrounded by thick brick ramparts and a wide lotus-filled moat. Unlike modern skyscrapers made of steel and glass, the palaces feature curved tiled roofs, intricately carved wooden pillars, and open courtyards designed specifically to channel natural breezes during the sweltering summer months.\n\nWhat fascinated me most was how thoughtfully the architects combined durability with harmony with nature. Even though the region suffers from harsh monsoon storms every year, large sections of the citadel have stood the test of time remarkably well. Walking through the weathered stone gates made me appreciate traditional craftsmanship in a way textbooks never could, especially in stark contrast to today's fast-built urban developments."
+    },
+    "part3": {
+      "topic": "Urban Development, Heritage & Sustainability",
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "a25t1-sp3-q1",
+          "question": "Should governments spend money preserving old buildings when cities urgently need affordable housing?",
+          "followUpHintVi": "Trả lời cân bằng 2 chiều (adaptive reuse: cải tạo tòa nhà cũ kết hợp công năng hiện đại).",
+          "sampleAnswer": "It's a delicate balancing act, yet I don't think the two goals have to collide. Rather than letting heritage sites sit empty, cities can adopt adaptive reuse—restoring historic exteriors while turning interiors into cultural hubs or mixed-use residences."
+        },
+        {
+          "id": "a25t1-sp3-q2",
+          "question": "How do you think urban architecture will change over the next thirty years?",
+          "followUpHintVi": "Nhắc tới vật liệu bền vững, cây xanh tích hợp (biophilic design) và tiết kiệm năng lượng.",
+          "sampleAnswer": "I imagine sustainability will shift from an optional perk to a strict legal baseline. We'll probably see far more biophilic buildings covered in greenery, self-cooling facades, and low-carbon construction materials."
+        },
+        {
+          "id": "a25t1-sp3-q3",
+          "question": "Does the physical environment of a city influence how people feel and behave?",
+          "followUpHintVi": "Phân tích tác động tâm lý của không gian xanh, ánh sáng tự nhiên và hạ tầng đi bộ.",
+          "sampleAnswer": "Undoubtedly. Walkable neighborhoods with shaded parks and public plazas naturally encourage social interaction and lower stress levels, whereas congested concrete jungles tend to make residents feel rushed and isolated."
+        }
+      ],
+      "band75Vocab": [
+        {
+          "phrase": "a delicate balancing act",
+          "meaningVi": "bài toán cân bằng tinh tế"
+        },
+        {
+          "phrase": "adaptive reuse",
+          "meaningVi": "tái sử dụng thích ứng công trình cổ"
+        },
+        {
+          "phrase": "biophilic design",
+          "meaningVi": "thiết kế kiến trúc gắn kết thiên nhiên"
+        },
+        {
+          "phrase": "congested concrete jungle",
+          "meaningVi": "rừng bê tông chật chội"
+        }
+      ]
+    }
   }
 }
