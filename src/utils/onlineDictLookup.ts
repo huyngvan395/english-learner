@@ -49,9 +49,59 @@ const VALID_POS = new Set<string>(['n', 'v', 'adj', 'adv', 'phrase']);
 const LOCAL_CACHE_KEY = 'tmh_dict_api_cache_v2';
 const MAX_LOCAL_CACHE_ITEMS = 180;
 
+const SESSION_TRANSLATE_CACHE_KEY = 'tmh_quick_translate_session_v1';
+const MAX_SESSION_TRANSLATE_ITEMS = 120;
+export const MAX_QUICK_TRANSLATE_CHARS = 1500;
+
 // Session-level RAM caches so repeated lookups never re-hit external APIs
 const detailsCache = new Map<string, OnlineDictDetails>();
 const inFlightRequests = new Map<string, Promise<OnlineDictDetails>>();
+
+const passageTranslateCache = new Map<string, string>();
+const inFlightPassageTranslations = new Map<string, Promise<string>>();
+let sessionTranslateHydrated = false;
+
+function normalizeTranslateCacheKey(text: string): string {
+  return text.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function hydrateSessionTranslateCacheOnce(): void {
+  if (sessionTranslateHydrated || typeof window === 'undefined') return;
+  sessionTranslateHydrated = true;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_TRANSLATE_CACHE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    if (parsed && typeof parsed === 'object') {
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'string' && v.trim()) {
+          passageTranslateCache.set(k, v);
+        }
+      }
+    }
+  } catch {
+    // Ignore corrupted sessionStorage
+  }
+}
+
+function persistSessionTranslateCache(key: string, value: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_TRANSLATE_CACHE_KEY);
+    const store: Record<string, string> = raw ? JSON.parse(raw) : {};
+    delete store[key];
+    store[key] = value;
+    const keys = Object.keys(store);
+    if (keys.length > MAX_SESSION_TRANSLATE_ITEMS) {
+      for (const oldKey of keys.slice(0, keys.length - MAX_SESSION_TRANSLATE_ITEMS)) {
+        delete store[oldKey];
+      }
+    }
+    window.sessionStorage.setItem(SESSION_TRANSLATE_CACHE_KEY, JSON.stringify(store));
+  } catch {
+    // Fail-silent on quota / private mode
+  }
+}
 
 let localCacheHydrated = false;
 
@@ -343,6 +393,130 @@ export async function translateEnToViFast(text: string): Promise<string> {
   }
 
   return '';
+}
+
+function splitTextForTranslation(text: string, maxChunkLen: number): string[] {
+  if (text.length <= maxChunkLen) return [text];
+  const chunks: string[] = [];
+  let remaining = text;
+  while (remaining.length > maxChunkLen) {
+    const slice = remaining.slice(0, maxChunkLen);
+    // Prefer splitting at sentence end, then clause/space boundary
+    const sentenceCut = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('? '), slice.lastIndexOf('! '));
+    let cutIdx = sentenceCut > maxChunkLen * 0.45 ? sentenceCut + 1 : slice.lastIndexOf(' ');
+    if (cutIdx < maxChunkLen * 0.3) cutIdx = maxChunkLen;
+    chunks.push(remaining.slice(0, cutIdx).trim());
+    remaining = remaining.slice(cutIdx).trim();
+  }
+  if (remaining) chunks.push(remaining);
+  return chunks.filter(Boolean);
+}
+
+async function fetchWithTimeout(url: string, timeoutMs = 10000): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function translateSingleChunkEnToVi(chunk: string): Promise<string> {
+  // Primary: fast Google Translate gtx endpoint
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(
+      chunk
+    )}`;
+    const res = await fetchWithTimeout(url, 10000);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data?.[0])) {
+        const joined = data[0]
+          .map((seg: unknown[]) => (typeof seg?.[0] === 'string' ? seg[0] : ''))
+          .join('')
+          .trim();
+        if (joined) {
+          return joined;
+        }
+      }
+    }
+  } catch {
+    // Fall through to MyMemory
+  }
+
+  // Fallback: MyMemory free translation API (keep chunk <= 450 chars for MyMemory limits)
+  const subChunks = splitTextForTranslation(chunk, 450);
+  const translatedSubs: string[] = [];
+  for (const sub of subChunks) {
+    const res = await fetchWithTimeout(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(sub)}&langpair=en|vi`,
+      10000
+    );
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const tr = data?.responseData?.translatedText;
+    if (typeof tr === 'string' && tr.trim()) {
+      translatedSubs.push(tr.trim());
+    } else {
+      throw new Error('Empty translation response');
+    }
+  }
+  return translatedSubs.join(' ').trim();
+}
+
+export function getCachedPassageTranslation(text: string): string | null {
+  hydrateSessionTranslateCacheOnce();
+  const key = normalizeTranslateCacheKey(text);
+  if (!key) return null;
+  return passageTranslateCache.get(key) || null;
+}
+
+/**
+ * Translate an English sentence or paragraph directly to Vietnamese with:
+ * - Session-level RAM Map + sessionStorage caching
+ * - In-flight request deduplication
+ * - Safe length chunking (up to MAX_QUICK_TRANSLATE_CHARS)
+ * - Throws a friendly error when offline or API fails so UI can display Retry.
+ */
+export async function translatePassageEnToVi(text: string): Promise<string> {
+  hydrateSessionTranslateCacheOnce();
+  const normalized = text.trim().replace(/\s+/g, ' ').slice(0, MAX_QUICK_TRANSLATE_CHARS).trim();
+  if (!normalized) return '';
+
+  const cacheKey = normalizeTranslateCacheKey(normalized);
+  const cached = passageTranslateCache.get(cacheKey);
+  if (cached) return cached;
+
+  const existing = inFlightPassageTranslations.get(cacheKey);
+  if (existing) return existing;
+
+  const task = (async (): Promise<string> => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      throw new Error('Bạn đang ngoại tuyến. Vui lòng kiểm tra kết nối mạng và thử lại.');
+    }
+
+    const chunks = splitTextForTranslation(normalized, 700);
+    const translatedChunks = await Promise.all(chunks.map((c) => translateSingleChunkEnToVi(c)));
+    const result = translatedChunks.join(' ').replace(/\s+/g, ' ').trim();
+
+    if (!result) {
+      throw new Error('Không nhận được bản dịch từ máy chủ. Vui lòng thử lại.');
+    }
+
+    passageTranslateCache.set(cacheKey, result);
+    persistSessionTranslateCache(cacheKey, result);
+    return result;
+  })();
+
+  inFlightPassageTranslations.set(cacheKey, task);
+  try {
+    return await task;
+  } finally {
+    inFlightPassageTranslations.delete(cacheKey);
+  }
 }
 
 export function getCachedOnlineDictDetails(word: string, preferredPos?: string): OnlineDictDetails | null {

@@ -162,7 +162,7 @@ export const IeltsReadingView: React.FC = () => {
   const handleHighlightSelectedPhrase = () => {
     if (!currentPassage) return;
     const sel = window.getSelection()?.toString().trim() || '';
-    if (sel.length < 2 || sel.length > 160) return;
+    if (sel.length < 2 || sel.length > 400) return;
     setPhraseHighlights((prev) => {
       const existing = prev[currentPassage.id] || [];
       if (existing.includes(sel)) return prev;
@@ -447,8 +447,10 @@ export const IeltsReadingView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
+              data-selection-ignore="true"
+              onMouseDown={(e) => e.preventDefault()}
               onClick={handleHighlightSelectedPhrase}
-              title="Bôi đen cụm từ tiếng Anh rồi bấm nút này để tô vàng trực tiếp"
+              title="Bôi đen cụm từ hoặc câu tiếng Anh rồi bấm nút này để tô vàng trực tiếp"
               className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-1.5 text-xs font-bold text-amber-200 transition"
             >
               <Highlighter className="h-3.5 w-3.5" />
