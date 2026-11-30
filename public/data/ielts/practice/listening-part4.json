@@ -1,0 +1,535 @@
+{
+  "id": "listening-part4",
+  "skill": "listening",
+  "order": 4,
+  "title": "Part 4: Academic Lecture Note Completion (Signposting & Điền từ)",
+  "shortTitle": "Part 4: Bài giảng học thuật",
+  "badge": "PART 4 • KHÔNG NGẮT QUÃNG",
+  "subtitle": "Bài giảng đại học 1 giảng viên nói liền mạch: bám từ nối chuyển ý (Signposting) để không lạc mạch và điền đúng 1 từ học thuật.",
+  "file": "listening-part4.json",
+  "drillCount": 2,
+  "questionCount": 12,
+  "strategy": {
+    "summary5s": "Part 4 chạy một mạch không nghỉ giữa chừng — hãy dùng đề mục in đậm + từ chuyển ý ('Turning now to...', 'Another factor is...') làm mốc neo để luôn biết giảng viên đang nói đến câu nào.",
+    "inOrder": true,
+    "orderNoteVi": "Các gạch đầu dòng trong Note Completion luôn đi theo đúng tiến trình bài giảng.",
+    "steps": [
+      {
+        "title": "Bước 1: Đọc tiêu đề phụ & đoán từ loại trước khi nghe",
+        "detailVi": "Nhìn cấu trúc ngữ pháp quanh chỗ trống để biết chắc cần danh từ số ít/nhiều, tính từ hay động từ (ví dụ: sau 'a' là danh từ đếm được số ít)."
+      },
+      {
+        "title": "Bước 2: Bắt từ chỉ dẫn chuyển đoạn (Signposting Words)",
+        "detailVi": "Khi nghe 'Turning now to...', 'Moving on to...', 'However, one drawback is...', lập tức dời mắt xuống mục tiếp theo dù lỡ câu trước."
+      },
+      {
+        "title": "Bước 3: Chú ý đuôi số nhiều (-s) & chính tả từ học thuật",
+        "detailVi": "Trong Part 4, đáp án hầu như luôn là từ xuất hiện NGUYÊN BẢN trong băng (không phải tự chế), chỉ cần nghe kỹ âm cuối '-s/-ed' để đúng ngữ pháp câu ghi chú."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy Paraphrase từ đứng cạnh chỗ trống",
+        "detailVi": "Trong giấy ghi 'reduces the need for ______', nhưng băng đọc 'cuts down on artificial ______' — đừng chờ nghe đúng từ 'reduces'!"
+      },
+      {
+        "title": "Bẫy mất dấu (Getting Lost)",
+        "detailVi": "Nếu lỡ mất 1 câu, hãy bỏ qua ngay và nhìn tiêu đề mục kế tiếp — dừng lại tiếc 1 câu sẽ mất dây chuyền 3–4 câu sau."
+      },
+      {
+        "title": "Bẫy số ít / số nhiều",
+        "detailVi": "Ghi thiếu chữ 's' ở danh từ số nhiều (hoặc ghi thừa 's' khi trước chỗ trống có 'a/an') đều bị tính sai 0 điểm."
+      }
+    ],
+    "keySignals": [
+      "First of all, let's look at...",
+      "Turning now to...",
+      "What is particularly remarkable...",
+      "Moving on to modern applications...",
+      "However, one major challenge is..."
+    ]
+  },
+  "drills": [
+    {
+      "id": "lp4-d1",
+      "title": "Bài giảng 1: Kiến trúc Tổ Mối & Thiết kế Mô phỏng Sinh học (Biomimicry)",
+      "context": "Giảng viên Kiến trúc thuyết trình về cách tổ mối châu Phi điều hòa nhiệt độ tự nhiên và ứng dụng vào tòa nhà hiện đại.",
+      "accentLabel": "UK Academic Lecturer",
+      "instruction": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+      "wordLimit": "ONE WORD ONLY",
+      "script": [
+        {
+          "id": "lp4-d1-s1",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Good morning, everyone. Today's architecture lecture examines biomimicry — specifically, how African termite mounds have inspired low-energy building design.",
+          "vi": "Chào buổi sáng mọi người. Bài giảng kiến trúc hôm nay khảo sát thiết kế mô phỏng sinh học — cụ thể là cách các gò mối châu Phi truyền cảm hứng cho thiết kế tòa nhà tiết kiệm năng lượng.",
+          "isSignpost": true
+        },
+        {
+          "id": "lp4-d1-s2",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "First of all, why do termites build towering mounds that can reach five metres high? Contrary to popular belief, termites do not actually eat wood directly; instead, they cultivate a special fungus inside the mound, which requires a remarkably stable temperature.",
+          "vi": "Trước hết, tại sao mối xây những gò cao tới 5 mét? Trái với lầm tưởng phổ biến, mối không trực tiếp ăn gỗ; thay vào đó, chúng nuôi cấy một loại nấm đặc biệt bên trong tổ, đòi hỏi nhiệt độ ổn định đáng kinh ngạc.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "lp4-d1-s3",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Even when desert temperatures swing from forty degrees during the day to near freezing at night, the interior stays close to thirty degrees. They achieve this through a vast network of narrow tunnels that allow fresh air to circulate continuously.",
+          "vi": "Ngay cả khi nhiệt độ sa mạc dao động từ 40 độ ban ngày xuống gần 0 độ ban đêm, bên trong vẫn giữ sát 30 độ. Chúng đạt được điều này nhờ mạng lưới rộng lớn các đường hầm hẹp giúp không khí trong lành lưu thông liên tục.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            2
+          ]
+        },
+        {
+          "id": "lp4-d1-s4",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Turning now to construction materials, the outer walls are composed of soil particles bound together with termite saliva. Once dry, this mixture becomes surprisingly porous, enabling stale carbon dioxide to escape smoothly.",
+          "vi": "Chuyển sang vật liệu xây dựng, các bức tường ngoài cấu tạo từ các hạt đất kết dính với nước bọt mối. Khi khô, hỗn hợp này trở nên xốp một cách đáng ngạc nhiên, cho phép khí CO2 cũ thoát ra êm ái.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            3
+          ]
+        },
+        {
+          "id": "lp4-d1-s5",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Moving on to modern architecture, the most famous application is the Eastgate Centre in Harare, Zimbabwe. Rather than relying on conventional air conditioning, architect Mick Pearce incorporated thick concrete floors that absorb daytime heat.",
+          "vi": "Chuyển sang kiến trúc hiện đại, ứng dụng nổi tiếng nhất là Trung tâm Eastgate ở Harare, Zimbabwe. Thay vì phụ thuộc vào điều hòa thông thường, kiến trúc sư Mick Pearce đã tích hợp các sàn bê tông dày hấp thụ nhiệt ban ngày.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            4
+          ]
+        },
+        {
+          "id": "lp4-d1-s6",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "At night, cool outside air is drawn in through lower vents, flushing stored warmth up and out through rooftop chimneys. As a result, the complex consumes roughly thirty-five percent less energy than comparable office blocks, slashing annual operating costs for its tenants.",
+          "vi": "Ban đêm, không khí mát bên ngoài được hút vào qua các cửa thông gió thấp, đẩy hơi ấm tích tụ lên trên và thoát ra qua các ống khói trên mái. Kết quả là tổ hợp này tiêu thụ ít hơn khoảng 35% năng lượng so với các tòa văn phòng tương đương, cắt giảm mạnh chi phí vận hành hàng năm cho khách thuê.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            5
+          ]
+        },
+        {
+          "id": "lp4-d1-s7",
+          "speaker": "Lecturer",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "However, one major limitation of passive biomimetic buildings is climate dependency: in regions with extreme humidity rather than dry nights, natural cooling alone proves insufficient, so hybrid systems are still required.",
+          "vi": "Tuy nhiên, một hạn chế lớn của các tòa nhà mô phỏng sinh học thụ động là sự phụ thuộc khí hậu: ở những vùng có độ ẩm cực cao thay vì đêm khô ráo, làm mát tự nhiên đơn thuần không đủ, nên vẫn cần các hệ thống lai.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            6
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp4-q1",
+          "number": 1,
+          "type": "fill-blank",
+          "prompt": "[Biology] Mounds keep a steady temperature to grow a special type of ______ inside.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "fungus",
+          "acceptedAnswers": [
+            "fungus",
+            "Fungus"
+          ],
+          "evidenceQuote": "they cultivate a special fungus inside the mound, which requires a remarkably stable temperature.",
+          "evidenceSentenceId": "lp4-d1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "grow a special type of",
+              "inPassage": "cultivate a special fungus",
+              "meaningVi": "Nuôi cấy / trồng một loại nấm đặc biệt"
+            },
+            {
+              "inQuestion": "steady temperature",
+              "inPassage": "remarkably stable temperature",
+              "meaningVi": "Nhiệt độ ổn định"
+            }
+          ],
+          "explanation": "Giảng viên paraphrase `grow` thành `cultivate` và bác bỏ bẫy `eat wood directly`. Thứ mối nuôi bên trong là **fungus**.",
+          "trapNoteVi": "Bẫy 'wood': Mối không ăn trực tiếp gỗ mà nuôi nấm (fungus)."
+        },
+        {
+          "id": "lp4-q2",
+          "number": 2,
+          "type": "fill-blank",
+          "prompt": "[Ventilation] Fresh air circulates continuously via a network of narrow ______.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "tunnels",
+          "acceptedAnswers": [
+            "tunnels",
+            "Tunnels"
+          ],
+          "evidenceQuote": "a vast network of narrow tunnels that allow fresh air to circulate continuously.",
+          "evidenceSentenceId": "lp4-d1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "network of narrow ______",
+              "inPassage": "vast network of narrow tunnels",
+              "meaningVi": "Mạng lưới các đường hầm hẹp"
+            }
+          ],
+          "explanation": "Trước chỗ trống là `of narrow` (không có mạo từ `a`), nên cần danh từ số nhiều → **tunnels**.",
+          "trapNoteVi": "Nhớ viết số nhiều 'tunnels' có chữ -s."
+        },
+        {
+          "id": "lp4-q3",
+          "number": 3,
+          "type": "fill-blank",
+          "prompt": "[Materials] Outer walls mix soil with termite ______ to form a porous surface.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "saliva",
+          "acceptedAnswers": [
+            "saliva",
+            "Saliva"
+          ],
+          "evidenceQuote": "the outer walls are composed of soil particles bound together with termite saliva.",
+          "evidenceSentenceId": "lp4-d1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "mix soil with",
+              "inPassage": "soil particles bound together with",
+              "meaningVi": "Hạt đất kết dính với nước bọt mối"
+            }
+          ],
+          "explanation": "Tín hiệu chuyển ý `'Turning now to construction materials'` dẫn thẳng đến đáp án **saliva**.",
+          "trapNoteVi": "Cẩn thận chính tả từ học thuật 'saliva' (nước bọt)."
+        },
+        {
+          "id": "lp4-q4",
+          "number": 4,
+          "type": "fill-blank",
+          "prompt": "[Eastgate Centre] Thick ______ floors absorb excess heat during the day.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "concrete",
+          "acceptedAnswers": [
+            "concrete",
+            "Concrete"
+          ],
+          "evidenceQuote": "incorporated thick concrete floors that absorb daytime heat.",
+          "evidenceSentenceId": "lp4-d1-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "absorb excess heat during the day",
+              "inPassage": "absorb daytime heat",
+              "meaningVi": "Hấp thụ nhiệt ban ngày"
+            }
+          ],
+          "explanation": "Tín hiệu `'Moving on to modern architecture'` đưa ta tới Eastgate Centre với sàn bằng **concrete** (bê tông).",
+          "trapNoteVi": "Đoán trước từ loại: giữa 'Thick' và 'floors' cần vật liệu làm tính từ bổ nghĩa."
+        },
+        {
+          "id": "lp4-q5",
+          "number": 5,
+          "type": "fill-blank",
+          "prompt": "[Cooling & Benefits] Stored warmth escapes at night through rooftop ______.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "chimneys",
+          "acceptedAnswers": [
+            "chimneys",
+            "Chimneys"
+          ],
+          "evidenceQuote": "flushing stored warmth up and out through rooftop chimneys.",
+          "evidenceSentenceId": "lp4-d1-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "escapes at night through",
+              "inPassage": "flushing... up and out through",
+              "meaningVi": "Thoát lên và ra ngoài qua ống khói mái"
+            }
+          ],
+          "explanation": "Hơi ấm được đẩy thoát ra qua `rooftop chimneys` → **chimneys** (số nhiều).",
+          "trapNoteVi": "Chú ý chính tả số nhiều của 'chimney' là 'chimneys' (KHÔNG đổi y thành ies vì trước y là nguyên âm e)."
+        },
+        {
+          "id": "lp4-q6",
+          "number": 6,
+          "type": "fill-blank",
+          "prompt": "[Limitation] Passive cooling is less effective in areas with very high ______.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "humidity",
+          "acceptedAnswers": [
+            "humidity",
+            "Humidity"
+          ],
+          "evidenceQuote": "in regions with extreme humidity rather than dry nights, natural cooling alone proves insufficient",
+          "evidenceSentenceId": "lp4-d1-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "very high ______",
+              "inPassage": "extreme humidity",
+              "meaningVi": "Độ ẩm cực cao"
+            },
+            {
+              "inQuestion": "less effective",
+              "inPassage": "proves insufficient",
+              "meaningVi": "Không đủ hiệu quả"
+            }
+          ],
+          "explanation": "Tín hiệu `'However, one major limitation...'` chốt phần cuối bài giảng: ở nơi có `extreme humidity` → **humidity**.",
+          "trapNoteVi": "'Extreme' được paraphrase thành 'very high' trong câu hỏi."
+        }
+      ]
+    },
+    {
+      "id": "lp4-d2",
+      "title": "Bài giảng 2: Nông nghiệp Thẳng đứng Đô thị (Urban Vertical Farming)",
+      "context": "Giảng viên Khoa học Môi trường phân tích công nghệ, lợi ích sinh thái và thách thức kinh tế của nông trại thẳng đứng trong thành phố.",
+      "accentLabel": "US Academic Lecturer",
+      "instruction": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+      "wordLimit": "ONE WORD ONLY",
+      "script": [
+        {
+          "id": "lp4-d2-s1",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Welcome back to Environmental Systems. Today we'll evaluate urban vertical farming — growing crops in stacked indoor layers inside warehouses or disused factories.",
+          "vi": "Chào mừng quay lại môn Hệ thống Môi trường. Hôm nay chúng ta đánh giá nông nghiệp thẳng đứng đô thị — trồng cây theo nhiều tầng trong nhà bên trong kho hàng hoặc nhà máy bỏ hoang.",
+          "isSignpost": true
+        },
+        {
+          "id": "lp4-d2-s2",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Let's begin with how plants are nourished. Most vertical farms abandon traditional soil completely; instead, roots are suspended in mineral-rich water, a technique known as hydroponics, or misted with fine droplets.",
+          "vi": "Hãy bắt đầu với cách cây được nuôi dưỡng. Hầu hết nông trại thẳng đứng bỏ hoàn toàn đất truyền thống; thay vào đó, rễ cây được treo trong nước giàu khoáng chất, một kỹ thuật gọi là thủy canh, hoặc phun sương hạt mịn.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "lp4-d2-s3",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Because moisture is captured and recycled in a closed loop, these facilities use up to ninety percent less water than open-field agriculture. Furthermore, because the environment is completely sealed, growers have virtually no need for chemical pesticides.",
+          "vi": "Vì hơi ẩm được thu hồi và tái tuần hoàn trong chu trình kín, các cơ sở này dùng ít hơn tới 90% nước so với nông nghiệp ngoài trời. Hơn nữa, vì môi trường hoàn toàn khép kín, người trồng hầu như không cần thuốc trừ sâu hóa học.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            8
+          ]
+        },
+        {
+          "id": "lp4-d2-s4",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Turning now to supply chains, locating farms directly inside metropolitan areas drastically cuts down food miles. Produce reaches local supermarkets within hours of harvest, meaning far less spoilage occurs during transport.",
+          "vi": "Chuyển sang chuỗi cung ứng, đặt nông trại ngay trong khu đô thị giúp giảm mạnh quãng đường vận chuyển thực phẩm. Nông sản tới siêu thị địa phương chỉ vài giờ sau thu hoạch, nghĩa là hư hỏng trong lúc vận chuyển giảm đi nhiều.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "lp4-d2-s5",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "However, critics highlight substantial economic hurdles. Unlike sunlit greenhouses, indoor towers rely heavily on specialised LED lamps, making electricity the single largest operational expense.",
+          "vi": "Tuy nhiên, các nhà phê bình chỉ ra những rào cản kinh tế đáng kể. Khác với nhà kính đón nắng, các tháp trồng trong nhà phụ thuộc nặng vào đèn LED chuyên dụng, biến điện năng thành khoản chi phí vận hành lớn nhất.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            10
+          ]
+        },
+        {
+          "id": "lp4-d2-s6",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Another practical constraint is crop variety. Fast-growing leafy greens and culinary herbs thrive indoors, whereas staple crops such as wheat or rice remain commercially unviable because they demand far too much space and light.",
+          "vi": "Một hạn chế thực tế khác là sự đa dạng cây trồng. Các loại rau ăn lá lớn nhanh và rau thơm phát triển mạnh trong nhà, trong khi các cây lương thực chủ lực như lúa mì hay lúa gạo vẫn chưa khả thi về thương mại vì đòi hỏi quá nhiều diện tích và ánh sáng.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            11
+          ]
+        },
+        {
+          "id": "lp4-d2-s7",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "To conclude, vertical farming will not replace conventional farms overnight, yet when powered by renewable grids, it offers cities a resilient safeguard against sudden weather disruption.",
+          "vi": "Kết luận lại, nông nghiệp thẳng đứng sẽ không thay thế trang trại truyền thống chỉ sau một đêm, nhưng khi chạy bằng lưới điện tái tạo, nó mang đến cho các thành phố tấm lá chắn bền vững trước biến động thời tiết đột ngột.",
+          "isSignpost": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            12
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp4-q7",
+          "number": 7,
+          "type": "fill-blank",
+          "prompt": "[Growing Method] Most vertical farms replace traditional ______ with nutrient-rich water.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "soil",
+          "acceptedAnswers": [
+            "soil",
+            "Soil"
+          ],
+          "evidenceQuote": "Most vertical farms abandon traditional soil completely; instead, roots are suspended in mineral-rich water",
+          "evidenceSentenceId": "lp4-d2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "replace traditional ______",
+              "inPassage": "abandon traditional soil completely",
+              "meaningVi": "Từ bỏ/thay thế đất truyền thống"
+            }
+          ],
+          "explanation": "`Replace` được paraphrase bằng `abandon... completely; instead...` → đáp án là **soil**.",
+          "trapNoteVi": "Cẩn thận đừng điền 'hydroponics' vì câu hỏi đang hỏi thứ bị thay thế ('replace traditional ___')."
+        },
+        {
+          "id": "lp4-q8",
+          "number": 8,
+          "type": "fill-blank",
+          "prompt": "[Environmental Benefits] Sealed rooms eliminate the need for chemical ______.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "pesticides",
+          "acceptedAnswers": [
+            "pesticides",
+            "Pesticides"
+          ],
+          "evidenceQuote": "growers have virtually no need for chemical pesticides.",
+          "evidenceSentenceId": "lp4-d2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "eliminate the need for",
+              "inPassage": "have virtually no need for",
+              "meaningVi": "Hầu như không cần tới"
+            }
+          ],
+          "explanation": "Môi trường khép kín giúp loại bỏ nhu cầu dùng thuốc trừ sâu hóa học → **pesticides** (số nhiều).",
+          "trapNoteVi": "Ghi nhớ đuôi '-s' ở 'pesticides'."
+        },
+        {
+          "id": "lp4-q9",
+          "number": 9,
+          "type": "fill-blank",
+          "prompt": "[Supply Chain] Shorter delivery distances lead to much less ______ in transit.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "spoilage",
+          "acceptedAnswers": [
+            "spoilage",
+            "Spoilage"
+          ],
+          "evidenceQuote": "meaning far less spoilage occurs during transport.",
+          "evidenceSentenceId": "lp4-d2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "much less ______ in transit",
+              "inPassage": "far less spoilage occurs during transport",
+              "meaningVi": "Giảm mạnh hư hỏng trong vận chuyển"
+            }
+          ],
+          "explanation": "Tín hiệu `'Turning now to supply chains'` dẫn tới cụm `far less spoilage occurs during transport` → **spoilage**.",
+          "trapNoteVi": "'In transit' = 'during transport' (trong quá trình vận chuyển)."
+        },
+        {
+          "id": "lp4-q10",
+          "number": 10,
+          "type": "fill-blank",
+          "prompt": "[Economic Hurdles] High reliance on LED lighting makes ______ the biggest running cost.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "electricity",
+          "acceptedAnswers": [
+            "electricity",
+            "Electricity"
+          ],
+          "evidenceQuote": "making electricity the single largest operational expense.",
+          "evidenceSentenceId": "lp4-d2-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "biggest running cost",
+              "inPassage": "single largest operational expense",
+              "meaningVi": "Chi phí vận hành lớn nhất"
+            }
+          ],
+          "explanation": "Tín hiệu `'However, critics highlight substantial economic hurdles'` dẫn tới `electricity` là khoản chi phí vận hành lớn nhất → **electricity**.",
+          "trapNoteVi": "'Running cost' = 'operational expense' (chi phí vận hành)."
+        },
+        {
+          "id": "lp4-q11",
+          "number": 11,
+          "type": "fill-blank",
+          "prompt": "[Crop Limits] Leafy greens and ______ grow well, unlike staple grains such as wheat.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "herbs",
+          "acceptedAnswers": [
+            "herbs",
+            "Herbs"
+          ],
+          "evidenceQuote": "Fast-growing leafy greens and culinary herbs thrive indoors",
+          "evidenceSentenceId": "lp4-d2-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "grow well",
+              "inPassage": "thrive indoors",
+              "meaningVi": "Phát triển mạnh trong nhà"
+            }
+          ],
+          "explanation": "Cụm song song `leafy greens and culinary herbs` khớp trực tiếp với vị trí sau `and` → **herbs**.",
+          "trapNoteVi": "Giới hạn ONE WORD ONLY nên bỏ tính từ 'culinary', chỉ điền danh từ chính 'herbs'."
+        },
+        {
+          "id": "lp4-q12",
+          "number": 12,
+          "type": "fill-blank",
+          "prompt": "[Future Role] Provides urban food security against unexpected ______ disruption.",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "weather",
+          "acceptedAnswers": [
+            "weather",
+            "Weather"
+          ],
+          "evidenceQuote": "it offers cities a resilient safeguard against sudden weather disruption.",
+          "evidenceSentenceId": "lp4-d2-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "unexpected ______ disruption",
+              "inPassage": "sudden weather disruption",
+              "meaningVi": "Biến động thời tiết đột ngột"
+            }
+          ],
+          "explanation": "Tín hiệu kết bài `'To conclude'` dẫn tới cụm `sudden weather disruption` → **weather**.",
+          "trapNoteVi": "'Sudden' được paraphrase thành 'unexpected'."
+        }
+      ]
+    }
+  ]
+}

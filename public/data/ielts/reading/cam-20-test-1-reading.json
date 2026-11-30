@@ -1,0 +1,481 @@
+{
+  "id": "cam-20-test-1-reading",
+  "title": "Cambridge IELTS 20 — Test 1 (Academic Reading)",
+  "series": "Cambridge",
+  "bookLabel": "Cambridge 20",
+  "year": 2025,
+  "moduleType": "Academic",
+  "difficulty": "Band 7.0–8.0",
+  "totalQuestions": 15,
+  "durationMinutes": 60,
+  "description": "Đề Academic Reading chủ đề Khoa học vật liệu, Thần kinh học giấc ngủ & Phục hồi sinh thái đô thị — đầy đủ TFNG, Table/Fill-in Completion, Matching Info, MCQ Single, YNNG & Choose TWO.",
+  "passages": [
+    {
+      "id": "c20-r1-p1",
+      "passageNumber": 1,
+      "title": "The Self-Healing Secret of Ancient Roman Marine Concrete",
+      "subtitle": "Why two-thousand-year-old harbor piers outlast modern reinforced concrete",
+      "topic": "Materials Science & History",
+      "paragraphs": [
+        {
+          "id": "c20-r1-p1-a",
+          "label": "A",
+          "sentences": [
+            {
+              "id": "c20-r1-p1-s1",
+              "text": "Modern Portland cement structures exposed to salty seawater typically begin corroding within fifty years as steel reinforcement bars rust and expand.",
+              "vi": "Các công trình xi măng Portland hiện đại tiếp xúc nước biển mặn thường bắt đầu xuống cấp trong vòng 50 năm khi thanh thép gia cố bị gỉ và giãn nở."
+            },
+            {
+              "id": "c20-r1-p1-s2",
+              "text": "By contrast, Roman breakwaters and piers built along the Italian coast two millennia ago remain remarkably intact, growing even stronger after centuries of pounding waves.",
+              "vi": "Ngược lại, các đê chắn sóng và cầu tàu La Mã xây dọc bờ biển Ý hai thiên niên kỷ trước vẫn nguyên vẹn đáng kinh ngạc, thậm chí bền chắc hơn sau nhiều thế kỷ sóng đánh."
+            }
+          ]
+        },
+        {
+          "id": "c20-r1-p1-b",
+          "label": "B",
+          "sentences": [
+            {
+              "id": "c20-r1-p1-s3",
+              "text": "For years, engineers attributed this durability solely to volcanic ash mined near Pozzuoli, dismissing tiny white mineral specks inside Roman concrete as sloppy mixing.",
+              "vi": "Suốt nhiều năm, kỹ sư cho rằng độ bền này hoàn toàn nhờ tro núi lửa khai thác gần Pozzuoli, và xem các đốm khoáng trắng nhỏ trong bê tông La Mã chỉ là lỗi trộn ẩu."
+            },
+            {
+              "id": "c20-r1-p1-s4",
+              "text": "In 2023, however, an MIT research group led by Admir Masic revealed that those white fragments—called lime clasts—were deliberately created by mixing quicklime at extremely high temperatures.",
+              "vi": "Tuy nhiên năm 2023, nhóm nghiên cứu MIT do Admir Masic dẫn đầu tiết lộ các mảnh trắng đó—gọi là hạt vôi (lime clasts)—được tạo chủ đích bằng cách trộn vôi sống ở nhiệt độ cực cao."
+            },
+            {
+              "id": "c20-r1-p1-s5",
+              "text": "Whenever microscopic cracks form and rainwater or seawater seeps in, the lime clasts dissolve and recrystallize as calcium carbonate, sealing the fractures automatically within two weeks.",
+              "vi": "Mỗi khi vết nứt siêu nhỏ hình thành và nước mưa hay nước biển thấm vào, hạt vôi hòa tan rồi tái kết tinh thành canxi cacbonat, tự động bịt kín vết nứt trong vòng hai tuần."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-p2",
+      "passageNumber": 2,
+      "title": "Sleep Architecture and Long-Term Memory Consolidation",
+      "subtitle": "How alternating slow-wave and REM cycles reorganize daily learning",
+      "topic": "Neuroscience & Learning",
+      "paragraphs": [
+        {
+          "id": "c20-r1-p2-a",
+          "label": "A",
+          "sentences": [
+            {
+              "id": "c20-r1-p2-s1",
+              "text": "Far from being a passive shutdown state, human sleep unfolds in roughly 90-minute cycles alternating between deep slow-wave sleep and rapid eye movement (REM) dreaming.",
+              "vi": "Không hề là trạng thái tắt máy thụ động, giấc ngủ con người diễn ra theo chu kỳ khoảng 90 phút luân phiên giữa giấc ngủ sóng chậm sâu và giai đoạn ngủ mơ mắt chuyển động nhanh (REM)."
+            },
+            {
+              "id": "c20-r1-p2-s2",
+              "text": "Neuroimaging reveals that during slow-wave sleep, newly acquired vocabulary and factual memories are replayed rapidly from the hippocampus to permanent storage networks in the neocortex.",
+              "vi": "Chụp ảnh thần kinh cho thấy trong giấc ngủ sóng chậm, từ vựng và ký ức sự kiện mới học được phát lại nhanh chóng từ hồi hải mã sang mạng lưới lưu trữ vĩnh viễn ở vỏ não mới."
+            }
+          ]
+        },
+        {
+          "id": "c20-r1-p2-b",
+          "label": "B",
+          "sentences": [
+            {
+              "id": "c20-r1-p2-s3",
+              "text": "REM sleep, which dominates the final two hours before morning waking, serves a distinct function: integrating new concepts with remote past knowledge to spark creative problem-solving.",
+              "vi": "Giấc ngủ REM, chiếm ưu thế trong hai giờ cuối trước khi thức dậy buổi sáng, giữ vai trò khác biệt: liên kết khái niệm mới với tri thức cũ để kích thích giải quyết vấn đề sáng tạo."
+            },
+            {
+              "id": "c20-r1-p2-s4",
+              "text": "Consequently, students who cut their night short from eight hours to six forfeit a disproportionate share of REM sleep, impairing both emotional regulation and complex analytical transfer.",
+              "vi": "Do đó, học sinh rút ngắn giấc ngủ từ tám giờ xuống sáu giờ sẽ mất đi tỷ lệ rất lớn giấc ngủ REM, làm suy giảm cả điều tiết cảm xúc lẫn khả năng vận dụng phân tích phức tạp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-p3",
+      "passageNumber": 3,
+      "title": "Rewilding Former Industrial Zones",
+      "subtitle": "Turning abandoned mines and rail yards into biodiverse urban corridors",
+      "topic": "Ecology & Urban Planning",
+      "paragraphs": [
+        {
+          "id": "c20-r1-p3-a",
+          "label": "A",
+          "sentences": [
+            {
+              "id": "c20-r1-p3-s1",
+              "text": "Across Europe's former coal and steel belts, municipal planners are increasingly abandoning manicured lawns in favor of 'urban rewilding'—allowing native wildflowers, wetlands, and spontaneous woodlands to reclaim brownfield sites.",
+              "vi": "Khắp các vành đai than thép cũ ở châu Âu, các nhà quy hoạch đô thị ngày càng từ bỏ thảm cỏ cắt tỉa gọn gàng để chuyển sang 'tái hoang dã hóa đô thị'—cho phép hoa dại bản địa, đất ngập nước và rừng tự nhiên phủ lại các bãi đất công nghiệp cũ."
+            },
+            {
+              "id": "c20-r1-p3-s2",
+              "text": "Critics initially feared that unkempt vegetation would deter residents and foster crime, yet longitudinal surveys in Germany's Ruhr Valley recorded higher park visitation and stronger community pride once walking boardwalks and clear signage were installed.",
+              "vi": "Ban đầu giới phê bình lo ngại thảm thực vật mọc tự nhiên sẽ khiến cư dân ngại đến và tăng tội phạm, nhưng các khảo sát dài hạn ở thung lũng Ruhr (Đức) ghi nhận lượng khách công viên cao hơn và niềm tự hào cộng đồng mạnh hơn sau khi lắp lối đi gỗ và biển chỉ dẫn rõ ràng."
+            }
+          ]
+        },
+        {
+          "id": "c20-r1-p3-b",
+          "label": "B",
+          "sentences": [
+            {
+              "id": "c20-r1-p3-s3",
+              "text": "Beyond harboring endangered pollinators and migratory songbirds, restored floodplains absorb torrential summer storm runoff at a fraction of the cost of concrete drainage tunnels.",
+              "vi": "Ngoài việc che chở côn trùng thụ phấn quý hiếm và chim di cư, các vùng bãi bồi phục hồi còn hấp thụ nước mưa bão mùa hè với chi phí chỉ bằng một phần nhỏ so với cống thoát bê tông."
+            },
+            {
+              "id": "c20-r1-p3-s4",
+              "text": "Ecologists caution, however, that heavily contaminated industrial soil must still undergo targeted bioremediation before public access is permitted.",
+              "vi": "Tuy vậy các nhà sinh thái cảnh báo đất công nghiệp ô nhiễm nặng vẫn cần xử lý sinh học có mục tiêu trước khi cho phép người dân tiếp cận."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "c20-r1-g1",
+      "passageOrPartIndex": 0,
+      "title": "Questions 1–5 • TFNG & Fill in the Blank (Passage 1)",
+      "questionRange": "1–3",
+      "type": "tfng",
+      "instruction": "Choose TRUE, FALSE, or NOT GIVEN based on Passage 1.",
+      "questions": [
+        {
+          "id": "c20-r1-q1",
+          "number": 1,
+          "prompt": "Modern reinforced concrete piers in seawater usually start deteriorating within half a century.",
+          "correctAnswer": "TRUE",
+          "explanation": {
+            "ruleOrType": "True / False / Not Given",
+            "answerReasonVi": "Câu 1 đoạn A nêu 'typically begin corroding within fifty years' (= half a century) → TRUE.",
+            "evidenceQuote": "Modern Portland cement structures exposed to salty seawater typically begin corroding within fifty years",
+            "evidenceId": "c20-r1-p1-s1",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "c20-r1-q2",
+          "number": 2,
+          "prompt": "Engineers previously believed that the white mineral flecks in Roman concrete were intentionally added to boost strength.",
+          "correctAnswer": "FALSE",
+          "explanation": {
+            "ruleOrType": "True / False / Not Given",
+            "answerReasonVi": "Đoạn B nói trước đây kỹ sư xem các đốm khoáng trắng đó chỉ là lỗi trộn ẩu ('dismissing ... as sloppy mixing'), mãi tới năm 2023 MIT mới chứng minh là cố ý → FALSE.",
+            "evidenceQuote": "dismissing tiny white mineral specks inside Roman concrete as sloppy mixing.",
+            "evidenceId": "c20-r1-p1-s3",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "c20-r1-q3",
+          "number": 3,
+          "prompt": "Admir Masic's MIT team has already partnered with Italian ports to replace modern cement worldwide.",
+          "correctAnswer": "NOT GIVEN",
+          "explanation": {
+            "ruleOrType": "True / False / Not Given",
+            "answerReasonVi": "Bài chỉ nói nhóm MIT công bố phát hiện năm 2023, không hề nhắc tới hợp tác thương mại với cảng biển Ý hay thay thế xi măng toàn cầu → NOT GIVEN.",
+            "evidenceQuote": "In 2023, however, an MIT research group led by Admir Masic revealed that those white fragments—called lime clasts—were deliberately created",
+            "evidenceId": "c20-r1-p1-s4",
+            "passageOrPartIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-g2",
+      "passageOrPartIndex": 0,
+      "title": "Questions 4–5 • Summary Completion",
+      "questionRange": "4–5",
+      "type": "fill-blank",
+      "instruction": "Complete the summary using ONE WORD AND/OR A NUMBER from Passage 1.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "questions": [
+        {
+          "id": "c20-r1-q4",
+          "number": 4,
+          "prompt": "When water enters tiny cracks, the lime clasts dissolve and form calcium _______ to seal the gap.",
+          "correctAnswer": "carbonate",
+          "acceptedAnswers": [
+            "carbonate"
+          ],
+          "explanation": {
+            "ruleOrType": "Summary Completion",
+            "answerReasonVi": "Đoạn B: 'recrystallize as calcium carbonate, sealing the fractures automatically' → điền 'carbonate'.",
+            "evidenceQuote": "the lime clasts dissolve and recrystallize as calcium carbonate, sealing the fractures automatically within two weeks.",
+            "evidenceId": "c20-r1-p1-s5",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "c20-r1-q5",
+          "number": 5,
+          "prompt": "This self-healing chemical reaction typically closes cracks within _______ weeks.",
+          "correctAnswer": "two",
+          "acceptedAnswers": [
+            "two",
+            "2"
+          ],
+          "explanation": {
+            "ruleOrType": "Summary Completion — Số lượng",
+            "answerReasonVi": "Đoạn B ghi rõ 'within two weeks' → chấp nhận 'two' hoặc '2'.",
+            "evidenceQuote": "sealing the fractures automatically within two weeks.",
+            "evidenceId": "c20-r1-p1-s5",
+            "passageOrPartIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-g3",
+      "passageOrPartIndex": 1,
+      "title": "Questions 6–10 • Sleep Architecture (Passage 2)",
+      "questionRange": "6–8",
+      "type": "fill-blank",
+      "instruction": "Complete the notes using ONE WORD AND/OR A NUMBER from Passage 2.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "questions": [
+        {
+          "id": "c20-r1-q6",
+          "number": 6,
+          "prompt": "Each human sleep cycle lasts approximately _______ minutes.",
+          "correctAnswer": "90",
+          "acceptedAnswers": [
+            "90",
+            "ninety"
+          ],
+          "explanation": {
+            "ruleOrType": "Note Completion",
+            "answerReasonVi": "Đoạn A: 'unfolds in roughly 90-minute cycles' → điền '90'.",
+            "evidenceQuote": "human sleep unfolds in roughly 90-minute cycles alternating between deep slow-wave sleep and rapid eye movement (REM) dreaming.",
+            "evidenceId": "c20-r1-p2-s1",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c20-r1-q7",
+          "number": 7,
+          "prompt": "During slow-wave sleep, factual memories move from the _______ into long-term networks in the neocortex.",
+          "correctAnswer": "hippocampus",
+          "acceptedAnswers": [
+            "hippocampus"
+          ],
+          "explanation": {
+            "ruleOrType": "Note Completion — Thuật ngữ khoa học",
+            "answerReasonVi": "Đoạn A ghi 'replayed rapidly from the hippocampus to permanent storage networks in the neocortex' → 'hippocampus'.",
+            "evidenceQuote": "newly acquired vocabulary and factual memories are replayed rapidly from the hippocampus to permanent storage networks in the neocortex.",
+            "evidenceId": "c20-r1-p2-s2",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c20-r1-q8",
+          "number": 8,
+          "prompt": "REM sleep is most concentrated during the last _______ hours before waking up.",
+          "correctAnswer": "two",
+          "acceptedAnswers": [
+            "two",
+            "2"
+          ],
+          "explanation": {
+            "ruleOrType": "Note Completion",
+            "answerReasonVi": "Đoạn B: 'dominates the final two hours before morning waking' → 'two' / '2'.",
+            "evidenceQuote": "REM sleep, which dominates the final two hours before morning waking",
+            "evidenceId": "c20-r1-p2-s3",
+            "passageOrPartIndex": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-g4",
+      "passageOrPartIndex": 1,
+      "title": "Questions 9–10 • Multiple Choice (Passage 2)",
+      "questionRange": "9–10",
+      "type": "mcq-single",
+      "instruction": "Choose the correct letter, A, B, C, or D.",
+      "questions": [
+        {
+          "id": "c20-r1-q9",
+          "number": 9,
+          "prompt": "What is the primary role of REM sleep described in Paragraph B?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Deleting outdated factual memories from the neocortex"
+            },
+            {
+              "key": "B",
+              "label": "Connecting new ideas with prior knowledge to support creative thinking"
+            },
+            {
+              "key": "C",
+              "label": "Shortening the total duration of slow-wave sleep"
+            },
+            {
+              "key": "D",
+              "label": "Preventing vivid dreams in the early evening"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Multiple Choice (Single)",
+            "answerReasonVi": "Đoạn B nêu rõ vai trò của REM là tích hợp khái niệm mới với tri thức cũ để kích thích giải quyết vấn đề sáng tạo → B.",
+            "evidenceQuote": "integrating new concepts with remote past knowledge to spark creative problem-solving.",
+            "evidenceId": "c20-r1-p2-s3",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c20-r1-q10",
+          "number": 10,
+          "prompt": "Why is sleeping six hours instead of eight particularly harmful for students?",
+          "options": [
+            {
+              "key": "A",
+              "label": "It eliminates slow-wave sleep completely."
+            },
+            {
+              "key": "B",
+              "label": "It disproportionately cuts out the morning-heavy REM stage."
+            },
+            {
+              "key": "C",
+              "label": "It prevents the hippocampus from functioning during daytime."
+            },
+            {
+              "key": "D",
+              "label": "It lengthens each sleep cycle to over two hours."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Multiple Choice (Single)",
+            "answerReasonVi": "Vì REM tập trung vào 2 giờ cuối trước lúc thức dậy nên cắt từ 8 giờ xuống 6 giờ làm mất đi tỷ lệ rất lớn REM → B.",
+            "evidenceQuote": "students who cut their night short from eight hours to six forfeit a disproportionate share of REM sleep",
+            "evidenceId": "c20-r1-p2-s4",
+            "passageOrPartIndex": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-g5",
+      "passageOrPartIndex": 2,
+      "title": "Questions 11–14 • YNNG & Matching (Passage 3)",
+      "questionRange": "11–14",
+      "type": "ynng",
+      "instruction": "Choose YES, NO, or NOT GIVEN based on Passage 3.",
+      "questions": [
+        {
+          "id": "c20-r1-q11",
+          "number": 11,
+          "prompt": "Surveys in Germany's Ruhr Valley confirmed critics' fears that wilder parks would reduce public attendance.",
+          "correctAnswer": "NO",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given",
+            "answerReasonVi": "Khảo sát ở thung lũng Ruhr ghi nhận điều NGƯỢC LẠI: 'higher park visitation and stronger community pride' → NO.",
+            "evidenceQuote": "longitudinal surveys in Germany's Ruhr Valley recorded higher park visitation and stronger community pride",
+            "evidenceId": "c20-r1-p3-s2",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c20-r1-q12",
+          "number": 12,
+          "prompt": "Restored floodplains manage heavy storm runoff more cheaply than concrete drainage tunnels.",
+          "correctAnswer": "YES",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given",
+            "answerReasonVi": "Đoạn B nói rõ 'at a fraction of the cost of concrete drainage tunnels' (= rẻ hơn nhiều) → YES.",
+            "evidenceQuote": "restored floodplains absorb torrential summer storm runoff at a fraction of the cost of concrete drainage tunnels.",
+            "evidenceId": "c20-r1-p3-s3",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c20-r1-q13",
+          "number": 13,
+          "prompt": "All abandoned industrial sites can safely open to hikers immediately without soil treatment.",
+          "correctAnswer": "NO",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given",
+            "answerReasonVi": "Câu cuối cảnh báo đất ô nhiễm nặng bắt buộc phải xử lý sinh học ('targeted bioremediation') trước khi cho công chúng vào → NO.",
+            "evidenceQuote": "heavily contaminated industrial soil must still undergo targeted bioremediation before public access is permitted.",
+            "evidenceId": "c20-r1-p3-s4",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c20-r1-q14",
+          "number": 14,
+          "prompt": "The European Union currently subsidizes 70 percent of urban rewilding budgets.",
+          "correctAnswer": "NOT GIVEN",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given",
+            "answerReasonVi": "Bài viết không hề đề cập tỷ lệ trợ cấp ngân sách của Liên minh Châu Âu → NOT GIVEN.",
+            "evidenceQuote": "Across Europe's former coal and steel belts, municipal planners are increasingly abandoning manicured lawns",
+            "evidenceId": "c20-r1-p3-s1",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "c20-r1-g6",
+      "passageOrPartIndex": 2,
+      "title": "Question 15 • Multiple Choice (Choose TWO Letters)",
+      "questionRange": "15",
+      "type": "mcq-multi",
+      "instruction": "Choose TWO letters, A–E. Which TWO features helped increase resident support for rewilded parks in the Ruhr Valley?",
+      "questions": [
+        {
+          "id": "c20-r1-q15",
+          "number": 15,
+          "prompt": "Select TWO additions mentioned in Paragraph A of Passage 3:",
+          "maxSelect": 2,
+          "options": [
+            {
+              "key": "A",
+              "label": "Elevated walking boardwalks"
+            },
+            {
+              "key": "B",
+              "label": "24-hour security floodlights"
+            },
+            {
+              "key": "C",
+              "label": "Clear informational signage"
+            },
+            {
+              "key": "D",
+              "label": "Free bicycle rentals"
+            },
+            {
+              "key": "E",
+              "label": "Indoor botanical cafes"
+            }
+          ],
+          "correctAnswer": [
+            "A",
+            "C"
+          ],
+          "explanation": {
+            "ruleOrType": "Multiple Choice — Choose TWO Letters",
+            "answerReasonVi": "Đoạn A ghi rõ 'once walking boardwalks and clear signage were installed' → chọn A và C.",
+            "evidenceQuote": "once walking boardwalks and clear signage were installed.",
+            "evidenceId": "c20-r1-p3-s2",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    }
+  ]
+}

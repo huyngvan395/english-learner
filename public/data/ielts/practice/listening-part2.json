@@ -1,0 +1,545 @@
+{
+  "id": "listening-part2",
+  "skill": "listening",
+  "order": 2,
+  "title": "Part 2: Map Labelling & Multiple Choice (Chỉ đường & Độc thoại)",
+  "shortTitle": "Part 2: Map & MCQ",
+  "badge": "PART 2 • BẢN ĐỒ & ĐỘC THOẠI",
+  "subtitle": "Bài giới thiệu địa điểm/tour 1 người nói: thành thạo ngôn ngữ phương hướng (opposite, adjacent to, head north) và loại trừ bẫy cũ–mới.",
+  "file": "listening-part2.json",
+  "drillCount": 2,
+  "questionCount": 10,
+  "strategy": {
+    "summary5s": "Với bản đồ (Map), luôn định vị điểm xuất phát ('You are here / Main Entrance') + la bàn Bắc–Nam–Đông–Tây trước khi băng chạy.",
+    "inOrder": true,
+    "orderNoteVi": "Người hướng dẫn sẽ đi lần lượt theo thứ tự câu hỏi 1 → 5 (nhưng các chữ cái A–F trên bản đồ thì không theo thứ tự).",
+    "steps": [
+      {
+        "title": "Bước 1: Xác định điểm gốc & 4 hướng la bàn",
+        "detailVi": "Tìm chữ 'Entrance' (Lối vào) và mũi tên North (Bắc). Nhớ nhanh: North = trên, South = dưới, West = trái, East = phải."
+      },
+      {
+        "title": "Bước 2: Thuộc lòng cụm chỉ vị trí kinh điển",
+        "detailVi": "Opposite (đối diện qua đường), adjacent to / next to (sát cạnh), at the far end (cuối đường), take the second turning on the right (rẽ phải ở ngã rẽ thứ 2), just beyond (ngay phía sau/qua khỏi)."
+      },
+      {
+        "title": "Bước 3: Tránh bẫy 'used to be' (Vị trí cũ vs mới)",
+        "detailVi": "Trong Part 2, hướng dẫn viên rất hay nói 'This building used to be the gift shop, which has now moved across the pond...' — luôn chọn vị trí HIỆN TẠI."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy vị trí cũ ('used to be / formerly')",
+        "detailVi": "Nhắc tới một chữ cái trên bản đồ để kể lịch sử cũ của nó, rồi mới dẫn đến địa điểm hiện tại."
+      },
+      {
+        "title": "Bẫy nhầm trái/phải theo hướng đi",
+        "detailVi": "Khi đi từ Nam lên Bắc (từ dưới lên trên bản đồ), 'on your left' là phía Tây (trái), nhưng nếu quay đầu lại thì ngược lại."
+      },
+      {
+        "title": "Bẫy MCQ: Nhắc cả 3 đáp án A, B, C",
+        "detailVi": "Cả 3 lựa chọn đều xuất hiện trong bài nghe, nhưng 2 phương án bị phủ định, trì hoãn sang năm sau, hoặc chỉ áp dụng trong quá khứ."
+      }
+    ],
+    "keySignals": [
+      "Head north along...",
+      "Opposite the...",
+      "Adjacent to...",
+      "Take the second turning...",
+      "Just beyond the bridge",
+      "Used to be... now..."
+    ]
+  },
+  "drills": [
+    {
+      "id": "lp2-d1",
+      "title": "Bài nghe 1: Bản đồ Vườn Bách thảo Greenfield (Map Labelling)",
+      "context": "Hướng dẫn viên giới thiệu sơ đồ các khu vực mới tại Vườn Bách thảo Greenfield tính từ Cổng Chính phía Nam.",
+      "accentLabel": "UK Voice (Tour Guide)",
+      "instruction": "Listen to the guide and choose the correct letter (A–F) on the map for each facility.",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "Vị trí A (Góc Tây Nam — ngay bên trái Cổng Chính)"
+        },
+        {
+          "key": "B",
+          "label": "Vị trí B (Phía Tây — đối diện Hồ trung tâm, sát Nhà Kính)"
+        },
+        {
+          "key": "C",
+          "label": "Vị trí C (Góc Tây Bắc — qua khỏi Cầu Gỗ phía Bắc Hồ)"
+        },
+        {
+          "key": "D",
+          "label": "Vị trí D (Góc Đông Bắc — cuối nhánh rẽ thứ 2 bên phải)"
+        },
+        {
+          "key": "E",
+          "label": "Vị trí E (Phía Đông — ngay bên phải Hồ trung tâm, cạnh Rừng Tre)"
+        },
+        {
+          "key": "F",
+          "label": "Vị trí F (Góc Đông Nam — ngay bên phải Cổng Chính)"
+        }
+      ],
+      "mapLayout": {
+        "title": "Sơ đồ Vườn Bách thảo Greenfield (Nhìn từ trên xuống — Bắc ở trên)",
+        "compassNote": "↑ NORTH (Bắc) | ↓ SOUTH (Nam — Main Entrance) | ← WEST (Tây) | → EAST (Đông)",
+        "landmarks": [
+          {
+            "label": "C — Khu Tây Bắc (qua Cầu Gỗ / Footbridge)",
+            "position": "Góc Tây Bắc (North-West)",
+            "isTarget": true
+          },
+          {
+            "label": "Cầu Gỗ (Wooden Footbridge)",
+            "position": "Phía Bắc Hồ trung tâm"
+          },
+          {
+            "label": "D — Khu Đông Bắc (cuối nhánh rẽ phải thứ 2)",
+            "position": "Góc Đông Bắc (North-East)",
+            "isTarget": true
+          },
+          {
+            "label": "B — Khu Tây (sát Nhà Kính / Glasshouse)",
+            "position": "Giữa phía Tây (West)",
+            "isTarget": true
+          },
+          {
+            "label": "Hồ Trung Tâm (Central Pond) + Trục Đường Chính (Main Path)",
+            "position": "Trung tâm bản đồ"
+          },
+          {
+            "label": "E — Khu Đông (cạnh Rừng Tre / Bamboo Grove)",
+            "position": "Giữa phía Đông (East)",
+            "isTarget": true
+          },
+          {
+            "label": "A — Khu Tây Nam (ngay trái Cổng Chính)",
+            "position": "Góc Tây Nam (South-West)",
+            "isTarget": true
+          },
+          {
+            "label": "MAIN ENTRANCE (Cổng Chính — Bạn đang ở đây ↑)",
+            "position": "Giữa phía Nam (South)"
+          },
+          {
+            "label": "F — Khu Đông Nam (ngay phải Cổng Chính)",
+            "position": "Góc Đông Nam (South-East)",
+            "isTarget": true
+          }
+        ]
+      },
+      "script": [
+        {
+          "id": "lp2-d1-s1",
+          "speaker": "Guide",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Welcome everyone to Greenfield Botanical Gardens! Please look at your map. We are standing at the Main Entrance on the southern edge, facing north along the Main Path.",
+          "vi": "Chào mừng mọi người đến với Vườn Bách thảo Greenfield! Hãy nhìn vào bản đồ. Chúng ta đang đứng ở Cổng Chính ở rìa phía Nam, hướng mặt lên phía Bắc dọc theo Trục Đường Chính.",
+          "isSignpost": true
+        },
+        {
+          "id": "lp2-d1-s2",
+          "speaker": "Guide",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "First, if you need the Visitor Information Desk, don't head to the building immediately on your left at the gate — that used to be information, but it's now a cloakroom. Instead, look immediately to your right as you enter; the new Visitor Information Desk is right there in the south-east corner.",
+          "vi": "Đầu tiên, nếu cần Quầy Thông Tin Khách Tham Quan, đừng đi vào tòa nhà ngay bên trái cổng — đó từng là quầy thông tin nhưng giờ là phòng gửi đồ. Thay vào đó, hãy nhìn ngay bên phải khi vừa bước vào; Quầy Thông Tin mới nằm ngay góc Đông Nam đó.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "lp2-d1-s3",
+          "speaker": "Guide",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Now, head north along the Main Path towards the Central Pond. On the western side, directly adjacent to the Glasshouse and opposite the pond, you'll find our new Rose Conservatory.",
+          "vi": "Giờ hãy đi về hướng Bắc dọc Trục Đường Chính tới Hồ Trung Tâm. Ở phía Tây, ngay sát cạnh Nhà Kính và đối diện hồ, bạn sẽ thấy Nhà Hoa Hồng mới của chúng tôi.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            2
+          ]
+        },
+        {
+          "id": "lp2-d1-s4",
+          "speaker": "Guide",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Continuing north past the pond, cross the Wooden Footbridge. Just beyond the bridge, tucked into the north-west corner, is the Organic Café — a lovely quiet spot for lunch.",
+          "vi": "Tiếp tục đi lên hướng Bắc qua khỏi hồ, băng qua Cầu Gỗ. Ngay phía sau cây cầu, nằm gọn ở góc Tây Bắc, chính là Quán Cà phê Hữu cơ — một góc yên tĩnh tuyệt đẹp cho bữa trưa.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            3
+          ]
+        },
+        {
+          "id": "lp2-d1-s5",
+          "speaker": "Guide",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "What about the Children's Adventure Trail? Going north from the entrance, ignore the first path to your right next to the Bamboo Grove, and instead take the second turning on the right. Follow it to the far north-east corner where the trail begins.",
+          "vi": "Còn Đường Khám Phá cho Trẻ Em thì sao? Đi lên phía Bắc từ cổng, hãy bỏ qua lối rẽ đầu tiên bên phải cạnh Rừng Tre, mà hãy rẽ phải ở ngã rẽ thứ hai. Đi theo tới góc Đông Bắc xa nhất là nơi con đường bắt đầu.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            4
+          ]
+        },
+        {
+          "id": "lp2-d1-s6",
+          "speaker": "Guide",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Finally, before you leave, do visit our Seed and Plant Shop. It sits midway up the eastern side of the gardens, right beside the Bamboo Grove and overlooking the Central Pond.",
+          "vi": "Cuối cùng, trước khi ra về, nhớ ghé Cửa hàng Hạt giống & Cây cảnh. Nó nằm giữa rìa phía Đông của khu vườn, ngay cạnh Rừng Tre và nhìn ra Hồ Trung Tâm.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            5
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp2-q1",
+          "number": 1,
+          "type": "matching-info",
+          "prompt": "Visitor Information Desk (Quầy Thông Tin mới)",
+          "answer": "F",
+          "evidenceQuote": "look immediately to your right as you enter; the new Visitor Information Desk is right there in the south-east corner.",
+          "evidenceSentenceId": "lp2-d1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Vị trí F (Góc Đông Nam)",
+              "inPassage": "immediately to your right... south-east corner",
+              "meaningVi": "Ngay bên phải cổng = góc Đông Nam (F)"
+            }
+          ],
+          "explanation": "Vị trí A (ngay trái cổng) là bẫy quá khứ (`used to be information, now a cloakroom`). Quầy mới nằm ngay bên phải cổng ở góc Đông Nam → **F**.",
+          "trapNoteVi": "Bẫy 'used to be': Đừng vội chọn A khi nghe từ 'information' xuất hiện lần đầu!"
+        },
+        {
+          "id": "lp2-q2",
+          "number": 2,
+          "type": "matching-info",
+          "prompt": "Rose Conservatory (Nhà Hoa Hồng mới)",
+          "answer": "B",
+          "evidenceQuote": "On the western side, directly adjacent to the Glasshouse and opposite the pond, you'll find our new Rose Conservatory.",
+          "evidenceSentenceId": "lp2-d1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "adjacent to the Glasshouse & opposite the pond",
+              "inPassage": "western side, directly adjacent to the Glasshouse",
+              "meaningVi": "Phía Tây, sát Nhà Kính và đối diện Hồ = vị trí B"
+            }
+          ],
+          "explanation": "Hướng dẫn viên chỉ rõ 3 mốc định vị: `western side` (phía Tây), `adjacent to the Glasshouse` (sát Nhà Kính) và `opposite the pond` (đối diện hồ) → **B**.",
+          "trapNoteVi": "Ghi nhớ cụm 'adjacent to' = sát cạnh / ngay bên cạnh."
+        },
+        {
+          "id": "lp2-q3",
+          "number": 3,
+          "type": "matching-info",
+          "prompt": "Organic Café (Quán Cà phê Hữu cơ)",
+          "answer": "C",
+          "evidenceQuote": "cross the Wooden Footbridge. Just beyond the bridge, tucked into the north-west corner, is the Organic Café",
+          "evidenceSentenceId": "lp2-d1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "just beyond the bridge, north-west corner",
+              "inPassage": "Just beyond the bridge, tucked into the north-west corner",
+              "meaningVi": "Ngay qua khỏi cầu gỗ, góc Tây Bắc = vị trí C"
+            }
+          ],
+          "explanation": "Đi qua `Wooden Footbridge` và rẽ vào `north-west corner` (góc Tây Bắc) chính là vị trí **C**.",
+          "trapNoteVi": "Cụm 'just beyond X' nghĩa là đi qua khỏi X một chút."
+        },
+        {
+          "id": "lp2-q4",
+          "number": 4,
+          "type": "matching-info",
+          "prompt": "Children's Adventure Trail (Đường Khám Phá Trẻ Em)",
+          "answer": "D",
+          "evidenceQuote": "ignore the first path to your right... take the second turning on the right. Follow it to the far north-east corner",
+          "evidenceSentenceId": "lp2-d1-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "second turning on the right, north-east corner",
+              "inPassage": "take the second turning on the right... far north-east corner",
+              "meaningVi": "Nhánh rẽ phải thứ hai tới góc Đông Bắc = vị trí D"
+            }
+          ],
+          "explanation": "Bỏ qua lối rẽ phải đầu tiên cạnh Rừng Tre (bẫy E), rẽ phải ở ngã rẽ thứ hai (`second turning on the right`) đến góc Đông Bắc → **D**.",
+          "trapNoteVi": "Bẫy số thứ tự ngã rẽ: Nghe kỹ 'ignore the first... take the second turning'."
+        },
+        {
+          "id": "lp2-q5",
+          "number": 5,
+          "type": "matching-info",
+          "prompt": "Seed and Plant Shop (Cửa hàng Hạt giống & Cây cảnh)",
+          "answer": "E",
+          "evidenceQuote": "midway up the eastern side of the gardens, right beside the Bamboo Grove and overlooking the Central Pond.",
+          "evidenceSentenceId": "lp2-d1-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "midway up the eastern side, beside Bamboo Grove",
+              "inPassage": "eastern side... right beside the Bamboo Grove",
+              "meaningVi": "Giữa rìa phía Đông, cạnh Rừng Tre = vị trí E"
+            }
+          ],
+          "explanation": "Nằm giữa phía Đông (`midway up the eastern side`), ngay cạnh Rừng Tre và nhìn ra Hồ Trung Tâm → **E**.",
+          "trapNoteVi": "'Overlooking X' nghĩa là nhìn thẳng ra phía X."
+        }
+      ]
+    },
+    {
+      "id": "lp2-d2",
+      "title": "Bài nghe 2: Thông báo tham quan Harbourfront Heritage Museum (MCQ)",
+      "context": "Quản lý bảo tàng phổ biến thông tin mới nhất cho đoàn khách tham quan về triển lãm, vé và quy định chụp ảnh.",
+      "accentLabel": "UK Voice (Museum Manager)",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "script": [
+        {
+          "id": "lp2-d2-s1",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Good afternoon and welcome to the Harbourfront Heritage Museum. Before you explore, I have a few important updates about today's visit.",
+          "vi": "Chào buổi chiều và chào mừng tới Bảo tàng Di sản Harbourfront. Trước khi tham quan, tôi có vài cập nhật quan trọng về chuyến đi hôm nay.",
+          "isSignpost": true
+        },
+        {
+          "id": "lp2-d2-s2",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Many brochures still say the Maritime Gallery is our main attraction, and we had hoped to open the new Polar Wing this week, though construction delays pushed that back to next spring. Today, our highlight is the newly restored Steamship Hall.",
+          "vi": "Nhiều tờ rơi vẫn ghi Phòng Hàng hải là điểm nhấn chính, và chúng tôi từng hy vọng mở Khu Cực Mới tuần này, nhưng chậm tiến độ thi công đã lùi sang mùa xuân tới. Hôm nay, điểm nhấn của chúng tôi là Sảnh Tàu Hơi Nước mới được phục chế.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            6
+          ]
+        },
+        {
+          "id": "lp2-d2-s3",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Regarding audio guides, we no longer charge five pounds for headsets. Instead, every visitor can borrow a handheld device completely free of charge from the desk, though a smartphone app won't launch until next year.",
+          "vi": "Về máy thuyết minh tự động, chúng tôi không còn thu 5 bảng thuê tai nghe nữa. Thay vào đó, mọi khách đều có thể mượn thiết bị cầm tay hoàn toàn miễn phí tại quầy, dù ứng dụng điện thoại phải sang năm mới ra mắt.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "lp2-d2-s4",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "On photography: unlike some museums, we do permit photos throughout the permanent rooms, provided you switch off your flash. However, filming videos inside the Rare Maps room is strictly prohibited.",
+          "vi": "Về chụp ảnh: khác với vài bảo tàng, chúng tôi cho phép chụp ảnh khắp các phòng trưng bày cố định miễn là bạn tắt đèn flash. Tuy nhiên, quay video trong phòng Bản đồ Quý bị nghiêm cấm.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            8
+          ]
+        },
+        {
+          "id": "lp2-d2-s5",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "For afternoon workshops, the model-boat building class is fully subscribed, and the painting workshop was cancelled due to tutor illness. Fortunately, there are still plenty of seats left for the knot-tying demonstration at three o'clock.",
+          "vi": "Về các lớp buổi chiều, lớp đóng mô hình thuyền đã kín chỗ, còn lớp vẽ bị hủy do giảng viên ốm. May mắn là vẫn còn rất nhiều chỗ cho buổi hướng dẫn thắt nút dây thủy thủ lúc 3 giờ.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "lp2-d2-s6",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Lastly, our rooftop restaurant is undergoing roof repairs, so hot meals aren't served upstairs today. You're welcome to eat packed lunches in the courtyard, or grab hot soup and sandwiches from the ground-floor kiosk.",
+          "vi": "Cuối cùng, nhà hàng sân thượng đang sửa mái nên hôm nay tầng trên không phục vụ món nóng. Bạn có thể ăn cơm hộp mang theo ở sân trong, hoặc mua súp nóng và bánh mì kẹp tại quầy tầng trệt.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            10
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp2-q6",
+          "number": 6,
+          "type": "mcq-single",
+          "prompt": "Which exhibition is the museum's main highlight TODAY?",
+          "options": [
+            {
+              "key": "A",
+              "label": "The Maritime Gallery"
+            },
+            {
+              "key": "B",
+              "label": "The new Polar Wing"
+            },
+            {
+              "key": "C",
+              "label": "The restored Steamship Hall"
+            }
+          ],
+          "answer": "C",
+          "evidenceQuote": "Today, our highlight is the newly restored Steamship Hall.",
+          "evidenceSentenceId": "lp2-d2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "main highlight today",
+              "inPassage": "Today, our highlight is the newly restored Steamship Hall",
+              "meaningVi": "Điểm nhấn chính hôm nay"
+            }
+          ],
+          "explanation": "A chỉ là thông tin cũ trên tờ rơi; B bị lùi sang mùa xuân tới do chậm thi công (`pushed that back to next spring`). Điểm nhấn hôm nay là **C**.",
+          "trapNoteVi": "Cả 3 đáp án đều được đọc lên — phải bắt mốc thời gian 'Today' để loại quá khứ (A) và tương lai (B)."
+        },
+        {
+          "id": "lp2-q7",
+          "number": 7,
+          "type": "mcq-single",
+          "prompt": "What is currently true about the museum's audio guides?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Visitors must pay £5 to rent a headset."
+            },
+            {
+              "key": "B",
+              "label": "Handheld devices can be borrowed at no cost."
+            },
+            {
+              "key": "C",
+              "label": "Visitors can download a free smartphone app."
+            }
+          ],
+          "answer": "B",
+          "evidenceQuote": "every visitor can borrow a handheld device completely free of charge from the desk",
+          "evidenceSentenceId": "lp2-d2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "at no cost",
+              "inPassage": "completely free of charge",
+              "meaningVi": "Hoàn toàn miễn phí"
+            }
+          ],
+          "explanation": "A sai vì `no longer charge £5` (không còn thu phí). C sai vì app điện thoại sang năm mới ra mắt (`won't launch until next year`). Đáp án đúng là **B**.",
+          "trapNoteVi": "Chú ý cụm phủ định 'no longer' và 'won't launch until next year'."
+        },
+        {
+          "id": "lp2-q8",
+          "number": 8,
+          "type": "mcq-single",
+          "prompt": "What is the rule regarding cameras in the permanent rooms?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Photography is allowed as long as flash is turned off."
+            },
+            {
+              "key": "B",
+              "label": "Taking photographs is completely banned."
+            },
+            {
+              "key": "C",
+              "label": "Video filming is allowed in the Rare Maps room."
+            }
+          ],
+          "answer": "A",
+          "evidenceQuote": "we do permit photos throughout the permanent rooms, provided you switch off your flash.",
+          "evidenceSentenceId": "lp2-d2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "as long as flash is turned off",
+              "inPassage": "provided you switch off your flash",
+              "meaningVi": "Miễn là tắt đèn flash"
+            }
+          ],
+          "explanation": "Bảo tàng cho phép chụp ảnh ở các phòng cố định với điều kiện tắt flash (`provided you switch off your flash`) → **A**. C ngược hoàn toàn (`strictly prohibited`).",
+          "trapNoteVi": "'Provided (that)' = 'as long as' (với điều kiện là)."
+        },
+        {
+          "id": "lp2-q9",
+          "number": 9,
+          "type": "mcq-single",
+          "prompt": "Which afternoon workshop still has places available?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Model-boat building"
+            },
+            {
+              "key": "B",
+              "label": "Maritime painting"
+            },
+            {
+              "key": "C",
+              "label": "Knot-tying demonstration"
+            }
+          ],
+          "answer": "C",
+          "evidenceQuote": "there are still plenty of seats left for the knot-tying demonstration at three o'clock.",
+          "evidenceSentenceId": "lp2-d2-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "places available",
+              "inPassage": "plenty of seats left",
+              "meaningVi": "Vẫn còn nhiều chỗ trống"
+            }
+          ],
+          "explanation": "A đã kín chỗ (`fully subscribed`), B bị hủy (`cancelled due to tutor illness`). Chỉ còn **C** trống chỗ.",
+          "trapNoteVi": "'Fully subscribed' = hết chỗ/đã kín danh sách đăng ký."
+        },
+        {
+          "id": "lp2-q10",
+          "number": 10,
+          "type": "mcq-single",
+          "prompt": "Where can visitors buy hot food today?",
+          "options": [
+            {
+              "key": "A",
+              "label": "At the rooftop restaurant"
+            },
+            {
+              "key": "B",
+              "label": "At the ground-floor kiosk"
+            },
+            {
+              "key": "C",
+              "label": "In the central courtyard"
+            }
+          ],
+          "answer": "B",
+          "evidenceQuote": "grab hot soup and sandwiches from the ground-floor kiosk.",
+          "evidenceSentenceId": "lp2-d2-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "buy hot food",
+              "inPassage": "grab hot soup and sandwiches",
+              "meaningVi": "Mua đồ ăn nóng (súp nóng & sandwich)"
+            }
+          ],
+          "explanation": "A đang sửa mái nên không phục vụ món nóng; C chỉ để ăn cơm hộp tự mang theo (`packed lunches`). Nơi bán đồ nóng là **B** (`ground-floor kiosk`).",
+          "trapNoteVi": "Phân biệt 'eat packed lunches' (ăn đồ mang theo) vs 'buy hot food' (mua đồ ăn nóng)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "id": "listening-part3",
+  "skill": "listening",
+  "order": 3,
+  "title": "Part 3: Academic Discussion & Matching (Đồng thuận & Phản biện)",
+  "shortTitle": "Part 3: Thảo luận học thuật",
+  "badge": "PART 3 • BẪY Ý KIẾN 2-3 NGƯỜI",
+  "subtitle": "Thảo luận giữa 2 sinh viên & giảng viên: nhận diện ai thực sự đồng ý, ai phản đối, và quyết định cuối cùng sau khi đổi ý.",
+  "file": "listening-part3.json",
+  "drillCount": 2,
+  "questionCount": 10,
+  "strategy": {
+    "summary5s": "Khi đề hỏi 'What do BOTH students agree on?', một đề xuất chỉ đúng nếu người còn lại xác nhận đồng tình ('Fair point', 'I suppose you're right') — không chọn ý bị bác bỏ!",
+    "inOrder": true,
+    "orderNoteVi": "Câu hỏi MCQ và danh sách mục cần nối (Matching) luôn đi đúng thứ tự cuộc thảo luận.",
+    "steps": [
+      {
+        "title": "Bước 1: Đọc kỹ chủ thể câu hỏi (Both / Maya / Liam / Tutor)",
+        "detailVi": "Khoanh tròn xem đề hỏi ý kiến của riêng một người, lời khuyên của giảng viên, hay điểm đồng thuận của cả hai."
+      },
+      {
+        "title": "Bước 2: Bắt tín hiệu Đồng ý vs Phản đối lịch sự",
+        "detailVi": "Trong IELTS Part 3, sinh viên hiếm khi nói 'No!' mà hay phản đối lịch sự: 'I see what you mean, BUT...', 'That sounds great in theory, though...', 'Wouldn't that take too long?'."
+      },
+      {
+        "title": "Bước 3: Theo dõi cú quay xe ở cuối lượt thoại",
+        "detailVi": "Người A có thể khăng khăng chọn X, nhưng sau khi người B phân tích, người A nói 'Actually, you've convinced me' → đáp án là Y!"
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy đồng ý giả ('Yes, but...')",
+        "detailVi": "Bắt đầu bằng 'True, ...' hoặc 'That's a fair point, however...' thực chất là đang bác bỏ phương án đó."
+      },
+      {
+        "title": "Bẫy đổi vai trò trong câu hỏi Matching",
+        "detailVi": "Một lựa chọn (A/B/C/D) có thể dùng nhiều lần hoặc không dùng lần nào — đừng tự suy luận theo kiểu loại trừ 1-1."
+      },
+      {
+        "title": "Bẫy đồng nghĩa thái độ (Attitude Paraphrasing)",
+        "detailVi": "Trong băng nói 'I'm worried we won't have enough time' → đáp án ghi 'concerned about the tight schedule'."
+      }
+    ],
+    "keySignals": [
+      "I see what you mean, but...",
+      "Fair enough, let's do that",
+      "You've got a point there",
+      "In theory yes, though...",
+      "Actually, you've convinced me"
+    ]
+  },
+  "drills": [
+    {
+      "id": "lp3-d1",
+      "title": "Bài nghe 1: Thảo luận đồ án Vi khí hậu Đô thị (MCQ — Đồng thuận)",
+      "context": "Hai sinh viên Maya và Liam trao đổi với giảng viên Dr. Evans về dự án đo nhiệt độ đảo nhiệt đô thị.",
+      "accentLabel": "UK & US Academic Voices",
+      "instruction": "Choose the correct letter, A, B or C.",
+      "script": [
+        {
+          "id": "lp3-d1-s1",
+          "speaker": "Dr. Evans",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "So Maya and Liam, let's review your urban heat-island fieldwork plan. First, how did you choose your sample sites across the city?",
+          "vi": "Nào Maya và Liam, hãy rà soát kế hoạch khảo sát thực địa đảo nhiệt đô thị của hai bạn. Trước tiên, các bạn chọn các điểm đo khắp thành phố thế nào?",
+          "isSignpost": true
+        },
+        {
+          "id": "lp3-d1-s2",
+          "speaker": "Maya",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Originally we thought about copying last year's student sites, or focusing only on residential suburbs. But Liam pointed out that comparing parks with dense shopping streets would give much clearer contrasts, and I completely agree.",
+          "vi": "Ban đầu chúng em định dùng lại điểm đo của sinh viên năm ngoái, hoặc chỉ tập trung vào khu dân cư ngoại ô. Nhưng Liam chỉ ra rằng so sánh công viên với các tuyến phố mua sắm đông đúc sẽ tạo tương phản rõ hơn nhiều, và em hoàn toàn đồng ý.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "lp3-d1-s3",
+          "speaker": "Liam",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Right. What's worrying me now is the weather sensors. I was afraid they'd be too expensive, though the lab lent them to us for free. My real concern is that passers-by might tamper with or steal them overnight.",
+          "vi": "Đúng ạ. Điều làm em lo nhất bây giờ là các cảm biến thời tiết. Em từng sợ chúng quá đắt, nhưng phòng lab đã cho mượn miễn phí. Nỗi lo thật sự của em là người qua đường có thể nghịch phá hoặc lấy trộm chúng qua đêm.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            2
+          ]
+        },
+        {
+          "id": "lp3-d1-s4",
+          "speaker": "Maya",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Yes, that's a serious risk! Maybe we should mount them higher up on lamp posts with the council's permission.",
+          "vi": "Đúng đấy, rủi ro lớn lắm! Có lẽ ta nên gắn chúng cao hơn trên cột đèn với sự cho phép của hội đồng thành phố."
+        },
+        {
+          "id": "lp3-d1-s5",
+          "speaker": "Dr. Evans",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Smart thinking. Now, what about your resident questionnaire? Have you finalised the number of questions?",
+          "vi": "Suy nghĩ thông minh đấy. Còn bảng khảo sát cư dân thì sao? Hai bạn đã chốt số lượng câu hỏi chưa?"
+        },
+        {
+          "id": "lp3-d1-s6",
+          "speaker": "Maya",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "I drafted twenty-five questions to capture every detail, though Liam thinks people will walk away halfway through.",
+          "vi": "Em soạn 25 câu để thu đủ mọi chi tiết, dù Liam nghĩ người ta sẽ bỏ đi giữa chừng.",
+          "isDistractor": true,
+          "questionNumbers": [
+            3
+          ]
+        },
+        {
+          "id": "lp3-d1-s7",
+          "speaker": "Dr. Evans",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "I'm afraid Liam is right here. For street interviews, anything over ten questions causes a sharp drop in completion rates. Keep it short and focused.",
+          "vi": "Thầy e là Liam đúng ở điểm này. Với phỏng vấn ngoài đường, bất cứ bảng nào quá 10 câu đều khiến tỷ lệ hoàn thành tụt mạnh. Hãy giữ nó ngắn gọn và tập trung.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            3
+          ]
+        },
+        {
+          "id": "lp3-d1-s8",
+          "speaker": "Liam",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Got it, we'll trim it down. For the literature review, Maya, did you find Dr. Kapoor's 2021 paper useful? I found her statistical models pretty dense.",
+          "vi": "Rõ ạ, chúng em sẽ rút gọn lại. Về tổng quan tài liệu, Maya thấy bài báo năm 2021 của TS. Kapoor có hữu ích không? Mình thấy mô hình thống kê của bà ấy khá nặng.",
+          "isDistractor": true,
+          "questionNumbers": [
+            4
+          ]
+        },
+        {
+          "id": "lp3-d1-s9",
+          "speaker": "Maya",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Her maths is intense, sure, but her historical climate graphs were crystal clear — actually, we both agreed her background timeline is the strongest part we can cite.",
+          "vi": "Phần toán của bà ấy nặng thật, nhưng các biểu đồ khí hậu lịch sử lại cực kỳ rõ ràng — thực ra cả hai chúng ta đều nhất trí rằng dòng thời gian bối cảnh của bà ấy là phần mạnh nhất có thể trích dẫn.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            4
+          ]
+        },
+        {
+          "id": "lp3-d1-s10",
+          "speaker": "Dr. Evans",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Excellent. Before our next tutorial on Friday, don't worry about writing the full introduction yet — your immediate priority should be testing two sensors in the campus courtyard to verify their calibration.",
+          "vi": "Xuất sắc. Trước buổi hướng dẫn tiếp theo vào thứ Sáu, khoan lo viết trọn phần mở đầu — ưu tiên trước mắt của hai bạn nên là chạy thử hai cảm biến ở sân trường để kiểm tra độ hiệu chuẩn của chúng.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            5
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp3-q1",
+          "number": 1,
+          "type": "mcq-single",
+          "prompt": "Why did Maya and Liam choose their current fieldwork locations?",
+          "options": [
+            {
+              "key": "A",
+              "label": "They wanted to replicate last year's student study."
+            },
+            {
+              "key": "B",
+              "label": "They wanted clear temperature contrasts between contrasting areas."
+            },
+            {
+              "key": "C",
+              "label": "They wanted to focus exclusively on suburban housing."
+            }
+          ],
+          "answer": "B",
+          "evidenceQuote": "comparing parks with dense shopping streets would give much clearer contrasts, and I completely agree.",
+          "evidenceSentenceId": "lp3-d1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "clear temperature contrasts between contrasting areas",
+              "inPassage": "comparing parks with dense shopping streets would give much clearer contrasts",
+              "meaningVi": "So sánh công viên và phố mua sắm đông đúc để thấy tương phản rõ"
+            }
+          ],
+          "explanation": "A và C chỉ là ý định ban đầu bị loại (`Originally we thought about... But...`). Hai bạn đồng thuận chọn **B**.",
+          "trapNoteVi": "Cẩn thận từ báo hiệu ý định cũ bị loại: 'Originally we thought about...'."
+        },
+        {
+          "id": "lp3-q2",
+          "number": 2,
+          "type": "mcq-single",
+          "prompt": "What is Liam's MAIN concern about the weather sensors?",
+          "options": [
+            {
+              "key": "A",
+              "label": "The cost of hiring them from the department"
+            },
+            {
+              "key": "B",
+              "label": "The risk of damage or theft in public spaces"
+            },
+            {
+              "key": "C",
+              "label": "The difficulty of obtaining council approval"
+            }
+          ],
+          "answer": "B",
+          "evidenceQuote": "My real concern is that passers-by might tamper with or steal them overnight.",
+          "evidenceSentenceId": "lp3-d1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "damage or theft in public spaces",
+              "inPassage": "passers-by might tamper with or steal them overnight",
+              "meaningVi": "Người qua đường phá hỏng hoặc lấy trộm qua đêm"
+            }
+          ],
+          "explanation": "A đã được giải quyết (`lab lent them to us for free`). Nỗi lo thật sự (`real concern`) của Liam là **B**.",
+          "trapNoteVi": "'Tamper with' = can thiệp trái phép / nghịch phá làm hỏng."
+        },
+        {
+          "id": "lp3-q3",
+          "number": 3,
+          "type": "mcq-single",
+          "prompt": "What does Dr. Evans advise regarding the resident questionnaire?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Keep all 25 questions so no detail is missed."
+            },
+            {
+              "key": "B",
+              "label": "Replace street interviews with online surveys."
+            },
+            {
+              "key": "C",
+              "label": "Reduce the number of questions to improve completion."
+            }
+          ],
+          "answer": "C",
+          "evidenceQuote": "anything over ten questions causes a sharp drop in completion rates. Keep it short and focused.",
+          "evidenceSentenceId": "lp3-d1-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Reduce the number of questions",
+              "inPassage": "anything over ten questions causes a sharp drop... Keep it short",
+              "meaningVi": "Rút ngắn số câu hỏi để tăng tỷ lệ hoàn thành"
+            }
+          ],
+          "explanation": "Dr. Evans ủng hộ quan điểm của Liam (`I'm afraid Liam is right`) và khuyên rút ngắn bảng hỏi xuống dưới 10 câu → **C**.",
+          "trapNoteVi": "Câu hỏi hỏi lời khuyên của giảng viên (Dr. Evans), không phải ý định ban đầu của Maya (A)."
+        },
+        {
+          "id": "lp3-q4",
+          "number": 4,
+          "type": "mcq-single",
+          "prompt": "What do BOTH students value most in Dr. Kapoor's 2021 paper?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Her complex statistical models"
+            },
+            {
+              "key": "B",
+              "label": "Her historical climate background timeline"
+            },
+            {
+              "key": "C",
+              "label": "Her recommendations for urban architects"
+            }
+          ],
+          "answer": "B",
+          "evidenceQuote": "we both agreed her background timeline is the strongest part we can cite.",
+          "evidenceSentenceId": "lp3-d1-s9",
+          "paraphraseMap": [
+            {
+              "inQuestion": "value most",
+              "inPassage": "strongest part we can cite",
+              "meaningVi": "Phần giá trị/mạnh nhất để trích dẫn"
+            }
+          ],
+          "explanation": "Cả hai đều thấy phần thống kê hơi nặng (`dense / intense`), nhưng cùng nhất trí rằng phần dòng thời gian lịch sử khí hậu là mạnh nhất → **B**.",
+          "trapNoteVi": "Bắt cụm 'we both agreed' để chốt đúng điểm đồng thuận."
+        },
+        {
+          "id": "lp3-q5",
+          "number": 5,
+          "type": "mcq-single",
+          "prompt": "What should the students do FIRST before Friday's tutorial?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Finish drafting the full introduction chapter"
+            },
+            {
+              "key": "B",
+              "label": "Run a trial test of two sensors on campus"
+            },
+            {
+              "key": "C",
+              "label": "Submit the final questionnaire to the council"
+            }
+          ],
+          "answer": "B",
+          "evidenceQuote": "your immediate priority should be testing two sensors in the campus courtyard to verify their calibration.",
+          "evidenceSentenceId": "lp3-d1-s10",
+          "paraphraseMap": [
+            {
+              "inQuestion": "do FIRST",
+              "inPassage": "immediate priority",
+              "meaningVi": "Ưu tiên làm trước mắt"
+            },
+            {
+              "inQuestion": "Run a trial test",
+              "inPassage": "testing two sensors... to verify their calibration",
+              "meaningVi": "Chạy thử 2 cảm biến kiểm tra độ hiệu chuẩn"
+            }
+          ],
+          "explanation": "Thầy bảo khoan viết phần mở đầu (`don't worry about writing the full introduction yet`) mà ưu tiên chạy thử 2 cảm biến trong sân trường → **B**.",
+          "trapNoteVi": "Phân biệt việc được hoãn lại ('don't worry about... yet') vs ưu tiên ngay lập tức ('immediate priority')."
+        }
+      ]
+    },
+    {
+      "id": "lp3-d2",
+      "title": "Bài nghe 2: Chia việc & Chỉnh sửa Báo cáo Năng lượng Tái tạo (Matching)",
+      "context": "Hai sinh viên Chloe và Ben rà soát 5 phần trong bản thảo bài thuyết trình và quyết định xử lý từng phần ra sao.",
+      "accentLabel": "UK & US Student Voices",
+      "instruction": "What decision do Chloe and Ben reach about each section of their presentation? Choose the correct letter, A–D.",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "Expand it with more recent data (Mở rộng thêm số liệu mới)"
+        },
+        {
+          "key": "B",
+          "label": "Shorten / cut some material (Rút ngắn / cắt bớt nội dung)"
+        },
+        {
+          "key": "C",
+          "label": "Keep it unchanged (Giữ nguyên như bản nháp)"
+        },
+        {
+          "key": "D",
+          "label": "Replace it with a better example (Thay bằng ví dụ khác tốt hơn)"
+        }
+      ],
+      "script": [
+        {
+          "id": "lp3-d2-s1",
+          "speaker": "Chloe",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Ben, we only have twelve minutes for Friday's renewable energy presentation, so let's decide what to do with each section. Starting with the Offshore Wind section — I thought it was already fine.",
+          "vi": "Ben này, thứ Sáu chúng ta chỉ có 12 phút thuyết trình về năng lượng tái tạo, nên hãy chốt xem làm gì với từng phần. Bắt đầu từ phần Điện Gió Ngoài Khơi — mình nghĩ nó ổn sẵn rồi.",
+          "isDistractor": true,
+          "questionNumbers": [
+            6
+          ]
+        },
+        {
+          "id": "lp3-d2-s2",
+          "speaker": "Ben",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Well, the problem is we timed it yesterday and it took four full minutes just by itself! We really need to trim half the turbine specs.",
+          "vi": "Ừ nhưng vấn đề là hôm qua mình bấm giờ thì riêng phần đó đã tốn trọn 4 phút rồi! Chúng ta thực sự cần cắt bớt nửa thông số tua-bin.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            6
+          ]
+        },
+        {
+          "id": "lp3-d2-s3",
+          "speaker": "Chloe",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Fair point — let's cut it down then. Next is Solar Rooftops. Our statistics are from 2018, which feels outdated now that installation costs have plunged.",
+          "vi": "Có lý đấy — vậy rút ngắn nó xuống. Tiếp theo là Điện Mặt Trời Áp Mái. Số liệu của mình từ năm 2018, cảm giác lỗi thời rồi vì giờ chi phí lắp đặt đã giảm mạnh.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "lp3-d2-s4",
+          "speaker": "Ben",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Totally agree. I'll pull this year's national grid figures and build out that slide with fresh numbers. Now, what about the Geothermal case study from Iceland?",
+          "vi": "Hoàn toàn đồng ý. Mình sẽ lấy số liệu lưới điện quốc gia năm nay và mở rộng slide đó với con số mới. Giờ còn nghiên cứu tình huống Địa nhiệt ở Iceland thì sao?",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "lp3-d2-s5",
+          "speaker": "Chloe",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Honestly, Iceland is in every single textbook. Dr. Lin likes fresh case studies, so why don't we swap it out for Kenya's Olkaria geothermal plant instead?",
+          "vi": "Thật lòng thì Iceland có trong mọi sách giáo khoa rồi. TS. Lin thích các ví dụ mới mẻ, hay mình đổi sang nhà máy địa nhiệt Olkaria ở Kenya đi?",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            8
+          ]
+        },
+        {
+          "id": "lp3-d2-s6",
+          "speaker": "Ben",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Ooh, brilliant idea! That'll stand out immediately. Moving on to Battery Storage — should we add more chemistry diagrams?",
+          "vi": "Ồ, ý tưởng tuyệt vời! Nó sẽ nổi bật ngay lập tức. Chuyển sang phần Lưu trữ Pin — mình có nên thêm sơ đồ hóa học không?",
+          "isDistractor": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "lp3-d2-s7",
+          "speaker": "Chloe",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "No, leave Battery Storage exactly as it is — the balance between visuals and text on those two slides is spot on.",
+          "vi": "Không, cứ để nguyên phần Lưu trữ Pin đúng như vậy — tỷ lệ giữa hình ảnh và chữ trên hai slide đó quá chuẩn rồi.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "lp3-d2-s8",
+          "speaker": "Ben",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Okay, deal. Lastly, the Policy & Subsidies conclusion — right now it's just two tiny bullet points. Doesn't it look a bit thin?",
+          "vi": "Được, chốt nhé. Cuối cùng là phần kết Chính sách & Trợ giá — hiện tại mới chỉ có 2 gạch đầu dòng nhỏ xíu. Trông hơi mỏng phải không?",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            10
+          ]
+        },
+        {
+          "id": "lp3-d2-s9",
+          "speaker": "Chloe",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "You're right. Let's expand it by adding the latest European tax-credit data so our ending packs a punch.",
+          "vi": "Cậu nói đúng. Hãy mở rộng nó bằng cách thêm dữ liệu ưu đãi thuế mới nhất của châu Âu để đoạn kết thật ấn tượng.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            10
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp3-q6",
+          "number": 6,
+          "type": "matching-features",
+          "prompt": "Section 1: Offshore Wind (Điện Gió Ngoài Khơi)",
+          "answer": "B",
+          "evidenceQuote": "We really need to trim half the turbine specs. — Fair point — let's cut it down then.",
+          "evidenceSentenceId": "lp3-d2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Shorten / cut some material",
+              "inPassage": "trim half the turbine specs / cut it down",
+              "meaningVi": "Cắt bớt thông số / rút ngắn"
+            }
+          ],
+          "explanation": "Ban đầu Chloe tưởng đã ổn (bẫy C), nhưng Ben chỉ ra tốn tận 4 phút và cần cắt bớt (`trim / cut it down`), Chloe đồng ý (`Fair point`) → **B**.",
+          "trapNoteVi": "Bẫy ý kiến ban đầu bị thuyết phục ngược lại: Không chọn C theo câu đầu của Chloe."
+        },
+        {
+          "id": "lp3-q7",
+          "number": 7,
+          "type": "matching-features",
+          "prompt": "Section 2: Solar Rooftops (Điện Mặt Trời Áp Mái)",
+          "answer": "A",
+          "evidenceQuote": "I'll pull this year's national grid figures and build out that slide with fresh numbers.",
+          "evidenceSentenceId": "lp3-d2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Expand it with more recent data",
+              "inPassage": "build out that slide with fresh numbers (this year's figures)",
+              "meaningVi": "Mở rộng slide với số liệu mới năm nay"
+            }
+          ],
+          "explanation": "Số liệu 2018 bị cũ, Ben đề xuất lấy số liệu năm nay và mở rộng slide (`build out with fresh numbers`) → **A**.",
+          "trapNoteVi": "'Build out' = mở rộng, phát triển thêm chi tiết."
+        },
+        {
+          "id": "lp3-q8",
+          "number": 8,
+          "type": "matching-features",
+          "prompt": "Section 3: Geothermal Case Study (Địa nhiệt)",
+          "answer": "D",
+          "evidenceQuote": "why don't we swap it out for Kenya's Olkaria geothermal plant instead?",
+          "evidenceSentenceId": "lp3-d2-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Replace it with a better example",
+              "inPassage": "swap it out for Kenya's Olkaria geothermal plant",
+              "meaningVi": "Đổi sang ví dụ nhà máy Olkaria ở Kenya"
+            }
+          ],
+          "explanation": "Ví dụ Iceland quá quen thuộc trong sách giáo khoa nên hai bạn đồng ý đổi sang ví dụ mới ở Kenya (`swap it out for...`) → **D**.",
+          "trapNoteVi": "'Swap X out for Y' = thay thế X bằng Y."
+        },
+        {
+          "id": "lp3-q9",
+          "number": 9,
+          "type": "matching-features",
+          "prompt": "Section 4: Battery Storage (Lưu trữ Pin)",
+          "answer": "C",
+          "evidenceQuote": "No, leave Battery Storage exactly as it is — the balance... is spot on.",
+          "evidenceSentenceId": "lp3-d2-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Keep it unchanged",
+              "inPassage": "leave Battery Storage exactly as it is",
+              "meaningVi": "Giữ nguyên đúng như hiện tại"
+            }
+          ],
+          "explanation": "Ben hỏi có nên thêm sơ đồ không (bẫy A), nhưng Chloe gạt đi và bảo giữ nguyên (`leave... exactly as it is`), Ben chốt `'Okay, deal'` → **C**.",
+          "trapNoteVi": "'Spot on' = hoàn toàn chính xác, chuẩn không cần chỉnh."
+        },
+        {
+          "id": "lp3-q10",
+          "number": 10,
+          "type": "matching-features",
+          "prompt": "Section 5: Policy & Subsidies (Chính sách & Trợ giá)",
+          "answer": "A",
+          "evidenceQuote": "Let's expand it by adding the latest European tax-credit data",
+          "evidenceSentenceId": "lp3-d2-s9",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Expand it with more recent data",
+              "inPassage": "expand it by adding the latest European tax-credit data",
+              "meaningVi": "Mở rộng bằng dữ liệu ưu đãi thuế mới nhất"
+            }
+          ],
+          "explanation": "Phần kết hiện quá mỏng (`a bit thin`), hai bạn quyết định mở rộng bằng dữ liệu ưu đãi thuế mới nhất → **A** (lưu ý: trong Matching, một chữ cái như A có thể xuất hiện 2 lần!).",
+          "trapNoteVi": "Đừng loại A chỉ vì đã dùng ở câu 7 — Part 3 Matching thường lặp lại 1–2 lựa chọn."
+        }
+      ]
+    }
+  ]
+}

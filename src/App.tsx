@@ -16,6 +16,11 @@ import { ToeicExamHub } from './modules/toeic/ToeicExamHub';
 import { ReadingHub } from './modules/reading/ReadingHub';
 import { ListeningHub } from './modules/listening/ListeningHub';
 import { WritingHub } from './modules/writing/WritingHub';
+import { IeltsOverviewPage } from './modules/ielts/IeltsOverviewPage';
+import { IeltsPracticePage } from './modules/ielts/IeltsPracticePage';
+import { IeltsTestsBankPage } from './modules/ielts/IeltsTestsBankPage';
+import { IeltsReadingView } from './modules/ielts/IeltsReadingView';
+import { IeltsListeningView } from './modules/ielts/IeltsListeningView';
 import { MyVocabView } from './modules/personal/MyVocabView';
 import { MyNotesView } from './modules/personal/MyNotesView';
 import { AnalyticsView } from './modules/analytics/AnalyticsView';
@@ -122,6 +127,64 @@ const AppShell: React.FC = () => {
 
               <Route path="/listening" element={<Navigate to="/listening/part-1" replace />} />
               <Route path="/listening/:part" element={<ListeningHub />} />
+
+              {/* IELTS Module Routes — Protected by dedicated ErrorBoundary */}
+              <Route
+                path="/ielts"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Tổng quan">
+                    <IeltsOverviewPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/practice"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Luyện dạng bài">
+                    <IeltsPracticePage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/tests"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Kho đề IELTS">
+                    <IeltsTestsBankPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/reading"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Reading">
+                    <IeltsReadingView />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/reading/:testId"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Reading">
+                    <IeltsReadingView />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/listening"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Listening">
+                    <IeltsListeningView />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/ielts/listening/:testId"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="IELTS Listening">
+                    <IeltsListeningView />
+                  </ErrorBoundary>
+                }
+              />
 
               <Route path="/writing" element={<Navigate to="/writing/translation" replace />} />
               <Route path="/writing/:mode" element={<WritingHub />} />

@@ -1,0 +1,626 @@
+{
+  "id": "listening-part1",
+  "skill": "listening",
+  "order": 1,
+  "title": "Part 1: Form & Note Completion (Bẫy sửa thông tin)",
+  "shortTitle": "Part 1: Form & Bẫy sửa lời",
+  "badge": "PART 1 • DỄ GHI ĐIỂM",
+  "subtitle": "Hội thoại đời sống 2 người: điền tên đánh vần, mã bưu điện, ngày tháng, giá tiền và tránh bẫy tự sửa lời phút chót.",
+  "file": "listening-part1.json",
+  "drillCount": 3,
+  "questionCount": 12,
+  "strategy": {
+    "summary5s": "Nghe chính xác chi tiết thực tế (tên, số, ngày, giá) và LUÔN chờ thêm 1–2 giây đề phòng người nói tự sửa lại thông tin vừa nêu.",
+    "inOrder": true,
+    "orderNoteVi": "100% đáp án xuất hiện đúng theo thứ tự từ trên xuống dưới của biểu mẫu (Form).",
+    "steps": [
+      {
+        "title": "Bước 1: Dự đoán loại từ & giới hạn từ (Word Limit)",
+        "detailVi": "Đọc kỹ giới hạn (ví dụ: ONE WORD AND/OR A NUMBER). Nhìn từ trước/sau chỗ trống để đoán sẵn cần nghe tên riêng, ngày tháng, giá tiền hay danh từ."
+      },
+      {
+        "title": "Bước 2: Bắt tín hiệu đánh vần & chữ số dễ nhầm",
+        "detailVi": "Cảnh giác cặp chữ dễ nhầm: A/E/I, G/J, M/N, B/P, và double letters (double L = LL). Chú ý 'oh' = số 0 trong số điện thoại/mã số."
+      },
+      {
+        "title": "Bước 3: Chờ xác nhận cuối cùng (Distractor Check)",
+        "detailVi": "Khi nghe thấy một con số hoặc ngày tháng, ĐỪNG vội bỏ qua câu tiếp theo — rất hay có 'Oh sorry, I meant...' hoặc 'Actually, that one is full'."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy tự sửa thông tin (Self-correction)",
+        "detailVi": "Người nói đưa ra ngày/giá/mã đầu tiên rồi lập tức đính chính bằng 'Oh wait', 'Actually', 'Sorry, that's my old postcode'."
+      },
+      {
+        "title": "Bẫy đánh vần gần giống",
+        "detailVi": "Nhân viên đoán cách viết phổ biến ('Is that K-E-L-L-Y?') và khách sửa lại ('Actually, there is an E before the Y: K-E-L-L-E-Y')."
+      },
+      {
+        "title": "Bẫy giá gốc vs giá ưu đãi / tiền cọc",
+        "detailVi": "Câu hỏi hỏi 'Deposit' (tiền cọc) hoặc 'Discounted rate' (giá giảm), nhưng băng đọc cả giá gốc để gây nhiễu."
+      }
+    ],
+    "keySignals": [
+      "Actually, sorry...",
+      "Oh wait, that was...",
+      "With a double...",
+      "No, I meant...",
+      "That's fully booked"
+    ]
+  },
+  "drills": [
+    {
+      "id": "lp1-d1",
+      "title": "Bài nghe 1: Đăng ký hội viên Lakeside Sports Centre",
+      "context": "Một khách hàng gọi điện đăng ký gói tập thể thao mới với nhân viên lễ tân.",
+      "accentLabel": "UK & US Voices",
+      "instruction": "Write ONE WORD AND/OR A NUMBER for each answer.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "script": [
+        {
+          "id": "lp1-d1-s1",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Good morning, Lakeside Sports Centre. How can I help you today?",
+          "vi": "Chào buổi sáng, Trung tâm Thể thao Lakeside. Tôi có thể giúp gì cho anh hôm nay?"
+        },
+        {
+          "id": "lp1-d1-s2",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Hi, I'd like to sign up for an annual gym and swimming membership, please.",
+          "vi": "Chào chị, tôi muốn đăng ký gói hội viên phòng gym và bơi lội theo năm."
+        },
+        {
+          "id": "lp1-d1-s3",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Certainly. Can I take your surname first? Is that Kelly, K-E-L-L-Y?",
+          "vi": "Chắc chắn rồi. Tôi xin họ của anh trước nhé? Là Kelly, K-E-L-L-Y phải không?",
+          "isDistractor": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "lp1-d1-s4",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Nearly, but there's an extra E before the Y. So it's K-E-L-L-E-Y, Daniel Kelley.",
+          "vi": "Gần đúng rồi, nhưng có thêm chữ E trước chữ Y nữa. Nên là K-E-L-L-E-Y, Daniel Kelley.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "lp1-d1-s5",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Got it, thank you. And what is your current postcode for our registration form?",
+          "vi": "Tôi ghi nhận rồi, cảm ơn anh. Và mã bưu điện hiện tại của anh cho mẫu đăng ký là gì ạ?"
+        },
+        {
+          "id": "lp1-d1-s6",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "It's NW4 6PR. Oh, hang on, sorry — that's my old flat! I moved last month, so my new postcode is NW4 8TR.",
+          "vi": "Là NW4 6PR. Ồ, khoan đã, xin lỗi — đó là căn hộ cũ của tôi! Tôi chuyển nhà tháng trước nên mã bưu điện mới là NW4 8TR.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            2
+          ]
+        },
+        {
+          "id": "lp1-d1-s7",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "No problem at all, NW4 8TR. Now, when would you like your induction session? We had a slot on the eleventh of October, but someone just took it. The next available date is the eighteenth of October.",
+          "vi": "Không sao đâu ạ, NW4 8TR. Giờ anh muốn buổi hướng dẫn ban đầu vào ngày nào? Bên tôi có một suất ngày 11 tháng 10 nhưng vừa có người đặt mất. Ngày trống tiếp theo là 18 tháng 10.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            3
+          ]
+        },
+        {
+          "id": "lp1-d1-s8",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "The eighteenth of October works great for me. And how much is the annual fee? I saw three hundred and ninety pounds on your poster.",
+          "vi": "Ngày 18 tháng 10 rất tiện cho tôi. Và phí thường niên là bao nhiêu ạ? Tôi thấy ghi 390 bảng trên áp phích.",
+          "isDistractor": true,
+          "questionNumbers": [
+            4
+          ]
+        },
+        {
+          "id": "lp1-d1-s9",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "That's our standard rate, yes, but because you live in the local borough, you qualify for the resident discount, bringing the total down to three hundred and forty-five pounds.",
+          "vi": "Đó là mức giá tiêu chuẩn ạ, nhưng vì anh sống trong quận địa phương nên anh đủ điều kiện hưởng ưu đãi cư dân, giảm tổng cộng còn 345 bảng.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            4
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp1-q1",
+          "number": 1,
+          "type": "fill-blank",
+          "prompt": "Member Surname: Daniel ______",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "Kelley",
+          "acceptedAnswers": [
+            "Kelley",
+            "KELLEY",
+            "kelley"
+          ],
+          "evidenceQuote": "there's an extra E before the Y. So it's K-E-L-L-E-Y, Daniel Kelley.",
+          "evidenceSentenceId": "lp1-d1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Member Surname",
+              "inPassage": "take your surname... K-E-L-L-E-Y",
+              "meaningVi": "Họ của hội viên (chú ý chữ E trước Y)"
+            }
+          ],
+          "explanation": "Nhân viên đoán là K-E-L-L-Y (bẫy), nhưng khách hàng đính chính ngay rằng có thêm chữ E trước chữ Y → **Kelley**.",
+          "trapNoteVi": "Bẫy đánh vần: Không ghi theo phỏng đoán đầu tiên 'Kelly' của lễ tân mà phải nghe trọn vẹn phần khách đánh vần lại."
+        },
+        {
+          "id": "lp1-q2",
+          "number": 2,
+          "type": "fill-blank",
+          "prompt": "Current Postcode: ______",
+          "wordLimit": "A POSTCODE",
+          "answer": "NW4 8TR",
+          "acceptedAnswers": [
+            "NW4 8TR",
+            "NW48TR",
+            "nw4 8tr",
+            "nw48tr"
+          ],
+          "evidenceQuote": "I moved last month, so my new postcode is NW4 8TR.",
+          "evidenceSentenceId": "lp1-d1-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Current Postcode",
+              "inPassage": "my new postcode is NW4 8TR",
+              "meaningVi": "Mã bưu điện hiện tại = mã bưu điện mới sau khi chuyển nhà"
+            }
+          ],
+          "explanation": "Khách hàng lỡ đọc mã cũ `NW4 6PR` rồi tự sửa bằng cụm báo hiệu `'Oh, hang on, sorry — that's my old flat!'` và cung cấp mã mới **NW4 8TR**.",
+          "trapNoteVi": "Bẫy tự sửa lời (Self-correction): Tín hiệu 'Oh, hang on, sorry' phủ định hoàn toàn thông tin ngay trước đó."
+        },
+        {
+          "id": "lp1-q3",
+          "number": 3,
+          "type": "fill-blank",
+          "prompt": "Induction Session Date: ______ October",
+          "wordLimit": "A NUMBER / ORDINAL",
+          "answer": "18",
+          "acceptedAnswers": [
+            "18",
+            "18th",
+            "eighteenth"
+          ],
+          "evidenceQuote": "The next available date is the eighteenth of October.",
+          "evidenceSentenceId": "lp1-d1-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Induction Session Date",
+              "inPassage": "next available date is the eighteenth of October",
+              "meaningVi": "Ngày trống tiếp theo cho buổi hướng dẫn là 18/10"
+            }
+          ],
+          "explanation": "Ngày 11/10 (`eleventh`) đã có người đặt mất (`someone just took it`), nên ngày được chốt là **18** (hoặc `18th`). Chú ý câu hỏi đã có sẵn từ `October` nên chỉ điền số ngày.",
+          "trapNoteVi": "Bẫy suất đã hết: Luôn nghe xem ngày nhắc đầu tiên còn trống hay đã bị đặt rồi."
+        },
+        {
+          "id": "lp1-q4",
+          "number": 4,
+          "type": "fill-blank",
+          "prompt": "Total Annual Fee to Pay: £______",
+          "wordLimit": "A NUMBER",
+          "answer": "345",
+          "acceptedAnswers": [
+            "345",
+            "£345"
+          ],
+          "evidenceQuote": "bringing the total down to three hundred and forty-five pounds.",
+          "evidenceSentenceId": "lp1-d1-s9",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Total Annual Fee to Pay",
+              "inPassage": "bringing the total down to three hundred and forty-five pounds",
+              "meaningVi": "Tổng phí thực đóng sau giảm giá cư dân"
+            }
+          ],
+          "explanation": "Mức `£390` là giá tiêu chuẩn trên poster, nhưng anh được giảm giá cư dân địa phương nên tổng thực đóng là **345**.",
+          "trapNoteVi": "Bẫy giá gốc vs giá sau ưu đãi: Phí phải trả cuối cùng mới là đáp án."
+        }
+      ]
+    },
+    {
+      "id": "lp1-d2",
+      "title": "Bài nghe 2: Đặt lịch khám tại Oakwood Dental Clinic",
+      "context": "Bệnh nhân gọi điện đặt lịch khám răng và cung cấp địa chỉ, mã hồ sơ cùng yêu cầu điều trị.",
+      "accentLabel": "UK & US Voices",
+      "instruction": "Write ONE WORD AND/OR A NUMBER for each answer.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "script": [
+        {
+          "id": "lp1-d2-s1",
+          "speaker": "Clinic Staff",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Oakwood Dental Clinic, Mark speaking. How may I assist you?",
+          "vi": "Phòng khám Nha khoa Oakwood, Mark nghe máy. Tôi có thể giúp gì cho chị?"
+        },
+        {
+          "id": "lp1-d2-s2",
+          "speaker": "Patient",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Hello, I'm a new patient and I need to book an appointment this week. My address is twenty-four Brampton Road — that's B-R-A-M-P-T-O-N.",
+          "vi": "Xin chào, tôi là bệnh nhân mới và cần đặt lịch hẹn tuần này. Địa chỉ của tôi là số 24 đường Brampton — đánh vần là B-R-A-M-P-T-O-N.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            5
+          ]
+        },
+        {
+          "id": "lp1-d2-s3",
+          "speaker": "Clinic Staff",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Thanks. Let me generate a patient reference code for you. It starts with D-C, followed by seven, four, two. Wait — let me check the screen... yes, D-C-7-4-2.",
+          "vi": "Cảm ơn chị. Để tôi tạo mã hồ sơ bệnh nhân cho chị. Bắt đầu bằng D-C, theo sau là 7, 4, 2. Khoan để tôi xem lại màn hình... đúng rồi, DC742.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            6
+          ]
+        },
+        {
+          "id": "lp1-d2-s4",
+          "speaker": "Patient",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Great, I've noted that down. Could I come in around nine thirty on Friday morning?",
+          "vi": "Tuyệt, tôi đã ghi lại. Tôi có thể đến khoảng 9 giờ 30 sáng thứ Sáu được không?",
+          "isDistractor": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "lp1-d2-s5",
+          "speaker": "Clinic Staff",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Dr. Patel is in surgery until ten fifteen, so nine thirty isn't possible. However, she has an opening at ten forty-five.",
+          "vi": "Bác sĩ Patel có ca tiểu phẫu đến 10 giờ 15, nên 9 giờ 30 không được. Tuy nhiên, bác sĩ trống lịch lúc 10 giờ 45.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "lp1-d2-s6",
+          "speaker": "Patient",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Ten forty-five is fine. Just so you know, I originally wanted a routine cleaning, but one of my back teeth chipped yesterday, so I actually need a filling.",
+          "vi": "10 giờ 45 ổn ạ. Báo trước để anh biết, ban đầu tôi chỉ định lấy cao răng định kỳ, nhưng hôm qua một chiếc răng hàm bị mẻ nên thực ra tôi cần trám răng.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            8
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp1-q5",
+          "number": 5,
+          "type": "fill-blank",
+          "prompt": "Patient Address: 24 ______ Road",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "Brampton",
+          "acceptedAnswers": [
+            "Brampton",
+            "brampton"
+          ],
+          "evidenceQuote": "My address is twenty-four Brampton Road — that's B-R-A-M-P-T-O-N.",
+          "evidenceSentenceId": "lp1-d2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "24 ______ Road",
+              "inPassage": "twenty-four Brampton Road",
+              "meaningVi": "Số 24 đường Brampton"
+            }
+          ],
+          "explanation": "Bệnh nhân đọc rõ tên đường và đánh vần từng chữ `B-R-A-M-P-T-O-N` → **Brampton**. Chú ý chữ `M` và `P` liền nhau.",
+          "trapNoteVi": "Cảnh giác cụm phụ âm 'MP' dễ bị nghe nhầm thành 'N' (Branton)."
+        },
+        {
+          "id": "lp1-q6",
+          "number": 6,
+          "type": "fill-blank",
+          "prompt": "Patient Reference Code: ______",
+          "wordLimit": "LETTERS AND NUMBERS",
+          "answer": "DC742",
+          "acceptedAnswers": [
+            "DC742",
+            "dc742",
+            "DC 742"
+          ],
+          "evidenceQuote": "yes, D-C-7-4-2.",
+          "evidenceSentenceId": "lp1-d2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Patient Reference Code",
+              "inPassage": "patient reference code... D-C-7-4-2",
+              "meaningVi": "Mã hồ sơ bệnh nhân"
+            }
+          ],
+          "explanation": "Nhân viên đọc rõ mã gồm hai chữ cái `D-C` và ba chữ số `7-4-2` → **DC742**.",
+          "trapNoteVi": "Ghi liền mã chữ + số chính xác, cẩn thận không nhầm chữ D với B hoặc T."
+        },
+        {
+          "id": "lp1-q7",
+          "number": 7,
+          "type": "fill-blank",
+          "prompt": "Confirmed Appointment Time (Friday): ______ a.m.",
+          "wordLimit": "A TIME",
+          "answer": "10:45",
+          "acceptedAnswers": [
+            "10:45",
+            "10.45",
+            "1045",
+            "ten forty-five"
+          ],
+          "evidenceQuote": "However, she has an opening at ten forty-five.",
+          "evidenceSentenceId": "lp1-d2-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Confirmed Appointment Time",
+              "inPassage": "an opening at ten forty-five... Ten forty-five is fine",
+              "meaningVi": "Giờ hẹn được xác nhận là 10:45"
+            }
+          ],
+          "explanation": "Có 3 mốc giờ xuất hiện: `9:30` (khách đề xuất nhưng bị từ chối), `10:15` (giờ bác sĩ xong ca tiểu phẫu — bẫy), và **10:45** (giờ trống duy nhất được hai bên chốt).",
+          "trapNoteVi": "Bẫy nhiều mốc giờ: Loại trừ giờ bận (9:30) và giờ kết thúc việc khác (10:15)."
+        },
+        {
+          "id": "lp1-q8",
+          "number": 8,
+          "type": "fill-blank",
+          "prompt": "Treatment Needed: a ______",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "filling",
+          "acceptedAnswers": [
+            "filling",
+            "Filling"
+          ],
+          "evidenceQuote": "I originally wanted a routine cleaning, but... I actually need a filling.",
+          "evidenceSentenceId": "lp1-d2-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Treatment Needed",
+              "inPassage": "actually need a filling",
+              "meaningVi": "Dịch vụ thực sự cần là trám răng"
+            }
+          ],
+          "explanation": "Bệnh nhân nhắc `'originally wanted a routine cleaning'` (bẫy dự định ban đầu), sau đó dùng `'but... actually need'` để chốt đáp án **filling**.",
+          "trapNoteVi": "Bẫy 'originally... but actually...': Luôn chọn vế sau từ 'but / actually'."
+        }
+      ]
+    },
+    {
+      "id": "lp1-d3",
+      "title": "Bài nghe 3: Đặt phòng Riverside Homestay",
+      "context": "Sinh viên quốc tế gọi điện đặt chỗ ở homestay và thống nhất chế độ ăn, ngày đến và tiền cọc.",
+      "accentLabel": "UK & US Voices",
+      "instruction": "Write ONE WORD AND/OR A NUMBER for each answer.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "script": [
+        {
+          "id": "lp1-d3-s1",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Hello, Riverside Homestay Agency. Let's finalise your booking form. First, do you have any dietary requirements? Your email mentioned vegan.",
+          "vi": "Xin chào, Đại lý Homestay Riverside. Hãy hoàn tất đơn đặt phòng nhé. Đầu tiên, bạn có yêu cầu ăn uống đặc biệt nào không? Email của bạn có nhắc đến thuần chay (vegan).",
+          "isDistractor": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "lp1-d3-s2",
+          "speaker": "Student",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Oh, that was a typo on my part! I still eat dairy and eggs, so I'm actually vegetarian, not vegan.",
+          "vi": "Ồ, đó là lỗi gõ nhầm của tôi! Tôi vẫn ăn sữa và trứng, nên thực ra tôi ăn chay thường (vegetarian), không phải thuần chay.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "lp1-d3-s3",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Noted — vegetarian. And you're scheduled to arrive next Wednesday, correct?",
+          "vi": "Đã ghi nhận — ăn chay thường. Và bạn dự kiến đến vào thứ Tư tuần sau, đúng không?",
+          "isDistractor": true,
+          "questionNumbers": [
+            10
+          ]
+        },
+        {
+          "id": "lp1-d3-s4",
+          "speaker": "Student",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "My airline just rescheduled my flight, so I won't land until Thursday afternoon now.",
+          "vi": "Hãng hàng không vừa đổi lịch chuyến bay của tôi, nên giờ tôi phải đến chiều thứ Năm mới hạ cánh.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            10
+          ]
+        },
+        {
+          "id": "lp1-d3-s5",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "No worries, I'll inform the host family. For the bedroom, they don't have a garden view left, but they can offer you a bright upstairs room with a balcony.",
+          "vi": "Đừng lo, tôi sẽ báo gia đình chủ nhà. Về phòng ngủ, họ không còn phòng nhìn ra vườn, nhưng có thể xếp cho bạn một phòng tầng trên sáng sủa có ban công.",
+          "isDistractor": true,
+          "isAnswerCue": true,
+          "questionNumbers": [
+            11
+          ]
+        },
+        {
+          "id": "lp1-d3-s6",
+          "speaker": "Student",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "A balcony sounds lovely! Finally, do I pay the full weekly rent of two hundred and fifty pounds today?",
+          "vi": "Có ban công nghe tuyệt quá! Cuối cùng, hôm nay tôi có phải trả toàn bộ tiền thuê tuần 250 bảng không?",
+          "isDistractor": true,
+          "questionNumbers": [
+            12
+          ]
+        },
+        {
+          "id": "lp1-d3-s7",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Not today — to reserve the room, you only need to transfer a refundable deposit of one hundred and eighty pounds.",
+          "vi": "Không cần hôm nay đâu — để giữ phòng, bạn chỉ cần chuyển khoản tiền đặt cọc có hoàn lại là 180 bảng thôi.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            12
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "lp1-q9",
+          "number": 9,
+          "type": "fill-blank",
+          "prompt": "Dietary Requirement: ______",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "vegetarian",
+          "acceptedAnswers": [
+            "vegetarian",
+            "Vegetarian"
+          ],
+          "evidenceQuote": "I'm actually vegetarian, not vegan.",
+          "evidenceSentenceId": "lp1-d3-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Dietary Requirement",
+              "inPassage": "actually vegetarian, not vegan",
+              "meaningVi": "Chế độ ăn thực tế là vegetarian"
+            }
+          ],
+          "explanation": "Nhân viên đọc thông tin sai từ email (`vegan`), sinh viên sửa ngay do gõ nhầm (`typo`) → đáp án đúng là **vegetarian**.",
+          "trapNoteVi": "Cẩn thận chính tả từ 'vegetarian' (v-e-g-e-t-a-r-i-a-n) — rất hay viết sai thành 'vegeterian'."
+        },
+        {
+          "id": "lp1-q10",
+          "number": 10,
+          "type": "fill-blank",
+          "prompt": "New Arrival Day: ______",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "Thursday",
+          "acceptedAnswers": [
+            "Thursday",
+            "thursday"
+          ],
+          "evidenceQuote": "I won't land until Thursday afternoon now.",
+          "evidenceSentenceId": "lp1-d3-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "New Arrival Day",
+              "inPassage": "rescheduled my flight... land until Thursday",
+              "meaningVi": "Ngày đến mới sau khi đổi chuyến bay"
+            }
+          ],
+          "explanation": "Lịch cũ là `Wednesday`, nhưng chuyến bay bị đổi lịch sang chiều **Thursday**.",
+          "trapNoteVi": "Phân biệt kỹ phát âm giữa Tuesday / Thursday và chính tả chuẩn của các thứ trong tuần."
+        },
+        {
+          "id": "lp1-q11",
+          "number": 11,
+          "type": "fill-blank",
+          "prompt": "Room Feature Available: a ______",
+          "wordLimit": "ONE WORD ONLY",
+          "answer": "balcony",
+          "acceptedAnswers": [
+            "balcony",
+            "Balcony"
+          ],
+          "evidenceQuote": "they can offer you a bright upstairs room with a balcony.",
+          "evidenceSentenceId": "lp1-d3-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Room Feature Available",
+              "inPassage": "can offer you a bright upstairs room with a balcony",
+              "meaningVi": "Tiện ích phòng hiện có là ban công"
+            }
+          ],
+          "explanation": "Phòng nhìn ra vườn (`garden view`) đã hết (`don't have... left`), tiện ích hiện có là **balcony**.",
+          "trapNoteVi": "Bẫy phủ định 'don't have X left, but can offer Y'."
+        },
+        {
+          "id": "lp1-q12",
+          "number": 12,
+          "type": "fill-blank",
+          "prompt": "Booking Deposit Required Today: £______",
+          "wordLimit": "A NUMBER",
+          "answer": "180",
+          "acceptedAnswers": [
+            "180",
+            "£180"
+          ],
+          "evidenceQuote": "you only need to transfer a refundable deposit of one hundred and eighty pounds.",
+          "evidenceSentenceId": "lp1-d3-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Booking Deposit Required Today",
+              "inPassage": "transfer a refundable deposit of one hundred and eighty pounds",
+              "meaningVi": "Tiền cọc cần chuyển hôm nay"
+            }
+          ],
+          "explanation": "`£250` là tiền thuê cả tuần (`full weekly rent`), không phải trả hôm nay. Tiền đặt cọc cần chuyển là **180**.",
+          "trapNoteVi": "Đọc kỹ danh từ khóa 'Deposit' vs 'Weekly rent' để không ghi nhầm số 250."
+        }
+      ]
+    }
+  ]
+}

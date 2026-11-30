@@ -36,7 +36,7 @@ def make_passage_doc(
         ],
     }
     if table is not None:
-        doc["table"] = table
+        doc["tableData"] = table
     return doc
 
 
@@ -698,7 +698,7 @@ NEW_DOUBLES = [
             make_passage_doc(
                 "p7-d10-doc2",
                 "Passage 2: Workshop Schedule",
-                "Schedule / Table",
+                "Schedule",
                 "March Leadership Workshop Calendar — Northstar Logistics",
                 [("Registration Portal", "intranet.northstarlogistics.com/learning"), ("Support", "learning@northstarlogistics.com")],
                 [
@@ -1133,7 +1133,7 @@ NEW_TRIPLES = [
             make_passage_doc(
                 "p7-t7-doc2",
                 "Passage 2: Catering Menu",
-                "Schedule / Table",
+                "Schedule",
                 "Saffron & Olive — Corporate Catering Packages (Minimum 25 Guests)",
                 [("Booking Lead Time", "At least 5 business days ahead"), ("Setup & Delivery", "$95 flat fee (waived for orders over $2,000)")],
                 [
@@ -1434,7 +1434,7 @@ NEW_TRIPLES = [
             make_passage_doc(
                 "p7-t9-doc2",
                 "Passage 2: Approved Vendor Registry",
-                "Schedule / Table",
+                "Schedule",
                 "City of Portland — Approved Green Lighting Contractors (2026 Registry)",
                 [("Updated", "March 25"), ("Minimum Warranty Required", "5 years on LED fixtures")],
                 [
@@ -1575,23 +1575,40 @@ def merge_sets(path: Path, new_sets: list[dict]) -> list[dict]:
 
 def update_reading_meta() -> None:
     p5_files = [
-        ("p5-core", "Part 5 Core (30 câu nền tảng)", "part5_core.json"),
-        ("p5-batch1", "Part 5 Batch 1 (50 câu ETS chuẩn)", "part5_batch1.json"),
-        ("p5-batch2", "Part 5 Batch 2 (50 câu ETS 700–900+)", "part5_batch2.json"),
-        ("p5-batch3", "Part 5 Batch 3 (70 câu mở rộng đủ 9 chuyên đề)", "part5_batch3.json"),
+        ("part5_core", "Bộ cốt lõi (Core 30 câu)", "part5_core.json"),
+        ("part5_batch1", "Bộ mở rộng 1 — Ngữ pháp cốt lõi & Mệnh đề (50 câu)", "part5_batch1.json"),
+        ("part5_batch2", "Bộ mở rộng 2 — Liên từ, Câu phức & Từ vựng (50 câu)", "part5_batch2.json"),
+        ("part5_batch3", "Bộ mở rộng 3 — Tổng hợp 9 chuyên đề ETS (70 câu)", "part5_batch3.json"),
     ]
     p5_batches = []
     p5_total = 0
+    topic_order = [
+        "Từ loại (Word Form)",
+        "Thì & Hòa hợp chủ vị",
+        "Thể bị động (Passive Voice)",
+        "Mệnh đề quan hệ & Rút gọn",
+        "Liên từ & Giới từ",
+        "Phân từ / V-ing / To-V",
+        "Câu điều kiện & So sánh",
+        "Đại từ, Từ hạn định & Lượng từ",
+        "Từ vựng & Collocations công sở",
+    ]
+    seen_topics: list[str] = list(topic_order)
     for bid, label, fn in p5_files:
-        cnt = len(json.loads((READING_DIR / fn).read_text(encoding="utf-8")))
+        items = json.loads((READING_DIR / fn).read_text(encoding="utf-8"))
+        for it in items:
+            t = it.get("topic")
+            if t and t not in seen_topics:
+                seen_topics.append(t)
+        cnt = len(items)
         p5_total += cnt
         p5_batches.append({"id": bid, "label": label, "file": fn, "count": cnt})
 
     p6_files = [
-        ("p6-core", "Part 6 Core (4 đoạn nền tảng)", "part6_core.json"),
-        ("p6-set1", "Part 6 Set 1 (10 đoạn ETS chuẩn)", "part6_set1.json"),
-        ("p6-set2", "Part 6 Set 2 (10 đoạn ETS 700–900+)", "part6_set2.json"),
-        ("p6-set3", "Part 6 Set 3 (12 đoạn mở rộng đa thể loại)", "part6_set3.json"),
+        ("part6_core", "Bộ cốt lõi (Core — 4 đoạn / 16 câu)", "part6_core.json"),
+        ("part6_set1", "Bộ mở rộng 1 — Email & Memo (10 đoạn / 40 câu)", "part6_set1.json"),
+        ("part6_set2", "Bộ mở rộng 2 — Notice, Quảng cáo & Bản tin (10 đoạn / 40 câu)", "part6_set2.json"),
+        ("part6_set3", "Bộ mở rộng 3 — Đa thể loại ETS chuẩn (12 đoạn / 48 câu)", "part6_set3.json"),
     ]
     p6_batches = []
     p6_passages = 0
@@ -1605,14 +1622,14 @@ def update_reading_meta() -> None:
             "id": bid,
             "label": label,
             "file": fn,
-            "count": len(items),
+            "passageCount": len(items),
             "questionCount": q_cnt,
         })
 
     p7_files = [
-        ("p7-single", "Part 7 Single Passages", "part7_single.json", "single"),
-        ("p7-double", "Part 7 Double Passages", "part7_double.json", "double"),
-        ("p7-triple", "Part 7 Triple Passages", "part7_triple.json", "triple"),
+        ("part7_single", "Đoạn đơn (Single Passage", "part7_single.json", "single"),
+        ("part7_double", "Đoạn kép (Double Passage", "part7_double.json", "double"),
+        ("part7_triple", "Đoạn ba (Triple Passage", "part7_triple.json", "triple"),
     ]
     p7_batches = []
     p7_sets = 0
@@ -1626,21 +1643,31 @@ def update_reading_meta() -> None:
         counts_by_type[ptype] = len(items)
         p7_batches.append({
             "id": bid,
-            "label": f"{base_label} ({len(items)} bộ • {q_cnt} câu)",
-            "file": fn,
+            "label": f"{base_label} — {len(items)} bài)",
             "passageCountType": ptype,
-            "count": len(items),
+            "file": fn,
+            "setCount": len(items),
             "questionCount": q_cnt,
         })
 
     meta = {
         "updatedAt": date.today().isoformat(),
-        "part5": {"totalQuestions": p5_total, "batches": p5_batches},
-        "part6": {"totalPassages": p6_passages, "totalQuestions": p6_questions, "batches": p6_batches},
+        "part5": {
+            "totalQuestions": p5_total,
+            "topics": seen_topics,
+            "batches": p5_batches,
+        },
+        "part6": {
+            "totalPassages": p6_passages,
+            "totalQuestions": p6_questions,
+            "batches": p6_batches,
+        },
         "part7": {
             "totalSets": p7_sets,
             "totalQuestions": p7_questions,
-            "countsByType": counts_by_type,
+            "singleCount": counts_by_type["single"],
+            "doubleCount": counts_by_type["double"],
+            "tripleCount": counts_by_type["triple"],
             "batches": p7_batches,
         },
     }

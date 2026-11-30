@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import {
   AttemptRecord,
   GrammarTopicProgress,
+  IeltsAttemptRecord,
   ListeningQuestionProgress,
   ListeningVocabItem,
   MasteryStatus,
@@ -55,6 +56,7 @@ const STORAGE_KEYS = {
   CUSTOM_VIDEOS: 'tmh_custom_videos_v1',
   WRONG_QUESTIONS: 'tmh_wrong_questions_v1',
   EXAM_HISTORY: 'tmh_toeic_exam_history_v1',
+  IELTS_HISTORY: 'tmh_ielts_history_v1',
   WRITING_HISTORY: 'tmh_writing_history_v1',
 };
 
@@ -111,6 +113,7 @@ interface AppContextValue {
   customVideos: VideoDetailItem[];
   wrongQuestions: WrongQuestionRecord[];
   examHistory: ToeicExamHistoryItem[];
+  ieltsHistory: IeltsAttemptRecord[];
   writingHistory: WritingSubmissionRecord[];
 
   markWordStatus: (wordId: string, status: MasteryStatus, deckId?: string) => void;
@@ -150,6 +153,7 @@ interface AppContextValue {
   resolveWrongQuestion: (questionId: string) => void;
   clearAllWrongQuestions: () => void;
   recordExamHistory: (item: Omit<ToeicExamHistoryItem, 'id' | 'timestamp'>) => void;
+  recordIeltsAttempt: (item: Omit<IeltsAttemptRecord, 'id' | 'timestamp'>) => void;
   saveWritingSubmission: (
     item: Omit<WritingSubmissionRecord, 'id' | 'timestamp' | 'attemptNumber'>
   ) => WritingSubmissionRecord;
@@ -224,6 +228,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
   const [examHistory, setExamHistory] = useState<ToeicExamHistoryItem[]>(() =>
     safeLoad(STORAGE_KEYS.EXAM_HISTORY, [])
+  );
+  const [ieltsHistory, setIeltsHistory] = useState<IeltsAttemptRecord[]>(() =>
+    safeLoad(STORAGE_KEYS.IELTS_HISTORY, [])
   );
   const [writingHistory, setWritingHistory] = useState<WritingSubmissionRecord[]>(() =>
     safeLoad(STORAGE_KEYS.WRITING_HISTORY, [])
@@ -333,6 +340,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [wrongQuestions]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.IELTS_HISTORY, JSON.stringify(ieltsHistory));
+    } catch {
+      // Ignore quota overflow
+    }
+  }, [ieltsHistory]);
+
+  useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.EXAM_HISTORY, JSON.stringify(examHistory));
   }, [examHistory]);
 
@@ -378,6 +393,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       customVideos,
       wrongQuestions,
       examHistory,
+      ieltsHistory,
       writingHistory,
       writingDrafts: readLocalWritingDrafts(),
       updatedAt: readLocalUpdatedAt() || Date.now(),
@@ -396,6 +412,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     customVideos,
     wrongQuestions,
     examHistory,
+    ieltsHistory,
     writingHistory,
   ]);
 
@@ -417,6 +434,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCustomVideos(snap.customVideos || []);
     setWrongQuestions(snap.wrongQuestions);
     setExamHistory(snap.examHistory);
+    setIeltsHistory(snap.ieltsHistory || []);
     setWritingHistory(snap.writingHistory);
     writeLocalWritingDrafts(snap.writingDrafts);
     writeLocalUpdatedAt(snap.updatedAt || Date.now());
@@ -521,6 +539,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     customVideos,
     wrongQuestions,
     examHistory,
+    ieltsHistory,
     writingHistory,
     draftSyncNonce,
     user?.id,
@@ -1315,6 +1334,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCustomVideos((prev) => prev.filter((v) => v.id !== videoId));
   }, []);
 
+  const recordIeltsAttempt = useCallback(
+    (item: Omit<IeltsAttemptRecord, 'id' | 'timestamp'>) => {
+      const record: IeltsAttemptRecord = {
+        ...item,
+        id: `ielts-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        timestamp: Date.now(),
+      };
+      setIeltsHistory((prev) => [record, ...prev].slice(0, 80));
+      touchActivity(Math.max(15, item.correctCount * 5), Math.min(5, Math.ceil(item.correctCount / 3)));
+    },
+    []
+  );
+
   return (
     <AppContext.Provider
       value={{
@@ -1334,6 +1366,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         customVideos,
         wrongQuestions,
         examHistory,
+        ieltsHistory,
         writingHistory,
         markWordStatus,
         rateWordSrs,
@@ -1353,6 +1386,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         resolveWrongQuestion,
         clearAllWrongQuestions,
         recordExamHistory,
+        recordIeltsAttempt,
         saveWritingSubmission,
         clearWritingHistory,
         addXp,

@@ -1,0 +1,413 @@
+{
+  "id": "reading-matching-info",
+  "skill": "reading",
+  "order": 4,
+  "title": "Matching Paragraph Information (Định vị Chi tiết trong Đoạn)",
+  "shortTitle": "Matching Info",
+  "badge": "Reading • Dạng 4/7",
+  "subtitle": "Luyện kỹ năng Scanning thông tin KHÔNG THEO THỨ TỰ & nhận diện Paraphrase chi tiết nhỏ",
+  "file": "reading-matching-info.json",
+  "strategy": {
+    "summary5s": "Khác với Matching Headings (ý chính cả đoạn), Matching Information tìm một CHI TIẾT CỤ THỂ (ví dụ, con số, lý do, so sánh) ẩn trong bất kỳ đoạn nào — và đáp án KHÔNG theo thứ tự.",
+    "inOrder": false,
+    "orderNoteVi": "Câu hỏi KHÔNG đi theo thứ tự bài đọc; đôi khi một đoạn văn (ví dụ Paragraph B) có thể được chọn HƠN 1 LẦN (NB: You may use any letter more than once).",
+    "steps": [
+      {
+        "title": "Bước 1 — Phân loại danh từ định danh trong câu hỏi",
+        "detailVi": "Khoanh ngay loại thông tin cần săn: 'a financial barrier', 'an example of...', 'a comparison between...', 'a historical explanation'."
+      },
+      {
+        "title": "Bước 2 — Đọc bài theo từng đoạn A → E (thay vì quét loạn cho từng câu hỏi)",
+        "detailVi": "Đọc kỹ xong đoạn A rồi đối chiếu 1 lượt tất cả 5 câu hỏi xem câu nào nằm trong đoạn A — tiết kiệm tới 50% thời gian đọc lại!"
+      },
+      {
+        "title": "Bước 3 — Xác nhận đúng Paraphrase, tránh bẫy từ khóa lẻ",
+        "detailVi": "Kiểm tra xem câu trong đoạn có thực sự chứa ĐÚNG hành động/mối quan hệ câu hỏi yêu cầu hay chỉ trùng 1 danh từ."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Quét ngược từng câu hỏi làm tốn giờ",
+        "detailVi": "Đọc đi đọc lại cả bài 5 lần cho 5 câu dễ cháy giờ; luôn đọc từng đoạn A–E và chốt luôn các câu thuộc đoạn đó."
+      },
+      {
+        "title": "Sợ chọn trùng 1 chữ cái 2 lần",
+        "detailVi": "Khi đề ghi 'You may use any letter more than once', thường chắc chắn có 1 đoạn chứa 2 đáp án!"
+      },
+      {
+        "title": "Nhầm 'a reason for' với 'a result of'",
+        "detailVi": "Đọc kỹ cấu trúc nguyên nhân vs kết quả trước khi chốt đoạn."
+      }
+    ],
+    "keySignals": [
+      "a reference to...",
+      "an explanation of why...",
+      "a comparison between...",
+      "an example of..."
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-mi-p1",
+      "title": "Passage 1: Inside the World of Geothermal District Heating (Paragraphs A–D)",
+      "topic": "Clean Energy",
+      "instruction": "Which paragraph (A–D) contains the following information? NB: You may use any letter more than once.",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "Paragraph A"
+        },
+        {
+          "key": "B",
+          "label": "Paragraph B"
+        },
+        {
+          "key": "C",
+          "label": "Paragraph C"
+        },
+        {
+          "key": "D",
+          "label": "Paragraph D"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-mi-p1-a",
+          "sentences": [
+            {
+              "id": "pt-mi-p1-s1",
+              "en": "In Reykjavik, Iceland, nearly ninety percent of residential buildings stay warm through winter using naturally heated volcanic groundwater pumped through insulated underground mains.",
+              "vi": "Tại Reykjavik (Iceland), gần 90% nhà ở được giữ ấm suốt mùa đông nhờ nước ngầm núi lửa nóng tự nhiên bơm qua các đường ống cách nhiệt ngầm."
+            },
+            {
+              "id": "pt-mi-p1-s2",
+              "en": "Even downtown sidewalks and public swimming pools are heated by leftover return water before it is reinjected into deep rock reservoirs.",
+              "vi": "Ngay cả vỉa hè trung tâm và bể bơi công cộng cũng được sưởi bằng nước hồi lưu dư trước khi bơm trả lại tầng đá sâu."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-mi-p1-b",
+          "sentences": [
+            {
+              "id": "pt-mi-p1-s3",
+              "en": "Many non-volcanic regions once assumed geothermal heating was geographically impossible for them, yet Paris has quietly heated over 250,000 apartments since the 1970s using warm sedimentary aquifers located two kilometers beneath the city.",
+              "vi": "Nhiều vùng không có núi lửa từng cho rằng sưởi địa nhiệt là bất khả thi về mặt địa lý, nhưng Paris đã âm thầm sưởi hơn 250.000 căn hộ từ thập niên 1970 bằng tầng nước trầm tích ấm nằm sâu 2 km dưới thành phố."
+            },
+            {
+              "id": "pt-mi-p1-s4",
+              "en": "Unlike wind or solar panels whose output fluctuates with clouds and calm days, deep geothermal heat operates around the clock regardless of weather.",
+              "vi": "Khác với điện gió hay pin mặt trời có sản lượng biến động theo mây và ngày lặng gió, nhiệt địa nhiệt sâu vận hành suốt ngày đêm bất kể thời tiết."
+            }
+          ],
+          "label": "B"
+        },
+        {
+          "id": "pt-mi-p1-c",
+          "sentences": [
+            {
+              "id": "pt-mi-p1-s5",
+              "en": "The chief obstacle slowing wider adoption across Europe is hefty upfront drilling expenditure: sinking a pair of two-kilometer boreholes can cost six million euros before a single home receives heat.",
+              "vi": "Rào cản chính làm chậm việc nhân rộng khắp châu Âu là chi phí khoan ban đầu nặng nề: khoan một cặp giếng sâu 2 km có thể tốn sáu triệu euro trước khi bất kỳ hộ gia đình nào nhận được nhiệt."
+            },
+            {
+              "id": "pt-mi-p1-s6",
+              "en": "Furthermore, exploratory wells occasionally encounter impermeable rock with insufficient water flow, leaving municipalities hesitant to bear the geological risk alone.",
+              "vi": "Hơn nữa, giếng thăm dò đôi khi gặp lớp đá không thấm có lưu lượng nước không đủ, khiến chính quyền địa phương ngại gánh rủi ro địa chất một mình."
+            }
+          ],
+          "label": "C"
+        },
+        {
+          "id": "pt-mi-p1-d",
+          "sentences": [
+            {
+              "id": "pt-mi-p1-s7",
+              "en": "To unlock investment, France established a public-private geological guarantee fund that reimburses up to ninety percent of drilling losses if a newly bored well comes up dry.",
+              "vi": "Để khơi thông đầu tư, Pháp thành lập quỹ bảo lãnh địa chất công–tư hoàn trả tới 90% thiệt hại khoan nếu giếng mới khoan không ra nước."
+            },
+            {
+              "id": "pt-mi-p1-s8",
+              "en": "Energy analysts credit this insurance mechanism with turning geothermal district heating into one of France's fastest-growing urban decarbonization tools.",
+              "vi": "Các nhà phân tích năng lượng ghi nhận cơ chế bảo hiểm này đã biến sưởi địa nhiệt khu vực thành một trong những công cụ khử carbon đô thị tăng nhanh nhất nước Pháp."
+            }
+          ],
+          "label": "D"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-mi-q1",
+          "number": 1,
+          "type": "matching-info",
+          "prompt": "A comparison between geothermal heat reliability and weather-dependent renewable energy",
+          "answer": "B",
+          "evidenceQuote": "Unlike wind or solar panels whose output fluctuates with clouds and calm days, deep geothermal heat operates around the clock regardless of weather.",
+          "evidenceSentenceId": "pt-mi-p1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "weather-dependent renewable energy",
+              "inPassage": "wind or solar panels whose output fluctuates with clouds",
+              "meaningVi": "năng lượng tái tạo phụ thuộc thời tiết"
+            }
+          ],
+          "explanation": "Đoạn B so sánh tính ổn định 24/7 của địa nhiệt với sự dao động theo thời tiết của điện gió & mặt trời → chọn B."
+        },
+        {
+          "id": "pt-mi-q2",
+          "number": 2,
+          "type": "matching-info",
+          "prompt": "Examples of secondary public uses for residual warm water",
+          "answer": "A",
+          "evidenceQuote": "Even downtown sidewalks and public swimming pools are heated by leftover return water",
+          "evidenceSentenceId": "pt-mi-p1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "secondary public uses for residual water",
+              "inPassage": "downtown sidewalks and public swimming pools ... leftover return water",
+              "meaningVi": "sưởi vỉa hè và bể bơi công cộng bằng nước hồi lưu"
+            }
+          ],
+          "explanation": "Đoạn A nêu ví dụ tận dụng nước hồi lưu dư để sưởi vỉa hè trung tâm và bể bơi công cộng → chọn A."
+        },
+        {
+          "id": "pt-mi-q3",
+          "number": 3,
+          "type": "matching-info",
+          "prompt": "A financial scheme designed to protect local authorities from failed drilling attempts",
+          "answer": "D",
+          "evidenceQuote": "France established a public-private geological guarantee fund that reimburses up to ninety percent of drilling losses if a newly bored well comes up dry.",
+          "evidenceSentenceId": "pt-mi-p1-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "financial scheme to protect from failed drilling",
+              "inPassage": "geological guarantee fund that reimburses up to 90% of drilling losses",
+              "meaningVi": "quỹ bảo lãnh hoàn trả 90% thiệt hại khi khoan khô"
+            }
+          ],
+          "explanation": "Đoạn D mô tả quỹ bảo lãnh địa chất công–tư của Pháp hoàn tới 90% tổn thất nếu giếng khô → chọn D."
+        },
+        {
+          "id": "pt-mi-q4",
+          "number": 4,
+          "type": "matching-info",
+          "prompt": "A specific monetary figure showing the high initial cost of boring deep wells",
+          "answer": "C",
+          "evidenceQuote": "sinking a pair of two-kilometer boreholes can cost six million euros before a single home receives heat.",
+          "evidenceSentenceId": "pt-mi-p1-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "specific monetary figure / high initial cost",
+              "inPassage": "hefty upfront drilling expenditure ... six million euros",
+              "meaningVi": "chi phí khoan ban đầu 6 triệu euro"
+            }
+          ],
+          "explanation": "Đoạn C nêu con số cụ thể 6 triệu euro cho một cặp giếng khoan sâu 2 km → chọn C."
+        },
+        {
+          "id": "pt-mi-q5",
+          "number": 5,
+          "type": "matching-info",
+          "prompt": "Evidence that cities without volcanic activity can still utilize geothermal heating",
+          "answer": "B",
+          "evidenceQuote": "Many non-volcanic regions once assumed geothermal heating was geographically impossible for them, yet Paris has quietly heated over 250,000 apartments",
+          "evidenceSentenceId": "pt-mi-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "cities without volcanic activity",
+              "inPassage": "non-volcanic regions ... Paris",
+              "meaningVi": "thành phố không có núi lửa như Paris"
+            }
+          ],
+          "explanation": "Đoạn B dùng ví dụ Paris (vùng không có núi lửa) sưởi hơn 250.000 căn hộ suốt từ thập niên 1970 → chọn B (dùng lại chữ B lần 2!).",
+          "trapNoteVi": "Lưu ý NB: chữ B được dùng 2 lần cho Câu 1 và Câu 5!"
+        }
+      ]
+    },
+    {
+      "id": "pt-mi-p2",
+      "title": "Passage 2: How Crowdsourcing Transformed Astronomy (Paragraphs A–D)",
+      "topic": "Science & Citizen Research",
+      "instruction": "Which paragraph (A–D) contains the following information? NB: You may use any letter more than once.",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "Paragraph A"
+        },
+        {
+          "key": "B",
+          "label": "Paragraph B"
+        },
+        {
+          "key": "C",
+          "label": "Paragraph C"
+        },
+        {
+          "key": "D",
+          "label": "Paragraph D"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-mi-p2-a",
+          "sentences": [
+            {
+              "id": "pt-mi-p2-s1",
+              "en": "When the Sloan Digital Sky Survey captured images of nearly one million distant galaxies in 2007, astronomers faced a bottleneck: classifying every galaxy's spiral or elliptical shape by hand would have taken a single graduate student more than five years working nonstop.",
+              "vi": "Khi Khảo sát Bầu trời Kỹ thuật số Sloan chụp gần một triệu thiên hà xa xôi năm 2007, các nhà thiên văn gặp nút thắt: phân loại thủ công hình xoắn ốc hay elip của từng thiên hà sẽ tốn của một nghiên cứu sinh hơn năm năm làm không nghỉ."
+            },
+            {
+              "id": "pt-mi-p2-s2",
+              "en": "Early computer-vision algorithms struggled with faint overlapping galaxies, prompting Oxford astrophysicists to invite ordinary volunteers online through a website called Galaxy Zoo.",
+              "vi": "Thuật toán thị giác máy tính thời đầu chật vật với các thiên hà mờ chồng lấn, thúc đẩy các nhà vật lý thiên văn Oxford mời tình nguyện viên đại chúng qua trang web Galaxy Zoo."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-mi-p2-b",
+          "sentences": [
+            {
+              "id": "pt-mi-p2-s3",
+              "en": "Within twenty-four hours of launch, public enthusiasm crashed the university servers as volunteers submitted seventy thousand classifications per hour.",
+              "vi": "Chỉ trong 24 giờ sau khi ra mắt, sự hào hứng của công chúng làm sập máy chủ đại học khi tình nguyện viên gửi tới 70.000 lượt phân loại mỗi giờ."
+            },
+            {
+              "id": "pt-mi-p2-s4",
+              "en": "To guarantee scientific reliability, each galaxy photograph was independently rated by at least forty different volunteers, producing consensus accuracy rivaling professional astronomers.",
+              "vi": "Để đảm bảo độ tin cậy khoa học, mỗi bức ảnh thiên hà được đánh giá độc lập bởi ít nhất bốn mươi tình nguyện viên khác nhau, tạo ra độ chính xác đồng thuận ngang ngửa nhà thiên văn chuyên nghiệp."
+            }
+          ],
+          "label": "B"
+        },
+        {
+          "id": "pt-mi-p2-c",
+          "sentences": [
+            {
+              "id": "pt-mi-p2-s5",
+              "en": "Citizen scientists did more than handle routine sorting; Dutch schoolteacher Hanny van Arkel spotted a bizarre glowing green gas cloud later named 'Hanny's Voorwerp,' a rare cosmic phenomenon that automated filters had completely ignored.",
+              "vi": "Các nhà khoa học công dân không chỉ làm công việc phân loại thường nhật; giáo viên Hà Lan Hanny van Arkel phát hiện đám mây khí phát sáng xanh kỳ lạ sau này gọi là 'Hanny's Voorwerp', một hiện tượng vũ trụ hiếm mà bộ lọc tự động hoàn toàn bỏ qua."
+            }
+          ],
+          "label": "C"
+        },
+        {
+          "id": "pt-mi-p2-d",
+          "sentences": [
+            {
+              "id": "pt-mi-p2-s6",
+              "en": "Today, deep-learning models can sort millions of routine galaxy images in minutes, yet astronomers still rely on citizen-science platforms to flag unexpected anomalies and generate labeled training datasets for next-generation telescopes.",
+              "vi": "Ngày nay mô hình học sâu có thể phân loại hàng triệu ảnh thiên hà thông thường trong vài phút, nhưng các nhà thiên văn vẫn dựa vào nền tảng khoa học công dân để đánh dấu các hiện tượng bất thường và tạo bộ dữ liệu gán nhãn cho kính thiên văn thế hệ mới."
+            }
+          ],
+          "label": "D"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-mi-q6",
+          "number": 6,
+          "type": "matching-info",
+          "prompt": "A notable astronomical discovery made by an amateur volunteer",
+          "answer": "C",
+          "evidenceQuote": "Dutch schoolteacher Hanny van Arkel spotted a bizarre glowing green gas cloud later named 'Hanny's Voorwerp'",
+          "evidenceSentenceId": "pt-mi-p2-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "amateur volunteer",
+              "inPassage": "Dutch schoolteacher",
+              "meaningVi": "giáo viên không chuyên"
+            },
+            {
+              "inQuestion": "notable astronomical discovery",
+              "inPassage": "spotted a bizarre glowing green gas cloud",
+              "meaningVi": "phát hiện hiện tượng vũ trụ hiếm"
+            }
+          ],
+          "explanation": "Đoạn C kể phát hiện đám mây khí xanh 'Hanny's Voorwerp' bởi cô giáo Hà Lan Hanny van Arkel → chọn C."
+        },
+        {
+          "id": "pt-mi-q7",
+          "number": 7,
+          "type": "matching-info",
+          "prompt": "An explanation of the quality-control method used to verify volunteer ratings",
+          "answer": "B",
+          "evidenceQuote": "each galaxy photograph was independently rated by at least forty different volunteers, producing consensus accuracy",
+          "evidenceSentenceId": "pt-mi-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "quality-control method",
+              "inPassage": "guarantee scientific reliability ... independently rated by at least forty volunteers",
+              "meaningVi": "cơ chế kiểm soát chất lượng bằng đánh giá độc lập từ 40 người"
+            }
+          ],
+          "explanation": "Đoạn B giải thích mỗi ảnh được ít nhất 40 tình nguyện viên chấm độc lập để đảm bảo độ tin cậy khoa học → chọn B."
+        },
+        {
+          "id": "pt-mi-q8",
+          "number": 8,
+          "type": "matching-info",
+          "prompt": "Why modern AI has not eliminated the need for citizen-science volunteers",
+          "answer": "D",
+          "evidenceQuote": "astronomers still rely on citizen-science platforms to flag unexpected anomalies and generate labeled training datasets",
+          "evidenceSentenceId": "pt-mi-p2-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "has not eliminated the need",
+              "inPassage": "still rely on citizen-science platforms",
+              "meaningVi": "vẫn cần nền tảng khoa học công dân để phát hiện bất thường và tạo dữ liệu huấn luyện"
+            }
+          ],
+          "explanation": "Đoạn D giải thích dù deep learning rất nhanh, nhà thiên văn vẫn cần con người phát hiện bất thường và gán nhãn dữ liệu huấn luyện → chọn D."
+        },
+        {
+          "id": "pt-mi-q9",
+          "number": 9,
+          "type": "matching-info",
+          "prompt": "An estimate of how long manual classification would have taken one researcher",
+          "answer": "A",
+          "evidenceQuote": "classifying every galaxy's spiral or elliptical shape by hand would have taken a single graduate student more than five years working nonstop.",
+          "evidenceSentenceId": "pt-mi-p2-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "one researcher",
+              "inPassage": "a single graduate student",
+              "meaningVi": "một nghiên cứu sinh"
+            },
+            {
+              "inQuestion": "how long manual classification would have taken",
+              "inPassage": "more than five years working nonstop",
+              "meaningVi": "hơn 5 năm làm không nghỉ"
+            }
+          ],
+          "explanation": "Đoạn A ước tính một nghiên cứu sinh làm thủ công sẽ mất hơn 5 năm không nghỉ → chọn A."
+        },
+        {
+          "id": "pt-mi-q10",
+          "number": 10,
+          "type": "matching-info",
+          "prompt": "A technical problem caused by unexpectedly high public participation",
+          "answer": "B",
+          "evidenceQuote": "Within twenty-four hours of launch, public enthusiasm crashed the university servers",
+          "evidenceSentenceId": "pt-mi-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "technical problem",
+              "inPassage": "crashed the university servers",
+              "meaningVi": "làm sập máy chủ đại học"
+            },
+            {
+              "inQuestion": "unexpectedly high public participation",
+              "inPassage": "public enthusiasm ... seventy thousand classifications per hour",
+              "meaningVi": "lượng người tham gia khổng lồ"
+            }
+          ],
+          "explanation": "Đoạn B nêu sự cố sập máy chủ đại học trong vòng 24 giờ vì lượng tham gia quá lớn → chọn B."
+        }
+      ]
+    }
+  ],
+  "drillCount": 2,
+  "questionCount": 10
+}

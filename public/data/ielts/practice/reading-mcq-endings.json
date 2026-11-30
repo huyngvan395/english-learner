@@ -1,0 +1,453 @@
+{
+  "id": "reading-mcq-endings",
+  "skill": "reading",
+  "order": 7,
+  "title": "Multiple Choice & Matching Sentence Endings",
+  "shortTitle": "MCQ & Sentence Endings",
+  "badge": "Reading • Dạng 7/7",
+  "subtitle": "Kỹ thuật loại trừ 3 phương án nhiễu (quá hẹp / quá rộng / ngược nghĩa) và nối vế câu học thuật",
+  "file": "reading-mcq-endings.json",
+  "strategy": {
+    "summary5s": "Đừng đọc 4 đáp án trước khi hiểu ý câu gốc trong bài — hãy tự trả lời bằng lời của mình từ đoạn văn trước, rồi mới loại trừ 3 phương án nhiễu (đảo ngược, suy diễn quá đà, hay ghép sai đối tượng).",
+    "inOrder": true,
+    "orderNoteVi": "Cả Multiple Choice và Matching Sentence Endings đều đi THEO ĐÚNG THỨ TỰ bài đọc.",
+    "steps": [
+      {
+        "title": "Bước 1 — Chỉ đọc thân câu hỏi (Stem), khoanh vùng đoạn đọc",
+        "detailVi": "Tránh đọc 4 đáp án quá sớm kẻo bị nhiễu trí nhớ bởi thông tin sai; định vị chính xác câu trả lời trong đoạn văn."
+      },
+      {
+        "title": "Bước 2 — Kiểm tra ngữ pháp + nghĩa với Matching Sentence Endings",
+        "detailVi": "Ghép thử đầu câu với từng vế cuối: loại ngay các vế sai ngữ pháp hoặc sai chủ ngữ, rồi đối chiếu nghĩa với đoạn văn."
+      },
+      {
+        "title": "Bước 3 — Loại trừ 3 loại bẫy kinh điển của MCQ",
+        "detailVi": "(1) Đúng 1 nửa nhưng sai vế sau; (2) Quá cực đoan (always/only); (3) Có xuất hiện từ giống bài nhưng ghép sai nguyên nhân–kết quả."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy 'Đúng một nửa' (Half-True Distractor)",
+        "detailVi": "Vế đầu đáp án khớp 100% bài đọc nhưng vế sau chèn thêm chi tiết không hề có trong bài."
+      },
+      {
+        "title": "Bẫy đảo ngược nguyên nhân–kết quả",
+        "detailVi": "Bài nói A gây ra B, nhưng đáp án nhiễu viết B gây ra A."
+      },
+      {
+        "title": "Bẫy chỉ khớp ngữ pháp ở Sentence Endings",
+        "detailVi": "Hai vế cuối đều trôi chảy ngữ pháp nhưng chỉ 1 vế phản ánh đúng ý đoạn văn."
+      }
+    ],
+    "keySignals": [
+      "What does the writer suggest about...",
+      "Why did...",
+      "Main purpose of paragraph...",
+      "Complete each sentence with the correct ending A–G"
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-me-p1",
+      "title": "Passage 1: The Revival of Night Trains Across Europe (Multiple Choice)",
+      "topic": "Transport & Policy",
+      "instruction": "Choose the correct letter, A, B, C, or D for Questions 1–5.",
+      "paragraphs": [
+        {
+          "id": "pt-me-p1-a",
+          "sentences": [
+            {
+              "id": "pt-me-p1-s1",
+              "en": "After budget airlines pushed overnight sleeper trains to the brink of extinction during the 2000s, Austria's state operator ÖBB defied industry skepticism in 2016 by buying discarded sleeper carriages from Germany and launching its Nightjet network.",
+              "vi": "Sau khi các hãng hàng không giá rẻ đẩy tàu ngủ đêm tới bờ vực biến mất trong thập niên 2000, hãng đường sắt nhà nước Áo ÖBB đã đi ngược hoài nghi của ngành vào năm 2016 bằng cách mua lại các toa tàu ngủ bị Đức loại bỏ và ra mắt mạng lưới Nightjet."
+            },
+            {
+              "id": "pt-me-p1-s2",
+              "en": "Rather than competing solely on rock-bottom ticket prices, ÖBB targeted business travelers and climate-conscious families with private lockable cabins, USB power, and city-center morning arrivals that save a hotel night.",
+              "vi": "Thay vì chỉ cạnh tranh bằng giá vé rẻ mạt, ÖBB nhắm tới khách công tác và gia đình quan tâm khí hậu với khoang riêng có khóa, cổng sạc USB và giờ đến trung tâm thành phố vào sáng sớm giúp tiết kiệm một đêm khách sạn."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-me-p1-b",
+          "sentences": [
+            {
+              "id": "pt-me-p1-s3",
+              "en": "Still, expanding cross-border night trains faces steep structural hurdles: European railways operate on four different electrical voltages and incompatible national signaling systems, forcing operators to purchase expensive multi-system locomotives.",
+              "vi": "Tuy nhiên, mở rộng tàu đêm xuyên biên giới gặp rào cản kết cấu lớn: đường sắt châu Âu vận hành trên bốn mức điện áp khác nhau và các hệ thống tín hiệu quốc gia không tương thích, buộc nhà khai thác mua đầu máy đa hệ thống đắt đỏ."
+            },
+            {
+              "id": "pt-me-p1-s4",
+              "en": "In addition, track-access charges paid by rail operators remain far higher than the untaxed aviation kerosene enjoyed by short-haul flights.",
+              "vi": "Ngoài ra, phí sử dụng đường ray mà hãng tàu phải trả vẫn cao hơn nhiều so với nhiên liệu hàng không miễn thuế mà các chuyến bay chặng ngắn được hưởng."
+            },
+            {
+              "id": "pt-me-p1-s5",
+              "en": "Transport economists therefore argue that without harmonized EU signaling and fairer aviation fuel taxes, night trains will stay a niche premium option rather than replacing short-haul flying at scale.",
+              "vi": "Do đó các nhà kinh tế giao thông lập luận rằng nếu không có tín hiệu EU đồng bộ và thuế nhiên liệu hàng không công bằng hơn, tàu đêm sẽ chỉ là lựa chọn cao cấp ngách chứ không thay thế bay chặng ngắn ở quy mô lớn."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-me-q1",
+          "number": 1,
+          "type": "mcq-single",
+          "prompt": "How did Austria's ÖBB launch its Nightjet network in 2016?",
+          "answer": "B",
+          "evidenceQuote": "by buying discarded sleeper carriages from Germany and launching its Nightjet network.",
+          "evidenceSentenceId": "pt-me-p1-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "discarded sleeper carriages",
+              "inPassage": "secondhand carriages retired by Germany",
+              "meaningVi": "toa tàu ngủ cũ Đức loại bỏ"
+            }
+          ],
+          "explanation": "Đoạn A nói rõ ÖBB mua lại các toa tàu ngủ cũ bị Đức thải loại ('discarded sleeper carriages') để khởi chạy Nightjet → B.",
+          "options": [
+            {
+              "key": "A",
+              "label": "By building ultra-fast magnetic levitation tracks across Austria"
+            },
+            {
+              "key": "B",
+              "label": "By purchasing retired sleeper carriages from Germany"
+            },
+            {
+              "key": "C",
+              "label": "By merging with several European budget airlines"
+            },
+            {
+              "key": "D",
+              "label": "By eliminating daytime commuter trains to free up tracks"
+            }
+          ]
+        },
+        {
+          "id": "pt-me-q2",
+          "number": 2,
+          "type": "mcq-single",
+          "prompt": "What strategy helped Nightjet attract business travelers and families?",
+          "answer": "C",
+          "evidenceQuote": "private lockable cabins, USB power, and city-center morning arrivals that save a hotel night.",
+          "evidenceSentenceId": "pt-me-p1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "save a hotel night",
+              "inPassage": "convenience and privacy rather than lowest fares alone",
+              "meaningVi": "tiện nghi, riêng tư và tiết kiệm đêm khách sạn"
+            }
+          ],
+          "explanation": "ÖBB không chỉ đua giá rẻ mà nhấn mạnh khoang riêng có khóa, sạc USB và đến trung tâm buổi sáng giúp tiết kiệm 1 đêm khách sạn → C.",
+          "options": [
+            {
+              "key": "A",
+              "label": "Offering tickets cheaper than every budget airline"
+            },
+            {
+              "key": "B",
+              "label": "Providing complimentary luxury five-course dinners"
+            },
+            {
+              "key": "C",
+              "label": "Offering private cabins and convenient morning city-center arrivals"
+            },
+            {
+              "key": "D",
+              "label": "Running nonstop routes exclusively between Austria and Italy"
+            }
+          ]
+        },
+        {
+          "id": "pt-me-q3",
+          "number": 3,
+          "type": "mcq-single",
+          "prompt": "Why must cross-border rail operators buy costly multi-system locomotives?",
+          "answer": "A",
+          "evidenceQuote": "European railways operate on four different electrical voltages and incompatible national signaling systems",
+          "evidenceSentenceId": "pt-me-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "incompatible technical standards",
+              "inPassage": "four different voltages and incompatible signaling systems",
+              "meaningVi": "điện áp và hệ thống tín hiệu không tương thích giữa các nước"
+            }
+          ],
+          "explanation": "Vì đường sắt châu Âu dùng 4 mức điện áp và hệ tín hiệu quốc gia không tương thích nên bắt buộc phải mua đầu máy đa hệ thống đắt tiền → A.",
+          "options": [
+            {
+              "key": "A",
+              "label": "Because national rail networks use differing voltages and signaling standards"
+            },
+            {
+              "key": "B",
+              "label": "Because mountain tunnels prohibit standard electric engines"
+            },
+            {
+              "key": "C",
+              "label": "Because passengers demand faster speeds than 300 km/h"
+            },
+            {
+              "key": "D",
+              "label": "Because older carriages cannot connect to USB power outlets"
+            }
+          ]
+        },
+        {
+          "id": "pt-me-q4",
+          "number": 4,
+          "type": "mcq-single",
+          "prompt": "What financial disadvantage do rail operators face compared with short-haul airlines?",
+          "answer": "D",
+          "evidenceQuote": "track-access charges paid by rail operators remain far higher than the untaxed aviation kerosene enjoyed by short-haul flights.",
+          "evidenceSentenceId": "pt-me-p1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "untaxed aviation kerosene",
+              "inPassage": "airlines benefit from tax-free jet fuel while rail pays heavy track fees",
+              "meaningVi": "nhiên liệu bay miễn thuế vs phí đường ray cao"
+            }
+          ],
+          "explanation": "Đoạn B nêu rõ hãng tàu chịu phí đường ray cao trong khi máy bay chặng ngắn dùng dầu hỏa hàng không miễn thuế → D.",
+          "options": [
+            {
+              "key": "A",
+              "label": "Railways pay higher airport landing fees"
+            },
+            {
+              "key": "B",
+              "label": "Rail operators are banned from advertising online"
+            },
+            {
+              "key": "C",
+              "label": "Train crews receive double the salary of airline pilots"
+            },
+            {
+              "key": "D",
+              "label": "Railways face steep track fees while aviation fuel remains untaxed"
+            }
+          ]
+        },
+        {
+          "id": "pt-me-q5",
+          "number": 5,
+          "type": "mcq-single",
+          "prompt": "What do transport economists predict if current EU rail and aviation policies remain unchanged?",
+          "answer": "B",
+          "evidenceQuote": "night trains will stay a niche premium option rather than replacing short-haul flying at scale.",
+          "evidenceSentenceId": "pt-me-p1-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "stay a niche premium option",
+              "inPassage": "remain a limited specialty service",
+              "meaningVi": "chỉ là lựa chọn cao cấp ngách"
+            }
+          ],
+          "explanation": "Câu cuối kết luận nếu không đồng bộ tín hiệu và đánh thuế nhiên liệu bay công bằng, tàu đêm sẽ chỉ là phân khúc ngách cao cấp → B.",
+          "options": [
+            {
+              "key": "A",
+              "label": "Budget airlines will go bankrupt within five years"
+            },
+            {
+              "key": "B",
+              "label": "Night trains will remain a limited niche service rather than replacing short flights"
+            },
+            {
+              "key": "C",
+              "label": "ÖBB will sell all of its sleeper carriages back to Germany"
+            },
+            {
+              "key": "D",
+              "label": "All European cities will close their central train stations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pt-me-p2",
+      "title": "Passage 2: How Behavioral Nudges Cut Food Waste (Matching Sentence Endings)",
+      "topic": "Behavioral Economics",
+      "instruction": "Complete each sentence (6–10) with the correct ending, A–G below. Two endings will NOT be used.",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "A. reduced leftover plate waste by roughly one-fifth without lowering diner satisfaction."
+        },
+        {
+          "key": "B",
+          "label": "B. led many households to throw away safe items prematurely out of caution."
+        },
+        {
+          "key": "C",
+          "label": "C. prompted supermarkets to remove date labels on uncut fresh produce."
+        },
+        {
+          "key": "D",
+          "label": "D. increased total kitchen labor costs by over forty percent."
+        },
+        {
+          "key": "E",
+          "label": "E. helped cafeteria staff adjust batch cooking volumes for low-demand dishes."
+        },
+        {
+          "key": "F",
+          "label": "F. proved far more effective than handing out printed environmental leaflets."
+        },
+        {
+          "key": "G",
+          "label": "G. forced university dining halls to ban all buffet-style meals permanently."
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-me-p2-a",
+          "sentences": [
+            {
+              "id": "pt-me-p2-s1",
+              "en": "Roughly one-third of all food produced globally is never eaten, and in high-income countries a major share is discarded at the retail and consumer stages.",
+              "vi": "Khoảng một phần ba tổng lượng thực phẩm sản xuất toàn cầu không bao giờ được ăn, và ở các nước thu nhập cao phần lớn bị vứt bỏ ở khâu bán lẻ và tiêu dùng."
+            },
+            {
+              "id": "pt-me-p2-s2",
+              "en": "In university dining halls across Scandinavia, simply shrinking buffet plate diameters by three centimeters and removing carrying trays cut untouched plate waste by about 20 percent while leaving guest satisfaction scores unchanged.",
+              "vi": "Tại các nhà ăn đại học khắp vùng Scandinavia, chỉ cần thu nhỏ đường kính đĩa buffet đi 3 cm và bỏ khay bưng đã giảm khoảng 20% thức ăn thừa mà điểm hài lòng của thực khách không đổi."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-me-p2-b",
+          "sentences": [
+            {
+              "id": "pt-me-p2-s3",
+              "en": "Psychologists found that subtle choice-architecture tweaks like smaller plates consistently outperformed educational posters and printed flyers reminding students to protect the planet.",
+              "vi": "Các nhà tâm lý học nhận thấy những tinh chỉnh kiến trúc lựa chọn tinh tế như đĩa nhỏ luôn hiệu quả vượt trội so với áp phích giáo dục và tờ rơi in sẵn nhắc sinh viên bảo vệ hành tinh."
+            },
+            {
+              "id": "pt-me-p2-s4",
+              "en": "Meanwhile, confusing 'best before' quality dates—frequently mistaken for strict safety deadlines—caused millions of families to discard perfectly edible yogurt and dry pasta.",
+              "vi": "Trong khi đó, nhãn ngày chất lượng 'tốt nhất trước khi' gây nhầm lẫn—thường bị hiểu nhầm thành hạn an toàn nghiêm ngặt—khiến hàng triệu gia đình vứt bỏ sữa chua và mì khô hoàn toàn ăn được."
+            }
+          ],
+          "label": "B"
+        },
+        {
+          "id": "pt-me-p2-c",
+          "sentences": [
+            {
+              "id": "pt-me-p2-s5",
+              "en": "In response, several major UK grocery chains dropped 'best before' stamps from uncut fruits and vegetables, encouraging shoppers to rely on sight and smell instead.",
+              "vi": "Trước thực tế đó, nhiều chuỗi siêu thị lớn ở Anh đã bỏ đóng dấu 'best before' khỏi trái cây và rau củ nguyên quả, khuyến khích người mua dùng mắt nhìn và mùi hương thay thế."
+            },
+            {
+              "id": "pt-me-p2-s6",
+              "en": "Behind the scenes, commercial kitchens are also deploying smart AI scales above trash bins that photograph discarded food, giving chefs daily feedback to scale back overproduced side dishes.",
+              "vi": "Ở hậu trường, các bếp thương mại cũng triển khai cân AI thông minh phía trên thùng rác chụp ảnh thức ăn thừa, cung cấp phản hồi hằng ngày giúp đầu bếp giảm lượng nấu các món phụ hay bị dư."
+            }
+          ],
+          "label": "C"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-me-q6",
+          "number": 6,
+          "type": "matching-endings",
+          "prompt": "Replacing large buffet plates and removing trays in Scandinavian universities",
+          "answer": "A",
+          "evidenceQuote": "shrinking buffet plate diameters by three centimeters and removing carrying trays cut untouched plate waste by about 20 percent while leaving guest satisfaction scores unchanged.",
+          "evidenceSentenceId": "pt-me-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "roughly one-fifth",
+              "inPassage": "about 20 percent",
+              "meaningVi": "khoảng 20% (1/5)"
+            },
+            {
+              "inQuestion": "without lowering diner satisfaction",
+              "inPassage": "leaving guest satisfaction scores unchanged",
+              "meaningVi": "không làm giảm sự hài lòng"
+            }
+          ],
+          "explanation": "Đoạn A: thu nhỏ đĩa 3cm & bỏ khay giảm 20% (~1/5) thức ăn thừa mà vẫn giữ nguyên điểm hài lòng → nối với A."
+        },
+        {
+          "id": "pt-me-q7",
+          "number": 7,
+          "type": "matching-endings",
+          "prompt": "Small physical design changes inside cafeterias",
+          "answer": "F",
+          "evidenceQuote": "subtle choice-architecture tweaks like smaller plates consistently outperformed educational posters and printed flyers",
+          "evidenceSentenceId": "pt-me-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "proved far more effective than printed leaflets",
+              "inPassage": "consistently outperformed educational posters and printed flyers",
+              "meaningVi": "hiệu quả vượt trội so với áp phích & tờ rơi"
+            }
+          ],
+          "explanation": "Đoạn B: tinh chỉnh thiết kế nhỏ vượt trội hơn hẳn việc phát tờ rơi/áp phích tuyên truyền → nối với F."
+        },
+        {
+          "id": "pt-me-q8",
+          "number": 8,
+          "type": "matching-endings",
+          "prompt": "Widespread misunderstanding of 'best before' food labels",
+          "answer": "B",
+          "evidenceQuote": "confusing 'best before' quality dates—frequently mistaken for strict safety deadlines—caused millions of families to discard perfectly edible yogurt",
+          "evidenceSentenceId": "pt-me-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "throw away safe items prematurely",
+              "inPassage": "discard perfectly edible yogurt and dry pasta",
+              "meaningVi": "vứt bỏ thực phẩm vẫn ăn ngon lành quá sớm"
+            }
+          ],
+          "explanation": "Đoạn B: hiểu nhầm nhãn 'best before' khiến nhiều hộ gia đình vứt bỏ thực phẩm an toàn quá sớm → nối với B."
+        },
+        {
+          "id": "pt-me-q9",
+          "number": 9,
+          "type": "matching-endings",
+          "prompt": "Consumer confusion over unnecessary freshness stamps",
+          "answer": "C",
+          "evidenceQuote": "several major UK grocery chains dropped 'best before' stamps from uncut fruits and vegetables",
+          "evidenceSentenceId": "pt-me-p2-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "remove date labels on uncut fresh produce",
+              "inPassage": "dropped 'best before' stamps from uncut fruits and vegetables",
+              "meaningVi": "bỏ nhãn ngày trên rau quả tươi nguyên quả"
+            }
+          ],
+          "explanation": "Đoạn C: nhiều chuỗi siêu thị Anh đã bỏ dấu 'best before' trên rau củ quả nguyên trái → nối với C."
+        },
+        {
+          "id": "pt-me-q10",
+          "number": 10,
+          "type": "matching-endings",
+          "prompt": "Installing camera-equipped smart scales over kitchen waste bins",
+          "answer": "E",
+          "evidenceQuote": "smart AI scales above trash bins ... giving chefs daily feedback to scale back overproduced side dishes.",
+          "evidenceSentenceId": "pt-me-p2-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "adjust batch cooking volumes for low-demand dishes",
+              "inPassage": "scale back overproduced side dishes",
+              "meaningVi": "giảm lượng nấu các món phụ bị thừa nhiều"
+            }
+          ],
+          "explanation": "Đoạn C: cân AI chụp ảnh thức ăn thừa giúp đầu bếp điều chỉnh giảm lượng nấu món hay dư → nối với E."
+        }
+      ]
+    }
+  ],
+  "drillCount": 2,
+  "questionCount": 10
+}

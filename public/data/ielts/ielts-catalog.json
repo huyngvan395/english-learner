@@ -1,0 +1,194 @@
+[
+  {
+    "id": "cam-19-test-1-reading",
+    "title": "Cambridge IELTS 19 — Test 1 (Academic Reading)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 19",
+    "bookNumber": 19,
+    "year": 2024,
+    "skill": "reading",
+    "moduleType": "Academic",
+    "difficulty": "Band 6.5–7.5",
+    "questionCount": 18,
+    "durationMinutes": 60,
+    "topics": [
+      "Vertical Farming",
+      "Bird Navigation",
+      "Algorithm Aversion"
+    ],
+    "status": "ready",
+    "file": "reading/cam-19-test-1-reading.json"
+  },
+  {
+    "id": "cam-20-test-1-reading",
+    "title": "Cambridge IELTS 20 — Test 1 (Academic Reading)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 20",
+    "bookNumber": 20,
+    "year": 2025,
+    "skill": "reading",
+    "moduleType": "Academic",
+    "difficulty": "Band 7.0–8.0",
+    "questionCount": 15,
+    "durationMinutes": 60,
+    "topics": [
+      "Roman Concrete",
+      "Sleep & Memory",
+      "Urban Rewilding"
+    ],
+    "status": "ready",
+    "file": "reading/cam-20-test-1-reading.json"
+  },
+  {
+    "id": "cam-19-test-1-listening",
+    "title": "Cambridge IELTS 19 — Test 1 (Listening)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 19",
+    "bookNumber": 19,
+    "year": 2024,
+    "skill": "listening",
+    "difficulty": "Band 6.5–7.5",
+    "questionCount": 16,
+    "durationMinutes": 30,
+    "topics": [
+      "Sports Centre",
+      "Botanical Gardens",
+      "Microplastics",
+      "Greek Theatres"
+    ],
+    "status": "ready",
+    "file": "listening/cam-19-test-1-listening.json"
+  },
+  {
+    "id": "actual-2025-test-1-listening",
+    "title": "Recent Actual IELTS 2025 — Test 1 (Listening)",
+    "series": "Recent Actual",
+    "bookLabel": "Actual 2025",
+    "year": 2025,
+    "skill": "listening",
+    "difficulty": "Band 7.0–8.0",
+    "questionCount": 12,
+    "durationMinutes": 30,
+    "topics": [
+      "Eco-Lodge",
+      "Maritime Museum",
+      "Bilingual Study",
+      "Deep-Sea Robotics"
+    ],
+    "status": "ready",
+    "file": "listening/actual-2025-test-1-listening.json"
+  },
+  {
+    "id": "ielts-writing-bank",
+    "title": "IELTS Writing Bank — Task 1 & Task 2 (16 đề chấm AI Band 9.0)",
+    "series": "Recent Actual",
+    "bookLabel": "Actual 2024–2026",
+    "year": 2026,
+    "skill": "writing",
+    "moduleType": "Academic",
+    "difficulty": "Band 6.0–8.0+",
+    "questionCount": 16,
+    "durationMinutes": 60,
+    "topics": [
+      "Charts & Tables",
+      "Process & Maps",
+      "5 Essay Types"
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "cam-21-test-1-reading",
+    "title": "Cambridge IELTS 21 — Test 1 (Academic Reading)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 21",
+    "bookNumber": 21,
+    "year": 2026,
+    "skill": "reading",
+    "moduleType": "Academic",
+    "difficulty": "Band 7.0–8.5",
+    "questionCount": 40,
+    "durationMinutes": 60,
+    "topics": [
+      "Bioluminescent Architecture",
+      "Arctic Shipping",
+      "Cognitive Load"
+    ],
+    "status": "coming-soon"
+  },
+  {
+    "id": "cam-18-test-2-reading",
+    "title": "Cambridge IELTS 18 — Test 2 (Academic Reading)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 18",
+    "bookNumber": 18,
+    "year": 2023,
+    "skill": "reading",
+    "moduleType": "Academic",
+    "difficulty": "Band 6.5–7.5",
+    "questionCount": 40,
+    "durationMinutes": 60,
+    "topics": [
+      "Stonehenge Builders",
+      "Living with AI",
+      "Ideal City Planning"
+    ],
+    "status": "coming-soon"
+  },
+  {
+    "id": "cam-17-test-1-listening",
+    "title": "Cambridge IELTS 17 — Test 1 (Listening)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 17",
+    "bookNumber": 17,
+    "year": 2022,
+    "skill": "listening",
+    "difficulty": "Band 6.0–7.0",
+    "questionCount": 40,
+    "durationMinutes": 30,
+    "topics": [
+      "Buckworth Conservation",
+      "Boat Trip",
+      "Work Experience",
+      "Labyrinths"
+    ],
+    "status": "coming-soon"
+  },
+  {
+    "id": "cam-15-test-1-reading",
+    "title": "Cambridge IELTS 15 — Test 1 (Academic Reading)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 15",
+    "bookNumber": 15,
+    "year": 2020,
+    "skill": "reading",
+    "moduleType": "Academic",
+    "difficulty": "Band 6.0–7.0",
+    "questionCount": 40,
+    "durationMinutes": 60,
+    "topics": [
+      "Nutmeg Trade",
+      "Driverless Cars",
+      "What is Exploration?"
+    ],
+    "status": "coming-soon"
+  },
+  {
+    "id": "cam-10-test-1-listening",
+    "title": "Cambridge IELTS 10 — Test 1 (Listening)",
+    "series": "Cambridge",
+    "bookLabel": "Cambridge 10",
+    "bookNumber": 10,
+    "year": 2015,
+    "skill": "listening",
+    "difficulty": "Band 5.5–6.5",
+    "questionCount": 40,
+    "durationMinutes": 30,
+    "topics": [
+      "Self-Drive Tours",
+      "Fitness Club",
+      "Global Design",
+      "Spirit Bear"
+    ],
+    "status": "coming-soon"
+  }
+]

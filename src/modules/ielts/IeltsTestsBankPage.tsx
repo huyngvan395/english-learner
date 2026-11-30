@@ -1,0 +1,532 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Clock,
+  FileText,
+  Filter,
+  GraduationCap,
+  Headphones,
+  Library,
+  Loader2,
+  PenTool,
+  Sparkles,
+  Timer,
+} from 'lucide-react';
+import {
+  IeltsCatalogItem,
+  IeltsSeries,
+  IeltsSkill,
+  IeltsUnifiedCatalogItem,
+} from '../../types';
+import { useApp } from '../../context/AppContext';
+import { loadIeltsCatalog, loadIeltsUnifiedCatalog } from '../../utils/ieltsLoader';
+import { getBandBadgeStyle } from '../../utils/ieltsScoring';
+
+export const IeltsTestsBankPage: React.FC = () => {
+  const { ieltsHistory } = useApp();
+  const [unifiedCatalog, setUnifiedCatalog] = useState<IeltsUnifiedCatalogItem[]>([]);
+  const [catalog, setCatalog] = useState<IeltsCatalogItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const [seriesFilter, setSeriesFilter] = useState<'all' | IeltsSeries>('all');
+  const [moduleFilter, setModuleFilter] = useState<'all' | 'Academic' | 'General'>('all');
+  const [skillFilter, setSkillFilter] = useState<'all' | IeltsSkill>('all');
+  const [yearFilter, setYearFilter] = useState<'all' | string>('all');
+
+  useEffect(() => {
+    let mounted = true;
+    Promise.allSettled([loadIeltsUnifiedCatalog(), loadIeltsCatalog()])
+      .then(([uniRes, catRes]) => {
+        if (!mounted) return;
+        if (uniRes.status === 'fulfilled') {
+          setUnifiedCatalog(uniRes.value);
+        }
+        if (catRes.status === 'fulfilled') {
+          setCatalog(catRes.value);
+        } else if (uniRes.status === 'rejected') {
+          setError('Không thể tải kho đề thi IELTS.');
+        }
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const availableYears = useMemo(() => {
+    const yrs = Array.from(
+      new Set([
+        ...unifiedCatalog.map((u) => String(u.year)),
+        ...catalog.map((c) => String(c.year)),
+      ])
+    ).sort((a, b) => Number(b) - Number(a));
+    return yrs;
+  }, [unifiedCatalog, catalog]);
+
+  const filteredUnified = useMemo(() => {
+    return unifiedCatalog.filter((item) => {
+      if (seriesFilter !== 'all' && item.series !== seriesFilter) return false;
+      if (moduleFilter !== 'all' && item.module !== moduleFilter) return false;
+      if (yearFilter !== 'all' && String(item.year) !== yearFilter) return false;
+      if (skillFilter === 'reading' && !item.hasReading) return false;
+      if (skillFilter === 'listening' && !item.hasListening) return false;
+      if (skillFilter === 'writing') return false;
+      return true;
+    });
+  }, [unifiedCatalog, seriesFilter, moduleFilter, skillFilter, yearFilter]);
+
+  const filteredExtra = useMemo(() => {
+    const unifiedIds = new Set(unifiedCatalog.map((u) => u.id));
+    return catalog.filter((item) => {
+      // Avoid duplicating unified Full Test cards that are already featured above
+      if (unifiedIds.has(item.id) && item.status === 'ready') return false;
+      if (seriesFilter !== 'all' && item.series !== seriesFilter) return false;
+      if (skillFilter !== 'all' && item.skill !== skillFilter) return false;
+      if (yearFilter !== 'all' && String(item.year) !== yearFilter) return false;
+      if (moduleFilter !== 'all') {
+        const mod = item.moduleType === 'General Training' ? 'General' : 'Academic';
+        if (mod !== moduleFilter) return false;
+      }
+      return true;
+    });
+  }, [catalog, unifiedCatalog, seriesFilter, moduleFilter, skillFilter, yearFilter]);
+
+  const bestBandBySkillTest = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const h of ieltsHistory) {
+      const key = `${h.skill}:${h.testId}`;
+      const prev = map.get(key) ?? -1;
+      if (h.bandScore > prev) map.set(key, h.bandScore);
+    }
+    return map;
+  }, [ieltsHistory]);
+
+  return (
+    <div className="space-y-6">
+      {/* Header Banner */}
+      <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#1B183B] via-[#111827] to-[#0F172A] p-5 sm:p-6 shadow-card space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/20 border border-violet-400/35 px-3 py-1 text-xs font-extrabold text-violet-200">
+              <Library className="h-3.5 w-3.5" />
+              Cambridge IELTS 10–21 &amp; Recent Actual Tests
+            </div>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white">
+              Kho đề thi IELTS (Cambridge &amp; Actual)
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
+              Dữ liệu đề thi chuẩn hóa trong <code className="text-violet-300">public/data/ielts/catalog.json</code> — hỗ trợ đầy đủ 40 câu Reading (3 Passages) &amp; 40 câu Listening (4 Parts), cả chế độ Luyện tập từng câu lẫn Thi thử bấm giờ quy đổi Band 1.0–9.0.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 text-xs font-bold text-slate-300 flex-wrap">
+            <span className="rounded-xl border border-emerald-500/35 bg-emerald-500/15 px-3 py-2 text-emerald-200">
+              {unifiedCatalog.length} bộ Full Test sẵn sàng (
+              {unifiedCatalog.reduce((s, u) => s + u.questionCount, 0)} câu)
+            </span>
+          </div>
+        </div>
+
+        {/* Filter Bar */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-800/90">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <Filter className="h-3 w-3 text-violet-400" />
+              Bộ đề (Series)
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'all', label: 'Tất cả' },
+                  { id: 'Cambridge', label: 'Cambridge 10–21' },
+                  { id: 'Recent Actual', label: 'Recent Actual' },
+                ] as const
+              ).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSeriesFilter(s.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                    seriesFilter === s.id
+                      ? 'bg-violet-600 text-white'
+                      : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+              Module
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'all', label: 'Tất cả' },
+                  { id: 'Academic', label: 'Academic' },
+                  { id: 'General', label: 'General' },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setModuleFilter(m.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                    moduleFilter === m.id
+                      ? 'bg-emerald-600 text-white'
+                      : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+              Kỹ năng
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'all', label: 'Tất cả' },
+                  { id: 'reading', label: 'Reading' },
+                  { id: 'listening', label: 'Listening' },
+                  { id: 'writing', label: 'Writing' },
+                ] as const
+              ).map((sk) => (
+                <button
+                  key={sk.id}
+                  type="button"
+                  onClick={() => setSkillFilter(sk.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                    skillFilter === sk.id
+                      ? 'bg-indigo-600 text-white'
+                      : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {sk.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+              Năm phát hành
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setYearFilter('all')}
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                  yearFilter === 'all'
+                    ? 'bg-cyan-600 text-white'
+                    : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+                }`}
+              >
+                Mọi năm
+              </button>
+              {availableYears.map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setYearFilter(yr)}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                    yearFilter === yr
+                      ? 'bg-cyan-600 text-white'
+                      : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {yr}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      {loading ? (
+        <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-12 flex items-center justify-center gap-3 text-slate-300">
+          <Loader2 className="h-5 w-5 animate-spin text-violet-400" />
+          Đang tải kho đề thi IELTS...
+        </div>
+      ) : error ? (
+        <div className="rounded-2xl border border-rose-500/40 bg-rose-950/30 p-6 text-sm text-rose-200">
+          {error}
+        </div>
+      ) : filteredUnified.length === 0 && filteredExtra.length === 0 ? (
+        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-10 text-center text-sm text-slate-400">
+          Không tìm thấy đề thi nào khớp bộ lọc hiện tại.
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {/* Unified Full Tests (Reading 40 + Listening 40) */}
+          {filteredUnified.length > 0 && (
+            <section className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-emerald-400" />
+                  Đề thi Full Test Chuẩn (Reading 40 câu &amp; Listening 40 câu)
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {filteredUnified.map((item) => {
+                  const bestR = bestBandBySkillTest.get(`reading:${item.id}`);
+                  const bestL = bestBandBySkillTest.get(`listening:${item.id}`);
+
+                  return (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-indigo-500/35 bg-gradient-to-br from-[#131C31] via-[#111827] to-[#0F172A] p-5 flex flex-col justify-between gap-4 shadow-card hover:border-indigo-400/60 transition"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="rounded-md bg-emerald-500/20 border border-emerald-400/35 px-2 py-0.5 text-[11px] font-extrabold text-emerald-200">
+                              FULL TEST • {item.questionCount} CÂU
+                            </span>
+                            <span className="rounded-md bg-violet-500/20 border border-violet-400/30 px-2 py-0.5 text-[11px] font-bold text-violet-200">
+                              {item.source} • Test {item.testNumber}
+                            </span>
+                            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
+                              {item.module} • {item.year}
+                            </span>
+                          </div>
+                          <span className="text-xs font-bold text-amber-300">{item.difficulty}</span>
+                        </div>
+
+                        <h3 className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                          {item.title}
+                        </h3>
+
+                        {item.topics && item.topics.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {item.topics.map((tp) => (
+                              <span
+                                key={tp}
+                                className="rounded-full border border-slate-700/80 bg-slate-900/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300"
+                              >
+                                {tp}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Dual-Skill Launchers */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-800/80">
+                        {item.hasReading && (
+                          <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/25 p-3 space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-200">
+                                <FileText className="h-3.5 w-3.5 text-indigo-400" />
+                                Reading ({item.readingQuestionCount || 40} câu • 60p)
+                              </span>
+                              {bestR !== undefined && (
+                                <span
+                                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-black ${getBandBadgeStyle(
+                                    bestR
+                                  )}`}
+                                >
+                                  Band {bestR.toFixed(1)}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <Link
+                                to={`/ielts/reading/${item.id}`}
+                                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-2.5 py-1.5 text-xs font-extrabold text-white transition"
+                              >
+                                <GraduationCap className="h-3.5 w-3.5" />
+                                Luyện tập
+                              </Link>
+                              <Link
+                                to={`/ielts/reading/${item.id}?mode=exam`}
+                                className="inline-flex items-center justify-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-1.5 text-xs font-extrabold text-amber-200 transition"
+                              >
+                                <Timer className="h-3.5 w-3.5" />
+                                Thi 60p
+                              </Link>
+                            </div>
+                          </div>
+                        )}
+
+                        {item.hasListening && (
+                          <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/25 p-3 space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-200">
+                                <Headphones className="h-3.5 w-3.5 text-cyan-400" />
+                                Listening ({item.listeningQuestionCount || 40} câu • 30p)
+                              </span>
+                              {bestL !== undefined && (
+                                <span
+                                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-black ${getBandBadgeStyle(
+                                    bestL
+                                  )}`}
+                                >
+                                  Band {bestL.toFixed(1)}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <Link
+                                to={`/ielts/listening/${item.id}`}
+                                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 px-2.5 py-1.5 text-xs font-extrabold text-white transition"
+                              >
+                                <GraduationCap className="h-3.5 w-3.5" />
+                                Luyện tập
+                              </Link>
+                              <Link
+                                to={`/ielts/listening/${item.id}?mode=exam`}
+                                className="inline-flex items-center justify-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-1.5 text-xs font-extrabold text-amber-200 transition"
+                              >
+                                <Timer className="h-3.5 w-3.5" />
+                                Thi 30p
+                              </Link>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Writing Bank & Roadmap Catalog */}
+          {filteredExtra.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-200">
+                Kho IELTS Writing &amp; Lộ trình bộ đề Cambridge 10–21
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {filteredExtra.map((item) => {
+                  const best = bestBandBySkillTest.get(`${item.skill}:${item.id}`);
+                  const isReady = item.status === 'ready';
+                  const SkillIcon =
+                    item.skill === 'reading'
+                      ? FileText
+                      : item.skill === 'listening'
+                      ? Headphones
+                      : PenTool;
+                  const practiceUrl =
+                    item.skill === 'writing'
+                      ? '/writing/ielts'
+                      : `/ielts/${item.skill}/${item.id}`;
+                  const examUrl =
+                    item.skill === 'writing'
+                      ? '/writing/ielts'
+                      : `/ielts/${item.skill}/${item.id}?mode=exam`;
+
+                  return (
+                    <div
+                      key={`${item.skill}-${item.id}`}
+                      className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition ${
+                        isReady
+                          ? 'border-slate-700/80 bg-[#111827] hover:border-indigo-500/50 shadow-card'
+                          : 'border-slate-800/80 bg-slate-950/60 opacity-75'
+                      }`}
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-violet-500/20 border border-violet-400/30 px-2 py-0.5 text-[11px] font-extrabold text-violet-200">
+                              <SkillIcon className="h-3 w-3" />
+                              {item.skill.toUpperCase()}
+                            </span>
+                            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
+                              {item.bookLabel} • {item.year}
+                            </span>
+                          </div>
+
+                          {best !== undefined ? (
+                            <span
+                              className={`rounded-lg border px-2 py-0.5 text-[11px] font-black ${getBandBadgeStyle(
+                                best
+                              )}`}
+                            >
+                              Best Band {best.toFixed(1)}
+                            </span>
+                          ) : !isReady ? (
+                            <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-[10px] font-bold text-slate-400">
+                              Sắp cập nhật
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <h3 className="text-sm sm:text-base font-extrabold text-white leading-snug">
+                          {item.title}
+                        </h3>
+
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5 text-cyan-400" />
+                            {item.durationMinutes} phút
+                          </span>
+                          <span>•</span>
+                          <span>{item.questionCount} câu</span>
+                          <span>•</span>
+                          <span className="text-amber-300 font-semibold">{item.difficulty}</span>
+                        </div>
+
+                        {item.topics && item.topics.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {item.topics.map((tp) => (
+                              <span
+                                key={tp}
+                                className="rounded-full border border-slate-800 bg-slate-900 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300"
+                              >
+                                {tp}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {isReady ? (
+                        <div className="flex items-center gap-2 pt-2 border-t border-slate-800/80">
+                          <Link
+                            to={practiceUrl}
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-3 py-2 text-xs font-extrabold text-white transition"
+                          >
+                            <GraduationCap className="h-3.5 w-3.5" />
+                            {item.skill === 'writing' ? 'Mở IELTS Writing' : 'Luyện tập'}
+                          </Link>
+                          {item.skill !== 'writing' && (
+                            <Link
+                              to={examUrl}
+                              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-2 text-xs font-extrabold text-amber-200 transition"
+                            >
+                              <Timer className="h-3.5 w-3.5" />
+                              Thi thử
+                              <ArrowRight className="h-3 w-3" />
+                            </Link>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="pt-2 border-t border-slate-800/80 text-[11px] font-semibold text-slate-500">
+                          Dùng <code className="text-slate-400">collect_ielts_tests.py --import-dir</code> để nạp thêm đề PDF/TXT.
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

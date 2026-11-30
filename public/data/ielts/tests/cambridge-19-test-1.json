@@ -1,0 +1,3044 @@
+{
+  "id": "cambridge-19-test-1",
+  "title": "Cambridge IELTS 19 — Test 1",
+  "source": "Cambridge 19",
+  "series": "Cambridge",
+  "year": 2024,
+  "testNumber": 1,
+  "module": "Academic",
+  "difficulty": "Band 6.5–7.5",
+  "description": "Đề Full Test chuẩn Computer-Delivered IELTS Academic gồm đủ 3 Passage Reading (40 câu) & 4 Part Listening (40 câu) kèm giải thích chi tiết, dẫn chứng định vị và bảng Paraphrasing.",
+  "topics": [
+    "Urban Vertical Farming",
+    "Bird Magnetic Navigation",
+    "Algorithm Aversion",
+    "Ancient Greek Acoustics"
+  ],
+  "reading": {
+    "totalQuestions": 40,
+    "durationMinutes": 60,
+    "description": "Full Academic Reading Test (3 Passages, 40 Questions) covering TFNG, YNNG, Matching Headings, Matching Info, MCQ Single/Multi & Summary Completion.",
+    "passages": [
+      {
+        "id": "c19t1-r-p1",
+        "passageNumber": 1,
+        "title": "The Evolution of Urban Vertical Farming",
+        "subtitle": "How controlled-environment indoor agriculture is reshaping metropolitan food supply",
+        "topic": "Agriculture & Urban Innovation",
+        "paragraphs": [
+          {
+            "id": "c19t1-r-p1-a",
+            "label": "A",
+            "sentences": [
+              {
+                "id": "c19t1-r-p1-s1",
+                "text": "Although the term 'vertical farming' entered mainstream discourse in 1999 through Columbia University ecologist Dickson Despommier, the concept of stacking crops on tiered structures dates back to ancient terraced gardens and early twentieth-century greenhouse trials in Europe.",
+                "vi": "Mặc dù thuật ngữ 'nông nghiệp thẳng đứng' bước vào truyền thông năm 1999 qua nhà sinh thái học Dickson Despommier tại ĐH Columbia, ý tưởng xếp tầng cây trồng đã có từ các khu vườn bậc thang cổ đại và thử nghiệm nhà kính đầu thế kỷ 20 ở châu Âu."
+              },
+              {
+                "id": "c19t1-r-p1-s2",
+                "text": "Rather than cultivating plants in open soil, modern vertical farms suspend roots inside hydroponic trays or aeroponic misting towers where mineral-enriched water circulates in a sealed loop.",
+                "vi": "Thay vì trồng cây trên đất ngoài trời, trang trại thẳng đứng hiện đại treo rễ trong khay thủy canh hoặc tháp phun sương khí canh nơi nước giàu khoáng chất tuần hoàn khép kín."
+              },
+              {
+                "id": "c19t1-r-p1-s3",
+                "text": "Early prototypes were built inside abandoned warehouses and decommissioned factories, allowing cities to repurpose vacant industrial real estate near dense consumer neighborhoods.",
+                "vi": "Các nguyên mẫu ban đầu được xây trong nhà kho bỏ hoang và nhà máy ngừng hoạt động, giúp thành phố tái sử dụng bất động sản công nghiệp trống gần khu dân cư đông đúc."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p1-b",
+            "label": "B",
+            "sentences": [
+              {
+                "id": "c19t1-r-p1-s4",
+                "text": "Freshwater conservation remains the industry's strongest ecological advantage: commercial aeroponic systems use up to 95 percent less water than conventional open-field lettuce cultivation.",
+                "vi": "Tiết kiệm nước ngọt vẫn là lợi thế sinh thái mạnh nhất của ngành: hệ thống khí canh thương mại dùng ít hơn tới 95% nước so với trồng xà lách ngoài đồng truyền thống."
+              },
+              {
+                "id": "c19t1-r-p1-s5",
+                "text": "Because indoor grow rooms are isolated from outdoor pests and seasonal weather shocks, operators eliminate synthetic pesticides altogether and harvest leafy greens up to twelve times per year.",
+                "vi": "Vì phòng trồng kín tách biệt khỏi sâu bệnh ngoài trời và cú sốc thời tiết theo mùa, người vận hành loại bỏ hoàn toàn thuốc trừ sâu tổng hợp và thu hoạch rau ăn lá tới 12 vụ mỗi năm."
+              },
+              {
+                "id": "c19t1-r-p1-s6",
+                "text": "Shortening the distance between harvest and supermarket shelves reduces refrigerated trucking emissions and cuts post-harvest spoilage dramatically.",
+                "vi": "Rút ngắn khoảng cách từ nơi thu hoạch đến kệ siêu thị giúp giảm khí thải xe tải lạnh và cắt giảm đáng kể hao hụt sau thu hoạch."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p1-c",
+            "label": "C",
+            "sentences": [
+              {
+                "id": "c19t1-r-p1-s7",
+                "text": "However, substituting free sunlight with continuous full-spectrum LED arrays imposes steep electricity expenses, which account for more than half of operating costs in northern cities.",
+                "vi": "Tuy nhiên, thay thế ánh nắng miễn phí bằng dàn đèn LED toàn phổ chạy liên tục tạo ra chi phí điện rất cao, chiếm hơn một nửa chi phí vận hành tại các thành phố phía bắc."
+              },
+              {
+                "id": "c19t1-r-p1-s8",
+                "text": "Following the sharp surge in European and North American energy tariffs in 2022, several heavily capitalized startups were forced to close flagship facilities or pivot toward selling proprietary automation software.",
+                "vi": "Sau đợt tăng mạnh giá điện ở châu Âu và Bắc Mỹ năm 2022, nhiều startup từng huy động vốn lớn buộc phải đóng cửa cơ sở chủ lực hoặc chuyển sang bán phần mềm tự động hóa độc quyền."
+              },
+              {
+                "id": "c19t1-r-p1-s9",
+                "text": "Agronomists also warn that indoor farms are currently profitable only for fast-maturing herbs, microgreens, and salad leaves, whereas calorie-dense staple grains like wheat, rice, and maize remain economically unviable indoors.",
+                "vi": "Các nhà nông học cũng cảnh báo trang trại trong nhà hiện chỉ có lãi với thảo mộc, rau mầm và rau xà lách ngắn ngày, trong khi ngũ cốc chủ lực giàu calo như lúa mì, lúa gạo và ngô vẫn không khả thi về kinh tế trong nhà."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p1-d",
+            "label": "D",
+            "sentences": [
+              {
+                "id": "c19t1-r-p1-s10",
+                "text": "To overcome energy bottlenecks, a new generation of hybrid growers in the Netherlands and Singapore pairs sunlit glass rooftops with supplemental LED lighting during overcast winter mornings.",
+                "vi": "Để vượt qua nút thắt năng lượng, thế hệ nhà trồng lai mới ở Hà Lan và Singapore kết hợp mái kính đón nắng với đèn LED bổ trợ vào những buổi sáng mùa đông nhiều mây."
+              },
+              {
+                "id": "c19t1-r-p1-s11",
+                "text": "Engineers are simultaneously experimenting with routing waste heat from urban data centers directly into winter grow rooms to keep ambient temperatures steady without burning natural gas.",
+                "vi": "Các kỹ sư đồng thời thử nghiệm dẫn nhiệt thải từ trung tâm dữ liệu đô thị trực tiếp vào phòng trồng mùa đông để giữ nhiệt độ ổn định mà không đốt khí đốt tự nhiên."
+              },
+              {
+                "id": "c19t1-r-p1-s12",
+                "text": "Meanwhile, machine-vision cameras scan leaf pigmentation hourly, adjusting nutrient recipes automatically before visible stress symptoms appear.",
+                "vi": "Trong khi đó, camera thị giác máy quét sắc tố lá hàng giờ, tự động điều chỉnh công thức dinh dưỡng trước khi triệu chứng stress xuất hiện rõ."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p1-e",
+            "label": "E",
+            "sentences": [
+              {
+                "id": "c19t1-r-p1-s13",
+                "text": "Most food-policy researchers now view vertical farming not as a replacement for rural broadacre agriculture, but as a resilient urban complement that cushions cities against droughts and supply-chain breakdowns.",
+                "vi": "Hầu hết nhà nghiên cứu chính sách lương thực hiện xem nông nghiệp thẳng đứng không phải sự thay thế cho nông nghiệp nông thôn quy mô lớn, mà là mảnh ghép bổ trợ giúp đô thị chống chịu hạn hán và đứt gãy chuỗi cung ứng."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-r-p2",
+        "passageNumber": 2,
+        "title": "Hidden Compasses: How Migratory Birds Sense Magnetism",
+        "subtitle": "Behavioral experiments and quantum biology reveal an intricate avian navigation toolkit",
+        "topic": "Biology & Animal Behavior",
+        "paragraphs": [
+          {
+            "id": "c19t1-r-p2-a",
+            "label": "A",
+            "sentences": [
+              {
+                "id": "c19t1-r-p2-s1",
+                "text": "Each autumn, juvenile European robins set off on solitary nocturnal migrations spanning thousands of kilometers without experienced adults to guide them, arriving reliably at Mediterranean wintering grounds.",
+                "vi": "Mỗi mùa thu, chim cổ đỏ châu Âu non bắt đầu hành trình di cư đêm đơn độc dài hàng nghìn km không cần chim trưởng thành dẫn đường, nhưng vẫn tới đúng vùng trú đông Địa Trung Hải."
+              },
+              {
+                "id": "c19t1-r-p2-s2",
+                "text": "Early naturalists assumed birds navigated solely by memorizing coastlines and star patterns, yet planetarium trials proved that robins remained accurately oriented even beneath completely overcast skies.",
+                "vi": "Các nhà tự nhiên học thời đầu cho rằng chim chỉ định hướng bằng ghi nhớ bờ biển và chòm sao, nhưng thí nghiệm cung thiên văn chứng minh chim vẫn định hướng đúng dưới bầu trời phủ kín mây."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p2-b",
+            "label": "B",
+            "sentences": [
+              {
+                "id": "c19t1-r-p2-s3",
+                "text": "In the 1970s, German researchers Wolfgang and Roswitha Wiltschko revealed that robins do not sense magnetic polarity like a pocket compass; instead, they measure the inclination angle at which Earth's magnetic field lines dip into the ground.",
+                "vi": "Vào thập niên 1970, các nhà nghiên cứu Đức Wolfgang và Roswitha Wiltschko phát hiện chim cổ đỏ không cảm nhận cực từ như la bàn bỏ túi; thay vào đó chúng đo góc nghiêng đường sức từ Trái Đất cắm xuống mặt đất."
+              },
+              {
+                "id": "c19t1-r-p2-s4",
+                "text": "This inclination compass tells a bird whether it is flying poleward—where field lines dip steeply—or toward the equator, where lines run nearly parallel to the surface.",
+                "vi": "La bàn góc nghiêng này cho chim biết chúng đang bay về phía cực—nơi đường sức cắm dốc—hay về phía xích đạo, nơi đường sức gần song song mặt đất."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p2-c",
+            "label": "C",
+            "sentences": [
+              {
+                "id": "c19t1-r-p2-s5",
+                "text": "For decades, biologists puzzled over how a weak geomagnetic field could trigger nerve impulses inside warm living tissue without being drowned out by thermal noise.",
+                "vi": "Suốt nhiều thập kỷ, giới sinh học bối rối không hiểu trường địa từ yếu ớt có thể kích hoạt xung thần kinh trong mô sống ấm mà không bị nhiễu nhiệt lấn át bằng cách nào."
+              },
+              {
+                "id": "c19t1-r-p2-s6",
+                "text": "Biophysicist Thorsten Ritz proposed that light-sensitive proteins called cryptochromes in the bird's retina form pairs of unstable molecules known as radical pairs when struck by blue light.",
+                "vi": "Nhà vật lý sinh học Thorsten Ritz đề xuất các protein nhạy sáng gọi là cryptochrome trong võng mạc chim tạo thành cặp phân tử bất ổn gọi là cặp gốc tự do khi bị ánh sáng xanh chiếu vào."
+              },
+              {
+                "id": "c19t1-r-p2-s7",
+                "text": "Laboratory tests later confirmed that robins lose their magnetic orientation under dim red light, supporting the view that birds may literally 'see' magnetic gradients overlaid on their visual field.",
+                "vi": "Thử nghiệm phòng thí nghiệm sau đó xác nhận chim cổ đỏ mất định hướng từ trường dưới ánh sáng đỏ mờ, ủng hộ quan điểm chim thực sự có thể 'nhìn thấy' dải từ trường phủ lên tầm nhìn."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p2-d",
+            "label": "D",
+            "sentences": [
+              {
+                "id": "c19t1-r-p2-s8",
+                "text": "Unexpectedly, Henrik Mouritsen's team at the University of Oldenburg noticed that captive robins kept inside wooden huts in urban areas failed to orient properly unless the huts were lined with grounded aluminum shields.",
+                "vi": "Bất ngờ là nhóm của Henrik Mouritsen tại ĐH Oldenburg nhận thấy chim nuôi trong chòi gỗ ở khu đô thị không định hướng được trừ khi chòi được bọc tấm nhôm nối đất."
+              },
+              {
+                "id": "c19t1-r-p2-s9",
+                "text": "The culprit turned out to be faint AM radio broadcasts and everyday household electronics emitting broadband electromagnetic noise far below international human safety limits.",
+                "vi": "Thủ phạm hóa ra là sóng phát thanh AM yếu và thiết bị điện tử gia dụng hàng ngày phát ra nhiễu điện từ băng rộng thấp hơn rất nhiều so với ngưỡng an toàn quốc tế cho người."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p2-e",
+            "label": "E",
+            "sentences": [
+              {
+                "id": "c19t1-r-p2-s10",
+                "text": "Rather than relying on a single organ, migratory birds appear to integrate a dual system: retinal cryptochromes act as a directional compass, while microscopic iron-oxide receptors in the upper beak gauge local field intensity like a geographic map.",
+                "vi": "Thay vì dựa vào một cơ quan duy nhất, chim di cư tích hợp hệ thống kép: cryptochrome võng mạc đóng vai trò la bàn chỉ hướng, còn thụ thể oxit sắt siêu nhỏ ở mỏ trên đo cường độ trường địa phương như bản đồ địa lý."
+              },
+              {
+                "id": "c19t1-r-p2-s11",
+                "text": "Understanding how artificial radio noise disrupts this delicate quantum sense is now guiding conservationists to design darker, quieter stopover corridors along major coastal flyways.",
+                "vi": "Hiểu cách nhiễu vô tuyến nhân tạo phá vỡ giác quan lượng tử tinh vi này đang giúp các nhà bảo tồn thiết kế hành lang dừng chân tối và yên tĩnh hơn dọc tuyến bay ven biển."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-r-p3",
+        "passageNumber": 3,
+        "title": "Algorithm Aversion and Human Trust in AI",
+        "subtitle": "Why people forgive human mistakes readily yet abandon statistical models after a single error",
+        "topic": "Psychology & Decision Science",
+        "paragraphs": [
+          {
+            "id": "c19t1-r-p3-a",
+            "label": "A",
+            "sentences": [
+              {
+                "id": "c19t1-r-p3-s1",
+                "text": "Since the 1950s, hundreds of clinical and financial studies have demonstrated that simple statistical algorithms consistently match or outperform expert human intuition when forecasting outcomes from structured data.",
+                "vi": "Từ thập niên 1950, hàng trăm nghiên cứu lâm sàng và tài chính chứng minh các thuật toán thống kê đơn giản luôn ngang bằng hoặc vượt trội trực giác chuyên gia khi dự báo từ dữ liệu có cấu trúc."
+              },
+              {
+                "id": "c19t1-r-p3-s2",
+                "text": "Yet organizations frequently struggle to persuade doctors, loan officers, and hiring managers to adopt predictive tools even when independent audits verify their superior accuracy.",
+                "vi": "Tuy vậy, các tổ chức thường chật vật thuyết phục bác sĩ, chuyên viên tín dụng và quản lý tuyển dụng dùng công cụ dự báo dù kiểm toán độc lập xác nhận độ chính xác vượt trội."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p3-b",
+            "label": "B",
+            "sentences": [
+              {
+                "id": "c19t1-r-p3-s3",
+                "text": "In a landmark 2015 study, Wharton psychologists Berkeley Dietvorst, Joseph Simmons, and Cade Massey coined the phrase 'algorithm aversion' to describe why decision-makers rapidly lose faith in automated forecasters.",
+                "vi": "Trong nghiên cứu bước ngoặt năm 2015, các nhà tâm lý học Wharton Berkeley Dietvorst, Joseph Simmons và Cade Massey đặt ra cụm từ 'ác cảm thuật toán' để mô tả lý do người ra quyết định nhanh chóng mất niềm tin vào công cụ dự báo tự động."
+              },
+              {
+                "id": "c19t1-r-p3-s4",
+                "text": "Participants who watched an algorithm make even one visible error subsequently preferred to rely on an inferior human forecaster, whereas witnessing a human make an identical error caused far less loss of trust.",
+                "vi": "Người tham gia chứng kiến thuật toán mắc dù chỉ một lỗi rõ ràng sau đó thà tin người dự báo kém hơn, trong khi thấy con người mắc lỗi tương tự lại ít làm giảm niềm tin hơn nhiều."
+              },
+              {
+                "id": "c19t1-r-p3-s5",
+                "text": "The researchers argued that people implicitly expect software to achieve near-perfection and assume machines cannot learn from contextual blunders the way humans can.",
+                "vi": "Các nhà nghiên cứu lập luận rằng con người ngầm kỳ vọng phần mềm phải đạt độ hoàn hảo gần tuyệt đối và cho rằng máy móc không thể rút kinh nghiệm từ lỗi ngữ cảnh như con người."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p3-c",
+            "label": "C",
+            "sentences": [
+              {
+                "id": "c19t1-r-p3-s6",
+                "text": "Not all behavioral scientists agree that aversion is universal; rival experiments led by Jennifer Logg documented 'algorithm appreciation' in tasks such as estimating weights or predicting song popularity.",
+                "vi": "Không phải mọi nhà khoa học hành vi đều đồng ý rằng ác cảm này phổ quát; các thí nghiệm đối trọng của Jennifer Logg ghi nhận 'sự ưa chuộng thuật toán' ở các nhiệm vụ như ước lượng trọng lượng hay dự đoán độ hot bài hát."
+              },
+              {
+                "id": "c19t1-r-p3-s7",
+                "text": "Crucially, Logg found that laypeople willingly followed algorithmic advice before seeing any errors, whereas seasoned domain experts resisted automated recommendations to defend their professional identity.",
+                "vi": "Quan trọng là Logg phát hiện người không chuyên sẵn sàng nghe theo thuật toán trước khi thấy lỗi, trong khi chuyên gia kỳ cựu kháng cự khuyến nghị tự động để bảo vệ bản sắc nghề nghiệp."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p3-d",
+            "label": "D",
+            "sentences": [
+              {
+                "id": "c19t1-r-p3-s8",
+                "text": "Interestingly, forcing total transparency does not automatically resolve skepticism: when users are shown dense mathematical weights, they often feel overwhelmed rather than reassured.",
+                "vi": "Thú vị là ép buộc minh bạch toàn bộ không tự động xóa tan hoài nghi: khi người dùng thấy hàng loạt trọng số toán học dày đặc, họ thường choáng ngợp thay vì yên tâm."
+              },
+              {
+                "id": "c19t1-r-p3-s9",
+                "text": "A far more practical remedy emerged in Dietvorst's follow-up experiments: allowing users to make small manual adjustments—even restricted to a narrow margin—dramatically boosted willingness to use the model.",
+                "vi": "Một giải pháp thực tế hơn nhiều xuất hiện trong thí nghiệm tiếp theo của Dietvorst: cho phép người dùng tinh chỉnh thủ công nhẹ—dù bị giới hạn trong biên độ hẹp—làm tăng vọt mức độ sẵn lòng sử dụng mô hình."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-r-p3-e",
+            "label": "E",
+            "sentences": [
+              {
+                "id": "c19t1-r-p3-s10",
+                "text": "In the author's view, the future of high-stakes AI lies neither in blind automation nor in abandoning statistical rigor, but in collaborative interfaces that preserve human accountability while curbing cognitive bias.",
+                "vi": "Theo quan điểm tác giả, tương lai của AI trong lĩnh vực rủi ro cao không nằm ở tự động hóa mù quáng hay từ bỏ tính chặt chẽ thống kê, mà ở giao diện cộng tác giữ nguyên trách nhiệm con người đồng thời kiềm chế thiên kiến nhận thức."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questionGroups": [
+      {
+        "id": "c19t1-rg1",
+        "passageOrPartIndex": 0,
+        "title": "Questions 1–7: True / False / Not Given",
+        "questionRange": "1–7",
+        "type": "tfng",
+        "instruction": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE or NOT GIVEN.",
+        "questions": [
+          {
+            "id": "c19t1-rq1",
+            "number": 1,
+            "prompt": "Dickson Despommier was the first person in history to imagine growing crops on stacked levels.",
+            "correctAnswer": "FALSE",
+            "explanation": {
+              "ruleOrType": "TFNG (False — Trái ngược)",
+              "answerReasonVi": "Đoạn A nói Despommier phổ biến thuật ngữ năm 1999, nhưng ý tưởng xếp tầng cây trồng đã có từ vườn bậc thang cổ đại và thử nghiệm thế kỷ 20 ở châu Âu.",
+              "evidenceQuote": "the concept of stacking crops on tiered structures dates back to ancient terraced gardens and early twentieth-century greenhouse trials in Europe.",
+              "evidenceId": "c19t1-r-p1-s1",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "first person in history to imagine",
+                  "inPassage": "dates back to ancient terraced gardens",
+                  "meaningVi": "Ý tưởng có từ thời cổ đại, không phải người đầu tiên"
+                }
+              ],
+              "distractorNoteVi": "Bẫy 'first person': Nhầm giữa người phổ biến thuật ngữ (1999) với người đầu tiên nghĩ ra ý tưởng."
+            }
+          },
+          {
+            "id": "c19t1-rq2",
+            "number": 2,
+            "prompt": "Some early vertical farms made use of empty industrial buildings inside cities.",
+            "correctAnswer": "TRUE",
+            "explanation": {
+              "ruleOrType": "TFNG (True — Khớp nghĩa)",
+              "answerReasonVi": "Đoạn A khẳng định các nguyên mẫu đầu xây trong nhà kho bỏ hoang và nhà máy ngừng hoạt động để tái sử dụng bất động sản công nghiệp trống.",
+              "evidenceQuote": "Early prototypes were built inside abandoned warehouses and decommissioned factories, allowing cities to repurpose vacant industrial real estate",
+              "evidenceId": "c19t1-r-p1-s3",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "empty industrial buildings",
+                  "inPassage": "abandoned warehouses and decommissioned factories",
+                  "meaningVi": "Nhà kho bỏ hoang & nhà máy ngừng hoạt động"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq3",
+            "number": 3,
+            "prompt": "Commercial aeroponic farms require slightly less freshwater than outdoor lettuce fields.",
+            "correctAnswer": "FALSE",
+            "explanation": {
+              "ruleOrType": "TFNG (False — Sai mức độ)",
+              "answerReasonVi": "Bài đọc nêu giảm tới 95% nước (giảm cực mạnh), trái ngược hoàn toàn với 'slightly less' (chỉ ít hơn một chút).",
+              "evidenceQuote": "commercial aeroponic systems use up to 95 percent less water than conventional open-field lettuce cultivation.",
+              "evidenceId": "c19t1-r-p1-s4",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "slightly less freshwater",
+                  "inPassage": "up to 95 percent less water",
+                  "meaningVi": "Giảm tới 95%, không phải chỉ giảm nhẹ"
+                }
+              ],
+              "distractorNoteVi": "Bẫy từ chỉ mức độ (Qualifier): 'slightly less' mâu thuẫn với 'up to 95 percent less'."
+            }
+          },
+          {
+            "id": "c19t1-rq4",
+            "number": 4,
+            "prompt": "Consumers are willing to pay twice as much for pesticide-free vertical farm greens.",
+            "correctAnswer": "NOT GIVEN",
+            "explanation": {
+              "ruleOrType": "TFNG (Not Given — Không đề cập)",
+              "answerReasonVi": "Đoạn B chỉ nói trang trại loại bỏ thuốc trừ sâu tổng hợp, hoàn toàn không nhắc người tiêu dùng sẵn sàng trả giá gấp đôi hay không.",
+              "evidenceQuote": "operators eliminate synthetic pesticides altogether and harvest leafy greens up to twelve times per year.",
+              "evidenceId": "c19t1-r-p1-s5",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "pesticide-free",
+                  "inPassage": "eliminate synthetic pesticides",
+                  "meaningVi": "Không nhắc tới mức giá người tiêu dùng sẵn lòng trả"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq5",
+            "number": 5,
+            "prompt": "Rising energy prices in 2022 led some vertical farming firms to shift toward selling software.",
+            "correctAnswer": "TRUE",
+            "explanation": {
+              "ruleOrType": "TFNG (True — Khớp nghĩa)",
+              "answerReasonVi": "Đoạn C ghi rõ sau đợt tăng giá điện năm 2022, nhiều startup phải đóng cửa cơ sở hoặc chuyển sang bán phần mềm tự động hóa độc quyền.",
+              "evidenceQuote": "several heavily capitalized startups were forced to close flagship facilities or pivot toward selling proprietary automation software.",
+              "evidenceId": "c19t1-r-p1-s8",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "shift toward selling software",
+                  "inPassage": "pivot toward selling proprietary automation software",
+                  "meaningVi": "Chuyển hướng sang bán phần mềm tự động hóa"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq6",
+            "number": 6,
+            "prompt": "Wheat and rice can currently be grown profitably inside urban vertical farms.",
+            "correctAnswer": "FALSE",
+            "explanation": {
+              "ruleOrType": "TFNG (False — Trái ngược)",
+              "answerReasonVi": "Đoạn C nói rõ ngũ cốc chủ lực như lúa mì, lúa gạo và ngô vẫn không khả thi về kinh tế trong nhà (`economically unviable indoors`).",
+              "evidenceQuote": "calorie-dense staple grains like wheat, rice, and maize remain economically unviable indoors.",
+              "evidenceId": "c19t1-r-p1-s9",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "grown profitably",
+                  "inPassage": "remain economically unviable",
+                  "meaningVi": "Không khả thi về kinh tế (trái nghĩa có lãi)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq7",
+            "number": 7,
+            "prompt": "Singapore currently operates more hybrid rooftop greenhouses than the Netherlands.",
+            "correctAnswer": "NOT GIVEN",
+            "explanation": {
+              "ruleOrType": "TFNG (Not Given — So sánh không có trong bài)",
+              "answerReasonVi": "Đoạn D chỉ nhắc cả Hà Lan và Singapore đều có thế hệ nhà trồng lai mới, không so sánh nước nào nhiều hơn.",
+              "evidenceQuote": "a new generation of hybrid growers in the Netherlands and Singapore pairs sunlit glass rooftops with supplemental LED lighting",
+              "evidenceId": "c19t1-r-p1-s10",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "more... than",
+                  "inPassage": "in the Netherlands and Singapore",
+                  "meaningVi": "Chỉ liệt kê song song, không có so sánh số lượng"
+                }
+              ],
+              "distractorNoteVi": "Bẫy so sánh: Có cả 2 quốc gia nhưng không hề so sánh hơn/kém."
+            }
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg2",
+        "passageOrPartIndex": 0,
+        "title": "Questions 8–13: Summary Completion",
+        "questionRange": "8–13",
+        "type": "fill-blank",
+        "instruction": "Complete the notes below. Choose ONE WORD ONLY from Passage 1 for each answer.",
+        "wordLimit": "ONE WORD ONLY",
+        "questions": [
+          {
+            "id": "c19t1-rq8",
+            "number": 8,
+            "prompt": "Modern indoor farms grow plants without soil by circulating mineral-rich water in a closed ______.",
+            "correctAnswer": "loop",
+            "explanation": {
+              "ruleOrType": "Note Completion (ONE WORD)",
+              "answerReasonVi": "Đoạn A nêu nước giàu khoáng chất tuần hoàn trong một chu trình kín (`sealed loop`).",
+              "evidenceQuote": "where mineral-enriched water circulates in a sealed loop.",
+              "evidenceId": "c19t1-r-p1-s2",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "closed ______",
+                  "inPassage": "sealed loop",
+                  "meaningVi": "Vòng tuần hoàn kín"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "loop"
+            ]
+          },
+          {
+            "id": "c19t1-rq9",
+            "number": 9,
+            "prompt": "Placing farms close to supermarkets cuts emissions from trucking and significantly lowers ______ after harvest.",
+            "correctAnswer": "spoilage",
+            "explanation": {
+              "ruleOrType": "Note Completion (ONE WORD)",
+              "answerReasonVi": "Đoạn B nêu giảm mạnh tình trạng hư hỏng sau thu hoạch (`post-harvest spoilage`).",
+              "evidenceQuote": "cuts post-harvest spoilage dramatically.",
+              "evidenceId": "c19t1-r-p1-s6",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "lowers ______ after harvest",
+                  "inPassage": "cuts post-harvest spoilage",
+                  "meaningVi": "Giảm hư hỏng sau thu hoạch"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "spoilage"
+            ]
+          },
+          {
+            "id": "c19t1-rq10",
+            "number": 10,
+            "prompt": "In northern cities, powering LED arrays makes ______ account for over half of operating costs.",
+            "correctAnswer": "electricity",
+            "explanation": {
+              "ruleOrType": "Note Completion (ONE WORD)",
+              "answerReasonVi": "Đoạn C nói rõ chi phí điện (`electricity expenses`) chiếm hơn nửa chi phí vận hành.",
+              "evidenceQuote": "imposes steep electricity expenses, which account for more than half of operating costs in northern cities.",
+              "evidenceId": "c19t1-r-p1-s7",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "over half of operating costs",
+                  "inPassage": "more than half of operating costs",
+                  "meaningVi": "Chiếm hơn nửa chi phí vận hành"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "electricity"
+            ]
+          },
+          {
+            "id": "c19t1-rq11",
+            "number": 11,
+            "prompt": "Engineers are testing ways to heat winter grow rooms using waste heat piped from urban ______ centers.",
+            "correctAnswer": "data",
+            "explanation": {
+              "ruleOrType": "Note Completion (ONE WORD)",
+              "answerReasonVi": "Đoạn D nêu kỹ sư dẫn nhiệt thải từ trung tâm dữ liệu đô thị (`urban data centers`).",
+              "evidenceQuote": "routing waste heat from urban data centers directly into winter grow rooms",
+              "evidenceId": "c19t1-r-p1-s11",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "waste heat piped from urban ______ centers",
+                  "inPassage": "waste heat from urban data centers",
+                  "meaningVi": "Nhiệt thải từ trung tâm dữ liệu"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "data"
+            ]
+          },
+          {
+            "id": "c19t1-rq12",
+            "number": 12,
+            "prompt": "Automated cameras inspect leaf ______ every hour to fine-tune nutrient mixes.",
+            "correctAnswer": "pigmentation",
+            "explanation": {
+              "ruleOrType": "Note Completion (ONE WORD)",
+              "answerReasonVi": "Đoạn D mô tả camera thị giác máy quét sắc tố lá (`leaf pigmentation`) hàng giờ.",
+              "evidenceQuote": "machine-vision cameras scan leaf pigmentation hourly, adjusting nutrient recipes automatically",
+              "evidenceId": "c19t1-r-p1-s12",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "inspect leaf ______ every hour",
+                  "inPassage": "scan leaf pigmentation hourly",
+                  "meaningVi": "Quét sắc tố lá mỗi giờ"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "pigmentation"
+            ]
+          },
+          {
+            "id": "c19t1-rq13",
+            "number": 13,
+            "prompt": "Policy experts view vertical farming as an urban ______ that protects cities during droughts.",
+            "correctAnswer": "complement",
+            "explanation": {
+              "ruleOrType": "Note Completion (ONE WORD)",
+              "answerReasonVi": "Đoạn E gọi đây là sự bổ trợ đô thị (`resilient urban complement`) chứ không thay thế nông nghiệp nông thôn.",
+              "evidenceQuote": "as a resilient urban complement that cushions cities against droughts",
+              "evidenceId": "c19t1-r-p1-s13",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "protects cities during droughts",
+                  "inPassage": "cushions cities against droughts",
+                  "meaningVi": "Giúp đô thị chống chịu hạn hán"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "complement"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg3",
+        "passageOrPartIndex": 1,
+        "title": "Questions 14–18: Matching Headings",
+        "questionRange": "14–18",
+        "type": "matching-headings",
+        "instruction": "Choose the correct heading for each paragraph (A–E) from the list of headings below.",
+        "sharedOptions": [
+          {
+            "key": "i",
+            "label": "i. How an unguided nocturnal journey challenged early theories of navigation"
+          },
+          {
+            "key": "ii",
+            "label": "ii. Measuring the angle of magnetic field lines rather than north-south poles"
+          },
+          {
+            "key": "iii",
+            "label": "iii. A light-triggered molecular mechanism inside the bird's eye"
+          },
+          {
+            "key": "iv",
+            "label": "iv. Unexpected disruption caused by everyday urban radio signals"
+          },
+          {
+            "key": "v",
+            "label": "v. Combining two distinct biological sensors and protecting migration routes"
+          },
+          {
+            "key": "vi",
+            "label": "vi. Why coastal winds force juvenile robins to change routes in winter"
+          },
+          {
+            "key": "vii",
+            "label": "vii. Comparing magnetic navigation in migrating whales and sea turtles"
+          }
+        ],
+        "questions": [
+          {
+            "id": "c19t1-rq14",
+            "number": 14,
+            "prompt": "Paragraph A",
+            "correctAnswer": "i",
+            "explanation": {
+              "ruleOrType": "Matching Headings",
+              "answerReasonVi": "Đoạn A mở đầu bằng chuyến bay đêm đơn độc của chim non và thí nghiệm cung thiên văn bác bỏ giả thuyết cũ chỉ dựa vào bờ biển/sao → **i**.",
+              "evidenceQuote": "planetarium trials proved that robins remained accurately oriented even beneath completely overcast skies.",
+              "evidenceId": "c19t1-r-p2-s2",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "challenged early theories",
+                  "inPassage": "Early naturalists assumed... yet planetarium trials proved",
+                  "meaningVi": "Bác bỏ giả thuyết thời đầu"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq15",
+            "number": 15,
+            "prompt": "Paragraph B",
+            "correctAnswer": "ii",
+            "explanation": {
+              "ruleOrType": "Matching Headings",
+              "answerReasonVi": "Đoạn B giải thích phát hiện của vợ chồng Wiltschko: chim đo góc nghiêng (`inclination angle`) thay vì cực Bắc-Nam → **ii**.",
+              "evidenceQuote": "robins do not sense magnetic polarity like a pocket compass; instead, they measure the inclination angle",
+              "evidenceId": "c19t1-r-p2-s3",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "angle of magnetic field lines",
+                  "inPassage": "inclination angle at which Earth's magnetic field lines dip",
+                  "meaningVi": "Góc nghiêng đường sức từ"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq16",
+            "number": 16,
+            "prompt": "Paragraph C",
+            "correctAnswer": "iii",
+            "explanation": {
+              "ruleOrType": "Matching Headings",
+              "answerReasonVi": "Đoạn C trình bày cơ chế protein nhạy sáng `cryptochrome` trong võng mạc hoạt hóa bởi ánh sáng xanh → **iii**.",
+              "evidenceQuote": "light-sensitive proteins called cryptochromes in the bird's retina form pairs of unstable molecules",
+              "evidenceId": "c19t1-r-p2-s6",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "light-triggered molecular mechanism",
+                  "inPassage": "light-sensitive proteins... radical pairs when struck by blue light",
+                  "meaningVi": "Cơ chế phân tử kích hoạt bởi ánh sáng"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq17",
+            "number": 17,
+            "prompt": "Paragraph D",
+            "correctAnswer": "iv",
+            "explanation": {
+              "ruleOrType": "Matching Headings",
+              "answerReasonVi": "Đoạn D kể phát hiện bất ngờ ở ĐH Oldenburg: sóng radio AM yếu và thiết bị điện tử làm rối loạn định hướng chim → **iv**.",
+              "evidenceQuote": "The culprit turned out to be faint AM radio broadcasts and everyday household electronics emitting broadband electromagnetic noise",
+              "evidenceId": "c19t1-r-p2-s9",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "everyday urban radio signals",
+                  "inPassage": "faint AM radio broadcasts and everyday household electronics",
+                  "meaningVi": "Tín hiệu vô tuyến đô thị hàng ngày"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq18",
+            "number": 18,
+            "prompt": "Paragraph E",
+            "correctAnswer": "v",
+            "explanation": {
+              "ruleOrType": "Matching Headings",
+              "answerReasonVi": "Đoạn E tổng kết hệ thống cảm biến kép (mắt + mỏ trên) và ứng dụng bảo tồn hành lang dừng chân yên tĩnh → **v**.",
+              "evidenceQuote": "integrate a dual system: retinal cryptochromes... while microscopic iron-oxide receptors in the upper beak... design darker, quieter stopover corridors",
+              "evidenceId": "c19t1-r-p2-s10",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "two distinct biological sensors",
+                  "inPassage": "integrate a dual system",
+                  "meaningVi": "Tích hợp 2 cảm biến sinh học khác nhau"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg4",
+        "passageOrPartIndex": 1,
+        "title": "Questions 19–22: Matching Paragraph Information",
+        "questionRange": "19–22",
+        "type": "matching-info",
+        "instruction": "Which paragraph (A–E) contains the following information? You may use any letter more than once.",
+        "sharedOptions": [
+          {
+            "key": "A",
+            "label": "Paragraph A"
+          },
+          {
+            "key": "B",
+            "label": "Paragraph B"
+          },
+          {
+            "key": "C",
+            "label": "Paragraph C"
+          },
+          {
+            "key": "D",
+            "label": "Paragraph D"
+          },
+          {
+            "key": "E",
+            "label": "Paragraph E"
+          }
+        ],
+        "questions": [
+          {
+            "id": "c19t1-rq19",
+            "number": 19,
+            "prompt": "A finding that birds lose their magnetic sense when exposed only to dim red wavelengths",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "Matching Info (Out-of-order)",
+              "answerReasonVi": "Đoạn C câu cuối xác nhận chim mất định hướng dưới ánh sáng đỏ mờ (`dim red light`).",
+              "evidenceQuote": "robins lose their magnetic orientation under dim red light",
+              "evidenceId": "c19t1-r-p2-s7",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "dim red wavelengths",
+                  "inPassage": "dim red light",
+                  "meaningVi": "Ánh sáng đỏ mờ"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq20",
+            "number": 20,
+            "prompt": "An explanation of how metal shielding restored caged birds' orientation in a city",
+            "correctAnswer": "D",
+            "explanation": {
+              "ruleOrType": "Matching Info (Out-of-order)",
+              "answerReasonVi": "Đoạn D mô tả chòi gỗ phải lót tấm nhôm nối đất (`grounded aluminum shields`) chim mới định hướng được.",
+              "evidenceQuote": "failed to orient properly unless the huts were lined with grounded aluminum shields.",
+              "evidenceId": "c19t1-r-p2-s8",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "metal shielding",
+                  "inPassage": "grounded aluminum shields",
+                  "meaningVi": "Tấm chắn nhôm nối đất"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq21",
+            "number": 21,
+            "prompt": "A reference to how magnetic lines lie almost flat near Earth's equator",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Matching Info (Out-of-order)",
+              "answerReasonVi": "Đoạn B mô tả gần xích đạo đường sức chạy gần song song mặt đất (`nearly parallel to the surface`).",
+              "evidenceQuote": "toward the equator, where lines run nearly parallel to the surface.",
+              "evidenceId": "c19t1-r-p2-s4",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "almost flat",
+                  "inPassage": "nearly parallel to the surface",
+                  "meaningVi": "Gần như song song bề mặt"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq22",
+            "number": 22,
+            "prompt": "Mention of iron-based sensors in a bird's beak that act as an intensity map",
+            "correctAnswer": "E",
+            "explanation": {
+              "ruleOrType": "Matching Info (Out-of-order)",
+              "answerReasonVi": "Đoạn E đề cập thụ thể oxit sắt siêu nhỏ ở mỏ trên (`iron-oxide receptors in the upper beak`).",
+              "evidenceQuote": "microscopic iron-oxide receptors in the upper beak gauge local field intensity like a geographic map.",
+              "evidenceId": "c19t1-r-p2-s10",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "iron-based sensors",
+                  "inPassage": "iron-oxide receptors",
+                  "meaningVi": "Thụ thể oxit sắt"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg5",
+        "passageOrPartIndex": 1,
+        "title": "Questions 23–26: Sentence Completion",
+        "questionRange": "23–26",
+        "type": "fill-blank",
+        "instruction": "Complete the sentences below. Choose ONE WORD ONLY from Passage 2 for each answer.",
+        "wordLimit": "ONE WORD ONLY",
+        "questions": [
+          {
+            "id": "c19t1-rq23",
+            "number": 23,
+            "prompt": "Planetarium experiments showed robins could orient accurately even under completely ______ skies.",
+            "correctAnswer": "overcast",
+            "explanation": {
+              "ruleOrType": "Sentence Completion",
+              "answerReasonVi": "Đoạn A ghi `beneath completely overcast skies` → **overcast**.",
+              "evidenceQuote": "robins remained accurately oriented even beneath completely overcast skies.",
+              "evidenceId": "c19t1-r-p2-s2",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "under completely ______ skies",
+                  "inPassage": "beneath completely overcast skies",
+                  "meaningVi": "Dưới bầu trời phủ kín mây"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "overcast"
+            ]
+          },
+          {
+            "id": "c19t1-rq24",
+            "number": 24,
+            "prompt": "Thorsten Ritz suggested that cryptochrome proteins react when hit by ______ light.",
+            "correctAnswer": "blue",
+            "explanation": {
+              "ruleOrType": "Sentence Completion",
+              "answerReasonVi": "Đoạn C ghi cặp gốc tự do hình thành khi bị ánh sáng xanh (`blue light`) chiếu vào.",
+              "evidenceQuote": "form pairs of unstable molecules known as radical pairs when struck by blue light.",
+              "evidenceId": "c19t1-r-p2-s6",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "hit by ______ light",
+                  "inPassage": "struck by blue light",
+                  "meaningVi": "Bị ánh sáng xanh chiếu vào"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "blue"
+            ]
+          },
+          {
+            "id": "c19t1-rq25",
+            "number": 25,
+            "prompt": "Electromagnetic interference from AM radio was far below human ______ thresholds.",
+            "correctAnswer": "safety",
+            "explanation": {
+              "ruleOrType": "Sentence Completion",
+              "answerReasonVi": "Đoạn D ghi thấp hơn rất nhiều ngưỡng an toàn cho người (`human safety limits`).",
+              "evidenceQuote": "far below international human safety limits.",
+              "evidenceId": "c19t1-r-p2-s9",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "human ______ thresholds",
+                  "inPassage": "human safety limits",
+                  "meaningVi": "Giới hạn an toàn cho người"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "safety"
+            ]
+          },
+          {
+            "id": "c19t1-rq26",
+            "number": 26,
+            "prompt": "Conservationists aim to build quieter stopover ______ along coastal migration flyways.",
+            "correctAnswer": "corridors",
+            "explanation": {
+              "ruleOrType": "Sentence Completion",
+              "answerReasonVi": "Đoạn E ghi thiết kế các hành lang dừng chân (`stopover corridors`) tối và yên tĩnh hơn.",
+              "evidenceQuote": "design darker, quieter stopover corridors along major coastal flyways.",
+              "evidenceId": "c19t1-r-p2-s11",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "build quieter stopover ______",
+                  "inPassage": "design darker, quieter stopover corridors",
+                  "meaningVi": "Thiết kế hành lang dừng chân yên tĩnh hơn"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "corridors"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg6",
+        "passageOrPartIndex": 2,
+        "title": "Questions 27–32: Yes / No / Not Given",
+        "questionRange": "27–32",
+        "type": "ynng",
+        "instruction": "Do the following statements agree with the views of the writer in Reading Passage 3? Choose YES, NO or NOT GIVEN.",
+        "questions": [
+          {
+            "id": "c19t1-rq27",
+            "number": 27,
+            "prompt": "Decades of research show statistical models routinely perform at least as well as human intuition on structured data.",
+            "correctAnswer": "YES",
+            "explanation": {
+              "ruleOrType": "YNNG (Yes — Khớp quan điểm)",
+              "answerReasonVi": "Đoạn A khẳng định từ thập niên 1950 hàng trăm nghiên cứu chứng minh thuật toán thống kê luôn ngang bằng hoặc vượt trội trực giác chuyên gia.",
+              "evidenceQuote": "simple statistical algorithms consistently match or outperform expert human intuition when forecasting outcomes from structured data.",
+              "evidenceId": "c19t1-r-p3-s1",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "at least as well as",
+                  "inPassage": "match or outperform",
+                  "meaningVi": "Ngang bằng hoặc vượt trội"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq28",
+            "number": 28,
+            "prompt": "Independent accuracy audits usually eliminate workplace resistance to predictive software.",
+            "correctAnswer": "NO",
+            "explanation": {
+              "ruleOrType": "YNNG (No — Trái ngược)",
+              "answerReasonVi": "Đoạn A nêu các tổ chức vẫn chật vật thuyết phục nhân sự dù kiểm toán độc lập đã xác nhận độ chính xác vượt trội (`even when independent audits verify`).",
+              "evidenceQuote": "organizations frequently struggle to persuade doctors, loan officers, and hiring managers to adopt predictive tools even when independent audits verify their superior accuracy.",
+              "evidenceId": "c19t1-r-p3-s2",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "eliminate workplace resistance",
+                  "inPassage": "frequently struggle to persuade... even when independent audits verify",
+                  "meaningVi": "Vẫn gặp kháng cự dù có kiểm toán"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq29",
+            "number": 29,
+            "prompt": "Watching a human make an error reduces trust more sharply than watching an algorithm make the same error.",
+            "correctAnswer": "NO",
+            "explanation": {
+              "ruleOrType": "YNNG (No — Đảo ngược quan hệ)",
+              "answerReasonVi": "Đoạn B nói ngược lại: lỗi của con người ít làm giảm niềm tin hơn nhiều (`caused far less loss of trust`) so với lỗi của thuật toán.",
+              "evidenceQuote": "whereas witnessing a human make an identical error caused far less loss of trust.",
+              "evidenceId": "c19t1-r-p3-s4",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "reduces trust more sharply",
+                  "inPassage": "caused far less loss of trust",
+                  "meaningVi": "Ít làm mất niềm tin hơn nhiều"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq30",
+            "number": 30,
+            "prompt": "Jennifer Logg's studies used larger participant groups than Dietvorst's 2015 study.",
+            "correctAnswer": "NOT GIVEN",
+            "explanation": {
+              "ruleOrType": "YNNG (Not Given)",
+              "answerReasonVi": "Đoạn C nhắc thí nghiệm của Logg nhưng hoàn toàn không so sánh quy mô mẫu người tham gia với nghiên cứu của Dietvorst.",
+              "evidenceQuote": "rival experiments led by Jennifer Logg documented 'algorithm appreciation'",
+              "evidenceId": "c19t1-r-p3-s6",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "larger participant groups",
+                  "inPassage": "rival experiments led by Jennifer Logg",
+                  "meaningVi": "Không đề cập số lượng người tham gia"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq31",
+            "number": 31,
+            "prompt": "Displaying detailed mathematical weights always reassures skeptical users.",
+            "correctAnswer": "NO",
+            "explanation": {
+              "ruleOrType": "YNNG (No — Bẫy từ tuyệt đối 'always')",
+              "answerReasonVi": "Đoạn D nêu rõ khi thấy trọng số toán học dày đặc, người dùng thường choáng ngợp thay vì yên tâm (`overwhelmed rather than reassured`).",
+              "evidenceQuote": "when users are shown dense mathematical weights, they often feel overwhelmed rather than reassured.",
+              "evidenceId": "c19t1-r-p3-s8",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "always reassures",
+                  "inPassage": "often feel overwhelmed rather than reassured",
+                  "meaningVi": "Thường thấy choáng ngợp hơn là yên tâm"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-rq32",
+            "number": 32,
+            "prompt": "The writer believes high-stakes AI should completely replace human accountability.",
+            "correctAnswer": "NO",
+            "explanation": {
+              "ruleOrType": "YNNG (No — Trái kết luận tác giả)",
+              "answerReasonVi": "Đoạn E tác giả khẳng định tương lai AI không nằm ở tự động hóa mù quáng mà ở giao diện cộng tác giữ nguyên trách nhiệm con người (`preserve human accountability`).",
+              "evidenceQuote": "lies neither in blind automation nor in abandoning statistical rigor, but in collaborative interfaces that preserve human accountability",
+              "evidenceId": "c19t1-r-p3-s10",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "completely replace human accountability",
+                  "inPassage": "preserve human accountability",
+                  "meaningVi": "Giữ nguyên trách nhiệm con người"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg7",
+        "passageOrPartIndex": 2,
+        "title": "Questions 33–36: Multiple Choice (Single Answer)",
+        "questionRange": "33–36",
+        "type": "mcq-single",
+        "instruction": "Choose the correct letter, A, B, C or D.",
+        "questions": [
+          {
+            "id": "c19t1-rq33",
+            "number": 33,
+            "prompt": "According to Dietvorst's team, why are people unusually harsh on algorithmic errors?",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "MCQ Single",
+              "answerReasonVi": "Đoạn B giải thích con người kỳ vọng phần mềm gần hoàn hảo và nghĩ máy không biết học hỏi từ lỗi ngữ cảnh như con người → **B**.",
+              "evidenceQuote": "people implicitly expect software to achieve near-perfection and assume machines cannot learn from contextual blunders the way humans can.",
+              "evidenceId": "c19t1-r-p3-s5",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "expect software to be nearly flawless",
+                  "inPassage": "expect software to achieve near-perfection",
+                  "meaningVi": "Kỳ vọng phần mềm gần hoàn hảo"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Algorithms are slower to generate reports than trained managers."
+              },
+              {
+                "key": "B",
+                "label": "Users expect software to be nearly flawless and incapable of learning from context."
+              },
+              {
+                "key": "C",
+                "label": "Software vendors refuse to disclose training datasets publicly."
+              },
+              {
+                "key": "D",
+                "label": "Algorithms cannot process numerical financial records."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-rq34",
+            "number": 34,
+            "prompt": "What did Jennifer Logg discover when comparing laypeople with experienced experts?",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "MCQ Single",
+              "answerReasonVi": "Đoạn C nêu người không chuyên sẵn sàng nghe theo thuật toán trước khi thấy lỗi, còn chuyên gia kỳ cựu kháng cự để bảo vệ bản sắc nghề nghiệp → **C**.",
+              "evidenceQuote": "laypeople willingly followed algorithmic advice before seeing any errors, whereas seasoned domain experts resisted automated recommendations to defend their professional identity.",
+              "evidenceId": "c19t1-r-p3-s7",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "defend professional status",
+                  "inPassage": "defend their professional identity",
+                  "meaningVi": "Bảo vệ bản sắc nghề nghiệp"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Both groups rejected statistical advice immediately."
+              },
+              {
+                "key": "B",
+                "label": "Experts relied on algorithms far more heavily than novices."
+              },
+              {
+                "key": "C",
+                "label": "Laypeople accepted algorithmic advice more readily than seasoned experts."
+              },
+              {
+                "key": "D",
+                "label": "Laypeople only trusted algorithms when estimating song lyrics."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-rq35",
+            "number": 35,
+            "prompt": "What happened when users were given permission to tweak an algorithm's output slightly?",
+            "correctAnswer": "A",
+            "explanation": {
+              "ruleOrType": "MCQ Single",
+              "answerReasonVi": "Đoạn D nêu cho phép người dùng tinh chỉnh thủ công nhẹ làm tăng vọt mức độ sẵn lòng dùng mô hình → **A**.",
+              "evidenceQuote": "allowing users to make small manual adjustments—even restricted to a narrow margin—dramatically boosted willingness to use the model.",
+              "evidenceId": "c19t1-r-p3-s9",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "tweak output slightly",
+                  "inPassage": "make small manual adjustments",
+                  "meaningVi": "Tinh chỉnh thủ công nhẹ"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Their willingness to adopt the forecasting model rose sharply."
+              },
+              {
+                "key": "B",
+                "label": "The underlying algorithm stopped producing numerical forecasts."
+              },
+              {
+                "key": "C",
+                "label": "Users demanded access to raw mathematical weights instead."
+              },
+              {
+                "key": "D",
+                "label": "Trust declined because users disliked taking responsibility."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-rq36",
+            "number": 36,
+            "prompt": "What is the writer's main conclusion in Paragraph E?",
+            "correctAnswer": "D",
+            "explanation": {
+              "ruleOrType": "MCQ Single",
+              "answerReasonVi": "Đoạn E đề xuất thiết kế giao diện cộng tác giữa con người và AI để giữ trách nhiệm con người và giảm thiên kiến → **D**.",
+              "evidenceQuote": "collaborative interfaces that preserve human accountability while curbing cognitive bias.",
+              "evidenceId": "c19t1-r-p3-s10",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "human-AI collaboration",
+                  "inPassage": "collaborative interfaces",
+                  "meaningVi": "Giao diện cộng tác"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Hospitals should outlaw predictive models until error rates reach zero."
+              },
+              {
+                "key": "B",
+                "label": "Statistical algorithms should operate without any human oversight."
+              },
+              {
+                "key": "C",
+                "label": "Human intuition should replace statistical models in loan approvals."
+              },
+              {
+                "key": "D",
+                "label": "Collaborative tools combining statistical rigor with human oversight work best."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg8",
+        "passageOrPartIndex": 2,
+        "title": "Questions 37–38: Multiple Choice (Choose TWO)",
+        "questionRange": "37–38",
+        "type": "mcq-multi",
+        "instruction": "Choose TWO letters, A–E. Which TWO tasks are mentioned in Passage 3 as examples where Jennifer Logg observed 'algorithm appreciation'?",
+        "questions": [
+          {
+            "id": "c19t1-rq37",
+            "number": 37,
+            "prompt": "Select TWO tasks mentioned in Paragraph C (counts as Q37–Q38):",
+            "correctAnswer": [
+              "B",
+              "D"
+            ],
+            "explanation": {
+              "ruleOrType": "MCQ Multi (Choose TWO)",
+              "answerReasonVi": "Đoạn C nêu rõ hai nhiệm vụ cụ thể: ước lượng trọng lượng (`estimating weights`) và dự đoán độ phổ biến bài hát (`predicting song popularity`) → **B & D**.",
+              "evidenceQuote": "documented 'algorithm appreciation' in tasks such as estimating weights or predicting song popularity.",
+              "evidenceId": "c19t1-r-p3-s6",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "judging physical weight",
+                  "inPassage": "estimating weights",
+                  "meaningVi": "Ước lượng trọng lượng"
+                },
+                {
+                  "inQuestion": "forecasting music hits",
+                  "inPassage": "predicting song popularity",
+                  "meaningVi": "Dự đoán độ hot bài hát"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Diagnosing rare genetic diseases"
+              },
+              {
+                "key": "B",
+                "label": "Estimating weights"
+              },
+              {
+                "key": "C",
+                "label": "Approving commercial mortgages"
+              },
+              {
+                "key": "D",
+                "label": "Predicting song popularity"
+              },
+              {
+                "key": "E",
+                "label": "Grading university admissions essays"
+              }
+            ],
+            "maxSelect": 2
+          },
+          {
+            "id": "c19t1-rq38",
+            "number": 38,
+            "prompt": "Confirm the SECOND task mentioned alongside Q37:",
+            "correctAnswer": "D",
+            "explanation": {
+              "ruleOrType": "MCQ Single (Companion to Q37)",
+              "answerReasonVi": "Nhiệm vụ thứ hai song hành cùng `estimating weights` là `predicting song popularity` → **D**.",
+              "evidenceQuote": "estimating weights or predicting song popularity.",
+              "evidenceId": "c19t1-r-p3-s6",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "predicting song popularity",
+                  "inPassage": "predicting song popularity",
+                  "meaningVi": "Dự đoán độ phổ biến bài hát"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Diagnosing rare genetic diseases"
+              },
+              {
+                "key": "B",
+                "label": "Approving commercial mortgages"
+              },
+              {
+                "key": "C",
+                "label": "Grading university admissions essays"
+              },
+              {
+                "key": "D",
+                "label": "Predicting song popularity"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-rg9",
+        "passageOrPartIndex": 2,
+        "title": "Questions 39–40: Concluding Summary Completion",
+        "questionRange": "39–40",
+        "type": "fill-blank",
+        "instruction": "Complete the final summary below. Choose ONE WORD ONLY from Passage 3 for each answer.",
+        "wordLimit": "ONE WORD ONLY",
+        "questions": [
+          {
+            "id": "c19t1-rq39",
+            "number": 39,
+            "prompt": "Forcing complete ______ by showing complex mathematical weights often overwhelms users.",
+            "correctAnswer": "transparency",
+            "explanation": {
+              "ruleOrType": "Summary Completion",
+              "answerReasonVi": "Đoạn D viết `forcing total transparency does not automatically resolve skepticism` → **transparency**.",
+              "evidenceQuote": "forcing total transparency does not automatically resolve skepticism",
+              "evidenceId": "c19t1-r-p3-s8",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "complete ______",
+                  "inPassage": "total transparency",
+                  "meaningVi": "Minh bạch hoàn toàn"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "transparency"
+            ]
+          },
+          {
+            "id": "c19t1-rq40",
+            "number": 40,
+            "prompt": "Effective collaborative interfaces keep human accountability intact while limiting cognitive ______.",
+            "correctAnswer": "bias",
+            "explanation": {
+              "ruleOrType": "Summary Completion",
+              "answerReasonVi": "Đoạn E viết `while curbing cognitive bias` → **bias**.",
+              "evidenceQuote": "preserve human accountability while curbing cognitive bias.",
+              "evidenceId": "c19t1-r-p3-s10",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "limiting cognitive ______",
+                  "inPassage": "curbing cognitive bias",
+                  "meaningVi": "Kiềm chế thiên kiến nhận thức"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "bias"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "totalQuestions": 40,
+    "durationMinutes": 30,
+    "description": "Full IELTS Listening Test (4 Parts, 40 Questions) with multi-accent UK/US TTS transcripts, answer cues, and distractor traps.",
+    "parts": [
+      {
+        "id": "c19t1-l-p1",
+        "partNumber": 1,
+        "title": "Part 1: Westside Community Sports Centre Membership",
+        "context": "A new resident calls to register for an off-peak gym and pool membership.",
+        "audioUrl": "",
+        "durationSec": 210,
+        "transcript": [
+          {
+            "id": "c19t1-l1-s1",
+            "speaker": "Receptionist",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Good morning, Westside Community Sports Centre, Hannah speaking. How can I help you?",
+            "vi": "Chào buổi sáng, Trung tâm Thể thao Westside, Hannah nghe máy. Tôi giúp gì được cho anh?"
+          },
+          {
+            "id": "c19t1-l1-s2",
+            "speaker": "Caller",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Hi Hannah, I'd like to sign up for an off-peak gym and pool membership. My surname is Whitaker — that's W-H-I-T-A-K-E-R.",
+            "vi": "Chào Hannah, tôi muốn đăng ký gói tập gym và bơi giờ thấp điểm. Họ tôi là Whitaker — W-H-I-T-A-K-E-R.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              1
+            ]
+          },
+          {
+            "id": "c19t1-l1-s3",
+            "speaker": "Receptionist",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Thanks, Mr. Whitaker. Can I take your street address and postcode?",
+            "vi": "Cảm ơn anh Whitaker. Tôi xin tên đường và mã bưu điện của anh được không?"
+          },
+          {
+            "id": "c19t1-l1-s4",
+            "speaker": "Caller",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Sure, it's 14 Oakridge Avenue — O-A-K-R-I-D-G-E. And my postcode is SW6 4PL... oh wait, sorry, that was my flat last year! My current postcode is SW6 9KT.",
+            "vi": "Được chứ, 14 Đại lộ Oakridge — O-A-K-R-I-D-G-E. Mã bưu điện là SW6 4PL... ồ khoan, xin lỗi, đó là căn hộ năm ngoái! Mã hiện tại là SW6 9KT.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "c19t1-l1-s5",
+            "speaker": "Receptionist",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Got it, SW6 9KT. Normally our full-access plan is 58 pounds a month, whereas the off-peak plan — weekdays from 6:30 a.m. to 4 p.m. — is 39 pounds per month.",
+            "vi": "Rõ rồi, SW6 9KT. Gói toàn thời gian là 58 bảng/tháng, còn gói giờ thấp điểm — ngày thường từ 6:30 sáng đến 4 giờ chiều — là 39 bảng/tháng.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              4,
+              5
+            ]
+          },
+          {
+            "id": "c19t1-l1-s6",
+            "speaker": "Caller",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "39 pounds is ideal. When can I book my free fitness induction? I'm free Tuesday or Thursday morning.",
+            "vi": "39 bảng quá hợp lý. Khi nào tôi đặt buổi hướng dẫn miễn phí được? Tôi rảnh sáng thứ Ba hoặc thứ Năm.",
+            "isDistractor": true,
+            "questionNumbers": [
+              6
+            ]
+          },
+          {
+            "id": "c19t1-l1-s7",
+            "speaker": "Receptionist",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Tuesday just got booked out, so let's put you down for Thursday at 10:15 a.m. with our coach, Marco.",
+            "vi": "Thứ Ba vừa kín chỗ rồi, vậy tôi xếp anh vào thứ Năm lúc 10:15 sáng với HLV Marco nhé.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              6,
+              7
+            ]
+          },
+          {
+            "id": "c19t1-l1-s8",
+            "speaker": "Caller",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Sounds good. Do I need coins for the changing-room lockers, and is parking free for members?",
+            "vi": "Tuyệt. Tôi có cần xu cho tủ đồ không, và bãi đỗ xe có miễn phí cho hội viên không?"
+          },
+          {
+            "id": "c19t1-l1-s9",
+            "speaker": "Receptionist",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "We removed coin lockers last month, so please bring a small padlock. Parking is free for the first two hours, and remember to bring a clean towel for the weights studio.",
+            "vi": "Tháng trước chúng tôi đã bỏ tủ nhét xu nên anh vui lòng mang một ổ khóa nhỏ. Đỗ xe miễn phí 2 giờ đầu, và nhớ mang khăn sạch khi vào phòng tạ nhé.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              8,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-l-p2",
+        "partNumber": 2,
+        "title": "Part 2: Harbor Botanical Gardens Volunteer Briefing & Map",
+        "context": "A coordinator briefs weekend volunteers on tasks and relocated garden zones.",
+        "audioUrl": "",
+        "durationSec": 220,
+        "transcript": [
+          {
+            "id": "c19t1-l2-s1",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Welcome new volunteers to Harbor Botanical Gardens! Before we split up, let me share key updates for this season.",
+            "vi": "Chào mừng các tình nguyện viên mới tới Vườn Bách thảo Harbor! Trước khi chia nhóm, tôi xin phổ biến vài cập nhật mùa này."
+          },
+          {
+            "id": "c19t1-l2-s2",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Last year most volunteers were assigned to weeding flowerbeds, and next month we'll repaint benches, but this weekend our main priority is planting native shrubs along the riverbank.",
+            "vi": "Năm ngoái đa số tình nguyện viên nhổ cỏ luống hoa, tháng sau ta sẽ sơn ghế, nhưng cuối tuần này ưu tiên chính là trồng cây bụi bản địa dọc bờ sông.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              11
+            ]
+          },
+          {
+            "id": "c19t1-l2-s3",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Regarding lunch: the main conservatory café is shut for roof maintenance today, so we've arranged complimentary sandwiches and hot tea in the Courtyard Pavilion at 12:30.",
+            "vi": "Về bữa trưa: quán cà phê nhà kính chính hôm nay đóng cửa sửa mái, nên chúng tôi đã chuẩn bị bánh mì kẹp và trà nóng miễn phí tại Nhà Vòm Sân Trong lúc 12:30.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              12
+            ]
+          },
+          {
+            "id": "c19t1-l2-s4",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Safety first: heavy gardening gloves are supplied in the tool shed, though we ask every volunteer to wear sturdy waterproof boots from home.",
+            "vi": "An toàn là trên hết: găng tay làm vườn dày có sẵn trong nhà kho dụng cụ, nhưng mỗi tình nguyện viên cần tự mang ủng chống nước chắc chắn từ nhà.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              13
+            ]
+          },
+          {
+            "id": "c19t1-l2-s5",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "If a visitor asks about guided tours, they run every hour on the hour from the South Gate, free with standard entry tickets.",
+            "vi": "Nếu khách hỏi về tour có hướng dẫn, tour khởi hành mỗi tiếng đúng giờ từ Cổng Nam, miễn phí theo vé vào cổng tiêu chuẩn.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              14
+            ]
+          },
+          {
+            "id": "c19t1-l2-s6",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Now check your garden map for the five newly relocated facilities. First, the Tool Shed — it used to sit beside the Pond, but we moved it to Zone A right next to the North Car Park.",
+            "vi": "Giờ hãy xem bản đồ vườn cho 5 khu vực vừa chuyển chỗ. Đầu tiên, Kho Dụng Cụ — trước ở cạnh Hồ, nhưng đã chuyển sang Khu A ngay sát Bãi Xe Bắc.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              15
+            ]
+          },
+          {
+            "id": "c19t1-l2-s7",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Second, the Seed Library is housed inside Zone C, directly opposite the Rose Arch.",
+            "vi": "Thứ hai, Thư viện Hạt giống nằm trong Khu C, đối diện trực tiếp Cổng Hoa Hồng.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              16
+            ]
+          },
+          {
+            "id": "c19t1-l2-s8",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Third, the Composting Yard has been tucked away in Zone F in the far eastern corner so visitors aren't bothered by odors.",
+            "vi": "Thứ ba, Bãi Ủ Phân được đặt kín đáo tại Khu F ở góc cực Đông để khách không bị ảnh hưởng mùi.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              17
+            ]
+          },
+          {
+            "id": "c19t1-l2-s9",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Fourth, the First Aid Station is now at Zone B, immediately on your left as you walk through the South Gate.",
+            "vi": "Thứ tư, Trạm Sơ Cứu hiện nằm ở Khu B, ngay bên trái khi bước qua Cổng Nam.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              18
+            ]
+          },
+          {
+            "id": "c19t1-l2-s10",
+            "speaker": "Coordinator",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Finally, the Butterfly Dome sits at Zone D overlooking the Lotus Pond, while our Children's Discovery Lawn occupies Zone E beside the Bamboo Walk.",
+            "vi": "Cuối cùng, Nhà Vòm Bướm nằm ở Khu D nhìn ra Hồ Sen, còn Bãi Cỏ Khám Phá Trẻ Em nằm ở Khu E cạnh Đường Tre.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              19,
+              20
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-l-p3",
+        "partNumber": 3,
+        "title": "Part 3: Marine Microplastics Fieldwork Discussion",
+        "context": "Two marine biology students review their estuary sampling plan with their tutor.",
+        "audioUrl": "",
+        "durationSec": 240,
+        "transcript": [
+          {
+            "id": "c19t1-l3-s1",
+            "speaker": "Dr. Patel",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Come in, Priya and Tom. Let's review your marine microplastics fieldwork proposal before Monday's deadline.",
+            "vi": "Mời vào Priya và Tom. Hãy rà soát đề cương khảo sát thực địa vi nhựa biển trước hạn thứ Hai nhé."
+          },
+          {
+            "id": "c19t1-l3-s2",
+            "speaker": "Priya",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Originally we planned to sample six rocky beaches, or test offshore trawler catches, but we both realized measuring two river estuaries after heavy rain would capture runoff spikes far more clearly.",
+            "vi": "Ban đầu chúng em định lấy mẫu 6 bãi biển đá hoặc mẫu tàu cá ngoài khơi, nhưng cả hai nhận ra đo hai cửa sông sau mưa lớn sẽ bắt được đỉnh dòng chảy rõ hơn nhiều.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              21
+            ]
+          },
+          {
+            "id": "c19t1-l3-s3",
+            "speaker": "Tom",
+            "voiceGender": "male",
+            "accent": "en-US",
+            "text": "My main headache is avoiding fiber contamination from our own clothes! Wearing cotton lab coats helps, though we still have to run blank control jars at every single site.",
+            "vi": "Nỗi đau đầu lớn nhất của em là tránh nhiễm sợi vải từ chính quần áo mình! Mặc áo khoác phòng lab bằng cotton có ích, nhưng vẫn phải chạy lọ đối chứng trắng ở mọi điểm đo.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              22
+            ]
+          },
+          {
+            "id": "c19t1-l3-s4",
+            "speaker": "Dr. Patel",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Crucial point. And what about laboratory analysis? Are you still hoping to borrow the Raman spectrometer?",
+            "vi": "Điểm rất quan trọng. Còn phần phân tích phòng lab? Hai bạn vẫn định mượn máy quang phổ Raman chứ?"
+          },
+          {
+            "id": "c19t1-l3-s5",
+            "speaker": "Priya",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "The chemistry department's Raman machine is booked solid until May, so we agreed to use the biology lab's fluorescence microscope with Nile Red dye instead.",
+            "vi": "Máy Raman của khoa Hóa kín lịch tới tận tháng 5, nên tụi em thống nhất dùng kính hiển vi huỳnh quang của phòng lab Sinh học với thuốc nhuộm Nile Red thay thế.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              23
+            ]
+          },
+          {
+            "id": "c19t1-l3-s6",
+            "speaker": "Tom",
+            "voiceGender": "male",
+            "accent": "en-US",
+            "text": "We also looked at Dr. Alvarez's 2023 estuary paper. Priya thought the maps were cluttered, and I found the sample size small, though we both praised her clear filtration protocol.",
+            "vi": "Chúng em cũng xem bài báo cửa sông năm 2023 của TS. Alvarez. Priya thấy bản đồ hơi rối, còn em thấy cỡ mẫu nhỏ, nhưng cả hai đều khen quy trình lọc rõ ràng của bà ấy.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              24
+            ]
+          },
+          {
+            "id": "c19t1-l3-s7",
+            "speaker": "Dr. Patel",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Good eye. Before you head out next week, don't spend days rewriting the literature review yet — your top priority is submitting the tidal risk-assessment form to the safety office.",
+            "vi": "Nhận xét tinh tế đấy. Trước khi đi thực địa tuần sau, khoan mất nhiều ngày viết lại tổng quan tài liệu — ưu tiên hàng đầu là nộp biểu mẫu đánh giá rủi ro thủy triều cho văn phòng an toàn.",
+            "isAnswerCue": true,
+            "isDistractor": true,
+            "questionNumbers": [
+              25
+            ]
+          },
+          {
+            "id": "c19t1-l3-s8",
+            "speaker": "Priya",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "Understood! Now let's divide our five remaining tasks between us and Dr. Patel. I'll handle calibrating the water-flow meters since I used them last semester.",
+            "vi": "Rõ ạ! Giờ hãy chia 5 đầu việc còn lại nhé. Mình sẽ lo hiệu chuẩn máy đo lưu lượng nước vì kỳ trước mình từng dùng rồi.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              26
+            ]
+          },
+          {
+            "id": "c19t1-l3-s9",
+            "speaker": "Tom",
+            "voiceGender": "male",
+            "accent": "en-US",
+            "text": "Great, then I'll code the Python script to clean our particle-count spreadsheets, and I'll also email the harbor master for pier access.",
+            "vi": "Tuyệt, vậy mình sẽ viết script Python làm sạch bảng đếm hạt, và gửi email cho ban quản lý cảng xin phép lên cầu tàu.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              27,
+              28
+            ]
+          },
+          {
+            "id": "c19t1-l3-s10",
+            "speaker": "Dr. Patel",
+            "voiceGender": "female",
+            "accent": "en-GB",
+            "text": "I'll sign off on the chemistry lab reagent order for you both, and Priya, why don't you design the survey leaflet for local anglers — though Tom, let's have both of you co-present the interim slides together.",
+            "vi": "Cô sẽ ký duyệt đơn đặt hóa chất phòng lab cho hai em, còn Priya hãy thiết kế tờ rơi khảo sát ngư dân địa phương — còn slide báo cáo giữa kỳ thì cả hai em cùng thuyết trình chung nhé.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              29,
+              30
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-l-p4",
+        "partNumber": 4,
+        "title": "Part 4: Acoustic Engineering of Ancient Greek Theatres",
+        "context": "An architectural history lecturer explains why Epidaurus has crystal-clear acoustics.",
+        "audioUrl": "",
+        "durationSec": 260,
+        "transcript": [
+          {
+            "id": "c19t1-l4-s1",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Good afternoon. Today's architectural history lecture examines the remarkable acoustics of ancient Greek open-air theatres, focusing on the fourth-century BCE theatre at Epidaurus.",
+            "vi": "Chào buổi chiều. Bài giảng lịch sử kiến trúc hôm nay khảo sát âm học phi thường của nhà hát ngoài trời Hy Lạp cổ đại, tập trung vào nhà hát thế kỷ 4 TCN tại Epidaurus."
+          },
+          {
+            "id": "c19t1-l4-s2",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "First, consider its sheer scale: carved directly into a natural hillside, Epidaurus seated roughly fourteen thousand spectators without any roof or electronic amplification.",
+            "vi": "Trước hết, hãy xét quy mô: được đẽo trực tiếp vào sườn đồi tự nhiên, Epidaurus có sức chứa khoảng 14.000 khán giả mà không cần mái che hay khuếch đại điện tử.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              31
+            ]
+          },
+          {
+            "id": "c19t1-l4-s3",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Remarkably, an actor dropping a coin or whispering at the center of the circular stage — known as the orchestra — can still be heard clearly from the very back row sixty meters away.",
+            "vi": "Đáng kinh ngạc là diễn viên thả đồng xu hoặc thì thầm giữa sân khấu tròn — gọi là orchestra — vẫn nghe rõ mồn một từ hàng ghế cuối cách đó 60 mét.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              32
+            ]
+          },
+          {
+            "id": "c19t1-l4-s4",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "For generations, popular guides attributed this clarity to prevailing afternoon breezes or hollow bronze vessels hidden beneath seats, yet modern acoustic physics tells a very different story.",
+            "vi": "Qua nhiều thế hệ, sách hướng dẫn gán sự rõ nét này cho gió chiều hay bình đồng rỗng giấu dưới ghế, nhưng vật lý âm học hiện đại chỉ ra câu chuyện rất khác.",
+            "isDistractor": true
+          },
+          {
+            "id": "c19t1-l4-s5",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Turning now to material science, in 2007 acoustic engineer Nico Declercq discovered that the corrugated rows of local limestone benches act as a sophisticated acoustic filter.",
+            "vi": "Chuyển sang khoa học vật liệu, năm 2007 kỹ sư âm học Nico Declercq phát hiện các bậc ghế đá vôi địa phương gợn sóng hoạt động như một bộ lọc âm tinh vi.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              33,
+              34
+            ]
+          },
+          {
+            "id": "c19t1-l4-s6",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Specifically, the stepped geometry suppresses low-frequency background murmur — such as wind rustling trees and crowd chatter — below five hundred hertz.",
+            "vi": "Cụ thể, hình học bậc thang triệt tiêu tiếng ồn nền tần số thấp — như gió xào xạc cây và tiếng rì rầm đám đông — dưới 500 hertz.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              35
+            ]
+          },
+          {
+            "id": "c19t1-l4-s7",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Meanwhile, higher frequencies characteristic of human speech bounce cleanly upward toward the audience, and the human brain reconstructs any missing bass tones via a phenomenon called virtual pitch.",
+            "vi": "Trong khi đó, tần số cao đặc trưng của giọng nói con người phản xạ rõ ràng lên phía khán giả, và não bộ tự tái tạo âm trầm thiếu hụt qua hiện tượng gọi là cao độ ảo.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              36
+            ]
+          },
+          {
+            "id": "c19t1-l4-s8",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Another critical factor is the steep thirty-degree slope of the auditorium, which ensures every listener maintains an unobstructed line of sight and direct sound path to the performer.",
+            "vi": "Một yếu tố then chốt khác là độ dốc 30 độ của khán đài, đảm bảo mọi khán giả giữ tầm nhìn thông thoáng và đường truyền âm trực tiếp tới diễn viên.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              37
+            ]
+          },
+          {
+            "id": "c19t1-l4-s9",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Interestingly, later Roman amphitheatres often failed to replicate this clarity because builders frequently covered stone steps with wooden planks or plush cushions that absorbed sound waves.",
+            "vi": "Thú vị là các đấu trường La Mã sau này thường không tái tạo được độ rõ này vì thợ xây hay phủ bậc đá bằng ván gỗ hoặc đệm êm làm hấp thụ sóng âm.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              38
+            ]
+          },
+          {
+            "id": "c19t1-l4-s10",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "Moving on to modern applications, stadium architects today study Epidaurus to cut reliance on loudspeaker banks and reduce echo inside concrete sports arenas.",
+            "vi": "Chuyển sang ứng dụng hiện đại, kiến trúc sư sân vận động ngày nay nghiên cứu Epidaurus để giảm phụ thuộc dàn loa và giảm tiếng vang trong nhà thi đấu bê tông.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              39
+            ]
+          },
+          {
+            "id": "c19t1-l4-s11",
+            "speaker": "Lecturer",
+            "voiceGender": "male",
+            "accent": "en-GB",
+            "text": "To conclude, Epidaurus reminds us that sustainable acoustic engineering relies as much on clever geometry as on expensive modern electronics.",
+            "vi": "Kết luận lại, Epidaurus nhắc ta rằng kỹ thuật âm học bền vững phụ thuộc vào hình học thông minh nhiều ngang với thiết bị điện tử hiện đại đắt tiền.",
+            "isAnswerCue": true,
+            "questionNumbers": [
+              40
+            ]
+          }
+        ]
+      }
+    ],
+    "questionGroups": [
+      {
+        "id": "c19t1-lg1",
+        "passageOrPartIndex": 0,
+        "title": "Questions 1–10: Membership Registration Form",
+        "questionRange": "1–10",
+        "type": "fill-blank",
+        "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+        "wordLimit": "ONE WORD AND/OR A NUMBER",
+        "questions": [
+          {
+            "id": "c19t1-lq1",
+            "number": 1,
+            "prompt": "Applicant Surname: Mr. ______",
+            "correctAnswer": "Whitaker",
+            "explanation": {
+              "ruleOrType": "Part 1 — Spelling",
+              "answerReasonVi": "Khách đánh vần rõ W-H-I-T-A-K-E-R.",
+              "evidenceQuote": "My surname is Whitaker — that's W-H-I-T-A-K-E-R.",
+              "evidenceId": "c19t1-l1-s2",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Applicant Surname",
+                  "inPassage": "surname is Whitaker",
+                  "meaningVi": "Họ người đăng ký"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "Whitaker",
+              "whitaker"
+            ]
+          },
+          {
+            "id": "c19t1-lq2",
+            "number": 2,
+            "prompt": "Street Address: 14 ______ Avenue",
+            "correctAnswer": "Oakridge",
+            "explanation": {
+              "ruleOrType": "Part 1 — Spelling",
+              "answerReasonVi": "Khách đánh vần tên đường O-A-K-R-I-D-G-E.",
+              "evidenceQuote": "14 Oakridge Avenue — O-A-K-R-I-D-G-E",
+              "evidenceId": "c19t1-l1-s4",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Street Address",
+                  "inPassage": "14 Oakridge Avenue",
+                  "meaningVi": "Địa chỉ đường"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "Oakridge",
+              "oakridge"
+            ]
+          },
+          {
+            "id": "c19t1-lq3",
+            "number": 3,
+            "prompt": "Current Postcode: ______",
+            "correctAnswer": "SW6 9KT",
+            "explanation": {
+              "ruleOrType": "Part 1 — Self-correction Trap",
+              "answerReasonVi": "Khách đọc nhầm mã cũ SW6 4PL rồi tự sửa thành SW6 9KT.",
+              "evidenceQuote": "My current postcode is SW6 9KT.",
+              "evidenceId": "c19t1-l1-s4",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Current Postcode",
+                  "inPassage": "current postcode is SW6 9KT",
+                  "meaningVi": "Mã bưu điện hiện tại"
+                }
+              ],
+              "distractorNoteVi": "Bẫy tự sửa lời: Loại mã cũ SW6 4PL."
+            },
+            "acceptedAnswers": [
+              "SW6 9KT",
+              "SW69KT",
+              "sw6 9kt"
+            ]
+          },
+          {
+            "id": "c19t1-lq4",
+            "number": 4,
+            "prompt": "Off-peak Monthly Fee: £______",
+            "correctAnswer": "39",
+            "explanation": {
+              "ruleOrType": "Part 1 — Price Distractor",
+              "answerReasonVi": "58 bảng là gói toàn thời gian (bẫy); gói off-peak là 39 bảng.",
+              "evidenceQuote": "the off-peak plan... is 39 pounds per month.",
+              "evidenceId": "c19t1-l1-s5",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Off-peak Monthly Fee",
+                  "inPassage": "39 pounds per month",
+                  "meaningVi": "Phí tháng giờ thấp điểm"
+                }
+              ],
+              "distractorNoteVi": "Bẫy giá gói chuẩn £58."
+            },
+            "acceptedAnswers": [
+              "39",
+              "£39"
+            ]
+          },
+          {
+            "id": "c19t1-lq5",
+            "number": 5,
+            "prompt": "Off-peak Hours (Weekdays): 6:30 a.m. to ______ p.m.",
+            "correctAnswer": "4",
+            "explanation": {
+              "ruleOrType": "Part 1 — Time Detail",
+              "answerReasonVi": "Khung giờ thấp điểm kết thúc lúc 4 p.m.",
+              "evidenceQuote": "weekdays from 6:30 a.m. to 4 p.m.",
+              "evidenceId": "c19t1-l1-s5",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Off-peak Hours",
+                  "inPassage": "6:30 a.m. to 4 p.m.",
+                  "meaningVi": "Giờ thấp điểm ngày thường"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "4",
+              "4:00",
+              "4.00",
+              "four"
+            ]
+          },
+          {
+            "id": "c19t1-lq6",
+            "number": 6,
+            "prompt": "Booked Induction Day: ______",
+            "correctAnswer": "Thursday",
+            "explanation": {
+              "ruleOrType": "Part 1 — Availability Trap",
+              "answerReasonVi": "Thứ Ba vừa hết chỗ (`just got booked out`), chốt lịch thứ Năm.",
+              "evidenceQuote": "let's put you down for Thursday at 10:15 a.m.",
+              "evidenceId": "c19t1-l1-s7",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Booked Induction Day",
+                  "inPassage": "put you down for Thursday",
+                  "meaningVi": "Ngày hướng dẫn đã chốt"
+                }
+              ],
+              "distractorNoteVi": "Bẫy suất hết chỗ: Loại Tuesday."
+            },
+            "acceptedAnswers": [
+              "Thursday",
+              "thursday"
+            ]
+          },
+          {
+            "id": "c19t1-lq7",
+            "number": 7,
+            "prompt": "Assigned Fitness Coach: ______",
+            "correctAnswer": "Marco",
+            "explanation": {
+              "ruleOrType": "Part 1 — Name",
+              "answerReasonVi": "Huấn luyện viên phụ trách buổi hướng dẫn là Marco.",
+              "evidenceQuote": "with our coach, Marco.",
+              "evidenceId": "c19t1-l1-s7",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Assigned Fitness Coach",
+                  "inPassage": "our coach, Marco",
+                  "meaningVi": "HLV phụ trách"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "Marco",
+              "marco"
+            ]
+          },
+          {
+            "id": "c19t1-lq8",
+            "number": 8,
+            "prompt": "Item Needed for Changing Lockers: a small ______",
+            "correctAnswer": "padlock",
+            "explanation": {
+              "ruleOrType": "Part 1 — Change Trap",
+              "answerReasonVi": "Tủ nhét xu đã bỏ tháng trước, giờ cần mang ổ khóa nhỏ (`padlock`).",
+              "evidenceQuote": "please bring a small padlock.",
+              "evidenceId": "c19t1-l1-s9",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Item Needed for Changing Lockers",
+                  "inPassage": "bring a small padlock",
+                  "meaningVi": "Ổ khóa nhỏ cho tủ đồ"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "padlock",
+              "Padlock"
+            ]
+          },
+          {
+            "id": "c19t1-lq9",
+            "number": 9,
+            "prompt": "Free Member Parking Duration: first ______ hours",
+            "correctAnswer": "2",
+            "explanation": {
+              "ruleOrType": "Part 1 — Number",
+              "answerReasonVi": "Đỗ xe miễn phí trong 2 giờ đầu (`first two hours`).",
+              "evidenceQuote": "Parking is free for the first two hours",
+              "evidenceId": "c19t1-l1-s9",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Free Member Parking",
+                  "inPassage": "free for the first two hours",
+                  "meaningVi": "Miễn phí 2 giờ đầu"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "2",
+              "two"
+            ]
+          },
+          {
+            "id": "c19t1-lq10",
+            "number": 10,
+            "prompt": "Required in Weights Studio: a clean ______",
+            "correctAnswer": "towel",
+            "explanation": {
+              "ruleOrType": "Part 1 — Note Detail",
+              "answerReasonVi": "Cần mang khăn sạch (`clean towel`) vào phòng tạ.",
+              "evidenceQuote": "remember to bring a clean towel for the weights studio.",
+              "evidenceId": "c19t1-l1-s9",
+              "passageOrPartIndex": 0,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Required in Weights Studio",
+                  "inPassage": "bring a clean towel",
+                  "meaningVi": "Mang khăn sạch"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "towel",
+              "Towel"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-lg2",
+        "passageOrPartIndex": 1,
+        "title": "Questions 11–14: Volunteer Briefing (Multiple Choice)",
+        "questionRange": "11–14",
+        "type": "mcq-single",
+        "instruction": "Choose the correct letter, A, B or C.",
+        "questions": [
+          {
+            "id": "c19t1-lq11",
+            "number": 11,
+            "prompt": "What is the volunteers' MAIN task this weekend?",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Part 2 — Timeframe Trap",
+              "answerReasonVi": "A là việc năm ngoái, C là việc tháng sau. Cuối tuần này ưu tiên trồng cây bụi bản địa dọc bờ sông → **B**.",
+              "evidenceQuote": "this weekend our main priority is planting native shrubs along the riverbank.",
+              "evidenceId": "c19t1-l2-s2",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "MAIN task this weekend",
+                  "inPassage": "this weekend our main priority",
+                  "meaningVi": "Ưu tiên chính cuối tuần này"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Weeding the central flowerbeds"
+              },
+              {
+                "key": "B",
+                "label": "Planting native shrubs near the river"
+              },
+              {
+                "key": "C",
+                "label": "Repainting wooden park benches"
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq12",
+            "number": 12,
+            "prompt": "Where will volunteers eat lunch today?",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "Part 2 — Closure Trap",
+              "answerReasonVi": "Quán cà phê nhà kính đóng cửa sửa mái, bữa trưa miễn phí được xếp ở Courtyard Pavilion → **C**.",
+              "evidenceQuote": "complimentary sandwiches and hot tea in the Courtyard Pavilion at 12:30.",
+              "evidenceId": "c19t1-l2-s3",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "eat lunch today",
+                  "inPassage": "sandwiches and hot tea in the Courtyard Pavilion",
+                  "meaningVi": "Ăn trưa tại Nhà Vòm Sân Trong"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "In the main conservatory café"
+              },
+              {
+                "key": "B",
+                "label": "Beside the North Car Park"
+              },
+              {
+                "key": "C",
+                "label": "In the Courtyard Pavilion"
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq13",
+            "number": 13,
+            "prompt": "Which safety item must volunteers bring themselves?",
+            "correctAnswer": "A",
+            "explanation": {
+              "ruleOrType": "Part 2 — Provided vs Bring",
+              "answerReasonVi": "Găng tay có sẵn trong kho, tình nguyện viên tự mang ủng chống nước từ nhà → **A**.",
+              "evidenceQuote": "ask every volunteer to wear sturdy waterproof boots from home.",
+              "evidenceId": "c19t1-l2-s4",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "bring themselves",
+                  "inPassage": "from home",
+                  "meaningVi": "Tự mang từ nhà"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Waterproof boots"
+              },
+              {
+                "key": "B",
+                "label": "Heavy gardening gloves"
+              },
+              {
+                "key": "C",
+                "label": "High-visibility vests"
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq14",
+            "number": 14,
+            "prompt": "How often do guided garden tours depart from the South Gate?",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Part 2 — Schedule",
+              "answerReasonVi": "Tour khởi hành mỗi tiếng đúng giờ (`every hour on the hour`) → **B**.",
+              "evidenceQuote": "they run every hour on the hour from the South Gate",
+              "evidenceId": "c19t1-l2-s5",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "How often",
+                  "inPassage": "every hour on the hour",
+                  "meaningVi": "Mỗi giờ một chuyến"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Every 30 minutes"
+              },
+              {
+                "key": "B",
+                "label": "Every hour"
+              },
+              {
+                "key": "C",
+                "label": "Twice a day"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-lg3",
+        "passageOrPartIndex": 1,
+        "title": "Questions 15–20: Garden Map Labelling",
+        "questionRange": "15–20",
+        "type": "matching-info",
+        "instruction": "Match each relocated facility (15–20) with its current zone on the map (A–F).",
+        "sharedOptions": [
+          {
+            "key": "A",
+            "label": "Zone A — Next to North Car Park"
+          },
+          {
+            "key": "B",
+            "label": "Zone B — Immediately left of South Gate"
+          },
+          {
+            "key": "C",
+            "label": "Zone C — Opposite the Rose Arch"
+          },
+          {
+            "key": "D",
+            "label": "Zone D — Overlooking the Lotus Pond"
+          },
+          {
+            "key": "E",
+            "label": "Zone E — Beside the Bamboo Walk"
+          },
+          {
+            "key": "F",
+            "label": "Zone F — Far eastern corner"
+          }
+        ],
+        "questions": [
+          {
+            "id": "c19t1-lq15",
+            "number": 15,
+            "prompt": "Tool Shed",
+            "correctAnswer": "A",
+            "explanation": {
+              "ruleOrType": "Part 2 — Map Labelling",
+              "answerReasonVi": "Đã chuyển khỏi cạnh hồ sang Zone A sát Bãi Xe Bắc.",
+              "evidenceQuote": "we moved it to Zone A right next to the North Car Park.",
+              "evidenceId": "c19t1-l2-s6",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Tool Shed",
+                  "inPassage": "moved it to Zone A",
+                  "meaningVi": "Chuyển sang Khu A"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq16",
+            "number": 16,
+            "prompt": "Seed Library",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "Part 2 — Map Labelling",
+              "answerReasonVi": "Nằm trong Zone C đối diện Cổng Hoa Hồng.",
+              "evidenceQuote": "the Seed Library is housed inside Zone C, directly opposite the Rose Arch.",
+              "evidenceId": "c19t1-l2-s7",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Seed Library",
+                  "inPassage": "Zone C, directly opposite the Rose Arch",
+                  "meaningVi": "Khu C"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq17",
+            "number": 17,
+            "prompt": "Composting Yard",
+            "correctAnswer": "F",
+            "explanation": {
+              "ruleOrType": "Part 2 — Map Labelling",
+              "answerReasonVi": "Đặt tại Zone F góc cực Đông tránh mùi.",
+              "evidenceQuote": "tucked away in Zone F in the far eastern corner",
+              "evidenceId": "c19t1-l2-s8",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Composting Yard",
+                  "inPassage": "Zone F in the far eastern corner",
+                  "meaningVi": "Khu F"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq18",
+            "number": 18,
+            "prompt": "First Aid Station",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Part 2 — Map Labelling",
+              "answerReasonVi": "Nằm ở Zone B ngay bên trái Cổng Nam.",
+              "evidenceQuote": "First Aid Station is now at Zone B, immediately on your left",
+              "evidenceId": "c19t1-l2-s9",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "First Aid Station",
+                  "inPassage": "Zone B, immediately on your left",
+                  "meaningVi": "Khu B"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq19",
+            "number": 19,
+            "prompt": "Butterfly Dome",
+            "correctAnswer": "D",
+            "explanation": {
+              "ruleOrType": "Part 2 — Map Labelling",
+              "answerReasonVi": "Nằm ở Zone D nhìn ra Hồ Sen.",
+              "evidenceQuote": "Butterfly Dome sits at Zone D overlooking the Lotus Pond",
+              "evidenceId": "c19t1-l2-s10",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Butterfly Dome",
+                  "inPassage": "Zone D overlooking the Lotus Pond",
+                  "meaningVi": "Khu D"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq20",
+            "number": 20,
+            "prompt": "Children's Discovery Lawn",
+            "correctAnswer": "E",
+            "explanation": {
+              "ruleOrType": "Part 2 — Map Labelling",
+              "answerReasonVi": "Nằm ở Zone E cạnh Đường Tre.",
+              "evidenceQuote": "Children's Discovery Lawn occupies Zone E beside the Bamboo Walk.",
+              "evidenceId": "c19t1-l2-s10",
+              "passageOrPartIndex": 1,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Children's Discovery Lawn",
+                  "inPassage": "Zone E beside the Bamboo Walk",
+                  "meaningVi": "Khu E"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c19t1-lg4",
+        "passageOrPartIndex": 2,
+        "title": "Questions 21–25: Research Project Discussion (MCQ)",
+        "questionRange": "21–25",
+        "type": "mcq-single",
+        "instruction": "Choose the correct letter, A, B or C.",
+        "questions": [
+          {
+            "id": "c19t1-lq21",
+            "number": 21,
+            "prompt": "Why did Priya and Tom decide to sample two river estuaries after heavy rain?",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "Part 3 — Agreement",
+              "answerReasonVi": "A và B là phương án ban đầu bị loại; cả hai chọn cửa sông sau mưa lớn để bắt đỉnh dòng chảy rõ hơn → **C**.",
+              "evidenceQuote": "measuring two river estuaries after heavy rain would capture runoff spikes far more clearly.",
+              "evidenceId": "c19t1-l3-s2",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "runoff spikes",
+                  "inPassage": "capture runoff spikes far more clearly",
+                  "meaningVi": "Đỉnh dòng chảy sau mưa"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "It was cheaper than visiting six rocky beaches."
+              },
+              {
+                "key": "B",
+                "label": "Offshore trawlers refused to carry student equipment."
+              },
+              {
+                "key": "C",
+                "label": "It would show pollution runoff surges more distinctly."
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq22",
+            "number": 22,
+            "prompt": "What is Tom's biggest technical concern during sampling?",
+            "correctAnswer": "A",
+            "explanation": {
+              "ruleOrType": "Part 3 — Concern",
+              "answerReasonVi": "Tom lo nhất nhiễm sợi vải từ chính quần áo của nhóm (`fiber contamination from our own clothes`) → **A**.",
+              "evidenceQuote": "My main headache is avoiding fiber contamination from our own clothes!",
+              "evidenceId": "c19t1-l3-s3",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "biggest technical concern",
+                  "inPassage": "main headache",
+                  "meaningVi": "Vấn đề đau đầu nhất"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Accidental fiber contamination from clothing"
+              },
+              {
+                "key": "B",
+                "label": "Shortage of cotton lab coats"
+              },
+              {
+                "key": "C",
+                "label": "Breaking glass sample jars on rocks"
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq23",
+            "number": 23,
+            "prompt": "Which lab instrument will the students actually use to identify microplastics?",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Part 3 — Equipment Swap",
+              "answerReasonVi": "Máy Raman kín lịch tới tháng 5 (bẫy A), nên hai bạn dùng kính hiển vi huỳnh quang phòng lab Sinh học → **B**.",
+              "evidenceQuote": "we agreed to use the biology lab's fluorescence microscope with Nile Red dye instead.",
+              "evidenceId": "c19t1-l3-s5",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "actually use",
+                  "inPassage": "agreed to use... instead",
+                  "meaningVi": "Thống nhất dùng thay thế"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "The chemistry department's Raman spectrometer"
+              },
+              {
+                "key": "B",
+                "label": "The biology lab's fluorescence microscope"
+              },
+              {
+                "key": "C",
+                "label": "An electron microscope at the harbor"
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq24",
+            "number": 24,
+            "prompt": "What did BOTH students praise about Dr. Alvarez's 2023 paper?",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "Part 3 — Both Agree",
+              "answerReasonVi": "Priya chê bản đồ rối, Tom chê cỡ mẫu nhỏ, nhưng cả hai đều khen quy trình lọc rõ ràng → **C**.",
+              "evidenceQuote": "we both praised her clear filtration protocol.",
+              "evidenceId": "c19t1-l3-s6",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "BOTH students praise",
+                  "inPassage": "we both praised her clear filtration protocol",
+                  "meaningVi": "Cả hai cùng khen quy trình lọc"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Her detailed estuary maps"
+              },
+              {
+                "key": "B",
+                "label": "Her unusually large sample size"
+              },
+              {
+                "key": "C",
+                "label": "Her clear filtration procedure"
+              }
+            ]
+          },
+          {
+            "id": "c19t1-lq25",
+            "number": 25,
+            "prompt": "What does Dr. Patel say they must do FIRST before next week's fieldwork?",
+            "correctAnswer": "A",
+            "explanation": {
+              "ruleOrType": "Part 3 — Tutor Advice",
+              "answerReasonVi": "Cô bảo khoan viết lại tổng quan tài liệu mà ưu tiên nộp biểu mẫu đánh giá rủi ro thủy triều → **A**.",
+              "evidenceQuote": "your top priority is submitting the tidal risk-assessment form to the safety office.",
+              "evidenceId": "c19t1-l3-s7",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "do FIRST",
+                  "inPassage": "top priority",
+                  "meaningVi": "Ưu tiên hàng đầu"
+                }
+              ]
+            },
+            "options": [
+              {
+                "key": "A",
+                "label": "Submit the tidal risk-assessment form"
+              },
+              {
+                "key": "B",
+                "label": "Rewrite the entire literature review"
+              },
+              {
+                "key": "C",
+                "label": "Order new waterproof boots"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c19t1-lg5",
+        "passageOrPartIndex": 2,
+        "title": "Questions 26–30: Dividing Project Responsibilities",
+        "questionRange": "26–30",
+        "type": "matching-info",
+        "instruction": "Who will be responsible for each task (26–30)? Choose the correct letter, A–D.",
+        "sharedOptions": [
+          {
+            "key": "A",
+            "label": "Priya"
+          },
+          {
+            "key": "B",
+            "label": "Tom"
+          },
+          {
+            "key": "C",
+            "label": "Dr. Patel"
+          },
+          {
+            "key": "D",
+            "label": "Both Priya and Tom"
+          }
+        ],
+        "questions": [
+          {
+            "id": "c19t1-lq26",
+            "number": 26,
+            "prompt": "Calibrating the water-flow meters",
+            "correctAnswer": "A",
+            "explanation": {
+              "ruleOrType": "Part 3 — Task Matching",
+              "answerReasonVi": "Priya nhận việc hiệu chuẩn máy đo lưu lượng nước.",
+              "evidenceQuote": "I'll handle calibrating the water-flow meters",
+              "evidenceId": "c19t1-l3-s8",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Calibrating meters",
+                  "inPassage": "Priya: I'll handle calibrating",
+                  "meaningVi": "Priya phụ trách"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq27",
+            "number": 27,
+            "prompt": "Writing the Python data-cleaning script",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Part 3 — Task Matching",
+              "answerReasonVi": "Tom nhận viết script Python làm sạch bảng số liệu.",
+              "evidenceQuote": "I'll code the Python script to clean our particle-count spreadsheets",
+              "evidenceId": "c19t1-l3-s9",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Python script",
+                  "inPassage": "Tom: I'll code the Python script",
+                  "meaningVi": "Tom phụ trách"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq28",
+            "number": 28,
+            "prompt": "Contacting the harbor master for pier access",
+            "correctAnswer": "B",
+            "explanation": {
+              "ruleOrType": "Part 3 — Task Matching",
+              "answerReasonVi": "Tom cũng nhận gửi email cho ban quản lý cảng.",
+              "evidenceQuote": "I'll also email the harbor master for pier access.",
+              "evidenceId": "c19t1-l3-s9",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Contacting harbor master",
+                  "inPassage": "Tom: email the harbor master",
+                  "meaningVi": "Tom phụ trách"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq29",
+            "number": 29,
+            "prompt": "Approving the lab reagent order",
+            "correctAnswer": "C",
+            "explanation": {
+              "ruleOrType": "Part 3 — Task Matching",
+              "answerReasonVi": "Dr. Patel sẽ ký duyệt đơn đặt hóa chất phòng lab.",
+              "evidenceQuote": "I'll sign off on the chemistry lab reagent order for you both",
+              "evidenceId": "c19t1-l3-s10",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "Approving order",
+                  "inPassage": "Dr. Patel: sign off on the order",
+                  "meaningVi": "Dr. Patel duyệt"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c19t1-lq30",
+            "number": 30,
+            "prompt": "Presenting the interim progress slides",
+            "correctAnswer": "D",
+            "explanation": {
+              "ruleOrType": "Part 3 — Task Matching",
+              "answerReasonVi": "Cô yêu cầu cả Priya và Tom cùng thuyết trình chung.",
+              "evidenceQuote": "have both of you co-present the interim slides together.",
+              "evidenceId": "c19t1-l3-s10",
+              "passageOrPartIndex": 2,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "co-present together",
+                  "inPassage": "Both Priya and Tom",
+                  "meaningVi": "Cả hai cùng trình bày"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c19t1-lg6",
+        "passageOrPartIndex": 3,
+        "title": "Questions 31–40: Lecture Notes — Acoustics of Ancient Greek Theatres",
+        "questionRange": "31–40",
+        "type": "fill-blank",
+        "instruction": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+        "wordLimit": "ONE WORD ONLY",
+        "questions": [
+          {
+            "id": "c19t1-lq31",
+            "number": 31,
+            "prompt": "[Structure] Epidaurus was built directly into a natural ______ and seated 14,000 people.",
+            "correctAnswer": "hillside",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Nhà hát đẽo thẳng vào sườn đồi tự nhiên (`natural hillside`).",
+              "evidenceQuote": "carved directly into a natural hillside",
+              "evidenceId": "c19t1-l4-s2",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "built into a natural ______",
+                  "inPassage": "carved directly into a natural hillside",
+                  "meaningVi": "Sườn đồi tự nhiên"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "hillside"
+            ]
+          },
+          {
+            "id": "c19t1-lq32",
+            "number": 32,
+            "prompt": "[Performance] Even the sound of dropping a ______ on stage reaches the back row.",
+            "correctAnswer": "coin",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Âm thanh thả đồng xu (`dropping a coin`) vẫn nghe rõ từ hàng cuối.",
+              "evidenceQuote": "an actor dropping a coin or whispering",
+              "evidenceId": "c19t1-l4-s3",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "dropping a ______",
+                  "inPassage": "dropping a coin",
+                  "meaningVi": "Thả đồng xu"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "coin"
+            ]
+          },
+          {
+            "id": "c19t1-lq33",
+            "number": 33,
+            "prompt": "[Material] Stepped benches carved from local ______ create an acoustic effect.",
+            "correctAnswer": "limestone",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Các hàng ghế làm từ đá vôi địa phương (`local limestone`).",
+              "evidenceQuote": "corrugated rows of local limestone benches",
+              "evidenceId": "c19t1-l4-s5",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "local ______",
+                  "inPassage": "local limestone benches",
+                  "meaningVi": "Đá vôi địa phương"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "limestone"
+            ]
+          },
+          {
+            "id": "c19t1-lq34",
+            "number": 34,
+            "prompt": "[Physics] The corrugated seat rows function as an acoustic ______.",
+            "correctAnswer": "filter",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Đóng vai trò bộ lọc âm tinh vi (`acoustic filter`).",
+              "evidenceQuote": "act as a sophisticated acoustic filter.",
+              "evidenceId": "c19t1-l4-s5",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "function as an acoustic ______",
+                  "inPassage": "act as a sophisticated acoustic filter",
+                  "meaningVi": "Bộ lọc âm thanh"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "filter"
+            ]
+          },
+          {
+            "id": "c19t1-lq35",
+            "number": 35,
+            "prompt": "[Noise Control] Low-frequency noise such as wind and crowd ______ is suppressed.",
+            "correctAnswer": "chatter",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Triệt tiêu gió và tiếng nói chuyện rì rầm đám đông (`crowd chatter`).",
+              "evidenceQuote": "wind rustling trees and crowd chatter",
+              "evidenceId": "c19t1-l4-s6",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "crowd ______",
+                  "inPassage": "crowd chatter",
+                  "meaningVi": "Tiếng rì rầm đám đông"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "chatter"
+            ]
+          },
+          {
+            "id": "c19t1-lq36",
+            "number": 36,
+            "prompt": "[Perception] Listeners reconstruct missing bass tones through 'virtual ______'.",
+            "correctAnswer": "pitch",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Hiện tượng tâm âm học gọi là cao độ ảo (`virtual pitch`).",
+              "evidenceQuote": "a phenomenon called virtual pitch.",
+              "evidenceId": "c19t1-l4-s7",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "virtual ______",
+                  "inPassage": "virtual pitch",
+                  "meaningVi": "Cao độ ảo"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "pitch"
+            ]
+          },
+          {
+            "id": "c19t1-lq37",
+            "number": 37,
+            "prompt": "[Sightlines] The steep thirty-degree ______ keeps sound paths direct.",
+            "correctAnswer": "slope",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Độ dốc 30 độ (`thirty-degree slope`) giữ đường truyền âm trực tiếp.",
+              "evidenceQuote": "steep thirty-degree slope of the auditorium",
+              "evidenceId": "c19t1-l4-s8",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "thirty-degree ______",
+                  "inPassage": "thirty-degree slope",
+                  "meaningVi": "Độ dốc 30 độ"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "slope"
+            ]
+          },
+          {
+            "id": "c19t1-lq38",
+            "number": 38,
+            "prompt": "[Roman Era] Sound clarity fell when builders added wooden planks or plush ______.",
+            "correctAnswer": "cushions",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Đệm êm (`plush cushions`) hấp thụ sóng âm.",
+              "evidenceQuote": "wooden planks or plush cushions that absorbed sound waves.",
+              "evidenceId": "c19t1-l4-s9",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "plush ______",
+                  "inPassage": "plush cushions",
+                  "meaningVi": "Đệm êm"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "cushions"
+            ]
+          },
+          {
+            "id": "c19t1-lq39",
+            "number": 39,
+            "prompt": "[Modern Design] Architects study Epidaurus to reduce ______ in concrete stadiums.",
+            "correctAnswer": "echo",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Giảm tiếng vang (`reduce echo`) trong sân vận động bê tông.",
+              "evidenceQuote": "reduce echo inside concrete sports arenas.",
+              "evidenceId": "c19t1-l4-s10",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "reduce ______",
+                  "inPassage": "reduce echo",
+                  "meaningVi": "Giảm tiếng vang"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "echo"
+            ]
+          },
+          {
+            "id": "c19t1-lq40",
+            "number": 40,
+            "prompt": "[Conclusion] Sustainable acoustics depends heavily on smart ______ as well as electronics.",
+            "correctAnswer": "geometry",
+            "explanation": {
+              "ruleOrType": "Part 4 — Lecture Note",
+              "answerReasonVi": "Phụ thuộc vào hình học thông minh (`clever geometry`).",
+              "evidenceQuote": "relies as much on clever geometry as on expensive modern electronics.",
+              "evidenceId": "c19t1-l4-s11",
+              "passageOrPartIndex": 3,
+              "paraphraseTable": [
+                {
+                  "inQuestion": "smart ______",
+                  "inPassage": "clever geometry",
+                  "meaningVi": "Hình học thông minh"
+                }
+              ]
+            },
+            "acceptedAnswers": [
+              "geometry"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "id": "reading-matching-headings",
+  "skill": "reading",
+  "order": 3,
+  "title": "Matching Headings (Nối Tiêu đề Đoạn văn)",
+  "shortTitle": "Matching Headings",
+  "badge": "Reading • Dạng 3/7",
+  "subtitle": "Phân biệt ý chính bao trùm cả đoạn văn với chi tiết phụ gây nhiễu",
+  "file": "reading-matching-headings.json",
+  "strategy": {
+    "summary5s": "Mỗi Heading tóm tắt MỤC ĐÍCH & Ý CHÍNH BAO TRÙM cả đoạn văn (Topic Sentence + câu chuyển ý 'However' + câu chốt), tuyệt đối không chọn vì thấy trùng 1–2 danh từ nhỏ.",
+    "inOrder": false,
+    "orderNoteVi": "Danh sách Headings được xáo trộn (thường thừa 2–3 tiêu đề nhiễu). Nên làm dạng này TRƯỚC các dạng chi tiết để nắm luôn bản đồ toàn bài!",
+    "steps": [
+      {
+        "title": "Bước 1 — Đọc list Headings và gạch chân 'từ khóa phân biệt'",
+        "detailVi": "Đánh dấu danh từ lõi mang tính khái quát (causes, financial obstacles, early origins, unexpected side effects) để phân biệt các heading na ná nhau."
+      },
+      {
+        "title": "Bước 2 — Đọc đoạn ngắn nhất trước, tự tóm tắt trong 1 cụm từ",
+        "detailVi": "Đọc kỹ câu đầu, câu cuối và mọi câu sau 'However / Yet / By contrast' rồi tự đặt nhãn tiếng Việt ngắn gọn trước khi nhìn lại list Headings."
+      },
+      {
+        "title": "Bước 3 — Gạch bỏ heading đã dùng & đối chiếu cặp phân vân",
+        "detailVi": "Mỗi heading chỉ dùng TỐI ĐA 1 LẦN; nếu 2 heading đều hợp 1 đoạn, so xem heading nào bao phủ toàn đoạn thay vì chỉ 1 câu ví dụ."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy trùng từ bề mặt (Exact Word Trap)",
+        "detailVi": "Một từ cụ thể như 'tourism' xuất hiện trong 1 ví dụ phụ nhưng lại bị đưa lên làm tiêu đề nhiễu — ý chính thực sự được diễn đạt bằng paraphrase!"
+      },
+      {
+        "title": "Bẫy chỉ đọc câu đầu đoạn",
+        "detailVi": "Nhiều đoạn IELTS mở bằng 1 câu giới thiệu cũ rồi lật ngược bằng 'However' ở câu 2 — ý chính nằm ở phần sau 'However'."
+      },
+      {
+        "title": "Nhầm nguyên nhân (reasons) với hệ quả (consequences)",
+        "detailVi": "Kiểm tra kỹ chiều nhân–quả của đoạn văn trước khi chốt heading."
+      }
+    ],
+    "keySignals": [
+      "Topic sentence (câu 1–2)",
+      "Pivot words: However / Yet / Nevertheless",
+      "Concluding summary sentence"
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-mh-p1",
+      "title": "Passage 1: Rethinking Urban Street Trees (Paragraphs A–E)",
+      "topic": "Urban Ecology",
+      "instruction": "Choose the correct heading (i–vii) for each Paragraph A–E. Two headings will NOT be used.",
+      "sharedOptions": [
+        {
+          "key": "i",
+          "label": "i. Measurable cooling and public health benefits in hot neighborhoods"
+        },
+        {
+          "key": "ii",
+          "label": "ii. Why early city planting schemes often suffered high sapling mortality"
+        },
+        {
+          "key": "iii",
+          "label": "iii. Engineering underground soil crates to protect pavements and roots"
+        },
+        {
+          "key": "iv",
+          "label": "iv. How unequal tree distribution mirrors urban income gaps"
+        },
+        {
+          "key": "v",
+          "label": "v. Selecting drought-resilient species for future climate extremes"
+        },
+        {
+          "key": "vi",
+          "label": "vi. A ban on private backyard gardening in coastal cities"
+        },
+        {
+          "key": "vii",
+          "label": "vii. Comparing timber prices across European forestry markets"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-mh-p1-a",
+          "sentences": [
+            {
+              "id": "pt-mh-p1-s1",
+              "en": "Thermal satellite imaging across dozens of cities shows that tree-lined boulevards regularly record surface temperatures up to six degrees Celsius cooler than treeless asphalt blocks just streets away.",
+              "vi": "Ảnh vệ tinh nhiệt tại hàng chục thành phố cho thấy các đại lộ rợp bóng cây thường có nhiệt độ bề mặt mát hơn tới 6°C so với các khu nhựa đường không cây ngay kế bên."
+            },
+            {
+              "id": "pt-mh-p1-s2",
+              "en": "Epidemiologists further connect dense urban canopy to lower rates of heat-stroke hospitalizations and reduced childhood asthma flare-ups near busy roads.",
+              "vi": "Các nhà dịch tễ học còn liên kết tán cây đô thị dày với tỷ lệ nhập viện do sốc nhiệt thấp hơn và giảm cơn hen suyễn trẻ em gần đường lớn."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-mh-p1-b",
+          "sentences": [
+            {
+              "id": "pt-mh-p1-s3",
+              "en": "Despite ambitious 'million-tree' pledges in the 1990s, municipal audits later revealed that nearly forty percent of newly planted street saplings died within five years.",
+              "vi": "Bất chấp các cam kết 'một triệu cây xanh' tham vọng thập niên 1990, kiểm toán thành phố sau đó tiết lộ gần 40% cây non mới trồng ven đường chết trong vòng năm năm."
+            },
+            {
+              "id": "pt-mh-p1-s4",
+              "en": "Crews had frequently squeezed roots into cramped pits filled with compacted construction rubble and neglected watering during the critical first two summers.",
+              "vi": "Đội trồng thường nhồi rễ vào các hố chật hẹp đầy xà bần xây dựng nén chặt và bỏ bê tưới nước trong hai mùa hè đầu tiên mang tính sống còn."
+            }
+          ],
+          "label": "B"
+        },
+        {
+          "id": "pt-mh-p1-c",
+          "sentences": [
+            {
+              "id": "pt-mh-p1-s5",
+              "en": "To solve that underground crisis, landscape engineers developed modular plastic 'Silva cells' buried beneath sidewalks that support heavy pedestrian loads while leaving loose, uncompacted soil for roots to expand horizontally.",
+              "vi": "Để giải quyết khủng hoảng dưới lòng đất đó, kỹ sư cảnh quan phát triển các khung nhựa mô-đun 'Silva cells' chôn dưới vỉa hè chịu tải người đi bộ nặng đồng thời giữ đất tơi xốp cho rễ lan ngang."
+            },
+            {
+              "id": "pt-mh-p1-s6",
+              "en": "This structural grid simultaneously prevents mature roots from buckling concrete flagstones—saving cities millions in sidewalk repair claims.",
+              "vi": "Hệ lưới kết cấu này đồng thời ngăn rễ già làm phồng nứt gạch lát vỉa hè—tiết kiệm cho thành phố hàng triệu đô la chi phí sửa chữa."
+            }
+          ],
+          "label": "C"
+        },
+        {
+          "id": "pt-mh-p1-d",
+          "sentences": [
+            {
+              "id": "pt-mh-p1-s7",
+              "en": "Mapping canopy cover against census data uncovers a stark socioeconomic pattern: affluent residential districts consistently boast double or triple the shade of lower-income neighborhoods.",
+              "vi": "Đối chiếu độ phủ tán cây với dữ liệu điều tra dân số phơi bày một quy luật kinh tế–xã hội rõ rệt: các khu dân cư giàu có luôn sở hữu độ che bóng gấp hai đến ba lần các khu thu nhập thấp."
+            },
+            {
+              "id": "pt-mh-p1-s8",
+              "en": "As a result, cities such as Melbourne and Phoenix now weight their planting budgets specifically toward heat-vulnerable working-class wards.",
+              "vi": "Do đó các thành phố như Melbourne và Phoenix nay ưu tiên phân bổ ngân sách trồng cây cho các phường lao động dễ tổn thương vì nắng nóng."
+            }
+          ],
+          "label": "D"
+        },
+        {
+          "id": "pt-mh-p1-e",
+          "sentences": [
+            {
+              "id": "pt-mh-p1-s9",
+              "en": "Arborists are also phasing out thirsty ornamental maples in favor of hardy Mediterranean oaks and native elms bred to survive prolonged droughts and invasive beetles.",
+              "vi": "Các chuyên gia cây xanh cũng đang thay thế dần cây phong cảnh ưa nước bằng sồi Địa Trung Hải chịu hạn và cây du bản địa lai tạo để sống sót qua hạn hán kéo dài và bọ cánh cứng xâm lấn."
+            },
+            {
+              "id": "pt-mh-p1-s10",
+              "en": "Diversifying each street with at least five distinct genera ensures that no single pest outbreak can strip an entire avenue bare.",
+              "vi": "Đa dạng hóa mỗi tuyến phố với ít nhất năm chi cây khác nhau đảm bảo không dịch sâu bệnh đơn lẻ nào có thể xóa sổ cả đại lộ."
+            }
+          ],
+          "label": "E"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-mh-q1",
+          "number": 1,
+          "type": "matching-headings",
+          "prompt": "Paragraph A",
+          "answer": "i",
+          "evidenceQuote": "surface temperatures up to six degrees Celsius cooler ... lower rates of heat-stroke hospitalizations and reduced childhood asthma",
+          "evidenceSentenceId": "pt-mh-p1-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "cooling and public health benefits",
+              "inPassage": "six degrees cooler + lower heat-stroke & asthma",
+              "meaningVi": "lợi ích làm mát và sức khỏe cộng đồng"
+            }
+          ],
+          "explanation": "Đoạn A tập trung vào số liệu hạ nhiệt 6°C và lợi ích sức khỏe (giảm sốc nhiệt & hen suyễn) → chọn heading i."
+        },
+        {
+          "id": "pt-mh-q2",
+          "number": 2,
+          "type": "matching-headings",
+          "prompt": "Paragraph B",
+          "answer": "ii",
+          "evidenceQuote": "nearly forty percent of newly planted street saplings died within five years ... cramped pits ... neglected watering",
+          "evidenceSentenceId": "pt-mh-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "high sapling mortality",
+              "inPassage": "forty percent of newly planted street saplings died",
+              "meaningVi": "tỷ lệ cây non chết cao"
+            }
+          ],
+          "explanation": "Đoạn B giải thích lý do các chiến dịch trồng cây thập niên 1990 có tới 40% cây non chết (hố chật, đất nén, thiếu tưới) → heading ii."
+        },
+        {
+          "id": "pt-mh-q3",
+          "number": 3,
+          "type": "matching-headings",
+          "prompt": "Paragraph C",
+          "answer": "iii",
+          "evidenceQuote": "modular plastic 'Silva cells' buried beneath sidewalks ... prevents mature roots from buckling concrete flagstones",
+          "evidenceSentenceId": "pt-mh-p1-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "underground soil crates to protect pavements and roots",
+              "inPassage": "Silva cells buried beneath sidewalks ... loose soil + prevents buckling",
+              "meaningVi": "khung đất ngầm bảo vệ cả rễ lẫn vỉa hè"
+            }
+          ],
+          "explanation": "Đoạn C mô tả giải pháp kỹ thuật Silva cells dưới vỉa hè vừa tạo đất xốp cho rễ vừa tránh nứt vỡ vỉa hè → heading iii."
+        },
+        {
+          "id": "pt-mh-q4",
+          "number": 4,
+          "type": "matching-headings",
+          "prompt": "Paragraph D",
+          "answer": "iv",
+          "evidenceQuote": "affluent residential districts consistently boast double or triple the shade of lower-income neighborhoods.",
+          "evidenceSentenceId": "pt-mh-p1-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "unequal tree distribution mirrors income gaps",
+              "inPassage": "affluent districts boast double or triple shade of lower-income neighborhoods",
+              "meaningVi": "phân bổ cây không đều phản ánh khoảng cách thu nhập"
+            }
+          ],
+          "explanation": "Đoạn D nêu sự bất bình đẳng tán cây giữa khu giàu và khu thu nhập thấp → heading iv."
+        },
+        {
+          "id": "pt-mh-q5",
+          "number": 5,
+          "type": "matching-headings",
+          "prompt": "Paragraph E",
+          "answer": "v",
+          "evidenceQuote": "hardy Mediterranean oaks and native elms bred to survive prolonged droughts and invasive beetles.",
+          "evidenceSentenceId": "pt-mh-p1-s9",
+          "paraphraseMap": [
+            {
+              "inQuestion": "drought-resilient species",
+              "inPassage": "hardy oaks ... survive prolonged droughts",
+              "meaningVi": "chọn giống cây chịu hạn cho cực đoan khí hậu"
+            }
+          ],
+          "explanation": "Đoạn E nói về việc chuyển sang các giống cây chịu hạn, chống sâu bệnh và đa dạng hóa chi loài → heading v."
+        }
+      ]
+    },
+    {
+      "id": "pt-mh-p2",
+      "title": "Passage 2: The Science of Underwater Soundscapes (Paragraphs A–E)",
+      "topic": "Marine Biology",
+      "instruction": "Choose the correct heading (i–vii) for each Paragraph A–E. Two headings will NOT be used.",
+      "sharedOptions": [
+        {
+          "key": "i",
+          "label": "i. Why sound travels much more effectively than light in the ocean"
+        },
+        {
+          "key": "ii",
+          "label": "ii. How reef noises guide baby fish back to healthy habitats"
+        },
+        {
+          "key": "iii",
+          "label": "iii. Disruptive effects of commercial shipping noise on marine mammals"
+        },
+        {
+          "key": "iv",
+          "label": "iv. Using underwater loudspeakers to speed up coral reef recovery"
+        },
+        {
+          "key": "v",
+          "label": "v. Quiet propeller engineering and slower vessel speed limits"
+        },
+        {
+          "key": "vi",
+          "label": "vi. Deep-sea mining regulations in the Arctic Circle"
+        },
+        {
+          "key": "vii",
+          "label": "vii. How ocean tides generate hydroelectric power"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-mh-p2-a",
+          "sentences": [
+            {
+              "id": "pt-mh-p2-s1",
+              "en": "Sunlight fades into pitch darkness barely two hundred meters beneath the ocean surface, leaving vision practically useless across most of Earth's marine volume.",
+              "vi": "Ánh sáng mặt trời tắt dần vào bóng tối mịt chỉ khoảng 200 mét dưới mặt biển, khiến thị giác gần như vô dụng trong phần lớn thể tích đại dương."
+            },
+            {
+              "id": "pt-mh-p2-s2",
+              "en": "Sound waves, however, propagate nearly four times faster in seawater than in air and can carry across entire ocean basins with minimal energy loss.",
+              "vi": "Tuy nhiên sóng âm truyền nhanh gần gấp bốn lần trong nước biển so với không khí và có thể đi xuyên cả lưu vực đại dương với hao hụt năng lượng tối thiểu."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-mh-p2-b",
+          "sentences": [
+            {
+              "id": "pt-mh-p2-s3",
+              "en": "Healthy coral reefs crackle continuously with snapping shrimp and grunting damselfish, creating an acoustic beacon detectable kilometers offshore.",
+              "vi": "Các rạn san hô khỏe mạnh phát tiếng lách tách liên tục từ tôm gõ càng và cá thia, tạo thành ngọn hải đăng âm thanh có thể nghe từ cách nhiều km ngoài khơi."
+            },
+            {
+              "id": "pt-mh-p2-s4",
+              "en": "Microscopic fish larvae drifting in the open ocean actively swim toward these bustling reef choruses to find shelter and food, whereas silent degraded reefs fail to attract new settlers.",
+              "vi": "Ấu trùng cá siêu nhỏ trôi dạt ngoài biển khơi chủ động bơi về phía dàn hợp xướng rạn san hô sôi động đó để tìm chỗ trú và thức ăn, trong khi rạn suy thoái im ắng không thu hút được sinh vật mới."
+            }
+          ],
+          "label": "B"
+        },
+        {
+          "id": "pt-mh-p2-c",
+          "sentences": [
+            {
+              "id": "pt-mh-p2-s5",
+              "en": "Over the past half-century, container ships and oil tankers have doubled low-frequency ambient ocean noise every decade along major maritime corridors.",
+              "vi": "Trong nửa thế kỷ qua, tàu container và tàu chở dầu đã làm tiếng ồn nền tần số thấp dưới biển tăng gấp đôi mỗi thập kỷ dọc các tuyến hàng hải lớn."
+            },
+            {
+              "id": "pt-mh-p2-s6",
+              "en": "This persistent rumble shrinks the communication range of baleen whales by up to 80 percent, separating mothers from calves and elevating stress hormones.",
+              "vi": "Tiếng ầm ì kéo dài này thu hẹp phạm vi liên lạc của cá voi tấm sừng tới 80%, chia cắt mẹ con cá voi và làm tăng hormone căng thẳng."
+            }
+          ],
+          "label": "C"
+        },
+        {
+          "id": "pt-mh-p2-d",
+          "sentences": [
+            {
+              "id": "pt-mh-p2-s7",
+              "en": "In an ingenious experiment on Australia's Great Barrier Reef, marine biologists played recordings of vibrant reef audio through waterproof speakers placed on dead coral patches.",
+              "vi": "Trong một thí nghiệm khéo léo tại Rạn San hô Great Barrier của Úc, các nhà sinh vật biển phát bản ghi âm thanh rạn sống động qua loa chống nước đặt tại vùng san hô chết."
+            },
+            {
+              "id": "pt-mh-p2-s8",
+              "en": "Within six weeks, acoustically enriched patches attracted twice as many juvenile fish as silent control sites, helping graze away choking algae so fresh coral polyps could regrow.",
+              "vi": "Chỉ trong sáu tuần, các mảng được bổ sung âm thanh thu hút lượng cá con gấp đôi khu đối chứng im lặng, giúp ăn sạch tảo gây ngạt để san hô mới mọc lại."
+            }
+          ],
+          "label": "D"
+        },
+        {
+          "id": "pt-mh-p2-e",
+          "sentences": [
+            {
+              "id": "pt-mh-p2-s9",
+              "en": "Encouragingly, reducing ocean noise requires neither banning trade nor decades of waiting: voluntary slowdowns of just eleven percent near Vancouver ports cut underwater shipping noise intensity by nearly half.",
+              "vi": "Đáng khích lệ là việc giảm ồn đại dương không cần cấm thương mại hay chờ nhiều thập kỷ: giảm tốc tự nguyện chỉ 11% gần cảng Vancouver đã cắt gần một nửa cường độ ồn tàu thủy."
+            },
+            {
+              "id": "pt-mh-p2-s10",
+              "en": "Combined with redesigned cavitation-free propellers, quieter fleets can restore marine acoustic habitats almost immediately.",
+              "vi": "Kết hợp với chân vịt thiết kế lại không tạo bọt khí xâm thực, các đội tàu êm hơn có thể phục hồi môi trường âm học biển gần như tức thì."
+            }
+          ],
+          "label": "E"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-mh-q6",
+          "number": 6,
+          "type": "matching-headings",
+          "prompt": "Paragraph A",
+          "answer": "i",
+          "evidenceQuote": "Sunlight fades into pitch darkness barely two hundred meters ... Sound waves, however, propagate nearly four times faster in seawater",
+          "evidenceSentenceId": "pt-mh-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "sound travels more effectively than light",
+              "inPassage": "Sunlight fades ... Sound waves propagate four times faster across ocean basins",
+              "meaningVi": "âm thanh truyền hiệu quả hơn hẳn ánh sáng dưới biển"
+            }
+          ],
+          "explanation": "Đoạn A đối chiếu ánh sáng tắt sau 200m với sóng âm truyền nhanh gấp 4 lần đi xuyên đại dương → heading i."
+        },
+        {
+          "id": "pt-mh-q7",
+          "number": 7,
+          "type": "matching-headings",
+          "prompt": "Paragraph B",
+          "answer": "ii",
+          "evidenceQuote": "Microscopic fish larvae ... actively swim toward these bustling reef choruses to find shelter and food",
+          "evidenceSentenceId": "pt-mh-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "reef noises guide baby fish",
+              "inPassage": "fish larvae actively swim toward bustling reef choruses",
+              "meaningVi": "âm thanh rạn dẫn đường cho cá con về nơi ở khỏe mạnh"
+            }
+          ],
+          "explanation": "Đoạn B giải thích âm thanh rạn san hô khỏe dẫn đường cho ấu trùng cá con tìm về nơi trú ẩn → heading ii."
+        },
+        {
+          "id": "pt-mh-q8",
+          "number": 8,
+          "type": "matching-headings",
+          "prompt": "Paragraph C",
+          "answer": "iii",
+          "evidenceQuote": "container ships ... shrinks the communication range of baleen whales by up to 80 percent",
+          "evidenceSentenceId": "pt-mh-p2-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "disruptive effects of shipping noise on marine mammals",
+              "inPassage": "container ships ... shrinks communication range of baleen whales",
+              "meaningVi": "tác động gây nhiễu của tiếng ồn tàu thương mại lên cá voi"
+            }
+          ],
+          "explanation": "Đoạn C nêu tác hại của tiếng ồn tàu hàng làm thu hẹp 80% phạm vi giao tiếp của cá voi → heading iii."
+        },
+        {
+          "id": "pt-mh-q9",
+          "number": 9,
+          "type": "matching-headings",
+          "prompt": "Paragraph D",
+          "answer": "iv",
+          "evidenceQuote": "played recordings of vibrant reef audio through waterproof speakers ... attracted twice as many juvenile fish ... so fresh coral polyps could regrow.",
+          "evidenceSentenceId": "pt-mh-p2-s7",
+          "paraphraseMap": [
+            {
+              "inQuestion": "underwater loudspeakers to speed up coral recovery",
+              "inPassage": "waterproof speakers ... fresh coral polyps could regrow",
+              "meaningVi": "dùng loa dưới nước thúc đẩy phục hồi rạn san hô"
+            }
+          ],
+          "explanation": "Đoạn D mô tả thí nghiệm đặt loa chống nước phát âm thanh rạn để hút cá con và phục hồi san hô → heading iv."
+        },
+        {
+          "id": "pt-mh-q10",
+          "number": 10,
+          "type": "matching-headings",
+          "prompt": "Paragraph E",
+          "answer": "v",
+          "evidenceQuote": "voluntary slowdowns of just eleven percent ... redesigned cavitation-free propellers",
+          "evidenceSentenceId": "pt-mh-p2-s9",
+          "paraphraseMap": [
+            {
+              "inQuestion": "quiet propeller engineering and slower speed limits",
+              "inPassage": "voluntary slowdowns + cavitation-free propellers",
+              "meaningVi": "giảm tốc độ tàu và thiết kế chân vịt êm"
+            }
+          ],
+          "explanation": "Đoạn E trình bày 2 giải pháp công nghệ & vận hành giảm tiếng ồn tàu: giảm tốc 11% và chân vịt không xâm thực → heading v."
+        }
+      ]
+    }
+  ],
+  "drillCount": 2,
+  "questionCount": 10
+}

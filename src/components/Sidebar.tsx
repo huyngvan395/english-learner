@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   BarChart3,
@@ -6,14 +6,19 @@ import {
   BookOpen,
   BookmarkCheck,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Cloud,
   CloudAlert,
+  Compass,
   FileText,
   Film,
   Flame,
+  GraduationCap,
   Headphones,
+  Layers,
+  Library,
   LogIn,
   LogOut,
   NotebookPen,
@@ -79,48 +84,295 @@ export const Sidebar: React.FC<SidebarProps> = ({
     (p) => p.saved || p.status === 'forgotten' || p.status === 'vague'
   ).length;
 
-  const navItems: {
+  const isToeicRoute =
+    pathname.startsWith('/tests') ||
+    pathname.startsWith('/listening') ||
+    pathname.startsWith('/reading');
+  const isIeltsRoute =
+    pathname.startsWith('/ielts') || pathname.startsWith('/writing/ielts');
+
+  const [toeicOpen, setToeicOpen] = useState<boolean>(() => isToeicRoute);
+  const [ieltsOpen, setIeltsOpen] = useState<boolean>(() => isIeltsRoute);
+
+  // Auto-open the matching exam accordion whenever navigating into any of its child routes
+  useEffect(() => {
+    if (isToeicRoute) setToeicOpen(true);
+  }, [isToeicRoute]);
+
+  useEffect(() => {
+    if (isIeltsRoute) setIeltsOpen(true);
+  }, [isIeltsRoute]);
+
+  interface NavItemDef {
     to: string;
     label: string;
     sublabel: string;
     icon: React.FC<{ className?: string }>;
     badge?: number | string;
-  }[] = [
+    end?: boolean;
+    customIsActive?: (path: string) => boolean;
+  }
+
+  const topSharedItems: NavItemDef[] = [
     { to: '/vocabulary', label: 'Từ vựng', sublabel: '16 Bộ thẻ • 10.996 từ', icon: BookOpen },
     {
       to: '/grammar',
       label: 'Ngữ pháp TOEIC',
       sublabel: 'Lộ trình 450–990 • Part 5–6',
       icon: BookMarked,
-      badge: 'Mới',
     },
     {
       to: '/videos',
       label: 'Video luyện tập',
       sublabel: 'Dictation, Shadowing & Quiz',
       icon: Film,
-      badge: 'Mới',
     },
+  ];
+
+  const toeicSubItems: NavItemDef[] = [
     {
       to: '/tests',
-      label: 'Luyện thi TOEIC',
-      sublabel: 'Đề ETS 24–26, 7 Part & Câu sai',
+      label: 'Đề thi TOEIC (ETS 24–26)',
+      sublabel: 'Full Test, 7 Part & Câu sai',
       icon: Trophy,
       badge: wrongQuestions.length > 0 ? wrongQuestions.length : 'ETS',
     },
-    { to: '/reading', label: 'TOEIC Reading', sublabel: 'Part 5, 6, 7 chuyên sâu', icon: FileText },
-    { to: '/listening', label: 'TOEIC Listening', sublabel: 'Part 1, 2, 3, 4 chuẩn ETS', icon: Headphones },
     {
-      to: '/writing',
-      label: 'Writing & AI Chấm bài',
-      sublabel: 'Dịch Việt–Anh & TOEIC Email',
+      to: '/listening',
+      label: 'TOEIC Listening',
+      sublabel: 'Part 1, 2, 3, 4 chuẩn ETS',
+      icon: Headphones,
+    },
+    {
+      to: '/reading',
+      label: 'TOEIC Reading',
+      sublabel: 'Part 5, 6, 7 chuyên sâu',
+      icon: FileText,
+    },
+  ];
+
+  const ieltsSubItems: NavItemDef[] = [
+    {
+      to: '/ielts',
+      label: 'Tổng quan & Cấu trúc IELTS',
+      sublabel: '4 kỹ năng, Band 1–9 & Lộ trình',
+      icon: Compass,
+      end: true,
+    },
+    {
+      to: '/ielts/practice',
+      label: 'Luyện dạng bài & Kiến thức nền',
+      sublabel: 'TFNG, Matching, Fill-in, Distractors',
+      icon: Layers,
+    },
+    {
+      to: '/ielts/tests',
+      label: 'Kho đề thi IELTS (Cambridge & Actual)',
+      sublabel: 'Cambridge 10–21 & Actual Tests',
+      icon: Library,
+    },
+    {
+      to: '/ielts/reading',
+      label: 'IELTS Reading',
+      sublabel: 'Split-Screen chuẩn Computer-Delivered',
+      icon: FileText,
+    },
+    {
+      to: '/ielts/listening',
+      label: 'IELTS Listening',
+      sublabel: 'Part 1–4, Audio Script & Distractor',
+      icon: Headphones,
+    },
+    {
+      to: '/writing/ielts',
+      label: 'IELTS Writing',
+      sublabel: 'Task 1 & Task 2 • Chấm Band 9.0',
       icon: PenTool,
       badge: 'AI',
     },
-    { to: '/my-vocabulary', label: 'Từ vựng của tôi', sublabel: 'SRS & Từ đã lưu', icon: BookmarkCheck, badge: savedCount || undefined },
-    { to: '/notes', label: 'Ghi chú của tôi', sublabel: 'Từ vựng & Câu hỏi', icon: NotebookPen, badge: notes.length || undefined },
-    { to: '/stats', label: 'Thống kê học tập', sublabel: 'Phân tích điểm yếu', icon: BarChart3 },
   ];
+
+  const bottomSharedItems: NavItemDef[] = [
+    {
+      to: '/writing',
+      label: 'Writing & AI Chấm',
+      sublabel: 'Dịch Việt–Anh, TOEIC & IELTS',
+      icon: PenTool,
+      badge: 'AI',
+      customIsActive: (path) => path.startsWith('/writing') && !path.startsWith('/writing/ielts'),
+    },
+    {
+      to: '/my-vocabulary',
+      label: 'Từ vựng của tôi',
+      sublabel: 'SRS & Từ đã lưu',
+      icon: BookmarkCheck,
+      badge: savedCount || undefined,
+    },
+    {
+      to: '/notes',
+      label: 'Ghi chú của tôi',
+      sublabel: 'Từ vựng & Câu hỏi',
+      icon: NotebookPen,
+      badge: notes.length || undefined,
+    },
+    {
+      to: '/stats',
+      label: 'Thống kê học tập',
+      sublabel: 'Phân tích điểm yếu',
+      icon: BarChart3,
+    },
+  ];
+
+  const renderNavItem = (item: NavItemDef, isCollapsed: boolean, nested = false) => {
+    const Icon = item.icon;
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        end={item.end}
+        onClick={onCloseMobile}
+        title={isCollapsed ? item.label : undefined}
+        className={({ isActive }) => {
+          const active = item.customIsActive ? item.customIsActive(pathname) : isActive;
+          return `group relative flex w-full items-center gap-2.5 rounded-xl text-left transition-all ${
+            nested ? 'px-2.5 py-2' : 'px-3 py-2.5'
+          } ${
+            active
+              ? 'bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold dark:bg-indigo-500/20 dark:border-indigo-400/40 dark:text-indigo-100 shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white border border-transparent'
+          }`;
+        }}
+      >
+        {({ isActive }) => {
+          const active = item.customIsActive ? item.customIsActive(pathname) : isActive;
+          return (
+            <>
+              <Icon
+                className={`${nested ? 'h-4 w-4' : 'h-5 w-5'} shrink-0 transition ${
+                  active
+                    ? 'text-indigo-600 dark:text-indigo-300'
+                    : 'text-slate-500 group-hover:text-slate-800 dark:text-slate-400 dark:group-hover:text-slate-200'
+                }`}
+              />
+              {!isCollapsed && (
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span
+                      className={`truncate ${nested ? 'text-xs' : 'text-sm'} font-semibold ${
+                        active ? 'text-indigo-700 dark:text-indigo-100' : ''
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    {item.badge !== undefined && (
+                      <span
+                        className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                          active
+                            ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-400/25 dark:text-indigo-200'
+                            : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p
+                    className={`truncate text-[10.5px] ${
+                      active
+                        ? 'text-slate-600 dark:text-slate-300'
+                        : 'text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-300'
+                    }`}
+                  >
+                    {item.sublabel}
+                  </p>
+                </div>
+              )}
+            </>
+          );
+        }}
+      </NavLink>
+    );
+  };
+
+  const renderAccordionGroup = (opts: {
+    id: string;
+    label: string;
+    sublabel: string;
+    badge: string;
+    icon: React.FC<{ className?: string }>;
+    accentClass: string;
+    activeBorderClass: string;
+    isGroupActive: boolean;
+    isOpen: boolean;
+    onToggle: () => void;
+    items: NavItemDef[];
+    isCollapsed: boolean;
+  }) => {
+    const GroupIcon = opts.icon;
+    return (
+      <div
+        key={opts.id}
+        className={`rounded-2xl border transition-colors ${
+          opts.isGroupActive
+            ? opts.activeBorderClass
+            : 'border-slate-200/80 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/35'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => {
+            if (opts.isCollapsed) {
+              onToggleCollapse();
+              if (!opts.isOpen) opts.onToggle();
+              return;
+            }
+            opts.onToggle();
+          }}
+          aria-expanded={opts.isOpen}
+          title={opts.isCollapsed ? `${opts.label} (bấm để mở rộng)` : undefined}
+          className={`flex w-full items-center gap-2.5 rounded-2xl px-3 py-2.5 text-left transition ${
+            opts.isCollapsed ? 'justify-center' : 'justify-between'
+          } hover:bg-slate-100/80 dark:hover:bg-slate-800/60`}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${opts.accentClass}`}
+            >
+              <GroupIcon className="h-4 w-4" />
+            </div>
+            {!opts.isCollapsed && (
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="truncate text-sm font-extrabold text-slate-900 dark:text-white">
+                    {opts.label}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-indigo-500/20 px-1.5 py-0.5 text-[9.5px] font-extrabold text-indigo-700 dark:text-indigo-200">
+                    {opts.badge}
+                  </span>
+                </div>
+                <p className="truncate text-[10.5px] text-slate-500 dark:text-slate-400">
+                  {opts.sublabel}
+                </p>
+              </div>
+            )}
+          </div>
+          {!opts.isCollapsed && (
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                opts.isOpen ? 'rotate-180 text-indigo-400' : ''
+              }`}
+            />
+          )}
+        </button>
+
+        {!opts.isCollapsed && opts.isOpen && (
+          <div className="px-2 pb-2 pt-0.5 space-y-1 border-t border-slate-200/70 dark:border-slate-800/70">
+            {opts.items.map((sub) => renderNavItem(sub, false, true))}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const renderContent = (isMobile: boolean) => {
     const isCollapsed = !isMobile && collapsed;
@@ -186,70 +438,50 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
 
         {/* Navigation Links */}
-        <nav className="flex-1 min-h-0 space-y-1.5 overflow-y-auto p-3">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={onCloseMobile}
-                title={isCollapsed ? item.label : undefined}
-                className={({ isActive }) =>
-                  `group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all ${
-                    isActive
-                      ? 'bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold dark:bg-indigo-500/20 dark:border-indigo-400/40 dark:text-indigo-100 shadow-sm'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white border border-transparent'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <Icon
-                      className={`h-5 w-5 shrink-0 transition ${
-                        isActive
-                          ? 'text-indigo-600 dark:text-indigo-300'
-                          : 'text-slate-500 group-hover:text-slate-800 dark:text-slate-400 dark:group-hover:text-slate-200'
-                      }`}
-                    />
-                    {!isCollapsed && (
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`truncate text-sm font-semibold ${
-                              isActive ? 'text-indigo-700 dark:text-indigo-100' : ''
-                            }`}
-                          >
-                            {item.label}
-                          </span>
-                          {item.badge !== undefined && (
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                isActive
-                                  ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-400/25 dark:text-indigo-200'
-                                  : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
-                              }`}
-                            >
-                              {item.badge}
-                            </span>
-                          )}
-                        </div>
-                        <p
-                          className={`truncate text-[11px] ${
-                            isActive
-                              ? 'text-slate-600 dark:text-slate-300'
-                              : 'text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-300'
-                          }`}
-                        >
-                          {item.sublabel}
-                        </p>
-                      </div>
-                    )}
-                  </>
-                )}
-              </NavLink>
-            );
+        <nav className="flex-1 min-h-0 space-y-2 overflow-y-auto p-3">
+          {/* Shared Top Navigation */}
+          <div className="space-y-1">
+            {topSharedItems.map((item) => renderNavItem(item, isCollapsed))}
+          </div>
+
+          {/* Collapsible Exam Group: TOEIC */}
+          {renderAccordionGroup({
+            id: 'toeic-group',
+            label: 'Luyện thi TOEIC',
+            sublabel: 'ETS 24–26 • Listening & Reading',
+            badge: 'ETS',
+            icon: Trophy,
+            accentClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-300',
+            activeBorderClass:
+              'border-amber-300/70 dark:border-amber-500/35 bg-amber-50/40 dark:bg-amber-500/5',
+            isGroupActive: isToeicRoute,
+            isOpen: toeicOpen,
+            onToggle: () => setToeicOpen((v) => !v),
+            items: toeicSubItems,
+            isCollapsed,
           })}
+
+          {/* Collapsible Exam Group: IELTS */}
+          {renderAccordionGroup({
+            id: 'ielts-group',
+            label: 'Luyện thi IELTS',
+            sublabel: 'Academic • Cambridge & Actual',
+            badge: 'Mới',
+            icon: GraduationCap,
+            accentClass: 'bg-violet-500/15 text-violet-600 dark:text-violet-300',
+            activeBorderClass:
+              'border-violet-300/70 dark:border-violet-500/40 bg-violet-50/40 dark:bg-violet-500/5',
+            isGroupActive: isIeltsRoute,
+            isOpen: ieltsOpen,
+            onToggle: () => setIeltsOpen((v) => !v),
+            items: ieltsSubItems,
+            isCollapsed,
+          })}
+
+          {/* Shared Bottom Navigation */}
+          <div className="space-y-1 pt-1 border-t border-slate-200/80 dark:border-slate-800/80">
+            {bottomSharedItems.map((item) => renderNavItem(item, isCollapsed))}
+          </div>
         </nav>
 
         {/* Bottom Account & Cloud Sync Area (Parroto-inspired) */}

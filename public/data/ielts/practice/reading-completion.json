@@ -1,0 +1,475 @@
+{
+  "id": "reading-completion",
+  "skill": "reading",
+  "order": 6,
+  "title": "Summary / Sentence / Note Completion (Điền từ giới hạn)",
+  "shortTitle": "Summary & Note Completion",
+  "badge": "Reading • Dạng 6/7",
+  "subtitle": "Xác định đúng từ loại cần điền, giữ đúng chính tả & tuân thủ NO MORE THAN TWO WORDS",
+  "file": "reading-completion.json",
+  "strategy": {
+    "summary5s": "Đọc kỹ GIỚI HẠN SỐ TỪ trước tiên, dự đoán TỪ LOẠI (danh từ số ít/nhiều, tính từ, con số) của ô trống rồi chép NGUYÊN VĂN từ trong đoạn đọc (không thừa từ đã in sẵn quanh ô trống).",
+    "inOrder": true,
+    "orderNoteVi": "Sentence & Note Completion luôn theo đúng thứ tự; Summary Completion thường gói gọn trong 1–2 đoạn liên tiếp của bài đọc.",
+    "steps": [
+      {
+        "title": "Bước 1 — Khoanh giới hạn từ (Word Limit) & đoán từ loại",
+        "detailVi": "Nhìn ngay 'ONE WORD ONLY' hoặc 'NO MORE THAN TWO WORDS AND/OR A NUMBER'. Dựa vào mạo từ 'a/an/the' hoặc giới từ để chốt danh từ/động từ/số."
+      },
+      {
+        "title": "Bước 2 — Định vị câu chứa đáp án qua từ khóa bất biến",
+        "detailVi": "Tìm năm, tên riêng, thuật ngữ chuyên ngành ở quanh ô trống trong bản tóm tắt rồi đối chiếu sang câu tương ứng trong bài."
+      },
+      {
+        "title": "Bước 3 — Kiểm tra chính tả, số ít/nhiều và trùng lặp từ",
+        "detailVi": "Đảm bảo không gõ lặp lại từ đã có ngay trước/sau ô trống (ví dụ đề có sẵn 'in ___' hoặc '___ percent')."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Vượt quá giới hạn số từ (Word Limit Violation)",
+        "detailVi": "Đề yêu cầu ONE WORD ONLY nhưng thí sinh điền 'two words' → mất trắng điểm dù đúng nghĩa."
+      },
+      {
+        "title": "Quên đuôi số nhiều '-s' hoặc sai chính tả",
+        "detailVi": "Kiểm tra động từ chia số nhiều/ít quanh ô trống để không bỏ sót '-s'."
+      },
+      {
+        "title": "Gõ lặp lại từ đã in sẵn trong câu hỏi",
+        "detailVi": "Ví dụ câu hỏi ghi 'a sharp decline in ___ levels' mà thí sinh gõ 'oxygen levels' → thừa chữ 'levels'!"
+      }
+    ],
+    "keySignals": [
+      "ONE WORD ONLY",
+      "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+      "a/an + N số ít",
+      "between ___ and ___"
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-comp-p1",
+      "title": "Passage 1: Biochar and Tropical Soil Restoration",
+      "topic": "Agronomy",
+      "instruction": "Complete the summary below. Write ONE WORD ONLY from Passage 1 for each answer.",
+      "wordLimit": "ONE WORD ONLY",
+      "paragraphs": [
+        {
+          "id": "pt-comp-p1-a",
+          "sentences": [
+            {
+              "id": "pt-comp-p1-s1",
+              "en": "More than two thousand years ago, indigenous farmers in the Amazon basin created remarkably fertile dark earth—known locally as terra preta—by smoldering crop residues in low-oxygen pits.",
+              "vi": "Hơn hai nghìn năm trước, nông dân bản địa lưu vực Amazon đã tạo ra loại đất đen màu mỡ đáng kinh ngạc—gọi là terra preta—bằng cách đốt âm ỉ phụ phẩm cây trồng trong các hố ít oxy."
+            },
+            {
+              "id": "pt-comp-p1-s2",
+              "en": "Modern soil scientists replicate this material as 'biochar,' a porous form of charcoal produced through a heating process called pyrolysis.",
+              "vi": "Các nhà khoa học đất hiện đại tái tạo vật liệu này thành 'than sinh học' (biochar), một dạng than xốp tạo ra qua quy trình gia nhiệt gọi là nhiệt phân (pyrolysis)."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-comp-p1-b",
+          "sentences": [
+            {
+              "id": "pt-comp-p1-s3",
+              "en": "Under a microscope, biochar resembles a sponge packed with microscopic cavities that retain rainwater and shelter beneficial soil microbes.",
+              "vi": "Dưới kính hiển vi, than sinh học giống một miếng bọt biển chứa đầy khoang siêu nhỏ giúp giữ nước mưa và tạo nơi trú cho vi sinh vật đất có lợi."
+            },
+            {
+              "id": "pt-comp-p1-s4",
+              "en": "Because biochar resists decomposition for centuries, mixing it into degraded fields simultaneously boosts harvest yields and stores carbon underground.",
+              "vi": "Vì than sinh học chống phân hủy suốt nhiều thế kỷ, trộn nó vào đồng ruộng bạc màu vừa giúp tăng năng suất thu hoạch vừa lưu giữ carbon dưới lòng đất."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-comp-q1",
+          "number": 1,
+          "type": "fill-blank",
+          "prompt": "Indigenous Amazonian farmers made fertile dark soil by burning agricultural waste in pits with very little _______.",
+          "answer": "oxygen",
+          "evidenceQuote": "by smoldering crop residues in low-oxygen pits.",
+          "evidenceSentenceId": "pt-comp-p1-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "agricultural waste",
+              "inPassage": "crop residues",
+              "meaningVi": "phụ phẩm nông nghiệp"
+            },
+            {
+              "inQuestion": "very little ___",
+              "inPassage": "low-oxygen",
+              "meaningVi": "ít oxy"
+            }
+          ],
+          "explanation": "Cụm 'low-oxygen pits' được diễn đạt lại thành 'pits with very little oxygen' → điền 'oxygen'.",
+          "trapNoteVi": "Chú ý 'ONE WORD ONLY': không điền 'low oxygen'.",
+          "acceptedAnswers": [
+            "oxygen"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        },
+        {
+          "id": "pt-comp-q2",
+          "number": 2,
+          "type": "fill-blank",
+          "prompt": "Scientists today produce biochar using a specialized heating technique known as _______.",
+          "answer": "pyrolysis",
+          "evidenceQuote": "produced through a heating process called pyrolysis.",
+          "evidenceSentenceId": "pt-comp-p1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "heating technique known as",
+              "inPassage": "heating process called",
+              "meaningVi": "quy trình gia nhiệt gọi là"
+            }
+          ],
+          "explanation": "Đoạn A nêu trực tiếp tên kỹ thuật 'called pyrolysis' → điền 'pyrolysis'.",
+          "acceptedAnswers": [
+            "pyrolysis"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        },
+        {
+          "id": "pt-comp-q3",
+          "number": 3,
+          "type": "fill-blank",
+          "prompt": "Tiny pores inside biochar hold moisture and provide habitats for helpful soil _______.",
+          "answer": "microbes",
+          "evidenceQuote": "microscopic cavities that retain rainwater and shelter beneficial soil microbes.",
+          "evidenceSentenceId": "pt-comp-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "helpful",
+              "inPassage": "beneficial",
+              "meaningVi": "có lợi"
+            },
+            {
+              "inQuestion": "provide habitats for",
+              "inPassage": "shelter",
+              "meaningVi": "tạo nơi trú cho"
+            }
+          ],
+          "explanation": "Đoạn B ghi 'shelter beneficial soil microbes' → giữ nguyên số nhiều 'microbes'.",
+          "trapNoteVi": "Đừng quên đuôi số nhiều '-s' của 'microbes'!",
+          "acceptedAnswers": [
+            "microbes"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        },
+        {
+          "id": "pt-comp-q4",
+          "number": 4,
+          "type": "fill-blank",
+          "prompt": "Because biochar breaks down extremely slowly, adding it to poor farmland locks _______ beneath the surface for hundreds of years.",
+          "answer": "carbon",
+          "evidenceQuote": "mixing it into degraded fields simultaneously boosts harvest yields and stores carbon underground.",
+          "evidenceSentenceId": "pt-comp-p1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "poor farmland",
+              "inPassage": "degraded fields",
+              "meaningVi": "đất bạc màu"
+            },
+            {
+              "inQuestion": "locks ___ beneath the surface",
+              "inPassage": "stores carbon underground",
+              "meaningVi": "lưu giữ carbon dưới lòng đất"
+            }
+          ],
+          "explanation": "Đoạn B: 'stores carbon underground' → điền 'carbon'.",
+          "acceptedAnswers": [
+            "carbon"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        }
+      ]
+    },
+    {
+      "id": "pt-comp-p2",
+      "title": "Passage 2: How Honeybees Cool Their Hives",
+      "topic": "Zoology",
+      "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+      "wordLimit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+      "paragraphs": [
+        {
+          "id": "pt-comp-p2-a",
+          "sentences": [
+            {
+              "id": "pt-comp-p2-s1",
+              "en": "To keep developing larvae alive during blistering summer heatwaves, honeybee colonies maintain their central brood comb within a strict temperature window around 35 degrees Celsius.",
+              "vi": "Để giữ ấu trùng sống sót trong các đợt nắng nóng mùa hè gay gắt, đàn ong mật duy trì tầng ấu trùng trung tâm trong khung nhiệt độ nghiêm ngặt quanh 35°C."
+            },
+            {
+              "id": "pt-comp-p2-s2",
+              "en": "When hive thermometers climb higher, dozens of worker bees line up along the entrance and beat their wings in unison, creating a steady directional draft that draws hot air outward.",
+              "vi": "Khi nhiệt độ tổ tăng cao hơn, hàng chục ong thợ xếp hàng dọc lối vào và vỗ cánh đồng loạt, tạo luồng khí định hướng ổn định hút khí nóng ra ngoài."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-comp-p2-b",
+          "sentences": [
+            {
+              "id": "pt-comp-p2-s3",
+              "en": "During extreme heat, foraging bees shift away from collecting nectar and instead gather fresh water droplets, spreading them across wax cells for evaporative cooling.",
+              "vi": "Trong nắng nóng cực đoan, ong kiếm ăn ngừng thu mật hoa mà đi lấy các giọt nước mát, trải lên các ô sáp để làm mát bằng bay hơi."
+            },
+            {
+              "id": "pt-comp-p2-s4",
+              "en": "Architectural researchers studying termite mounds and bee colonies have applied these passive ventilation strategies to office towers in Harare and Melbourne, trimming summer cooling energy by up to 40 percent.",
+              "vi": "Các nhà nghiên cứu kiến trúc tìm hiểu ụ mối và tổ ong đã áp dụng các chiến lược thông gió thụ động này cho cao ốc văn phòng ở Harare và Melbourne, giảm năng lượng làm mát mùa hè tới 40%."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-comp-q5",
+          "number": 5,
+          "type": "fill-blank",
+          "prompt": "Honeybees keep the central brood area close to _______ degrees Celsius so larvae can survive.",
+          "answer": "35",
+          "evidenceQuote": "maintain their central brood comb within a strict temperature window around 35 degrees Celsius.",
+          "evidenceSentenceId": "pt-comp-p2-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "close to",
+              "inPassage": "around",
+              "meaningVi": "quanh mức"
+            }
+          ],
+          "explanation": "Đoạn A ghi 'around 35 degrees Celsius' → điền '35'.",
+          "acceptedAnswers": [
+            "35",
+            "thirty-five",
+            "thirty five"
+          ],
+          "wordLimit": "NO MORE THAN TWO WORDS AND/OR A NUMBER"
+        },
+        {
+          "id": "pt-comp-q6",
+          "number": 6,
+          "type": "fill-blank",
+          "prompt": "Worker bees positioned at the _______ flap their wings together to pull warm air out of the hive.",
+          "answer": "entrance",
+          "evidenceQuote": "worker bees line up along the entrance and beat their wings in unison",
+          "evidenceSentenceId": "pt-comp-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "positioned at",
+              "inPassage": "line up along",
+              "meaningVi": "xếp hàng dọc"
+            },
+            {
+              "inQuestion": "flap their wings together",
+              "inPassage": "beat their wings in unison",
+              "meaningVi": "vỗ cánh đồng loạt"
+            }
+          ],
+          "explanation": "Đoạn A: 'line up along the entrance' → điền 'entrance'.",
+          "acceptedAnswers": [
+            "entrance",
+            "hive entrance"
+          ],
+          "wordLimit": "NO MORE THAN TWO WORDS AND/OR A NUMBER"
+        },
+        {
+          "id": "pt-comp-q7",
+          "number": 7,
+          "type": "fill-blank",
+          "prompt": "In extreme heat, foragers switch from gathering _______ to fetching water for evaporative cooling.",
+          "answer": "nectar",
+          "evidenceQuote": "foraging bees shift away from collecting nectar and instead gather fresh water droplets",
+          "evidenceSentenceId": "pt-comp-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "switch from gathering",
+              "inPassage": "shift away from collecting",
+              "meaningVi": "chuyển từ việc thu thập"
+            }
+          ],
+          "explanation": "Đoạn B: 'shift away from collecting nectar' → điền 'nectar'.",
+          "acceptedAnswers": [
+            "nectar"
+          ],
+          "wordLimit": "NO MORE THAN TWO WORDS AND/OR A NUMBER"
+        },
+        {
+          "id": "pt-comp-q8",
+          "number": 8,
+          "type": "fill-blank",
+          "prompt": "Office buildings modeled on insect _______ have lowered summer cooling energy consumption by up to 40 percent.",
+          "answer": "passive ventilation",
+          "evidenceQuote": "applied these passive ventilation strategies to office towers ... trimming summer cooling energy by up to 40 percent.",
+          "evidenceSentenceId": "pt-comp-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "lowered energy consumption",
+              "inPassage": "trimming cooling energy",
+              "meaningVi": "cắt giảm năng lượng làm mát"
+            }
+          ],
+          "explanation": "Đoạn B: 'applied these passive ventilation strategies' → chấp nhận 'passive ventilation' hoặc 'ventilation'.",
+          "acceptedAnswers": [
+            "passive ventilation",
+            "ventilation"
+          ],
+          "wordLimit": "NO MORE THAN TWO WORDS AND/OR A NUMBER"
+        }
+      ]
+    },
+    {
+      "id": "pt-comp-p3",
+      "title": "Passage 3: Why Paper Receipts Are Going Digital",
+      "topic": "Retail & Environment",
+      "instruction": "Complete the sentences below. Write ONE WORD ONLY from Passage 3 for each answer.",
+      "wordLimit": "ONE WORD ONLY",
+      "paragraphs": [
+        {
+          "id": "pt-comp-p3-a",
+          "sentences": [
+            {
+              "id": "pt-comp-p3-s1",
+              "en": "Most supermarket checkout receipts are printed on thermal paper coated with chemical developers that turn black when exposed to heat rather than conventional ink.",
+              "vi": "Hầu hết hóa đơn thanh toán siêu thị in trên giấy nhiệt phủ chất hiện màu hóa học chuyển đen khi gặp nhiệt thay vì mực in thông thường."
+            },
+            {
+              "id": "pt-comp-p3-s2",
+              "en": "Because these coatings contaminate recycled pulp, environmental agencies advise consumers to dispose of thermal slips in general landfill bins instead of paper recycling.",
+              "vi": "Vì lớp phủ này làm bẩn bột giấy tái chế, các cơ quan môi trường khuyên người tiêu dùng bỏ giấy nhiệt vào thùng rác thường thay vì thùng tái chế giấy."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-comp-p3-b",
+          "sentences": [
+            {
+              "id": "pt-comp-p3-s3",
+              "en": "In 2023, France became the first European country to outlaw automatic printing of paper receipts for small purchases, asking cashiers to issue them only upon customer request.",
+              "vi": "Năm 2023, Pháp trở thành nước châu Âu đầu tiên cấm tự động in hóa đơn giấy cho giao dịch nhỏ, yêu cầu thu ngân chỉ in khi khách hàng đề nghị."
+            },
+            {
+              "id": "pt-comp-p3-s4",
+              "en": "Retailers adopting e-mail or QR-code receipts report substantial savings on paper rolls while gaining faster warranty tracking for electronics buyers.",
+              "vi": "Các nhà bán lẻ áp dụng hóa đơn qua email hoặc mã QR báo cáo tiết kiệm đáng kể chi phí cuộn giấy đồng thời theo dõi bảo hành nhanh hơn cho người mua đồ điện tử."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-comp-q9",
+          "number": 9,
+          "type": "fill-blank",
+          "prompt": "Thermal receipt paper uses heat-sensitive chemical coatings instead of traditional _______.",
+          "answer": "ink",
+          "evidenceQuote": "turn black when exposed to heat rather than conventional ink.",
+          "evidenceSentenceId": "pt-comp-p3-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "traditional",
+              "inPassage": "conventional",
+              "meaningVi": "thông thường"
+            },
+            {
+              "inQuestion": "instead of",
+              "inPassage": "rather than",
+              "meaningVi": "thay vì"
+            }
+          ],
+          "explanation": "Đoạn A: 'rather than conventional ink' → điền 'ink'.",
+          "acceptedAnswers": [
+            "ink"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        },
+        {
+          "id": "pt-comp-q10",
+          "number": 10,
+          "type": "fill-blank",
+          "prompt": "Chemical coatings on thermal receipts can spoil recycled _______, preventing them from being recycled normally.",
+          "answer": "pulp",
+          "evidenceQuote": "Because these coatings contaminate recycled pulp",
+          "evidenceSentenceId": "pt-comp-p3-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "spoil",
+              "inPassage": "contaminate",
+              "meaningVi": "làm nhiễm bẩn/hỏng"
+            }
+          ],
+          "explanation": "Đoạn A: 'contaminate recycled pulp' → điền 'pulp'.",
+          "acceptedAnswers": [
+            "pulp"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        },
+        {
+          "id": "pt-comp-q11",
+          "number": 11,
+          "type": "fill-blank",
+          "prompt": "Since 2023, French stores only print paper receipts for minor purchases when a shopper makes a _______.",
+          "answer": "request",
+          "evidenceQuote": "asking cashiers to issue them only upon customer request.",
+          "evidenceSentenceId": "pt-comp-p3-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "minor purchases",
+              "inPassage": "small purchases",
+              "meaningVi": "giao dịch nhỏ"
+            },
+            {
+              "inQuestion": "shopper",
+              "inPassage": "customer",
+              "meaningVi": "khách hàng"
+            }
+          ],
+          "explanation": "Đoạn B: 'only upon customer request' → điền 'request'.",
+          "acceptedAnswers": [
+            "request"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        },
+        {
+          "id": "pt-comp-q12",
+          "number": 12,
+          "type": "fill-blank",
+          "prompt": "Digital receipts also streamline _______ tracking for customers purchasing electronic goods.",
+          "answer": "warranty",
+          "evidenceQuote": "gaining faster warranty tracking for electronics buyers.",
+          "evidenceSentenceId": "pt-comp-p3-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "streamline",
+              "inPassage": "gaining faster",
+              "meaningVi": "nhanh gọn hơn"
+            },
+            {
+              "inQuestion": "electronic goods",
+              "inPassage": "electronics",
+              "meaningVi": "đồ điện tử"
+            }
+          ],
+          "explanation": "Đoạn B: 'faster warranty tracking for electronics buyers' → điền 'warranty'.",
+          "acceptedAnswers": [
+            "warranty"
+          ],
+          "wordLimit": "ONE WORD ONLY"
+        }
+      ]
+    }
+  ],
+  "drillCount": 3,
+  "questionCount": 12
+}

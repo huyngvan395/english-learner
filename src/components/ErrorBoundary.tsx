@@ -57,6 +57,8 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
         if (k.startsWith('sb-') || k.includes('gemini_api_key')) continue;
         if (path.startsWith('/reading') && k.toLowerCase().includes('reading')) {
           keysToClear.push(k);
+        } else if (path.startsWith('/ielts') && k.toLowerCase().includes('ielts')) {
+          keysToClear.push(k);
         } else if (path.startsWith('/writing') && k.toLowerCase().includes('writing')) {
           keysToClear.push(k);
         } else if (k.includes('cache') || k.includes('draft')) {

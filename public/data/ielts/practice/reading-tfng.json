@@ -1,0 +1,398 @@
+{
+  "id": "reading-tfng",
+  "skill": "reading",
+  "order": 1,
+  "title": "True / False / Not Given (Sự thật khách quan)",
+  "shortTitle": "True / False / Not Given",
+  "badge": "Reading • Dạng 1/7",
+  "subtitle": "Rèn kỹ năng phân biệt rạch ròi giữa FALSE (trái ngược) và NOT GIVEN (không đủ dữ liệu)",
+  "file": "reading-tfng.json",
+  "strategy": {
+    "summary5s": "Đối chiếu SỰ THẬT trong câu phát biểu với thông tin thực tế trong bài đọc. FALSE phải có bằng chứng mâu thuẫn trực tiếp; NOT GIVEN là thiếu dữ kiện so sánh hoặc không được nhắc tới.",
+    "inOrder": true,
+    "orderNoteVi": "Đáp án luôn xuất hiện THEO ĐÚNG THỨ TỰ từ trên xuống dưới trong bài đọc — câu 2 luôn nằm giữa câu 1 và câu 3.",
+    "steps": [
+      {
+        "title": "Bước 1 — Khoanh từ khóa định vị & từ cực đoan",
+        "detailVi": "Gạch chân tên riêng, con số, mốc thời gian để tìm nhanh vùng đọc; đặc biệt cảnh giác với từ tuyệt đối (only, all, never, first, always, solely)."
+      },
+      {
+        "title": "Bước 2 — Đọc trọn câu dẫn chứng & kiểm tra Paraphrase",
+        "detailVi": "Không chỉ khớp từ giống mặt chữ; dịch đúng nghĩa cả vế câu gốc để xem có đồng nghĩa (TRUE) hay đảo ngược nghĩa (FALSE)."
+      },
+      {
+        "title": "Bước 3 — Kiểm định FALSE vs NOT GIVEN bằng phép đảo ngược",
+        "detailVi": "Tự hỏi: nếu đảo ngược câu hỏi thành phủ định, bài đọc có chứng minh câu đảo đó đúng không? Nếu CÓ → FALSE; nếu bài không đủ thông tin → NOT GIVEN."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy từ tuyệt đối (only / all / never / first)",
+        "detailVi": "Bài viết ghi 'several factors' hoặc 'mainly used for', nhưng câu hỏi đổi thành 'the only factor' hoặc 'exclusively used for' → chốt ngay FALSE."
+      },
+      {
+        "title": "Bẫy so sánh khống (Fake Comparison)",
+        "detailVi": "Bài nói 'A rất tốn kém' nhưng không hề so sánh giá của A với B → phát biểu 'A đắt hơn B' là NOT GIVEN chứ KHÔNG phải FALSE!"
+      },
+      {
+        "title": "Bẫy kiến thức nền cá nhân",
+        "detailVi": "Tuyệt đối chỉ dựa vào nội dung trong đoạn văn; không suy luận thêm bằng kiến thức ngoài đời thực."
+      }
+    ],
+    "keySignals": [
+      "only / solely / exclusively",
+      "all / every / never",
+      "more than / faster than / earlier than",
+      "the first / originally"
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-tfng-p1",
+      "title": "Passage 1: The Silk Road's Forgotten Paper Trade",
+      "topic": "History & Trade",
+      "instruction": "Do the following statements agree with the information in Passage 1? Choose TRUE, FALSE, or NOT GIVEN.",
+      "paragraphs": [
+        {
+          "id": "pt-tfng-p1-a",
+          "sentences": [
+            {
+              "id": "pt-tfng-p1-s1",
+              "en": "Although silk gave the ancient Eurasian trade network its modern name, historians increasingly emphasize that papermaking technology had an equally profound impact on the civilizations linked by those caravan routes.",
+              "vi": "Mặc dù lụa mang lại tên gọi hiện đại cho mạng lưới thương mại Á–Âu cổ đại, các sử gia ngày càng nhấn mạnh rằng công nghệ làm giấy có tác động sâu sắc không kém tới các nền văn minh gắn kết bởi những tuyến đường lữ hành đó."
+            },
+            {
+              "id": "pt-tfng-p1-s2",
+              "en": "Originating in Han Dynasty China around 105 CE, rag-and-mulberry paper reached Samarkand in Central Asia by the mid-eighth century, where local workshops adapted the craft using linen and hemp fibers abundant in the region.",
+              "vi": "Bắt nguồn từ Trung Quốc thời nhà Hán khoảng năm 105 SCN, giấy làm từ vải vụn và vỏ dâu tằm đã tới Samarkand ở Trung Á vào giữa thế kỷ thứ 8, nơi các xưởng địa phương cải tiến nghề bằng sợi lanh và gai dầu sẵn có trong vùng."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-tfng-p1-b",
+          "sentences": [
+            {
+              "id": "pt-tfng-p1-s3",
+              "en": "Compared with Egyptian papyrus, which grew brittle in dry climates, and European parchment, which required costly animal skins, Central Asian paper was lightweight, durable, and far cheaper to produce in bulk.",
+              "vi": "So với giấy cói Ai Cập dễ giòn gãy ở khí hậu khô và giấy da cừu châu Âu đòi hỏi da động vật đắt đỏ, giấy Trung Á nhẹ, bền và rẻ hơn nhiều khi sản xuất hàng loạt."
+            },
+            {
+              "id": "pt-tfng-p1-s4",
+              "en": "By the tenth century, paper mills in Baghdad and Damascus supplied scholars, tax collectors, and merchants across the Islamic world, accelerating record-keeping and scientific translation.",
+              "vi": "Đến thế kỷ thứ 10, các xưởng giấy ở Baghdad và Damascus cung cấp cho học giả, quan thu thuế và thương nhân khắp thế giới Hồi giáo, đẩy nhanh việc lưu trữ sổ sách và dịch thuật khoa học."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-tfng-q1",
+          "number": 1,
+          "type": "tfng",
+          "prompt": "Historians agree that silk was far more influential than paper along the ancient Eurasian trade routes.",
+          "answer": "FALSE",
+          "evidenceQuote": "historians increasingly emphasize that papermaking technology had an equally profound impact",
+          "evidenceSentenceId": "pt-tfng-p1-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "far more influential than paper",
+              "inPassage": "equally profound impact",
+              "meaningVi": "tác động sâu sắc ngang nhau ≠ vượt trội hơn hẳn"
+            }
+          ],
+          "explanation": "Đoạn A khẳng định các sử gia nhấn mạnh công nghệ làm giấy có tác động sâu sắc NGANG BẰNG ('equally profound impact') với lụa, không phải lụa ảnh hưởng vượt trội hơn hẳn → FALSE.",
+          "trapNoteVi": "Bẫy so sánh: đổi 'equally profound' thành 'far more influential'."
+        },
+        {
+          "id": "pt-tfng-q2",
+          "number": 2,
+          "type": "tfng",
+          "prompt": "Artisans in Samarkand modified Chinese papermaking techniques to utilize locally available plant fibers.",
+          "answer": "TRUE",
+          "evidenceQuote": "local workshops adapted the craft using linen and hemp fibers abundant in the region.",
+          "evidenceSentenceId": "pt-tfng-p1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "modified techniques",
+              "inPassage": "adapted the craft",
+              "meaningVi": "cải tiến kỹ thuật"
+            },
+            {
+              "inQuestion": "locally available plant fibers",
+              "inPassage": "linen and hemp fibers abundant in the region",
+              "meaningVi": "sợi thực vật sẵn có trong vùng"
+            }
+          ],
+          "explanation": "Đoạn A nêu rõ các xưởng địa phương ở Samarkand đã cải tiến nghề ('adapted the craft') dùng sợi lanh và gai dầu dồi dào tại vùng đó → khớp hoàn toàn → TRUE."
+        },
+        {
+          "id": "pt-tfng-q3",
+          "number": 3,
+          "type": "tfng",
+          "prompt": "European parchment was more resistant to dry weather than Egyptian papyrus.",
+          "answer": "NOT GIVEN",
+          "evidenceQuote": "Compared with Egyptian papyrus, which grew brittle in dry climates, and European parchment, which required costly animal skins",
+          "evidenceSentenceId": "pt-tfng-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Egyptian papyrus",
+              "inPassage": "grew brittle in dry climates",
+              "meaningVi": "giòn gãy ở khí hậu khô"
+            },
+            {
+              "inQuestion": "European parchment",
+              "inPassage": "required costly animal skins",
+              "meaningVi": "đòi hỏi da động vật đắt đỏ"
+            }
+          ],
+          "explanation": "Bài chỉ nêu giấy cói Ai Cập giòn ở khí hậu khô và giấy da châu Âu đắt vì cần da thú; bài KHÔNG HỀ so sánh độ chịu khô giữa giấy da châu Âu với giấy cói Ai Cập → NOT GIVEN.",
+          "trapNoteVi": "Bẫy so sánh khống giữa 2 đối tượng cùng xuất hiện trong 1 câu!"
+        },
+        {
+          "id": "pt-tfng-q4",
+          "number": 4,
+          "type": "tfng",
+          "prompt": "In the tenth century, paper produced in Baghdad and Damascus was used exclusively by academic scholars.",
+          "answer": "FALSE",
+          "evidenceQuote": "paper mills in Baghdad and Damascus supplied scholars, tax collectors, and merchants across the Islamic world",
+          "evidenceSentenceId": "pt-tfng-p1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "exclusively by academic scholars",
+              "inPassage": "supplied scholars, tax collectors, and merchants",
+              "meaningVi": "phục vụ cả học giả, người thu thuế và thương nhân"
+            }
+          ],
+          "explanation": "Câu hỏi dùng từ cực đoan 'exclusively' (chỉ dành riêng cho học giả), nhưng đoạn B liệt kê tới 3 nhóm: học giả, quan thu thuế và thương nhân → FALSE.",
+          "trapNoteVi": "Bẫy từ tuyệt đối kinh điển: 'exclusively' trái ngược danh sách nhiều đối tượng."
+        }
+      ]
+    },
+    {
+      "id": "pt-tfng-p2",
+      "title": "Passage 2: How Mangrove Forests Shield Coastal Cities",
+      "topic": "Ecology & Climate",
+      "instruction": "Do the following statements agree with the information in Passage 2? Choose TRUE, FALSE, or NOT GIVEN.",
+      "paragraphs": [
+        {
+          "id": "pt-tfng-p2-a",
+          "sentences": [
+            {
+              "id": "pt-tfng-p2-s1",
+              "en": "Thriving in brackish tidal zones across tropical coastlines, mangrove trees anchor themselves with dense webs of aerial roots that trap sediment and absorb up to 66 percent of incoming storm-surge wave energy.",
+              "vi": "Phát triển mạnh ở vùng nước lợ ven biển nhiệt đới, cây đước bám trụ nhờ mạng rễ chằng chịt trên không giúp giữ phù sa và hấp thụ tới 66% năng lượng sóng triều cường."
+            },
+            {
+              "id": "pt-tfng-p2-s2",
+              "en": "Field measurements from coastal Vietnam and Indonesia indicate that restoring a 500-meter-wide mangrove belt can cut seawall maintenance costs by more than half.",
+              "vi": "Các đo đạc thực địa tại ven biển Việt Nam và Indonesia cho thấy phục hồi dải rừng đước rộng 500 mét có thể cắt giảm hơn một nửa chi phí bảo trì đê biển."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-tfng-p2-b",
+          "sentences": [
+            {
+              "id": "pt-tfng-p2-s3",
+              "en": "In addition to flood defense, mangrove soils lock away up to four times as much carbon per hectare as upland tropical rainforests because waterlogged mud slows bacterial decay.",
+              "vi": "Ngoài chắn lũ, đất rừng ngập mặn giữ lượng carbon trên mỗi hecta cao gấp tới bốn lần rừng mưa nhiệt đới trên cạn vì bùn ngập nước làm chậm quá trình phân hủy của vi khuẩn."
+            },
+            {
+              "id": "pt-tfng-p2-s4",
+              "en": "Nevertheless, global mangrove coverage shrank by roughly one-third during the late twentieth century, driven primarily by shrimp-farm expansion and coastal urban reclamation.",
+              "vi": "Tuy vậy, diện tích rừng ngập mặn toàn cầu đã thu hẹp khoảng một phần ba trong cuối thế kỷ 20, chủ yếu do mở rộng đầm nuôi tôm và lấn biển đô thị."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-tfng-q5",
+          "number": 5,
+          "type": "tfng",
+          "prompt": "A 500-meter mangrove belt can reduce expenses for maintaining seawalls by over 50 percent.",
+          "answer": "TRUE",
+          "evidenceQuote": "restoring a 500-meter-wide mangrove belt can cut seawall maintenance costs by more than half.",
+          "evidenceSentenceId": "pt-tfng-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "reduce expenses by over 50 percent",
+              "inPassage": "cut seawall maintenance costs by more than half",
+              "meaningVi": "cắt giảm hơn một nửa chi phí bảo trì đê biển"
+            }
+          ],
+          "explanation": "'more than half' đồng nghĩa chính xác với 'over 50 percent' và 'cut costs' = 'reduce expenses' → TRUE."
+        },
+        {
+          "id": "pt-tfng-q6",
+          "number": 6,
+          "type": "tfng",
+          "prompt": "Vietnam currently restores more hectares of mangrove forest each year than Indonesia does.",
+          "answer": "NOT GIVEN",
+          "evidenceQuote": "Field measurements from coastal Vietnam and Indonesia indicate that restoring a 500-meter-wide mangrove belt",
+          "evidenceSentenceId": "pt-tfng-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Vietnam ... more than Indonesia",
+              "inPassage": "Field measurements from coastal Vietnam and Indonesia",
+              "meaningVi": "chỉ nêu số liệu chung từ cả hai nước"
+            }
+          ],
+          "explanation": "Bài chỉ nêu đo đạc thực địa từ cả Việt Nam và Indonesia, hoàn toàn không so sánh nước nào phục hồi nhiều hecta hơn → NOT GIVEN.",
+          "trapNoteVi": "Bẫy so sánh hai quốc gia cùng xuất hiện trong bài!"
+        },
+        {
+          "id": "pt-tfng-q7",
+          "number": 7,
+          "type": "tfng",
+          "prompt": "Mangrove soils store substantially less carbon per hectare than inland tropical rainforests.",
+          "answer": "FALSE",
+          "evidenceQuote": "mangrove soils lock away up to four times as much carbon per hectare as upland tropical rainforests",
+          "evidenceSentenceId": "pt-tfng-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "substantially less carbon",
+              "inPassage": "up to four times as much carbon",
+              "meaningVi": "nhiều gấp tới 4 lần ≠ ít hơn đáng kể"
+            }
+          ],
+          "explanation": "Đất rừng ngập mặn giữ lượng carbon CAO GẤP TỚI 4 LẦN ('four times as much') rừng mưa trên cạn, trái ngược hoàn toàn với 'less carbon' → FALSE."
+        },
+        {
+          "id": "pt-tfng-q8",
+          "number": 8,
+          "type": "tfng",
+          "prompt": "Shrimp-farm expansion was a major contributor to mangrove loss in the late twentieth century.",
+          "answer": "TRUE",
+          "evidenceQuote": "global mangrove coverage shrank by roughly one-third during the late twentieth century, driven primarily by shrimp-farm expansion and coastal urban reclamation.",
+          "evidenceSentenceId": "pt-tfng-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "major contributor to mangrove loss",
+              "inPassage": "driven primarily by shrimp-farm expansion",
+              "meaningVi": "nguyên nhân hàng đầu gây suy giảm rừng ngập mặn"
+            }
+          ],
+          "explanation": "Đoạn B nêu rõ 'driven primarily by shrimp-farm expansion and coastal urban reclamation' → TRUE."
+        }
+      ]
+    },
+    {
+      "id": "pt-tfng-p3",
+      "title": "Passage 3: Why Cold-Water Swimming Gained Medical Interest",
+      "topic": "Health & Physiology",
+      "instruction": "Do the following statements agree with the information in Passage 3? Choose TRUE, FALSE, or NOT GIVEN.",
+      "paragraphs": [
+        {
+          "id": "pt-tfng-p3-a",
+          "sentences": [
+            {
+              "id": "pt-tfng-p3-s1",
+              "en": "Immersion in unheated lakes and seas below 15 degrees Celsius triggers an immediate surge in norepinephrine and dopamine, which small observational studies link to improved mood lasting several hours.",
+              "vi": "Ngâm mình trong hồ và biển không sưởi ấm dưới 15°C kích hoạt sự tăng vọt tức thì của norepinephrine và dopamine, điều mà các nghiên cứu quan sát nhỏ liên kết với cải thiện tâm trạng kéo dài vài giờ."
+            },
+            {
+              "id": "pt-tfng-p3-s2",
+              "en": "However, cardiologists warn that sudden cold-water shock causes involuntary gasping and spikes in blood pressure, posing genuine risks for anyone with undiagnosed heart arrhythmias.",
+              "vi": "Tuy nhiên, các bác sĩ tim mạch cảnh báo sốc nước lạnh đột ngột gây thở hổn hển không tự chủ và tăng vọt huyết áp, tiềm ẩn rủi ro thực sự với người mắc rối loạn nhịp tim chưa được chẩn đoán."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-tfng-p3-b",
+          "sentences": [
+            {
+              "id": "pt-tfng-p3-s3",
+              "en": "Physiologist Mike Tipton notes that habituation occurs surprisingly quickly: as few as six three-minute immersions over two weeks can halve the initial cold-shock heart-rate spike.",
+              "vi": "Nhà sinh lý học Mike Tipton lưu ý rằng sự thích nghi diễn ra nhanh đáng ngạc nhiên: chỉ cần sáu lần ngâm ba phút trong hai tuần có thể giảm một nửa mức tăng nhịp tim sốc lạnh ban đầu."
+            },
+            {
+              "id": "pt-tfng-p3-s4",
+              "en": "Even so, large-scale randomized clinical trials are still lacking, meaning doctors cannot yet prescribe cold swimming as a proven treatment for clinical depression.",
+              "vi": "Dù vậy, các thử nghiệm lâm sàng ngẫu nhiên quy mô lớn vẫn còn thiếu, đồng nghĩa bác sĩ chưa thể kê bơi nước lạnh như phương pháp điều trị đã được chứng minh cho bệnh trầm cảm lâm sàng."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-tfng-q9",
+          "number": 9,
+          "type": "tfng",
+          "prompt": "Cold-water immersion can trigger a rapid release of mood-related neurotransmitters such as dopamine.",
+          "answer": "TRUE",
+          "evidenceQuote": "triggers an immediate surge in norepinephrine and dopamine, which small observational studies link to improved mood",
+          "evidenceSentenceId": "pt-tfng-p3-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "rapid release",
+              "inPassage": "immediate surge",
+              "meaningVi": "tăng vọt tức thì"
+            }
+          ],
+          "explanation": "Đoạn A khẳng định ngâm nước lạnh kích hoạt tăng vọt tức thì norepinephrine và dopamine liên quan tới cải thiện tâm trạng → TRUE."
+        },
+        {
+          "id": "pt-tfng-q10",
+          "number": 10,
+          "type": "tfng",
+          "prompt": "Cold-water swimming carries no cardiovascular dangers for people who have not previously been diagnosed with heart disease.",
+          "answer": "FALSE",
+          "evidenceQuote": "posing genuine risks for anyone with undiagnosed heart arrhythmias.",
+          "evidenceSentenceId": "pt-tfng-p3-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "no cardiovascular dangers",
+              "inPassage": "posing genuine risks for anyone with undiagnosed heart arrhythmias",
+              "meaningVi": "rủi ro thực sự ngay cả với người chưa được chẩn đoán rối loạn nhịp tim"
+            }
+          ],
+          "explanation": "Bác sĩ tim mạch cảnh báo rủi ro thực sự ('genuine risks') với người có rối loạn nhịp tim CHƯA ĐƯỢC CHẨN ĐOÁN ('undiagnosed'), trái với 'no dangers' → FALSE.",
+          "trapNoteVi": "Bẫy chữ 'undiagnosed' (chưa chẩn đoán ≠ không mắc bệnh)!"
+        },
+        {
+          "id": "pt-tfng-q11",
+          "number": 11,
+          "type": "tfng",
+          "prompt": "Women adapt to cold-shock heart-rate spikes faster than men during the first two weeks.",
+          "answer": "NOT GIVEN",
+          "evidenceQuote": "as few as six three-minute immersions over two weeks can halve the initial cold-shock heart-rate spike.",
+          "evidenceSentenceId": "pt-tfng-p3-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Women ... faster than men",
+              "inPassage": "six three-minute immersions over two weeks",
+              "meaningVi": "không hề phân biệt giới tính"
+            }
+          ],
+          "explanation": "Bài chỉ nêu tốc độ thích nghi chung sau 6 lần ngâm trong 2 tuần, không hề so sánh giữa phụ nữ và nam giới → NOT GIVEN."
+        },
+        {
+          "id": "pt-tfng-q12",
+          "number": 12,
+          "type": "tfng",
+          "prompt": "Doctors currently lack large randomized trials proving that cold swimming cures clinical depression.",
+          "answer": "TRUE",
+          "evidenceQuote": "large-scale randomized clinical trials are still lacking, meaning doctors cannot yet prescribe cold swimming as a proven treatment for clinical depression.",
+          "evidenceSentenceId": "pt-tfng-p3-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "currently lack large randomized trials",
+              "inPassage": "large-scale randomized clinical trials are still lacking",
+              "meaningVi": "vẫn thiếu các thử nghiệm lâm sàng ngẫu nhiên quy mô lớn"
+            }
+          ],
+          "explanation": "Đoạn B khẳng định trực tiếp vẫn thiếu các thử nghiệm ngẫu nhiên quy mô lớn để chứng minh điều trị trầm cảm lâm sàng → TRUE."
+        }
+      ]
+    }
+  ],
+  "drillCount": 3,
+  "questionCount": 12
+}

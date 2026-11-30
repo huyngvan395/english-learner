@@ -1,0 +1,696 @@
+{
+  "id": "cam-19-test-1-listening",
+  "title": "Cambridge IELTS 19 — Test 1 (Listening)",
+  "series": "Cambridge",
+  "bookLabel": "Cambridge 19",
+  "year": 2024,
+  "difficulty": "Band 6.5–7.5",
+  "totalQuestions": 16,
+  "durationMinutes": 30,
+  "description": "Đủ 4 Part chuẩn Computer-Delivered IELTS Listening (Form Completion, MCQ, Matching, Choose TWO & Lecture Notes) kèm Audio Script bôi sáng đáp án & bẫy Distractor kinh điển.",
+  "parts": [
+    {
+      "id": "c19-l1-p1",
+      "partNumber": 1,
+      "title": "Part 1: Community Sports Centre Membership Enquiry",
+      "context": "A new resident calls the Westside Community Sports Centre to ask about monthly membership options and swimming lessons.",
+      "durationSec": 95,
+      "script": [
+        {
+          "id": "c19-l1-p1-l1",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Good morning, Westside Community Sports Centre, Hannah speaking. How can I help you today?",
+          "vi": "Chào buổi sáng, Trung tâm Thể thao Cộng đồng Westside, Hannah nghe máy. Tôi có thể giúp gì cho anh hôm nay?"
+        },
+        {
+          "id": "c19-l1-p1-l2",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Hi Hannah, I just moved into the neighborhood and I'd like to sign up for an off-peak gym and pool membership. My surname is Whitaker—that's W-H-I-T-A-K-E-R.",
+          "vi": "Chào Hannah, tôi mới chuyển tới khu này và muốn đăng ký gói tập gym và bơi giờ thấp điểm. Họ tôi là Whitaker—đánh vần W-H-I-T-A-K-E-R.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "c19-l1-p1-l3",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Got it, Mr. Whitaker. Normally the standard full-access plan is fifty-eight pounds a month, though our off-peak plan—valid weekdays from six thirty A.M. to four P.M.—is thirty-nine pounds per month.",
+          "vi": "Tôi đã ghi nhận, anh Whitaker. Thông thường gói toàn thời gian là 58 bảng một tháng, nhưng gói giờ thấp điểm—áp dụng ngày thường từ 6:30 sáng đến 4:00 chiều—là 39 bảng mỗi tháng.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            2
+          ]
+        },
+        {
+          "id": "c19-l1-p1-l4",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Thirty-nine pounds sounds ideal since I work from home. Does that include a free fitness induction?",
+          "vi": "39 bảng nghe quá hợp lý vì tôi làm việc tại nhà. Gói đó có bao gồm buổi hướng dẫn tập miễn phí không?"
+        },
+        {
+          "id": "c19-l1-p1-l5",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Yes, absolutely! We had a slot open on Tuesday morning, oh sorry, that's just been taken—how about Thursday at ten fifteen?",
+          "vi": "Có chứ ạ! Chúng tôi vốn có một suất sáng thứ Ba, ồ xin lỗi, suất đó vừa có người đặt mất—vậy thứ Năm lúc 10:15 có được không ạ?",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            3
+          ]
+        },
+        {
+          "id": "c19-l1-p1-l6",
+          "speaker": "Caller",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Thursday at ten fifteen works nicely. Should I bring anything besides trainers and a towel?",
+          "vi": "Thứ Năm lúc 10:15 rất ổn. Tôi có cần mang gì ngoài giày thể thao và khăn không?"
+        },
+        {
+          "id": "c19-l1-p1-l7",
+          "speaker": "Receptionist",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Just a padlock for the changing-room lockers, as we switched away from coin-operated ones last month.",
+          "vi": "Chỉ cần một chiếc ổ khóa nhỏ cho tủ phòng thay đồ, vì tháng trước chúng tôi đã bỏ loại tủ nhét xu.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-p2",
+      "partNumber": 2,
+      "title": "Part 2: Orientation Talk — Harbor Botanical Gardens",
+      "context": "A garden coordinator welcomes new weekend volunteers and outlines recent upgrades across the grounds.",
+      "durationSec": 90,
+      "script": [
+        {
+          "id": "c19-l1-p2-l1",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Welcome everyone to Harbor Botanical Gardens! Before we hand out your volunteer vests, let me share a few updates about our site.",
+          "vi": "Chào mừng mọi người đến với Vườn Bách thảo Harbor! Trước khi phát áo tình nguyện viên, tôi xin cập nhật vài thông tin về khuôn viên."
+        },
+        {
+          "id": "c19-l1-p2-l2",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "First, many visitors ask why the Victorian Glasshouse is partly fenced off. People assume we're expanding the café inside, but actually we're installing automated humidity vents to protect our rare tropical orchids.",
+          "vi": "Trước hết, nhiều du khách hỏi sao Nhà kính Victoria bị rào một phần. Mọi người tưởng chúng tôi mở rộng quán cà phê bên trong, nhưng thực ra chúng tôi đang lắp cửa thông gió độ ẩm tự động để bảo vệ các loài lan nhiệt đới quý hiếm.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            5
+          ]
+        },
+        {
+          "id": "c19-l1-p2-l3",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "As for your duties today: the Rose Pavilion needs guides to answer visitor questions about organic composting, while the Alpine Rockery has just received forty newly labeled mountain shrubs and needs volunteers to check the weatherproof signs.",
+          "vi": "Về nhiệm vụ hôm nay: Khu Vườn Hồng cần hướng dẫn viên giải đáp câu hỏi về ủ phân hữu cơ, còn Vườn Đá Núi Cao vừa nhận 40 bụi cây núi mới gắn nhãn và cần tình nguyện viên kiểm tra biển báo chống thấm.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "c19-l1-p2-l4",
+          "speaker": "Coordinator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Finally, the lakeside Seed Library—which used to close at three—now stays open until five P.M. so families can borrow heirloom vegetable seeds after school.",
+          "vi": "Cuối cùng, Thư viện Hạt giống ven hồ—trước kia đóng cửa lúc 3 giờ—nay mở tới 5 giờ chiều để các gia đình có thể mượn hạt giống rau bản địa sau giờ học.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-p3",
+      "partNumber": 3,
+      "title": "Part 3: University Tutorial — Microplastics Research Project",
+      "context": "Two marine biology students, Liam and Priya, discuss their fieldwork findings with their tutor.",
+      "durationSec": 95,
+      "script": [
+        {
+          "id": "c19-l1-p3-l1",
+          "speaker": "Liam",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Priya, have you finished comparing the sediment samples from the estuary and the open beach?",
+          "vi": "Priya, cậu đã so sánh xong mẫu trầm tích từ cửa sông và bãi biển mở chưa?"
+        },
+        {
+          "id": "c19-l1-p3-l2",
+          "speaker": "Priya",
+          "voiceGender": "female",
+          "accent": "en-US",
+          "text": "Yes, and the result surprised me. I expected plastic bottle fragments to dominate, yet over seventy percent of the fibers under the microscope came from synthetic laundry textiles!",
+          "vi": "Rồi, và kết quả làm mình bất ngờ lắm. Mình cứ nghĩ mảnh chai nhựa sẽ chiếm đa số, nhưng hơn 70% sợi dưới kính hiển vi lại đến từ vải sợi tổng hợp giặt giũ!",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            9
+          ]
+        },
+        {
+          "id": "c19-l1-p3-l3",
+          "speaker": "Liam",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "That's a strong headline for our presentation. Speaking of the methodology section, what two weaknesses should we honestly flag for Dr. Patel?",
+          "vi": "Đó là điểm nhấn rất mạnh cho bài thuyết trình. Nói về phần phương pháp, chúng ta nên trung thực nêu hai điểm yếu nào với Tiến sĩ Patel?"
+        },
+        {
+          "id": "c19-l1-p3-l4",
+          "speaker": "Priya",
+          "voiceGender": "female",
+          "accent": "en-US",
+          "text": "Well, our laboratory microscope was perfectly calibrated, so no issue there. However, we only sampled during dry weather, and our sample size of twelve jars was fairly small.",
+          "vi": "Kính hiển vi phòng lab được hiệu chuẩn hoàn hảo nên không có vấn đề. Tuy nhiên, chúng ta chỉ lấy mẫu vào thời tiết khô ráo, và cỡ mẫu 12 lọ thì khá nhỏ.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            10
+          ]
+        },
+        {
+          "id": "c19-l1-p3-l5",
+          "speaker": "Liam",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Good catch. For the literature review, let's summarize Henderson's 2021 paper—not because his equations were simple, they were actually brutal—but because his coastal mapping technique directly matches our estuary layout.",
+          "vi": "Bắt ý chuẩn đấy. Về phần tổng quan tài liệu, hãy tóm tắt bài báo năm 2021 của Henderson—không phải vì công thức dễ đâu, thực ra cực khó—mà vì kỹ thuật lập bản đồ ven biển của ông khớp trực tiếp với cấu trúc cửa sông của chúng ta.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-p4",
+      "partNumber": 4,
+      "title": "Part 4: Academic Lecture — Acoustic Design in Ancient Greek Theatres",
+      "context": "An architectural acoustics professor explains why unamplified voices carried clearly across open-air stone amphitheatres.",
+      "durationSec": 100,
+      "script": [
+        {
+          "id": "c19-l1-p4-l1",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Today we examine one of architectural history's most celebrated puzzles: how an actor whispering on the stage of the fourth-century theatre at Epidaurus could be heard clearly sixty meters away.",
+          "vi": "Hôm nay chúng ta tìm hiểu một trong những bí ẩn nổi tiếng nhất lịch sử kiến trúc: làm sao diễn viên nói thì thầm trên sân khấu nhà hát thế kỷ thứ 4 ở Epidaurus vẫn nghe rõ từ cách 60 mét."
+        },
+        {
+          "id": "c19-l1-p4-l2",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Popular tour guides often claim that prevailing hillside winds carried the actors' voices upward, yet wind-tunnel tests have thoroughly disproved that myth.",
+          "vi": "Hướng dẫn viên du lịch hay nói gió đồi thịnh hành đẩy giọng diễn viên lên cao, nhưng thử nghiệm hầm gió đã bác bỏ hoàn toàn giả thuyết đó.",
+          "isDistractor": true
+        },
+        {
+          "id": "c19-l1-p4-l3",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "In 2007, acoustic physicist Nico Declercq proved that the stepped rows of carved limestone seats act as a natural acoustic filter, suppressing low-frequency background noise such as crowd murmur and rustling trees.",
+          "vi": "Năm 2007, nhà vật lý âm học Nico Declercq chứng minh các bậc ghế đá vôi xếp tầng đóng vai trò bộ lọc âm thanh tự nhiên, triệt tiêu tiếng ồn nền tần số thấp như tiếng xì xào đám đông và lá cây xào xạc.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": "c19-l1-p4-l4",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Interestingly, while the limestone removes lower frequencies of human speech too, the human brain reconstructs the missing pitch automatically—a psychoacoustic effect known as virtual pitch.",
+          "vi": "Thú vị là dù đá vôi cũng lọc bớt tần số thấp trong giọng người, bộ não tự động tái tạo cao độ bị thiếu—hiệu ứng tâm lý âm học gọi là cao độ ảo.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            15
+          ]
+        },
+        {
+          "id": "c19-l1-p4-l5",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Modern stadium designers have struggled to replicate Epidaurus precisely because padded plastic seats absorb the very mid-range reflections that bare stone preserves.",
+          "vi": "Các kiến trúc sư sân vận động hiện đại gặp khó khăn khi tái tạo Epidaurus chính vì ghế nhựa bọc đệm hấp thụ mất đúng sóng phản xạ tầm trung mà đá trần giữ lại được.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            16
+          ]
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "c19-l1-g1",
+      "passageOrPartIndex": 0,
+      "title": "Part 1 • Questions 1–4 (Form Completion)",
+      "questionRange": "1–4",
+      "type": "fill-blank",
+      "instruction": "Write ONE WORD AND/OR A NUMBER for each answer.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "questions": [
+        {
+          "id": "c19-l1-q1",
+          "number": 1,
+          "prompt": "Applicant's surname: Mr. _______",
+          "correctAnswer": "Whitaker",
+          "acceptedAnswers": [
+            "Whitaker"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Nghe đánh vần tên riêng (Spelling)",
+            "answerReasonVi": "Người gọi đánh vần rõ từng chữ cái: W-H-I-T-A-K-E-R.",
+            "evidenceQuote": "My surname is Whitaker—that's W-H-I-T-A-K-E-R.",
+            "evidenceId": "c19-l1-p1-l2",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "c19-l1-q2",
+          "number": 2,
+          "prompt": "Monthly fee for chosen off-peak membership: £ _______",
+          "correctAnswer": "39",
+          "acceptedAnswers": [
+            "39",
+            "thirty-nine",
+            "thirty nine"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Bẫy Distractor giá tiền (£58 vs £39)",
+            "answerReasonVi": "£58 là gói toàn thời gian (distractor); người gọi chọn gói off-peak giá £39/tháng.",
+            "evidenceQuote": "our off-peak plan ... is thirty-nine pounds per month.",
+            "evidenceId": "c19-l1-p1-l3",
+            "passageOrPartIndex": 0,
+            "distractorNoteVi": "Đừng ghi £58 — đó là mức giá gói standard full-access, không phải gói off-peak khách chọn!"
+          }
+        },
+        {
+          "id": "c19-l1-q3",
+          "number": 3,
+          "prompt": "Fitness induction booked for: _______ at 10:15 A.M.",
+          "correctAnswer": "Thursday",
+          "acceptedAnswers": [
+            "Thursday"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Bẫy tự sửa lịch (Self-Correction Distractor)",
+            "answerReasonVi": "Lễ tân nhắc Tuesday trước nhưng sửa ngay ('oh sorry, that's just been taken') rồi chốt lịch vào Thursday lúc 10:15.",
+            "evidenceQuote": "We had a slot open on Tuesday morning, oh sorry, that's just been taken—how about Thursday at ten fifteen?",
+            "evidenceId": "c19-l1-p1-l5",
+            "passageOrPartIndex": 0,
+            "distractorNoteVi": "Tuesday là bẫy kinh điển tự sửa lời ('oh sorry, that's just been taken')!"
+          }
+        },
+        {
+          "id": "c19-l1-q4",
+          "number": 4,
+          "prompt": "Item required for changing-room lockers: a _______",
+          "correctAnswer": "padlock",
+          "acceptedAnswers": [
+            "padlock"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Chi tiết vật dụng cần mang",
+            "answerReasonVi": "Lễ tân dặn mang 'a padlock' vì tủ không còn dùng tiền xu nữa.",
+            "evidenceQuote": "Just a padlock for the changing-room lockers",
+            "evidenceId": "c19-l1-p1-l7",
+            "passageOrPartIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-g2",
+      "passageOrPartIndex": 1,
+      "title": "Part 2 • Questions 5–8 (MCQ & Matching)",
+      "questionRange": "5–8",
+      "type": "mcq-single",
+      "instruction": "Choose the correct letter, A, B, or C.",
+      "questions": [
+        {
+          "id": "c19-l1-q5",
+          "number": 5,
+          "prompt": "Why is the Victorian Glasshouse currently partially fenced off?",
+          "options": [
+            {
+              "key": "A",
+              "label": "To expand the indoor visitor café"
+            },
+            {
+              "key": "B",
+              "label": "To install automated humidity vents for rare orchids"
+            },
+            {
+              "key": "C",
+              "label": "To repair storm damage on the glass roof"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 2 — Bẫy giả định sai ('People assume... but actually...')",
+            "answerReasonVi": "Đáp án A là bẫy 'People assume we're expanding the café'; lý do thật đứng sau 'but actually': lắp cửa thông gió độ ẩm tự động cho lan nhiệt đới → B.",
+            "evidenceQuote": "but actually we're installing automated humidity vents to protect our rare tropical orchids.",
+            "evidenceId": "c19-l1-p2-l2",
+            "passageOrPartIndex": 1,
+            "distractorNoteVi": "Cụm 'People assume...' báo hiệu thông tin ngay sau đó là BẪY!"
+          }
+        },
+        {
+          "id": "c19-l1-q6",
+          "number": 6,
+          "prompt": "What task will volunteers perform at the Rose Pavilion?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Answer visitor questions about organic composting"
+            },
+            {
+              "key": "B",
+              "label": "Plant forty new mountain shrubs"
+            },
+            {
+              "key": "C",
+              "label": "Hand out free vegetable seeds"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": {
+            "ruleOrType": "Part 2 — Nối địa điểm với nhiệm vụ",
+            "answerReasonVi": "Tại Rose Pavilion cần hướng dẫn viên trả lời câu hỏi về 'organic composting' → A.",
+            "evidenceQuote": "the Rose Pavilion needs guides to answer visitor questions about organic composting",
+            "evidenceId": "c19-l1-p2-l3",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c19-l1-q7",
+          "number": 7,
+          "prompt": "What do volunteers need to check at the Alpine Rockery?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Watering hoses"
+            },
+            {
+              "key": "B",
+              "label": "Weatherproof plant labels/signs"
+            },
+            {
+              "key": "C",
+              "label": "Volunteer vests"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 2 — Chi tiết khu Alpine Rockery",
+            "answerReasonVi": "Vườn Đá Núi Cao cần tình nguyện viên kiểm tra 'the weatherproof signs' → B.",
+            "evidenceQuote": "the Alpine Rockery ... needs volunteers to check the weatherproof signs.",
+            "evidenceId": "c19-l1-p2-l3",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c19-l1-q8",
+          "number": 8,
+          "prompt": "What is the NEW closing time of the lakeside Seed Library?",
+          "options": [
+            {
+              "key": "A",
+              "label": "3:00 P.M."
+            },
+            {
+              "key": "B",
+              "label": "4:00 P.M."
+            },
+            {
+              "key": "C",
+              "label": "5:00 P.M."
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": {
+            "ruleOrType": "Part 2 — Bẫy giờ cũ vs giờ mới ('used to... now...')",
+            "answerReasonVi": "3:00 P.M. là giờ đóng cửa CŨ ('used to close at three'); giờ MỚI là 'now stays open until five P.M.' → C.",
+            "evidenceQuote": "which used to close at three—now stays open until five P.M.",
+            "evidenceId": "c19-l1-p2-l4",
+            "passageOrPartIndex": 1,
+            "distractorNoteVi": "'used to' chỉ quá khứ đã thay đổi — luôn chờ thông tin sau chữ 'now'!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-g3",
+      "passageOrPartIndex": 2,
+      "title": "Part 3 • Questions 9–12 (Tutorial Discussion)",
+      "questionRange": "9, 11–12",
+      "type": "mcq-single",
+      "instruction": "Choose the correct letter, A, B, or C.",
+      "questions": [
+        {
+          "id": "c19-l1-q9",
+          "number": 9,
+          "prompt": "What surprised Priya most about the estuary sediment samples?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Plastic bottle fragments made up most of the waste."
+            },
+            {
+              "key": "B",
+              "label": "Over 70% of fibers originated from synthetic laundry textiles."
+            },
+            {
+              "key": "C",
+              "label": "No microplastics were found in the open beach samples."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 3 — Bẫy kỳ vọng ngược ('I expected... yet...')",
+            "answerReasonVi": "Priya vốn nghĩ mảnh chai nhựa chiếm đa số (A — distractor), nhưng thực tế trên 70% là sợi từ vải tổng hợp giặt giũ → B.",
+            "evidenceQuote": "I expected plastic bottle fragments to dominate, yet over seventy percent of the fibers under the microscope came from synthetic laundry textiles!",
+            "evidenceId": "c19-l1-p3-l2",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c19-l1-q11",
+          "number": 11,
+          "prompt": "Why do Liam and Priya decide to include Henderson's 2021 paper?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Its mathematical equations are very easy to explain."
+            },
+            {
+              "key": "B",
+              "label": "Its coastal mapping method matches their estuary layout."
+            },
+            {
+              "key": "C",
+              "label": "Dr. Patel was a co-author on the paper."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 3 — Bẫy phủ định ('not because... but because...')",
+            "answerReasonVi": "Liam bác bỏ A ('not because his equations were simple, they were actually brutal') và chọn B ('his coastal mapping technique directly matches our estuary layout').",
+            "evidenceQuote": "because his coastal mapping technique directly matches our estuary layout.",
+            "evidenceId": "c19-l1-p3-l5",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c19-l1-q12",
+          "number": 12,
+          "prompt": "How does Liam describe the equations in Henderson's 2021 paper?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Outdated"
+            },
+            {
+              "key": "B",
+              "label": "Extremely difficult"
+            },
+            {
+              "key": "C",
+              "label": "Incomplete"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 3 — Paraphrase thái độ ('brutal' = extremely difficult)",
+            "answerReasonVi": "Liam nhận xét các công thức của Henderson 'were actually brutal' (= extremely difficult) → B.",
+            "evidenceQuote": "not because his equations were simple, they were actually brutal",
+            "evidenceId": "c19-l1-p3-l5",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-g4",
+      "passageOrPartIndex": 2,
+      "title": "Part 3 • Question 10 (Choose TWO Letters)",
+      "questionRange": "10",
+      "type": "mcq-multi",
+      "instruction": "Choose TWO letters, A–E. Which TWO methodology weaknesses do the students decide to report?",
+      "questions": [
+        {
+          "id": "c19-l1-q10",
+          "number": 10,
+          "prompt": "Select TWO weaknesses mentioned by Priya:",
+          "maxSelect": 2,
+          "options": [
+            {
+              "key": "A",
+              "label": "Poorly calibrated laboratory microscope"
+            },
+            {
+              "key": "B",
+              "label": "Samples were collected only in dry weather"
+            },
+            {
+              "key": "C",
+              "label": "A relatively small sample size (12 jars)"
+            },
+            {
+              "key": "D",
+              "label": "Missing estuary tide charts"
+            },
+            {
+              "key": "E",
+              "label": "Contaminated plastic collection bags"
+            }
+          ],
+          "correctAnswer": [
+            "B",
+            "C"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 3 — Choose TWO Letters (loại bẫy A)",
+            "answerReasonVi": "Priya khẳng định kính hiển vi hoàn hảo (loại A), còn 2 điểm yếu là chỉ lấy mẫu lúc trời khô (B) và cỡ mẫu nhỏ 12 lọ (C).",
+            "evidenceQuote": "we only sampled during dry weather, and our sample size of twelve jars was fairly small.",
+            "evidenceId": "c19-l1-p3-l4",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-l1-g5",
+      "passageOrPartIndex": 3,
+      "title": "Part 4 • Questions 13–16 (Lecture Note Completion)",
+      "questionRange": "13–16",
+      "type": "fill-blank",
+      "instruction": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+      "wordLimit": "ONE WORD ONLY",
+      "questions": [
+        {
+          "id": "c19-l1-q13",
+          "number": 13,
+          "prompt": "In 2007, physicist Nico Declercq showed that stepped rows of _______ seats act as a natural acoustic filter.",
+          "correctAnswer": "limestone",
+          "acceptedAnswers": [
+            "limestone"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Lecture Note Completion",
+            "answerReasonVi": "Giảng viên nhấn mạnh vật liệu bậc ghế là 'carved limestone seats' → 'limestone'.",
+            "evidenceQuote": "the stepped rows of carved limestone seats act as a natural acoustic filter",
+            "evidenceId": "c19-l1-p4-l3",
+            "passageOrPartIndex": 3
+          }
+        },
+        {
+          "id": "c19-l1-q14",
+          "number": 14,
+          "prompt": "The stepped rows suppress low-frequency background noise like crowd murmur and rustling _______.",
+          "correctAnswer": "trees",
+          "acceptedAnswers": [
+            "trees"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Danh từ song song",
+            "answerReasonVi": "Bài giảng nêu 'crowd murmur and rustling trees' → 'trees'.",
+            "evidenceQuote": "suppressing low-frequency background noise such as crowd murmur and rustling trees.",
+            "evidenceId": "c19-l1-p4-l3",
+            "passageOrPartIndex": 3
+          }
+        },
+        {
+          "id": "c19-l1-q15",
+          "number": 15,
+          "prompt": "The human brain automatically restores missing low speech frequencies via an effect called _______ pitch.",
+          "correctAnswer": "virtual",
+          "acceptedAnswers": [
+            "virtual"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Thuật ngữ học thuật ('known as ...')",
+            "answerReasonVi": "Cụm báo hiệu 'known as virtual pitch' → điền 'virtual'.",
+            "evidenceQuote": "a psychoacoustic effect known as virtual pitch.",
+            "evidenceId": "c19-l1-p4-l4",
+            "passageOrPartIndex": 3
+          }
+        },
+        {
+          "id": "c19-l1-q16",
+          "number": 16,
+          "prompt": "Modern stadiums cannot easily copy this clarity because padded _______ seats absorb mid-range sound reflections.",
+          "correctAnswer": "plastic",
+          "acceptedAnswers": [
+            "plastic"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Nguyên nhân đối lập",
+            "answerReasonVi": "Giảng viên nêu rõ 'padded plastic seats absorb the very mid-range reflections' → 'plastic'.",
+            "evidenceQuote": "padded plastic seats absorb the very mid-range reflections that bare stone preserves.",
+            "evidenceId": "c19-l1-p4-l5",
+            "passageOrPartIndex": 3
+          }
+        }
+      ]
+    }
+  ]
+}

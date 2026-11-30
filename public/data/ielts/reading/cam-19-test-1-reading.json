@@ -1,0 +1,629 @@
+{
+  "id": "cam-19-test-1-reading",
+  "title": "Cambridge IELTS 19 — Test 1 (Academic Reading)",
+  "series": "Cambridge",
+  "bookLabel": "Cambridge 19",
+  "year": 2024,
+  "moduleType": "Academic",
+  "difficulty": "Band 6.5–7.5",
+  "totalQuestions": 18,
+  "durationMinutes": 60,
+  "description": "Đề mẫu chuẩn Computer-Delivered IELTS Academic gồm 3 Passage với đủ 7 dạng bài cốt lõi: TFNG, Fill-in-the-blank, Matching Headings, Matching Features, YNNG, MCQ Single & MCQ Multi (Choose TWO).",
+  "passages": [
+    {
+      "id": "c19-r1-p1",
+      "passageNumber": 1,
+      "title": "The Evolution of Urban Vertical Farming",
+      "subtitle": "How indoor controlled-environment agriculture is reshaping metropolitan food supply",
+      "topic": "Agriculture & Urban Innovation",
+      "paragraphs": [
+        {
+          "id": "c19-r1-p1-a",
+          "label": "A",
+          "sentences": [
+            {
+              "id": "c19-r1-p1-s1",
+              "text": "Although the phrase 'vertical farming' only entered mainstream media in 1999 through Columbia University ecologist Dickson Despommier, the core idea of stacking crops indoors dates back to the Hanging Gardens of Babylon and early twentieth-century greenhouse experiments in Europe.",
+              "vi": "Mặc dù cụm từ 'nông nghiệp thẳng đứng' chỉ mới xuất hiện trên truyền thông đại chúng năm 1999 qua nhà sinh thái học Dickson Despommier ở Đại học Columbia, ý tưởng cốt lõi về xếp tầng cây trồng trong nhà đã bắt nguồn từ Vườn treo Babylon và các thử nghiệm nhà kính đầu thế kỷ 20 ở châu Âu."
+            },
+            {
+              "id": "c19-r1-p1-s2",
+              "text": "Modern vertical farms abandon soil entirely, relying instead on hydroponic trays or aeroponic misting towers where nutrient-rich water is recirculated in a closed loop.",
+              "vi": "Các trang trại thẳng đứng hiện đại loại bỏ hoàn toàn đất trồng, thay vào đó dựa vào khay thủy canh hoặc tháp phun sương khí canh nơi nước giàu dinh dưỡng được tuần hoàn khép kín."
+            }
+          ]
+        },
+        {
+          "id": "c19-r1-p1-b",
+          "label": "B",
+          "sentences": [
+            {
+              "id": "c19-r1-p1-s3",
+              "text": "Water conservation represents the sector's most compelling ecological achievement: commercial aeroponic towers consume up to 95 percent less freshwater than conventional open-field lettuce cultivation.",
+              "vi": "Tiết kiệm nước là thành tựu sinh thái thuyết phục nhất của ngành: các tháp khí canh thương mại tiêu thụ ít hơn tới 95% lượng nước ngọt so với trồng xà lách ngoài đồng truyền thống."
+            },
+            {
+              "id": "c19-r1-p1-s4",
+              "text": "Because crops grow inside sealed, climate-regulated warehouses located within city boundaries, synthetic pesticides are unnecessary and freight distances shrink from thousands of kilometers to a short electric-van delivery.",
+              "vi": "Vì cây trồng phát triển trong các nhà kho kín điều hòa khí hậu ngay trong ranh giới thành phố, thuốc trừ sâu tổng hợp trở nên không cần thiết và quãng đường vận tải thu ngắn từ hàng nghìn km xuống một chuyến xe tải điện ngắn."
+            }
+          ]
+        },
+        {
+          "id": "c19-r1-p1-c",
+          "label": "C",
+          "sentences": [
+            {
+              "id": "c19-r1-p1-s5",
+              "text": "Nevertheless, high electricity bills for full-spectrum LED arrays remain a formidable economic barrier, causing several heavily funded startups in North America and Europe to scale back operations after energy prices surged in 2022.",
+              "vi": "Tuy nhiên, hóa đơn điện cao ngất cho dàn đèn LED toàn phổ vẫn là rào cản kinh tế đáng gờm, khiến nhiều startup từng nhận vốn lớn ở Bắc Mỹ và châu Âu phải thu hẹp hoạt động sau khi giá năng lượng tăng vọt năm 2022."
+            },
+            {
+              "id": "c19-r1-p1-s6",
+              "text": "Agronomists also emphasize that vertical farms are currently profitable only for fast-maturing leafy greens and culinary herbs, whereas staple calorie crops such as wheat, rice, and maize still require sunlight and expansive farmland.",
+              "vi": "Các nhà nông học cũng nhấn mạnh rằng trang trại thẳng đứng hiện chỉ có lãi với rau ăn lá ngắn ngày và thảo mộc gia vị, trong khi cây lương thực chủ lực như lúa mì, lúa gạo và ngô vẫn đòi hỏi ánh nắng tự nhiên và đất canh tác rộng lớn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-p2",
+      "passageNumber": 2,
+      "title": "Hidden Compasses: How Migratory Birds Sense Magnetism",
+      "subtitle": "Decades of behavioral and quantum biology research reveal an intricate avian navigation system",
+      "topic": "Biology & Animal Behavior",
+      "paragraphs": [
+        {
+          "id": "c19-r1-p2-a",
+          "label": "A",
+          "sentences": [
+            {
+              "id": "c19-r1-p2-s1",
+              "text": "Every autumn, juvenile European robins embark on solitary nocturnal flights spanning thousands of kilometers without any adult guidance, arriving reliably at wintering grounds around the Mediterranean.",
+              "vi": "Mỗi mùa thu, những chú chim cổ đỏ châu Âu non bắt đầu chuyến bay đêm đơn độc kéo dài hàng nghìn km mà không có chim trưởng thành dẫn đường, nhưng vẫn đến chính xác vùng trú đông quanh Địa Trung Hải."
+            },
+            {
+              "id": "c19-r1-p2-s2",
+              "text": "Early ornithologists assumed birds relied primarily on coastal landmarks and star patterns, yet experiments in planetariums demonstrated that robins still oriented correctly even under featureless overcast skies.",
+              "vi": "Các nhà điểu học thời đầu cho rằng chim chủ yếu dựa vào địa hình ven biển và vị trí các vì sao, nhưng thí nghiệm trong cung thiên văn cho thấy chim cổ đỏ vẫn định hướng chính xác ngay cả dưới bầu trời u ám không có mốc."
+            }
+          ]
+        },
+        {
+          "id": "c19-r1-p2-b",
+          "label": "B",
+          "sentences": [
+            {
+              "id": "c19-r1-p2-s3",
+              "text": "In the 1970s, Wolfgang and Roswitha Wiltschko discovered that migratory robins detect not the polarity of magnetic north and south, but the inclination angle at which magnetic field lines dip toward Earth's surface.",
+              "vi": "Vào thập niên 1970, Wolfgang và Roswitha Wiltschko phát hiện chim cổ đỏ di cư không nhận biết cực Bắc–Nam từ tính, mà cảm nhận góc nghiêng nơi các đường sức từ đâm xuống bề mặt Trái Đất."
+            },
+            {
+              "id": "c19-r1-p2-s4",
+              "text": "Crucially, their experiments revealed that this inclination compass functions only in the presence of short-wavelength blue or green light, shutting down completely under pure red illumination.",
+              "vi": "Quan trọng hơn, thí nghiệm của họ tiết lộ la bàn góc nghiêng này chỉ hoạt động khi có ánh sáng xanh lam hoặc xanh lục bước sóng ngắn, và ngừng hẳn dưới ánh sáng đỏ thuần túy."
+            }
+          ]
+        },
+        {
+          "id": "c19-r1-p2-c",
+          "label": "C",
+          "sentences": [
+            {
+              "id": "c19-r1-p2-s5",
+              "text": "To explain this light dependency, biophysicist Thorsten Ritz proposed in 2000 that a retinal protein called cryptochrome-4 triggers quantum-entangled radical pairs whenever photons strike the bird's eye, overlaying subtle light-and-dark magnetic patterns across its normal vision.",
+              "vi": "Để giải thích sự phụ thuộc ánh sáng này, nhà lý sinh học Thorsten Ritz năm 2000 đề xuất rằng một protein võng mạc tên cryptochrome-4 tạo ra các cặp gốc tự do vướng víu lượng tử khi photon chiếu vào mắt chim, phủ lên tầm nhìn bình thường những hoa văn sáng–tối của từ trường."
+            },
+            {
+              "id": "c19-r1-p2-s6",
+              "text": "More recently, Henrik Mouritsen's team at the University of Oldenburg found that weak urban radio-frequency noise from AM transmitters and consumer electronics can disorient caged robins, raising fresh concerns about light and electromagnetic pollution along major flyways.",
+              "vi": "Gần đây hơn, nhóm của Henrik Mouritsen tại Đại học Oldenburg phát hiện nhiễu sóng vô tuyến đô thị yếu từ trạm phát AM và thiết bị điện tử tiêu dùng có thể làm chim cổ đỏ trong lồng mất phương hướng, dấy lên lo ngại mới về ô nhiễm ánh sáng và điện từ dọc các tuyến đường bay lớn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-p3",
+      "passageNumber": 3,
+      "title": "Algorithmic Advice and the Paradox of Human Trust",
+      "subtitle": "Why people readily forgive human error yet abandon statistical models after a single mistake",
+      "topic": "Psychology & Artificial Intelligence",
+      "paragraphs": [
+        {
+          "id": "c19-r1-p3-a",
+          "label": "A",
+          "sentences": [
+            {
+              "id": "c19-r1-p3-s1",
+              "text": "Across fields ranging from credit underwriting to clinical radiology, predictive algorithms consistently match or surpass experienced human specialists in overall accuracy.",
+              "vi": "Trên nhiều lĩnh vực từ thẩm định tín dụng đến chẩn đoán hình ảnh lâm sàng, các thuật toán dự đoán luôn ngang bằng hoặc vượt qua các chuyên gia giàu kinh nghiệm về độ chính xác tổng thể."
+            },
+            {
+              "id": "c19-r1-p3-s2",
+              "text": "Yet behavioral economist Berkeley Dietvorst coined the term 'algorithm aversion' to describe a striking psychological asymmetry: once users witness an automated system make even one visible error, they lose confidence far more sharply than when a human colleague errs in the same task.",
+              "vi": "Tuy nhiên, nhà kinh tế học hành vi Berkeley Dietvorst đặt ra thuật ngữ 'ác cảm thuật toán' để mô tả sự bất đối xứng tâm lý nổi bật: một khi người dùng thấy hệ thống tự động mắc dù chỉ một lỗi rõ rệt, họ mất niềm tin mạnh hơn rất nhiều so với khi đồng nghiệp con người mắc lỗi tương tự."
+            }
+          ]
+        },
+        {
+          "id": "c19-r1-p3-b",
+          "label": "B",
+          "sentences": [
+            {
+              "id": "c19-r1-p3-s3",
+              "text": "Researchers attribute this reaction partly to unrealistic expectations of machine perfection and partly to a perceived lack of personal agency when opaque software dictates an outcome.",
+              "vi": "Các nhà nghiên cứu cho rằng phản ứng này một phần do kỳ vọng phi thực tế về sự hoàn hảo của máy móc và một phần do cảm giác thiếu quyền tự chủ khi phần mềm hộp đen áp đặt kết quả."
+            },
+            {
+              "id": "c19-r1-p3-s4",
+              "text": "Strikingly, follow-up trials showed that allowing decision-makers to adjust an algorithm's forecast—even by a tiny margin—dramatically increased adoption rates while preserving nearly all of the model's statistical advantage.",
+              "vi": "Đáng chú ý, các thử nghiệm tiếp theo cho thấy việc cho phép người ra quyết định tinh chỉnh dự báo của thuật toán—dù chỉ một biên độ rất nhỏ—đã tăng mạnh tỷ lệ chấp nhận sử dụng trong khi vẫn giữ gần trọn lợi thế thống kê của mô hình."
+            }
+          ]
+        },
+        {
+          "id": "c19-r1-p3-c",
+          "label": "C",
+          "sentences": [
+            {
+              "id": "c19-r1-p3-s5",
+              "text": "Consequently, organizational scholars argue that hospitals and banks should stop designing automated tools as rigid replacements for practitioners and instead build transparent collaborative interfaces that explain key risk factors clearly.",
+              "vi": "Do đó, các học giả tổ chức lập luận rằng bệnh viện và ngân hàng nên ngừng thiết kế công cụ tự động như vật thay thế cứng nhắc cho chuyên viên mà thay vào đó xây dựng giao diện cộng tác minh bạch giải thích rõ các yếu tố rủi ro chính."
+            },
+            {
+              "id": "c19-r1-p3-s6",
+              "text": "Only when human judgment and statistical precision operate as complementary partners can institutions capture the real productivity gains promised by modern artificial intelligence.",
+              "vi": "Chỉ khi phán đoán của con người và độ chính xác thống kê vận hành như hai đối tác bổ trợ thì các tổ chức mới khai thác được mức tăng năng suất thực sự mà trí tuệ nhân tạo hiện đại hứa hẹn."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "c19-r1-g1",
+      "passageOrPartIndex": 0,
+      "title": "Questions 1–3 • True / False / Not Given",
+      "questionRange": "1–3",
+      "type": "tfng",
+      "instruction": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE, or NOT GIVEN.",
+      "questions": [
+        {
+          "id": "c19-r1-q1",
+          "number": 1,
+          "prompt": "Dickson Despommier was the first person in history to attempt growing crops indoors on stacked levels.",
+          "correctAnswer": "FALSE",
+          "explanation": {
+            "ruleOrType": "True / False / Not Given (Bẫy 'first person in history')",
+            "answerReasonVi": "Đoạn A nói rõ Dickson Despommier chỉ giúp phổ biến thuật ngữ 'vertical farming' năm 1999, còn ý tưởng xếp tầng cây trồng trong nhà đã có từ Vườn treo Babylon và các thí nghiệm nhà kính đầu thế kỷ 20 ở châu Âu → TRÁI NGƯỢC hoàn toàn (FALSE).",
+            "evidenceQuote": "the core idea of stacking crops indoors dates back to the Hanging Gardens of Babylon and early twentieth-century greenhouse experiments in Europe.",
+            "evidenceId": "c19-r1-p1-s1",
+            "passageOrPartIndex": 0,
+            "distractorNoteVi": "Cẩn thận bẫy từ khóa: tên 'Dickson Despommier' và '1999' có xuất hiện nhưng ông không phải người đầu tiên trong lịch sử.",
+            "paraphraseTable": [
+              {
+                "inPassage": "dates back to the Hanging Gardens of Babylon",
+                "inQuestion": "first person in history",
+                "meaningVi": "có từ thời Babylon cổ đại ≠ người đầu tiên"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c19-r1-q2",
+          "number": 2,
+          "prompt": "Urban vertical farms eliminate the need for synthetic chemical pesticides inside their growing facilities.",
+          "correctAnswer": "TRUE",
+          "explanation": {
+            "ruleOrType": "True / False / Not Given (Paraphrase đồng nghĩa)",
+            "answerReasonVi": "Đoạn B khẳng định vì cây trồng nằm trong nhà kho kín điều hòa khí hậu nên 'synthetic pesticides are unnecessary' (= eliminate the need for synthetic chemical pesticides) → TRUE.",
+            "evidenceQuote": "Because crops grow inside sealed, climate-regulated warehouses located within city boundaries, synthetic pesticides are unnecessary",
+            "evidenceId": "c19-r1-p1-s4",
+            "passageOrPartIndex": 0,
+            "paraphraseTable": [
+              {
+                "inPassage": "synthetic pesticides are unnecessary",
+                "inQuestion": "eliminate the need for synthetic chemical pesticides",
+                "meaningVi": "không cần thuốc trừ sâu tổng hợp"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c19-r1-q3",
+          "number": 3,
+          "prompt": "Consumers in North America are generally willing to pay higher retail prices for vertically farmed herbs than for field-grown herbs.",
+          "correctAnswer": "NOT GIVEN",
+          "explanation": {
+            "ruleOrType": "True / False / Not Given (Không có thông tin so sánh giá bán lẻ)",
+            "answerReasonVi": "Đoạn C có nhắc đến các startup ở Bắc Mỹ và việc rau ăn lá/thảo mộc có lãi, nhưng bài đọc KHÔNG HỀ đề cập mức độ sẵn sàng trả giá cao hơn của người tiêu dùng Bắc Mỹ → NOT GIVEN.",
+            "evidenceQuote": "vertical farms are currently profitable only for fast-maturing leafy greens and culinary herbs",
+            "evidenceId": "c19-r1-p1-s6",
+            "passageOrPartIndex": 0,
+            "distractorNoteVi": "Đừng suy diễn từ 'profitable' thành 'người tiêu dùng sẵn sàng trả giá cao hơn'!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-g2",
+      "passageOrPartIndex": 0,
+      "title": "Questions 4–6 • Note Completion (Fill in the blank)",
+      "questionRange": "4–6",
+      "type": "fill-blank",
+      "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER from Passage 1 for each answer.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "questions": [
+        {
+          "id": "c19-r1-q4",
+          "number": 4,
+          "prompt": "Aeroponic towers can reduce freshwater consumption by up to _______ percent compared with traditional lettuce farming.",
+          "correctAnswer": "95",
+          "acceptedAnswers": [
+            "95",
+            "ninety-five",
+            "ninety five"
+          ],
+          "explanation": {
+            "ruleOrType": "Note Completion — Con số phần trăm",
+            "answerReasonVi": "Đoạn B ghi trực tiếp 'consume up to 95 percent less freshwater than conventional open-field lettuce cultivation'. Vì chữ 'percent' đã nằm sẵn sau ô trống nên chỉ điền '95'.",
+            "evidenceQuote": "commercial aeroponic towers consume up to 95 percent less freshwater than conventional open-field lettuce cultivation.",
+            "evidenceId": "c19-r1-p1-s3",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "c19-r1-q5",
+          "number": 5,
+          "prompt": "A sharp rise in energy costs in _______ forced multiple startups to reduce the size of their operations.",
+          "correctAnswer": "2022",
+          "acceptedAnswers": [
+            "2022"
+          ],
+          "explanation": {
+            "ruleOrType": "Note Completion — Mốc năm",
+            "answerReasonVi": "Đoạn C ghi 'causing several heavily funded startups ... to scale back operations after energy prices surged in 2022' → điền '2022'.",
+            "evidenceQuote": "causing several heavily funded startups in North America and Europe to scale back operations after energy prices surged in 2022.",
+            "evidenceId": "c19-r1-p1-s5",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "c19-r1-q6",
+          "number": 6,
+          "prompt": "Staple crops like wheat, rice, and _______ remain unsuitable for indoor vertical farms due to high sunlight and land needs.",
+          "correctAnswer": "maize",
+          "acceptedAnswers": [
+            "maize"
+          ],
+          "explanation": {
+            "ruleOrType": "Note Completion — Danh từ song song",
+            "answerReasonVi": "Đoạn C liệt kê 3 cây lương thực chủ lực 'wheat, rice, and maize' → từ còn thiếu là 'maize'.",
+            "evidenceQuote": "whereas staple calorie crops such as wheat, rice, and maize still require sunlight and expansive farmland.",
+            "evidenceId": "c19-r1-p1-s6",
+            "passageOrPartIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-g3",
+      "passageOrPartIndex": 1,
+      "title": "Questions 7–9 • Matching Headings",
+      "questionRange": "7–9",
+      "type": "matching-headings",
+      "instruction": "Choose the correct heading for Paragraphs A, B, and C in Passage 2 from the list of headings below.",
+      "sharedOptions": [
+        {
+          "key": "i",
+          "label": "i. Evidence that young birds navigate without relying on visual cues alone"
+        },
+        {
+          "key": "ii",
+          "label": "ii. How light colors activate an inclination-based magnetic sense"
+        },
+        {
+          "key": "iii",
+          "label": "iii. A proposed quantum mechanism and modern electromagnetic threats"
+        },
+        {
+          "key": "iv",
+          "label": "iv. Seasonal shifts in Mediterranean bird diets"
+        },
+        {
+          "key": "v",
+          "label": "v. Why adult robins abandon their offspring before autumn"
+        }
+      ],
+      "questions": [
+        {
+          "id": "c19-r1-q7",
+          "number": 7,
+          "prompt": "Paragraph A",
+          "correctAnswer": "i",
+          "explanation": {
+            "ruleOrType": "Matching Headings — Ý bao trùm cả đoạn A",
+            "answerReasonVi": "Đoạn A nêu việc chim cổ đỏ non bay đơn độc mà vẫn định hướng đúng ngay cả dưới bầu trời u ám không có sao/mốc cảnh quan trong thí nghiệm cung thiên văn → chọn heading (i).",
+            "evidenceQuote": "experiments in planetariums demonstrated that robins still oriented correctly even under featureless overcast skies.",
+            "evidenceId": "c19-r1-p2-s2",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c19-r1-q8",
+          "number": 8,
+          "prompt": "Paragraph B",
+          "correctAnswer": "ii",
+          "explanation": {
+            "ruleOrType": "Matching Headings — Ý bao trùm cả đoạn B",
+            "answerReasonVi": "Đoạn B tập trung vào phát hiện của vợ chồng Wiltschko: la bàn góc nghiêng (inclination compass) chỉ hoạt động dưới ánh sáng xanh lam/xanh lục và tắt hẳn dưới ánh sáng đỏ → chọn heading (ii).",
+            "evidenceQuote": "this inclination compass functions only in the presence of short-wavelength blue or green light, shutting down completely under pure red illumination.",
+            "evidenceId": "c19-r1-p2-s4",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c19-r1-q9",
+          "number": 9,
+          "prompt": "Paragraph C",
+          "correctAnswer": "iii",
+          "explanation": {
+            "ruleOrType": "Matching Headings — Ý bao trùm cả đoạn C",
+            "answerReasonVi": "Đoạn C trình bày cơ chế lượng tử của protein cryptochrome-4 (Thorsten Ritz) và mối đe dọa mới từ nhiễu điện từ đô thị (Henrik Mouritsen) → chọn heading (iii).",
+            "evidenceQuote": "triggers quantum-entangled radical pairs ... weak urban radio-frequency noise ... raising fresh concerns about light and electromagnetic pollution",
+            "evidenceId": "c19-r1-p2-s5",
+            "passageOrPartIndex": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-g4",
+      "passageOrPartIndex": 1,
+      "title": "Questions 10–12 • Matching Researchers (Features)",
+      "questionRange": "10–12",
+      "type": "matching-info",
+      "instruction": "Match each scientific finding (10–12) with the correct researcher(s) from Passage 2 (A–C).",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "A. Wolfgang and Roswitha Wiltschko"
+        },
+        {
+          "key": "B",
+          "label": "B. Thorsten Ritz"
+        },
+        {
+          "key": "C",
+          "label": "C. Henrik Mouritsen"
+        }
+      ],
+      "questions": [
+        {
+          "id": "c19-r1-q10",
+          "number": 10,
+          "prompt": "Demonstrated that radio waves from man-made urban devices can confuse migrating birds.",
+          "correctAnswer": "C",
+          "explanation": {
+            "ruleOrType": "Matching Features — Nối phát hiện với nhà khoa học",
+            "answerReasonVi": "Nhóm Henrik Mouritsen tại Đại học Oldenburg phát hiện nhiễu sóng vô tuyến từ trạm phát AM và thiết bị điện tử làm chim mất phương hướng → chọn C.",
+            "evidenceQuote": "Henrik Mouritsen's team at the University of Oldenburg found that weak urban radio-frequency noise from AM transmitters and consumer electronics can disorient caged robins",
+            "evidenceId": "c19-r1-p2-s6",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c19-r1-q11",
+          "number": 11,
+          "prompt": "Suggested that a light-sensitive protein in the retina lets birds visually perceive magnetic fields.",
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Matching Features — Nối giả thuyết với nhà khoa học",
+            "answerReasonVi": "Thorsten Ritz (2000) đề xuất protein võng mạc cryptochrome-4 tạo hoa văn sáng–tối phủ lên tầm nhìn của chim → chọn B.",
+            "evidenceQuote": "biophysicist Thorsten Ritz proposed in 2000 that a retinal protein called cryptochrome-4 ... overlaying subtle light-and-dark magnetic patterns across its normal vision.",
+            "evidenceId": "c19-r1-p2-s5",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "c19-r1-q12",
+          "number": 12,
+          "prompt": "Showed that red light disables the magnetic orientation ability of European robins.",
+          "correctAnswer": "A",
+          "explanation": {
+            "ruleOrType": "Matching Features — Nối thí nghiệm với nhà khoa học",
+            "answerReasonVi": "Thí nghiệm của Wolfgang & Roswitha Wiltschko chứng minh la bàn từ tính ngừng hẳn dưới ánh sáng đỏ thuần túy → chọn A.",
+            "evidenceQuote": "Wolfgang and Roswitha Wiltschko ... shutting down completely under pure red illumination.",
+            "evidenceId": "c19-r1-p2-s4",
+            "passageOrPartIndex": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-g5",
+      "passageOrPartIndex": 2,
+      "title": "Questions 13–15 • Yes / No / Not Given",
+      "questionRange": "13–15",
+      "type": "ynng",
+      "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES, NO, or NOT GIVEN.",
+      "questions": [
+        {
+          "id": "c19-r1-q13",
+          "number": 13,
+          "prompt": "Users typically judge mistakes made by predictive software more harshly than equivalent mistakes made by humans.",
+          "correctAnswer": "YES",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given — Xác nhận luận điểm chính",
+            "answerReasonVi": "Đoạn A nêu hiện tượng 'algorithm aversion': người dùng mất niềm tin mạnh hơn hẳn khi thấy hệ thống tự động mắc một lỗi so với đồng nghiệp con người mắc lỗi tương tự → YES.",
+            "evidenceQuote": "once users witness an automated system make even one visible error, they lose confidence far more sharply than when a human colleague errs in the same task.",
+            "evidenceId": "c19-r1-p3-s2",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c19-r1-q14",
+          "number": 14,
+          "prompt": "Giving users minor control to tweak an algorithm's output destroys most of its statistical accuracy.",
+          "correctAnswer": "NO",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given — Phản bác trực tiếp",
+            "answerReasonVi": "Đoạn B khẳng định ngược lại: cho phép tinh chỉnh nhỏ vẫn 'preserving nearly all of the model's statistical advantage' (giữ gần trọn lợi thế thống kê), KHÔNG phá hủy độ chính xác → NO.",
+            "evidenceQuote": "allowing decision-makers to adjust an algorithm's forecast—even by a tiny margin—dramatically increased adoption rates while preserving nearly all of the model's statistical advantage.",
+            "evidenceId": "c19-r1-p3-s4",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c19-r1-q15",
+          "number": 15,
+          "prompt": "Younger radiologists display less algorithm aversion than senior doctors with over twenty years of experience.",
+          "correctAnswer": "NOT GIVEN",
+          "explanation": {
+            "ruleOrType": "Yes / No / Not Given — Không có so sánh theo độ tuổi/thâm niên",
+            "answerReasonVi": "Bài đọc có nhắc đến 'clinical radiology' và 'experienced human specialists', nhưng KHÔNG HỀ so sánh bác sĩ trẻ với bác sĩ có trên 20 năm kinh nghiệm → NOT GIVEN.",
+            "evidenceQuote": "Across fields ranging from credit underwriting to clinical radiology, predictive algorithms consistently match or surpass experienced human specialists",
+            "evidenceId": "c19-r1-p3-s1",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-g6",
+      "passageOrPartIndex": 2,
+      "title": "Questions 16–18 • Multiple Choice (Single & Choose TWO)",
+      "questionRange": "16–18",
+      "type": "mcq-single",
+      "instruction": "Choose the correct letter, A, B, C, or D for Questions 16–17.",
+      "questions": [
+        {
+          "id": "c19-r1-q16",
+          "number": 16,
+          "prompt": "What do organizational scholars recommend in Paragraph C?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Replacing clinical and banking staff completely with automated systems"
+            },
+            {
+              "key": "B",
+              "label": "Designing transparent collaborative tools that clarify risk factors for practitioners"
+            },
+            {
+              "key": "C",
+              "label": "Banning opaque algorithms from hospital radiology departments"
+            },
+            {
+              "key": "D",
+              "label": "Hiding statistical forecasts so humans rely solely on intuition"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Multiple Choice (Single)",
+            "answerReasonVi": "Đoạn C khuyên bệnh viện & ngân hàng ngừng thiết kế công cụ thay thế cứng nhắc mà xây dựng 'transparent collaborative interfaces that explain key risk factors clearly' → chọn B.",
+            "evidenceQuote": "instead build transparent collaborative interfaces that explain key risk factors clearly.",
+            "evidenceId": "c19-r1-p3-s5",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "c19-r1-q17",
+          "number": 17,
+          "prompt": "According to the writer's conclusion, how can institutions best realize AI productivity gains?",
+          "options": [
+            {
+              "key": "A",
+              "label": "By treating human judgment and statistical precision as complementary partners"
+            },
+            {
+              "key": "B",
+              "label": "By eliminating human oversight to save labor costs"
+            },
+            {
+              "key": "C",
+              "label": "By retraining algorithms exclusively on past mistakes"
+            },
+            {
+              "key": "D",
+              "label": "By charging users lower fees for automated advice"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": {
+            "ruleOrType": "Multiple Choice (Single) — Câu kết bài",
+            "answerReasonVi": "Câu cuối đoạn C khẳng định chỉ khi phán đoán con người và độ chính xác thống kê hợp tác bổ trợ ('complementary partners') thì tổ chức mới thu được tăng trưởng năng suất thực sự → chọn A.",
+            "evidenceQuote": "Only when human judgment and statistical precision operate as complementary partners can institutions capture the real productivity gains",
+            "evidenceId": "c19-r1-p3-s6",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "c19-r1-g7",
+      "passageOrPartIndex": 2,
+      "title": "Question 18 • Multiple Choice (Choose TWO Letters)",
+      "questionRange": "18",
+      "type": "mcq-multi",
+      "instruction": "Choose TWO letters, A–E. Which TWO factors are mentioned in Paragraph B as causes of algorithm aversion?",
+      "questions": [
+        {
+          "id": "c19-r1-q18",
+          "number": 18,
+          "prompt": "Select TWO causes of algorithm aversion identified by researchers in Paragraph B:",
+          "maxSelect": 2,
+          "options": [
+            {
+              "key": "A",
+              "label": "Unrealistic expectations that machines must be flawless"
+            },
+            {
+              "key": "B",
+              "label": "High subscription fees charged by software vendors"
+            },
+            {
+              "key": "C",
+              "label": "A feeling of losing personal control when opaque software decides outcomes"
+            },
+            {
+              "key": "D",
+              "label": "Slow processing speeds on hospital computers"
+            },
+            {
+              "key": "E",
+              "label": "Lack of legal regulations governing credit scoring"
+            }
+          ],
+          "correctAnswer": [
+            "A",
+            "C"
+          ],
+          "explanation": {
+            "ruleOrType": "Multiple Choice — Choose TWO Letters",
+            "answerReasonVi": "Đoạn B nêu chính xác 2 nguyên nhân: (1) 'unrealistic expectations of machine perfection' (= A) và (2) 'a perceived lack of personal agency when opaque software dictates an outcome' (= C).",
+            "evidenceQuote": "Researchers attribute this reaction partly to unrealistic expectations of machine perfection and partly to a perceived lack of personal agency when opaque software dictates an outcome.",
+            "evidenceId": "c19-r1-p3-s3",
+            "passageOrPartIndex": 2,
+            "paraphraseTable": [
+              {
+                "inPassage": "unrealistic expectations of machine perfection",
+                "inQuestion": "machines must be flawless",
+                "meaningVi": "kỳ vọng phi thực tế máy phải hoàn hảo"
+              },
+              {
+                "inPassage": "perceived lack of personal agency",
+                "inQuestion": "losing personal control",
+                "meaningVi": "cảm giác mất quyền tự chủ cá nhân"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

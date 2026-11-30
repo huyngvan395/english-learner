@@ -1,0 +1,374 @@
+{
+  "id": "reading-matching-features",
+  "skill": "reading",
+  "order": 5,
+  "title": "Matching Features / Names (Nối Nhân vật, Địa điểm & Mốc thời gian)",
+  "shortTitle": "Matching Features",
+  "badge": "Reading • Dạng 5/7",
+  "subtitle": "Kỹ thuật quét tên riêng / mốc thời gian siêu nhanh và đối chiếu phát hiện chuẩn xác",
+  "file": "reading-matching-features.json",
+  "strategy": {
+    "summary5s": "Tên riêng (nhà nghiên cứu, tổ chức, thành phố, thời kỳ) KHÔNG THỂ paraphrase nên cực dễ quét bằng mắt! Hãy khoanh toàn bộ vị trí xuất hiện của từng tên riêng trước khi đọc câu hỏi.",
+    "inOrder": false,
+    "orderNoteVi": "Câu hỏi KHÔNG đi theo thứ tự bài đọc. Một tên riêng xuất hiện nhiều chỗ trong bài có thể là đáp án của nhiều câu khác nhau.",
+    "steps": [
+      {
+        "title": "Bước 1 — Quét toàn bài khoanh vị trí tất cả tên A, B, C, D",
+        "detailVi": "Đọc lướt cực nhanh tìm tên viết hoa (ví dụ: Dr. Chen, Prof. Alvarez, 19th century). Đừng bỏ sót tên xuất hiện lần thứ 2 ở đoạn sau!"
+      },
+      {
+        "title": "Bước 2 — Đọc trọn phần phát ngôn/phát hiện gắn với tên ít xuất hiện nhất trước",
+        "detailVi": "Nếu tên C chỉ xuất hiện đúng 1 lần, kiểm tra ngay xem nó khớp câu hỏi nào để loại trừ dần."
+      },
+      {
+        "title": "Bước 3 — Đối chiếu động từ dẫn lời & thái độ",
+        "detailVi": "Cẩn thận khi bài nhắc 2 nhà khoa học trong cùng 1 câu ('Unlike Smith, Patel concluded...') — xác định rõ ai ủng hộ và ai phản bác!"
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy tên xuất hiện ở 2 đoạn khác nhau",
+        "detailVi": "Chỉ đọc lần xuất hiện đầu tiên của một tác giả mà bỏ qua phát biểu quan trọng hơn của họ ở đoạn cuối."
+      },
+      {
+        "title": "Bẫy 'Unlike A, B argues...'",
+        "detailVi": "Đọc vội dễ gắn nhầm phát hiện của B cho A vì tên A đứng ngay phía trước."
+      },
+      {
+        "title": "Bẫy đại từ thay thế (He / She / The former / Her team)",
+        "detailVi": "Quan điểm nằm ở câu thứ 2 sau tên riêng và chỉ được gọi bằng 'She' hoặc 'Their findings'."
+      }
+    ],
+    "keySignals": [
+      "According to...",
+      "Unlike X, Y argues...",
+      "X's team discovered...",
+      "By the [period]..."
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-mf-p1",
+      "title": "Passage 1: Perspectives on Bilingualism and the Aging Brain",
+      "topic": "Linguistics & Neuroscience",
+      "instruction": "Match each finding or view (1–5) with the correct researcher (A–D). NB: You may use any letter more than once.",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "A. Ellen Bialystok"
+        },
+        {
+          "key": "B",
+          "label": "B. Kenneth Paap"
+        },
+        {
+          "key": "C",
+          "label": "C. Thomas Bak"
+        },
+        {
+          "key": "D",
+          "label": "D. Gigi Luk"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-mf-p1-a",
+          "sentences": [
+            {
+              "id": "pt-mf-p1-s1",
+              "en": "Over three decades of clinical studies in Toronto, psychologist Ellen Bialystok reported that lifelong bilingual patients developed symptoms of dementia an average of four to five years later than monolinguals with comparable education.",
+              "vi": "Qua hơn ba thập kỷ nghiên cứu lâm sàng tại Toronto, nhà tâm lý học Ellen Bialystok báo cáo rằng bệnh nhân song ngữ trọn đời xuất hiện triệu chứng sa sút trí tuệ muộn hơn trung bình 4–5 năm so với người đơn ngữ cùng trình độ học vấn."
+            },
+            {
+              "id": "pt-mf-p1-s2",
+              "en": "She attributed this protective 'cognitive reserve' to the constant mental workout of suppressing one language while speaking another.",
+              "vi": "Bà lý giải 'nguồn dự trữ nhận thức' bảo vệ này là nhờ bài tập tinh thần liên tục khi ức chế một ngôn ngữ trong lúc nói ngôn ngữ kia."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-mf-p1-b",
+          "sentences": [
+            {
+              "id": "pt-mf-p1-s3",
+              "en": "Cognitive psychologist Kenneth Paap, however, challenged the universal 'bilingual advantage,' arguing that many early experiments suffered from small sample sizes and publication bias favoring positive outcomes.",
+              "vi": "Tuy nhiên nhà tâm lý học nhận thức Kenneth Paap thách thức khái niệm 'lợi thế song ngữ' phổ quát, lập luận rằng nhiều thí nghiệm đầu tiên có cỡ mẫu nhỏ và thiên lệch xuất bản ưu ái kết quả tích cực."
+            },
+            {
+              "id": "pt-mf-p1-s4",
+              "en": "In his own large-scale university trials measuring reaction speed on color-word tasks, Paap found no statistically significant gap between bilingual and monolingual undergraduates.",
+              "vi": "Trong các thử nghiệm đại học quy mô lớn của chính ông đo tốc độ phản xạ trên bài tập màu–chữ, Paap không tìm thấy chênh lệch có ý nghĩa thống kê giữa sinh viên song ngữ và đơn ngữ."
+            }
+          ],
+          "label": "B"
+        },
+        {
+          "id": "pt-mf-p1-c",
+          "sentences": [
+            {
+              "id": "pt-mf-p1-s5",
+              "en": "Adding an encouraging twist for adult learners, Edinburgh neurologist Thomas Bak analyzed Scottish cohorts tracked since childhood and found that even people who learned a second language in adulthood showed sharper attention and reading fluency in their seventies.",
+              "vi": "Mang lại tín hiệu tích cực cho người học trưởng thành, nhà thần kinh học Thomas Bak ở Edinburgh phân tích các nhóm người Scotland theo dõi từ nhỏ và thấy ngay cả người học ngoại ngữ khi trưởng thành vẫn có khả năng tập trung và đọc trôi chảy sắc bén hơn ở tuổi bảy mươi."
+            },
+            {
+              "id": "pt-mf-p1-s6",
+              "en": "Meanwhile, Harvard researcher Gigi Luk emphasizes that bilingualism should not be treated as a simple yes-or-no label; instead, brain benefits depend heavily on how frequently a speaker switches languages across daily social settings.",
+              "vi": "Trong khi đó, nhà nghiên cứu Gigi Luk tại Harvard nhấn mạnh song ngữ không nên bị coi là nhãn có–hay–không đơn giản; thay vào đó lợi ích não bộ phụ thuộc mạnh vào tần suất người nói chuyển đổi ngôn ngữ trong các bối cảnh xã hội hằng ngày."
+            }
+          ],
+          "label": "C"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-mf-q1",
+          "number": 1,
+          "type": "matching-features",
+          "prompt": "Found that acquiring a second language later in life still benefits cognitive sharpness in old age.",
+          "answer": "C",
+          "evidenceQuote": "Edinburgh neurologist Thomas Bak ... found that even people who learned a second language in adulthood showed sharper attention and reading fluency in their seventies.",
+          "evidenceSentenceId": "pt-mf-p1-s5",
+          "paraphraseMap": [
+            {
+              "inQuestion": "later in life",
+              "inPassage": "in adulthood",
+              "meaningVi": "khi trưởng thành"
+            },
+            {
+              "inQuestion": "in old age",
+              "inPassage": "in their seventies",
+              "meaningVi": "ở tuổi bảy mươi"
+            }
+          ],
+          "explanation": "Thomas Bak chứng minh ngay cả người học ngôn ngữ thứ hai ở tuổi trưởng thành vẫn sắc bén hơn ở tuổi 70 → chọn C."
+        },
+        {
+          "id": "pt-mf-q2",
+          "number": 2,
+          "type": "matching-features",
+          "prompt": "Questioned earlier positive findings due to small test groups and selective academic publishing.",
+          "answer": "B",
+          "evidenceQuote": "Kenneth Paap ... arguing that many early experiments suffered from small sample sizes and publication bias favoring positive outcomes.",
+          "evidenceSentenceId": "pt-mf-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "small test groups",
+              "inPassage": "small sample sizes",
+              "meaningVi": "cỡ mẫu nhỏ"
+            },
+            {
+              "inQuestion": "selective academic publishing",
+              "inPassage": "publication bias favoring positive outcomes",
+              "meaningVi": "thiên lệch xuất bản"
+            }
+          ],
+          "explanation": "Kenneth Paap chỉ trích các thí nghiệm ban đầu vì cỡ mẫu nhỏ và thiên lệch xuất bản → chọn B."
+        },
+        {
+          "id": "pt-mf-q3",
+          "number": 3,
+          "type": "matching-features",
+          "prompt": "Argues that the degree of brain benefit depends on how often a person switches between languages daily.",
+          "answer": "D",
+          "evidenceQuote": "Gigi Luk emphasizes that ... brain benefits depend heavily on how frequently a speaker switches languages across daily social settings.",
+          "evidenceSentenceId": "pt-mf-p1-s6",
+          "paraphraseMap": [
+            {
+              "inQuestion": "how often a person switches daily",
+              "inPassage": "how frequently a speaker switches languages across daily social settings",
+              "meaningVi": "tần suất chuyển đổi ngôn ngữ hằng ngày"
+            }
+          ],
+          "explanation": "Gigi Luk cho rằng lợi ích não bộ phụ thuộc nhiều vào tần suất chuyển đổi ngôn ngữ hằng ngày → chọn D."
+        },
+        {
+          "id": "pt-mf-q4",
+          "number": 4,
+          "type": "matching-features",
+          "prompt": "Linked lifelong bilingualism to a four-to-five-year delay in the onset of dementia symptoms.",
+          "answer": "A",
+          "evidenceQuote": "Ellen Bialystok reported that lifelong bilingual patients developed symptoms of dementia an average of four to five years later",
+          "evidenceSentenceId": "pt-mf-p1-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "delay in the onset of dementia",
+              "inPassage": "developed symptoms of dementia ... four to five years later",
+              "meaningVi": "xuất hiện triệu chứng sa sút trí tuệ muộn hơn 4–5 năm"
+            }
+          ],
+          "explanation": "Ellen Bialystok công bố kết quả bệnh nhân song ngữ xuất hiện triệu chứng sa sút trí tuệ muộn hơn 4–5 năm → chọn A."
+        },
+        {
+          "id": "pt-mf-q5",
+          "number": 5,
+          "type": "matching-features",
+          "prompt": "Observed no meaningful difference in color-word reaction speed among college students.",
+          "answer": "B",
+          "evidenceQuote": "In his own large-scale university trials measuring reaction speed on color-word tasks, Paap found no statistically significant gap",
+          "evidenceSentenceId": "pt-mf-p1-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "no meaningful difference",
+              "inPassage": "no statistically significant gap",
+              "meaningVi": "không có chênh lệch có ý nghĩa thống kê"
+            },
+            {
+              "inQuestion": "college students",
+              "inPassage": "undergraduates",
+              "meaningVi": "sinh viên đại học"
+            }
+          ],
+          "explanation": "Kenneth Paap không tìm thấy chênh lệch đáng kể về tốc độ phản xạ bài tập màu–chữ ở sinh viên đại học → chọn B (dùng lại chữ B!)."
+        }
+      ]
+    },
+    {
+      "id": "pt-mf-p2",
+      "title": "Passage 2: Milestones in Timekeeping Technology",
+      "topic": "History of Science",
+      "instruction": "Match each innovation or outcome (6–10) with the correct historical era (A–D).",
+      "sharedOptions": [
+        {
+          "key": "A",
+          "label": "A. Ancient Egypt & Greece"
+        },
+        {
+          "key": "B",
+          "label": "B. Fourteenth-Century Europe"
+        },
+        {
+          "key": "C",
+          "label": "C. Eighteenth-Century Britain"
+        },
+        {
+          "key": "D",
+          "label": "D. Mid-Twentieth Century"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "pt-mf-p2-a",
+          "sentences": [
+            {
+              "id": "pt-mf-p2-s1",
+              "en": "Long before gears existed, ancient Egyptian and Greek engineers measured nighttime intervals using stone water clocks (clepsydras), tracking how steadily water dripped from a narrow aperture.",
+              "vi": "Rất lâu trước khi bánh răng ra đời, các kỹ sư Ai Cập và Hy Lạp cổ đại đo khoảng thời gian ban đêm bằng đồng hồ nước bằng đá (clepsydras), theo dõi lượng nước nhỏ giọt đều từ một lỗ hẹp."
+            },
+            {
+              "id": "pt-mf-p2-s2",
+              "en": "In fourteenth-century Europe, towering mechanical cathedral clocks introduced the verge-and-foliot escapement, ringing bells across market towns even though they had no minute hands and drifted by fifteen minutes daily.",
+              "vi": "Ở châu Âu thế kỷ 14, các đồng hồ cơ khí khổng lồ trên tháp nhà thờ đưa vào cơ cấu hồi trục–thanh ngang, gióng chuông khắp phố chợ dù chưa có kim phút và sai số 15 phút mỗi ngày."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-mf-p2-b",
+          "sentences": [
+            {
+              "id": "pt-mf-p2-s3",
+              "en": "Precision at sea remained an urgent maritime crisis until eighteenth-century British carpenter John Harrison built the H4 marine chronometer, which resisted pitching waves and temperature swings well enough to determine longitude accurately.",
+              "vi": "Độ chính xác trên biển vẫn là cuộc khủng hoảng hàng hải cấp bách cho tới khi thợ mộc Anh thế kỷ 18 John Harrison chế tạo đồng hồ hàng hải H4 chống chọi sóng lắc và biến đổi nhiệt độ đủ chuẩn để xác định kinh độ chính xác."
+            },
+            {
+              "id": "pt-mf-p2-s4",
+              "en": "Finally, in 1955—the mid-twentieth century—physicists Louis Essen and Jack Parry built the first caesium atomic clock in England, inaugurating sub-second accuracy that now underpins GPS satellites and global banking networks.",
+              "vi": "Cuối cùng vào năm 1955—giữa thế kỷ 20—hai nhà vật lý Louis Essen và Jack Parry chế tạo chiếc đồng hồ nguyên tử caesium đầu tiên tại Anh, mở ra độ chính xác dưới giây làm nền tảng cho vệ tinh GPS và mạng ngân hàng toàn cầu hiện nay."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-mf-q6",
+          "number": 6,
+          "type": "matching-features",
+          "prompt": "Solved the navigational problem of calculating longitude aboard rolling ships.",
+          "answer": "C",
+          "evidenceQuote": "eighteenth-century British carpenter John Harrison built the H4 marine chronometer ... determine longitude accurately.",
+          "evidenceSentenceId": "pt-mf-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "calculating longitude aboard rolling ships",
+              "inPassage": "resisted pitching waves ... determine longitude accurately",
+              "meaningVi": "xác định kinh độ chính xác trên tàu lắc"
+            }
+          ],
+          "explanation": "Thế kỷ 18 tại Anh (John Harrison chế tạo H4) giải quyết bài toán đo kinh độ trên biển → chọn C."
+        },
+        {
+          "id": "pt-mf-q7",
+          "number": 7,
+          "type": "matching-features",
+          "prompt": "Enabled nighttime time measurement by monitoring a steady flow of water.",
+          "answer": "A",
+          "evidenceQuote": "ancient Egyptian and Greek engineers measured nighttime intervals using stone water clocks",
+          "evidenceSentenceId": "pt-mf-p2-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "steady flow of water",
+              "inPassage": "how steadily water dripped from a narrow aperture",
+              "meaningVi": "dòng nước nhỏ giọt đều"
+            }
+          ],
+          "explanation": "Ai Cập & Hy Lạp cổ đại dùng đồng hồ nước (clepsydras) đo giờ ban đêm → chọn A."
+        },
+        {
+          "id": "pt-mf-q8",
+          "number": 8,
+          "type": "matching-features",
+          "prompt": "Introduced the atomic standard essential to modern GPS satellite navigation.",
+          "answer": "D",
+          "evidenceQuote": "in 1955—the mid-twentieth century—... built the first caesium atomic clock ... underpins GPS satellites",
+          "evidenceSentenceId": "pt-mf-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "modern GPS satellite navigation",
+              "inPassage": "underpins GPS satellites",
+              "meaningVi": "làm nền tảng cho vệ tinh GPS"
+            }
+          ],
+          "explanation": "Giữa thế kỷ 20 (1955) ra đời đồng hồ nguyên tử caesium làm nền tảng cho GPS → chọn D."
+        },
+        {
+          "id": "pt-mf-q9",
+          "number": 9,
+          "type": "matching-features",
+          "prompt": "Public tower clocks sounded bells for townspeople despite losing up to a quarter-hour per day.",
+          "answer": "B",
+          "evidenceQuote": "fourteenth-century Europe ... ringing bells across market towns even though they ... drifted by fifteen minutes daily.",
+          "evidenceSentenceId": "pt-mf-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "a quarter-hour per day",
+              "inPassage": "fifteen minutes daily",
+              "meaningVi": "15 phút mỗi ngày"
+            }
+          ],
+          "explanation": "Châu Âu thế kỷ 14 có đồng hồ tháp nhà thờ gióng chuông nhưng sai số 15 phút (quarter-hour) mỗi ngày → chọn B."
+        },
+        {
+          "id": "pt-mf-q10",
+          "number": 10,
+          "type": "matching-features",
+          "prompt": "Produced gear-driven public timepieces that lacked minute hands.",
+          "answer": "B",
+          "evidenceQuote": "fourteenth-century Europe, towering mechanical cathedral clocks ... even though they had no minute hands",
+          "evidenceSentenceId": "pt-mf-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "lacked minute hands",
+              "inPassage": "had no minute hands",
+              "meaningVi": "chưa có kim phút"
+            }
+          ],
+          "explanation": "Đồng hồ cơ khí tháp nhà thờ châu Âu thế kỷ 14 chưa có kim phút → chọn B (dùng lại chữ B!)."
+        }
+      ]
+    }
+  ],
+  "drillCount": 2,
+  "questionCount": 10
+}

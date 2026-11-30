@@ -1,0 +1,516 @@
+{
+  "id": "actual-2025-test-1-listening",
+  "title": "Recent Actual IELTS 2025 — Test 1 (Listening)",
+  "series": "Recent Actual",
+  "bookLabel": "Actual 2025",
+  "year": 2025,
+  "difficulty": "Band 7.0–8.0",
+  "totalQuestions": 12,
+  "durationMinutes": 30,
+  "description": "Đề Listening xu hướng thi thật 2025 gồm 4 Part (Đặt phòng Eco-Lodge, Bảo tàng Hàng hải, Thảo luận Giáo dục Song ngữ, Bài giảng Robot Mô phỏng Sinh học Biển sâu).",
+  "parts": [
+    {
+      "id": "a25-l1-p1",
+      "partNumber": 1,
+      "title": "Part 1: Pinecrest Eco-Lodge Weekend Reservation",
+      "context": "A traveler calls an eco-lodge in Scotland to book a cabin and ask about guided forest walks.",
+      "durationSec": 80,
+      "script": [
+        {
+          "id": "a25-l1-p1-l1",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Pinecrest Eco-Lodge, Gavin speaking. How may I help?",
+          "vi": "Pinecrest Eco-Lodge, Gavin nghe máy. Tôi có thể giúp gì ạ?"
+        },
+        {
+          "id": "a25-l1-p1-l2",
+          "speaker": "Guest",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Hello, I'd like to reserve a timber cabin for two nights starting Friday the fourteenth of August. Originally we planned on the seventh, but my sister couldn't get leave.",
+          "vi": "Xin chào, tôi muốn đặt một căn nhà gỗ hai đêm bắt đầu từ thứ Sáu ngày 14 tháng Tám. Ban đầu chúng tôi tính đi ngày 7 nhưng em gái tôi không xin nghỉ phép được.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            1
+          ]
+        },
+        {
+          "id": "a25-l1-p1-l3",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "No problem, the fourteenth is available. Our Riverside Cabin is one hundred and forty pounds per night, which covers organic breakfast and bicycle hire.",
+          "vi": "Không vấn đề gì, ngày 14 còn phòng. Nhà gỗ Ven Sông giá 140 bảng một đêm, đã gồm bữa sáng hữu cơ và thuê xe đạp.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            2
+          ]
+        },
+        {
+          "id": "a25-l1-p1-l4",
+          "speaker": "Guest",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Lovely! Do we need to pay a deposit right away?",
+          "vi": "Tuyệt quá! Chúng tôi có cần đặt cọc ngay không?"
+        },
+        {
+          "id": "a25-l1-p1-l5",
+          "speaker": "Manager",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Just a fifty-pound refundable deposit, and our postcode for your sat-nav is PH22 1RT—near the stone bridge.",
+          "vi": "Chỉ cần đặt cọc hoàn lại 50 bảng, và mã bưu chính cho định vị xe là PH22 1RT—gần cây cầu đá.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a25-l1-p2",
+      "partNumber": 2,
+      "title": "Part 2: Maritime Heritage Exhibition Audio Guide",
+      "context": "A museum curator introduces three newly renovated galleries inside the National Maritime Wing.",
+      "durationSec": 75,
+      "script": [
+        {
+          "id": "a25-l1-p2-l1",
+          "speaker": "Curator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Welcome to the newly renovated Maritime Heritage Wing. In Gallery One, you'll find authentic nineteenth-century brass compasses salvaged from merchant vessels—note that flash photography is strictly forbidden here to preserve original parchment charts.",
+          "vi": "Chào mừng đến khu Di sản Hàng hải mới cải tạo. Tại Phòng 1 có các la bàn đồng thế kỷ 19 trục vớt từ tàu buôn—lưu ý tuyệt đối cấm chụp đèn flash để bảo quản hải đồ da dê gốc.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            4
+          ]
+        },
+        {
+          "id": "a25-l1-p2-l2",
+          "speaker": "Curator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Moving to Gallery Two, our interactive storm simulator used to be restricted to school groups, but starting this spring it is open to all ticket holders every half hour.",
+          "vi": "Sang Phòng 2, phòng mô phỏng bão tương tác trước đây chỉ dành cho đoàn học sinh, nhưng từ mùa xuân này đã mở cho mọi khách có vé mỗi nửa giờ.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            5
+          ]
+        },
+        {
+          "id": "a25-l1-p2-l3",
+          "speaker": "Curator",
+          "voiceGender": "female",
+          "accent": "en-GB",
+          "text": "Before leaving, visit the Harbor Rooftop Deck—the view of the working dry docks is complimentary with your general admission wristband.",
+          "vi": "Trước khi ra về, hãy ghé Sân thượng Cảng—tầm nhìn xuống ụ tàu đang hoạt động được miễn phí kèm vòng tay vé phổ thông.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a25-l1-p3",
+      "partNumber": 3,
+      "title": "Part 3: Seminar — Bilingual Primary Education Study",
+      "context": "Two education postgraduates discuss designing classroom interviews for their dissertation.",
+      "durationSec": 75,
+      "script": [
+        {
+          "id": "a25-l1-p3-l1",
+          "speaker": "Maya",
+          "voiceGender": "female",
+          "accent": "en-US",
+          "text": "Sam, Dr. Lin suggested we trim our teacher questionnaire from forty questions down to twenty so staff actually complete it before half-term.",
+          "vi": "Sam ơi, Tiến sĩ Lin khuyên rút bảng hỏi giáo viên từ 40 xuống 20 câu để thầy cô thực sự làm hết trước kỳ nghỉ giữa kỳ.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            7
+          ]
+        },
+        {
+          "id": "a25-l1-p3-l2",
+          "speaker": "Sam",
+          "voiceGender": "male",
+          "accent": "en-GB",
+          "text": "Makes sense. Also, rather than filming eight-year-olds in class—which requires complex parental consent—let's record audio-only reading sessions and keep every student's name anonymous.",
+          "vi": "Hợp lý đấy. Ngoài ra, thay vì quay phim học sinh 8 tuổi trong lớp—vốn cần giấy đồng thuận phức tạp của phụ huynh—hãy chỉ ghi âm buổi đọc và ẩn danh tên mọi học sinh.",
+          "isAnswerCue": true,
+          "isDistractor": true,
+          "questionNumbers": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a25-l1-p4",
+      "partNumber": 4,
+      "title": "Part 4: Lecture — Bio-Inspired Deep-Sea Robotics",
+      "context": "A marine engineering lecturer explains how jellyfish and octopus anatomy inspires soft underwater robots.",
+      "durationSec": 85,
+      "script": [
+        {
+          "id": "a25-l1-p4-l1",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Conventional steel submarines are heavy, noisy, and frighten shy marine species during coral-reef surveys.",
+          "vi": "Tàu ngầm thép truyền thống nặng nề, ồn ào và làm hoảng sợ các loài sinh vật biển nhút nhát trong lúc khảo sát rạn san hô."
+        },
+        {
+          "id": "a25-l1-p4-l2",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "To solve this, marine engineers have turned to soft silicone robots modeled on the graceful pulsing motion of jellyfish, allowing silent propulsion through delicate reefs.",
+          "vi": "Để giải quyết vấn đề này, kỹ sư biển đã chuyển sang robot silicon mềm mô phỏng chuyển động co bóp uyển chuyển của sứa biển, giúp di chuyển êm ái qua các rạn san hô mong manh.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            10
+          ]
+        },
+        {
+          "id": "a25-l1-p4-l3",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "Unlike rigid metal hulls that risk crushing under extreme abyssal pressure, fluid-filled soft actuators equalize internal pressure naturally, eliminating bulky titanium casings.",
+          "vi": "Khác với vỏ kim loại cứng dễ bị ép nát dưới áp suất đáy sâu cực lớn, cơ cấu mềm chứa chất lỏng tự cân bằng áp suất bên trong, loại bỏ lớp vỏ titan cồng kềnh.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            11
+          ]
+        },
+        {
+          "id": "a25-l1-p4-l4",
+          "speaker": "Lecturer",
+          "voiceGender": "male",
+          "accent": "en-US",
+          "text": "The remaining engineering bottleneck is battery endurance, since lithium cells lose efficiency rapidly in near-freezing deep-ocean water.",
+          "vi": "Nút thắt kỹ thuật còn lại là thời lượng pin, vì pin lithium giảm hiệu suất nhanh chóng trong nước biển sâu gần đóng băng.",
+          "isAnswerCue": true,
+          "questionNumbers": [
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "questionGroups": [
+    {
+      "id": "a25-l1-g1",
+      "passageOrPartIndex": 0,
+      "title": "Part 1 • Questions 1–3 (Booking Notes)",
+      "questionRange": "1–3",
+      "type": "fill-blank",
+      "instruction": "Write ONE WORD AND/OR A NUMBER for each answer.",
+      "wordLimit": "ONE WORD AND/OR A NUMBER",
+      "questions": [
+        {
+          "id": "a25-l1-q1",
+          "number": 1,
+          "prompt": "Check-in date confirmed: August _______",
+          "correctAnswer": "14",
+          "acceptedAnswers": [
+            "14",
+            "14th",
+            "fourteenth"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Bẫy ngày dự định cũ (7th vs 14th)",
+            "answerReasonVi": "Ngày 7/8 là dự định cũ bị hủy ('Originally we planned on the seventh'); ngày đặt chính thức là 14/8.",
+            "evidenceQuote": "starting Friday the fourteenth of August. Originally we planned on the seventh",
+            "evidenceId": "a25-l1-p1-l2",
+            "passageOrPartIndex": 0,
+            "distractorNoteVi": "Cẩn thận bẫy 'Originally we planned on the seventh'!"
+          }
+        },
+        {
+          "id": "a25-l1-q2",
+          "number": 2,
+          "prompt": "Nightly rate (£140) includes organic breakfast and _______ hire.",
+          "correctAnswer": "bicycle",
+          "acceptedAnswers": [
+            "bicycle",
+            "bike"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Dịch vụ bao gồm",
+            "answerReasonVi": "Quản lý nêu rõ 'covers organic breakfast and bicycle hire' → 'bicycle'.",
+            "evidenceQuote": "covers organic breakfast and bicycle hire.",
+            "evidenceId": "a25-l1-p1-l3",
+            "passageOrPartIndex": 0
+          }
+        },
+        {
+          "id": "a25-l1-q3",
+          "number": 3,
+          "prompt": "Refundable deposit required: £ _______",
+          "correctAnswer": "50",
+          "acceptedAnswers": [
+            "50",
+            "fifty"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 1 — Số tiền đặt cọc",
+            "answerReasonVi": "Tiền cọc hoàn lại là 'fifty-pound refundable deposit' → '50'.",
+            "evidenceQuote": "Just a fifty-pound refundable deposit",
+            "evidenceId": "a25-l1-p1-l5",
+            "passageOrPartIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "a25-l1-g2",
+      "passageOrPartIndex": 1,
+      "title": "Part 2 • Questions 4–6 (Maritime Museum)",
+      "questionRange": "4–6",
+      "type": "mcq-single",
+      "instruction": "Choose the correct letter, A, B, or C.",
+      "questions": [
+        {
+          "id": "a25-l1-q4",
+          "number": 4,
+          "prompt": "Why is flash photography banned in Gallery One?",
+          "options": [
+            {
+              "key": "A",
+              "label": "To protect fragile original parchment charts"
+            },
+            {
+              "key": "B",
+              "label": "To prevent glare off the brass compasses"
+            },
+            {
+              "key": "C",
+              "label": "To avoid distracting school tour guides"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": {
+            "ruleOrType": "Part 2 — Mục đích quy định bảo tàng",
+            "answerReasonVi": "Cấm đèn flash 'to preserve original parchment charts' → A.",
+            "evidenceQuote": "flash photography is strictly forbidden here to preserve original parchment charts.",
+            "evidenceId": "a25-l1-p2-l1",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "a25-l1-q5",
+          "number": 5,
+          "prompt": "Who can now access the Gallery Two storm simulator?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Only booked school groups"
+            },
+            {
+              "key": "B",
+              "label": "All museum ticket holders every 30 minutes"
+            },
+            {
+              "key": "C",
+              "label": "Annual museum members only"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 2 — Bẫy quy định cũ ('used to be restricted')",
+            "answerReasonVi": "Trước kia chỉ cho đoàn học sinh (A — distractor), từ mùa xuân này mở cho mọi khách có vé mỗi nửa giờ → B.",
+            "evidenceQuote": "starting this spring it is open to all ticket holders every half hour.",
+            "evidenceId": "a25-l1-p2-l2",
+            "passageOrPartIndex": 1
+          }
+        },
+        {
+          "id": "a25-l1-q6",
+          "number": 6,
+          "prompt": "What is stated about the Harbor Rooftop Deck?",
+          "options": [
+            {
+              "key": "A",
+              "label": "It requires a £5 upgrade ticket."
+            },
+            {
+              "key": "B",
+              "label": "It is free with a general admission wristband."
+            },
+            {
+              "key": "C",
+              "label": "It closes during dry-dock repairs."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 2 — Paraphrase ('complimentary' = free)",
+            "answerReasonVi": "Sân thượng cảng 'is complimentary with your general admission wristband' → B.",
+            "evidenceQuote": "the view of the working dry docks is complimentary with your general admission wristband.",
+            "evidenceId": "a25-l1-p2-l3",
+            "passageOrPartIndex": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a25-l1-g3",
+      "passageOrPartIndex": 2,
+      "title": "Part 3 • Questions 7–9 (Research Planning)",
+      "questionRange": "7–9",
+      "type": "mcq-single",
+      "instruction": "Choose the correct letter, A, B, or C.",
+      "questions": [
+        {
+          "id": "a25-l1-q7",
+          "number": 7,
+          "prompt": "Why did Dr. Lin advise shortening the teacher questionnaire to 20 questions?",
+          "options": [
+            {
+              "key": "A",
+              "label": "To reduce printing expenses"
+            },
+            {
+              "key": "B",
+              "label": "To improve completion rates before half-term"
+            },
+            {
+              "key": "C",
+              "label": "Because twenty questions were irrelevant"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 3 — Lý do rút gọn bảng hỏi",
+            "answerReasonVi": "Rút xuống 20 câu 'so staff actually complete it before half-term' → B.",
+            "evidenceQuote": "trim our teacher questionnaire from forty questions down to twenty so staff actually complete it before half-term.",
+            "evidenceId": "a25-l1-p3-l1",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "a25-l1-q8",
+          "number": 8,
+          "prompt": "Why do the students decide NOT to film children in class?",
+          "options": [
+            {
+              "key": "A",
+              "label": "The school lacks video cameras."
+            },
+            {
+              "key": "B",
+              "label": "Filming requires complicated parental consent paperwork."
+            },
+            {
+              "key": "C",
+              "label": "Children refuse to speak on camera."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": {
+            "ruleOrType": "Part 3 — Biện pháp nghiên cứu",
+            "answerReasonVi": "Sam giải thích không quay phim vì 'requires complex parental consent' → B.",
+            "evidenceQuote": "rather than filming eight-year-olds in class—which requires complex parental consent",
+            "evidenceId": "a25-l1-p3-l2",
+            "passageOrPartIndex": 2
+          }
+        },
+        {
+          "id": "a25-l1-q9",
+          "number": 9,
+          "prompt": "What method will they use instead for student reading sessions?",
+          "options": [
+            {
+              "key": "A",
+              "label": "Audio-only recordings with anonymous names"
+            },
+            {
+              "key": "B",
+              "label": "Written essays graded by parents"
+            },
+            {
+              "key": "C",
+              "label": "Online video calls after school"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": {
+            "ruleOrType": "Part 3 — Phương án thay thế",
+            "answerReasonVi": "Sam đề xuất 'record audio-only reading sessions and keep every student's name anonymous' → A.",
+            "evidenceQuote": "let's record audio-only reading sessions and keep every student's name anonymous.",
+            "evidenceId": "a25-l1-p3-l2",
+            "passageOrPartIndex": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "a25-l1-g4",
+      "passageOrPartIndex": 3,
+      "title": "Part 4 • Questions 10–12 (Deep-Sea Robotics Lecture)",
+      "questionRange": "10–12",
+      "type": "fill-blank",
+      "instruction": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+      "wordLimit": "ONE WORD ONLY",
+      "questions": [
+        {
+          "id": "a25-l1-q10",
+          "number": 10,
+          "prompt": "Soft silicone robots imitate the pulsing propulsion of _______ to move silently over reefs.",
+          "correctAnswer": "jellyfish",
+          "acceptedAnswers": [
+            "jellyfish"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Lecture Note Completion",
+            "answerReasonVi": "Bài giảng nêu 'modeled on the graceful pulsing motion of jellyfish' → 'jellyfish'.",
+            "evidenceQuote": "soft silicone robots modeled on the graceful pulsing motion of jellyfish",
+            "evidenceId": "a25-l1-p4-l2",
+            "passageOrPartIndex": 3
+          }
+        },
+        {
+          "id": "a25-l1-q11",
+          "number": 11,
+          "prompt": "Fluid-filled actuators equalize pressure naturally, removing the need for heavy _______ casings.",
+          "correctAnswer": "titanium",
+          "acceptedAnswers": [
+            "titanium"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Vật liệu",
+            "answerReasonVi": "Giảng viên nói 'eliminating bulky titanium casings' → 'titanium'.",
+            "evidenceQuote": "eliminating bulky titanium casings.",
+            "evidenceId": "a25-l1-p4-l3",
+            "passageOrPartIndex": 3
+          }
+        },
+        {
+          "id": "a25-l1-q12",
+          "number": 12,
+          "prompt": "The main unresolved technical challenge is _______ endurance in near-freezing water.",
+          "correctAnswer": "battery",
+          "acceptedAnswers": [
+            "battery"
+          ],
+          "explanation": {
+            "ruleOrType": "Part 4 — Hạn chế kỹ thuật",
+            "answerReasonVi": "Câu cuối nêu 'The remaining engineering bottleneck is battery endurance' → 'battery'.",
+            "evidenceQuote": "The remaining engineering bottleneck is battery endurance, since lithium cells lose efficiency rapidly",
+            "evidenceId": "a25-l1-p4-l4",
+            "passageOrPartIndex": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "id": "reading-ynng",
+  "skill": "reading",
+  "order": 2,
+  "title": "Yes / No / Not Given (Quan điểm & Lập luận Tác giả)",
+  "shortTitle": "Yes / No / Not Given",
+  "badge": "Reading • Dạng 2/7",
+  "subtitle": "Nhận diện đúng thái độ, đánh giá và lập luận của tác giả (thường xuất hiện ở Passage 3)",
+  "file": "reading-ynng.json",
+  "strategy": {
+    "summary5s": "Tập trung vào THÁI ĐỘ & QUAN ĐIỂM CỦA TÁC GIẢ (writer's claims/views), tách bạch rõ giữa điều tác giả đồng tình với ý kiến của người khác mà tác giả chỉ trích dẫn để phản biện.",
+    "inOrder": true,
+    "orderNoteVi": "Đáp án đi THEO THỨ TỰ đoạn văn. Rất hay xuất hiện ở Passage 3 nơi tác giả trình bày lập luận phức tạp.",
+    "steps": [
+      {
+        "title": "Bước 1 — Phân biệt 'Ý kiến người khác' vs 'Quan điểm tác giả'",
+        "detailVi": "Các cụm 'Critics argue...', 'Many assume...' là ý của người khác; hãy đọc tiếp chữ 'However / Yet / In reality' để tìm lập trường thật của tác giả."
+      },
+      {
+        "title": "Bước 2 — Đọc kỹ động từ tình thái & trạng từ đánh giá",
+        "detailVi": "Chú ý sắc thái của 'merely, overstated, misguided, compelling, indispensable, premature' — chỉ 1 tính từ có thể đảo YES thành NO."
+      },
+      {
+        "title": "Bước 3 — Kiểm tra phạm vi cam kết của tác giả",
+        "detailVi": "Nếu tác giả chỉ nêu 1 hiện tượng mà không đánh giá tốt/xấu hay không dự đoán tương lai như câu hỏi đặt ra → chọn NOT GIVEN."
+      }
+    ],
+    "classicTraps": [
+      {
+        "title": "Bẫy trích dẫn ý kiến đối lập",
+        "detailVi": "Câu hỏi trích đúng ý của 'Some economists claim...' nhưng tác giả ngay câu sau bác bỏ nó → quan điểm tác giả là NO!"
+      },
+      {
+        "title": "Bẫy sắc thái mức độ (unlikely vs impossible)",
+        "detailVi": "Tác giả nói 'unlikely to succeed soon' nhưng câu hỏi khẳng định 'completely impossible' → NO."
+      },
+      {
+        "title": "Điền nhầm TRUE/FALSE thay vì YES/NO",
+        "detailVi": "Trong phòng thi thật, đề yêu cầu YES/NO/NOT GIVEN nhưng thí sinh viết TRUE/FALSE sẽ mất điểm — hệ thống này khóa đúng nút YES/NO/NOT GIVEN để rèn phản xạ."
+      }
+    ],
+    "keySignals": [
+      "However / Yet / Nevertheless",
+      "unfortunately / arguably / misguided",
+      "fails to account for",
+      "it is premature to conclude"
+    ]
+  },
+  "passages": [
+    {
+      "id": "pt-ynng-p1",
+      "title": "Passage 1: Are Open-Plan Offices Helping Collaboration?",
+      "topic": "Workplace Psychology",
+      "instruction": "Do the following statements agree with the views of the writer? Choose YES, NO, or NOT GIVEN.",
+      "paragraphs": [
+        {
+          "id": "pt-ynng-p1-a",
+          "sentences": [
+            {
+              "id": "pt-ynng-p1-s1",
+              "en": "For two decades, corporate architects championed wall-free open-plan offices on the assumption that removing partitions would spark spontaneous creativity.",
+              "vi": "Suốt hai thập kỷ, các kiến trúc sư doanh nghiệp cổ vũ văn phòng mở không vách ngăn dựa trên giả định rằng dỡ bỏ vách ngăn sẽ khơi dậy sáng tạo tự phát."
+            },
+            {
+              "id": "pt-ynng-p1-s2",
+              "en": "In practice, however, empirical tracking studies paint a far less flattering picture: when walls disappear, face-to-face dialogue actually drops by roughly 70 percent as employees put on noise-canceling headphones and retreat into instant messaging.",
+              "vi": "Tuy nhiên trên thực tế, các nghiên cứu thực nghiệm vẽ nên bức tranh kém tươi sáng hơn nhiều: khi vách ngăn biến mất, trao đổi trực diện thực chất giảm khoảng 70% vì nhân viên đeo tai nghe chống ồn và thu mình vào tin nhắn nhanh."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-ynng-p1-b",
+          "sentences": [
+            {
+              "id": "pt-ynng-p1-s3",
+              "en": "This does not mean companies must return to dreary 1980s cubicles; rather, sensible workplace design should offer acoustic variety—quiet libraries for deep focus alongside small huddle rooms for genuine teamwork.",
+              "vi": "Điều này không có nghĩa các công ty phải quay lại các ô bàn buồn tẻ thập niên 1980; thay vào đó, thiết kế văn phòng hợp lý cần đa dạng âm học—thư viện yên tĩnh cho tập trung sâu bên cạnh phòng họp nhỏ cho làm việc nhóm thực sự."
+            },
+            {
+              "id": "pt-ynng-p1-s4",
+              "en": "Until executives stop prioritizing real-estate density over cognitive ergonomics, dissatisfaction with office environments will remain widespread.",
+              "vi": "Chừng nào lãnh đạo chưa ngừng đặt mật độ mặt bằng lên trên công thái học nhận thức, sự bất mãn với môi trường văn phòng sẽ vẫn phổ biến."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-ynng-q1",
+          "number": 1,
+          "type": "ynng",
+          "prompt": "Open-plan offices have successfully achieved the collaborative benefits that architects originally promised.",
+          "answer": "NO",
+          "evidenceQuote": "when walls disappear, face-to-face dialogue actually drops by roughly 70 percent",
+          "evidenceSentenceId": "pt-ynng-p1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "successfully achieved collaborative benefits",
+              "inPassage": "paint a far less flattering picture ... dialogue drops by 70%",
+              "meaningVi": "thực tế trao đổi trực diện giảm tới 70%"
+            }
+          ],
+          "explanation": "Tác giả bác bỏ giả định của kiến trúc sư bằng 'In practice, however... face-to-face dialogue actually drops by roughly 70 percent' → NO.",
+          "trapNoteVi": "Bẫy trích dẫn ý kiến kiến trúc sư ở câu 1!"
+        },
+        {
+          "id": "pt-ynng-q2",
+          "number": 2,
+          "type": "ynng",
+          "prompt": "Organizations should revert to traditional 1980s-style cubicles to restore productivity.",
+          "answer": "NO",
+          "evidenceQuote": "This does not mean companies must return to dreary 1980s cubicles",
+          "evidenceSentenceId": "pt-ynng-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "revert to traditional 1980s-style cubicles",
+              "inPassage": "does not mean companies must return to dreary 1980s cubicles",
+              "meaningVi": "không có nghĩa phải quay lại ô bàn thập niên 1980"
+            }
+          ],
+          "explanation": "Tác giả nói thẳng 'This does not mean companies must return to dreary 1980s cubicles' mà khuyên tạo đa dạng không gian âm học → NO."
+        },
+        {
+          "id": "pt-ynng-q3",
+          "number": 3,
+          "type": "ynng",
+          "prompt": "Providing both quiet focus zones and small meeting rooms is a smarter approach to office layout.",
+          "answer": "YES",
+          "evidenceQuote": "sensible workplace design should offer acoustic variety—quiet libraries for deep focus alongside small huddle rooms for genuine teamwork.",
+          "evidenceSentenceId": "pt-ynng-p1-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "smarter approach",
+              "inPassage": "sensible workplace design",
+              "meaningVi": "thiết kế văn phòng hợp lý"
+            }
+          ],
+          "explanation": "Tác giả dùng tính từ đánh giá tích cực 'sensible workplace design' cho mô hình kết hợp khu yên tĩnh và phòng họp nhỏ → YES."
+        },
+        {
+          "id": "pt-ynng-q4",
+          "number": 4,
+          "type": "ynng",
+          "prompt": "Noise-canceling headphones are significantly more expensive for companies to subsidize than soundproof booths.",
+          "answer": "NOT GIVEN",
+          "evidenceQuote": "employees put on noise-canceling headphones and retreat into instant messaging.",
+          "evidenceSentenceId": "pt-ynng-p1-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "more expensive ... than soundproof booths",
+              "inPassage": "put on noise-canceling headphones",
+              "meaningVi": "không hề nhắc chi phí tai nghe hay buồng cách âm"
+            }
+          ],
+          "explanation": "Bài chỉ nhắc nhân viên tự đeo tai nghe chống ồn, không hề đề cập hay so sánh chi phí tài trợ tai nghe với buồng cách âm → NOT GIVEN."
+        }
+      ]
+    },
+    {
+      "id": "pt-ynng-p2",
+      "title": "Passage 2: Should Museums Return Cultural Artifacts?",
+      "topic": "Culture & Ethics",
+      "instruction": "Do the following statements agree with the claims of the writer? Choose YES, NO, or NOT GIVEN.",
+      "paragraphs": [
+        {
+          "id": "pt-ynng-p2-a",
+          "sentences": [
+            {
+              "id": "pt-ynng-p2-s1",
+              "en": "Defenders of encyclopedic museums often contend that keeping historic artifacts in major Western capitals guarantees superior conservation and global visibility.",
+              "vi": "Những người bảo vệ các bảo tàng bách khoa thường cho rằng giữ hiện vật lịch sử tại các thủ đô lớn phương Tây đảm bảo bảo quản tốt hơn và độ phủ toàn cầu."
+            },
+            {
+              "id": "pt-ynng-p2-s2",
+              "en": "Yet this argument grows increasingly hollow as countries of origin build state-of-the-art climate-controlled museums fully capable of safeguarding their own heritage.",
+              "vi": "Nhưng lập luận này ngày càng trở nên sáo rỗng khi các quốc gia nguồn xây dựng những bảo tàng điều hòa khí hậu tối tân hoàn toàn đủ năng lực bảo vệ di sản của chính họ."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-ynng-p2-b",
+          "sentences": [
+            {
+              "id": "pt-ynng-p2-s3",
+              "en": "Long-term digital sharing and rotating international loans offer a constructive middle ground, allowing source communities to reclaim legal ownership while still sharing masterpieces with overseas audiences.",
+              "vi": "Chia sẻ số hóa dài hạn và cho mượn luân phiên quốc tế mang lại điểm cân bằng mang tính xây dựng, cho phép cộng đồng gốc lấy lại quyền sở hữu pháp lý trong khi vẫn chia sẻ kiệt tác với công chúng nước ngoài."
+            },
+            {
+              "id": "pt-ynng-p2-s4",
+              "en": "Ignoring repatriation requests altogether risks eroding public trust in the very institutions meant to celebrate human history.",
+              "vi": "Phớt lờ hoàn toàn các yêu cầu hồi hương cổ vật có nguy cơ làm xói mòn lòng tin công chúng đối với chính các thiết chế vốn sinh ra để tôn vinh lịch sử nhân loại."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-ynng-q5",
+          "number": 5,
+          "type": "ynng",
+          "prompt": "The writer finds the conservation argument for keeping artifacts in Western capitals increasingly unconvincing.",
+          "answer": "YES",
+          "evidenceQuote": "Yet this argument grows increasingly hollow as countries of origin build state-of-the-art climate-controlled museums",
+          "evidenceSentenceId": "pt-ynng-p2-s2",
+          "paraphraseMap": [
+            {
+              "inQuestion": "increasingly unconvincing",
+              "inPassage": "grows increasingly hollow",
+              "meaningVi": "ngày càng trở nên sáo rỗng / thiếu thuyết phục"
+            }
+          ],
+          "explanation": "Từ 'increasingly hollow' thể hiện trực tiếp thái độ đánh giá lập luận bảo quản của các bảo tàng phương Tây là ngày càng thiếu sức thuyết phục → YES."
+        },
+        {
+          "id": "pt-ynng-q6",
+          "number": 6,
+          "type": "ynng",
+          "prompt": "Returning legal ownership to source countries makes it impossible for overseas visitors to ever view those artworks.",
+          "answer": "NO",
+          "evidenceQuote": "allowing source communities to reclaim legal ownership while still sharing masterpieces with overseas audiences.",
+          "evidenceSentenceId": "pt-ynng-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "makes it impossible",
+              "inPassage": "while still sharing masterpieces with overseas audiences",
+              "meaningVi": "vẫn có thể chia sẻ qua hình thức cho mượn luân phiên"
+            }
+          ],
+          "explanation": "Tác giả nêu rõ giải pháp cho mượn luân phiên quốc tế giúp cộng đồng gốc giữ quyền sở hữu pháp lý mà vẫn chia sẻ tác phẩm với khán giả quốc tế → NO."
+        },
+        {
+          "id": "pt-ynng-q7",
+          "number": 7,
+          "type": "ynng",
+          "prompt": "Digital 3D scans of historic statues attract larger online audiences than physical gallery exhibitions.",
+          "answer": "NOT GIVEN",
+          "evidenceQuote": "Long-term digital sharing and rotating international loans offer a constructive middle ground",
+          "evidenceSentenceId": "pt-ynng-p2-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "attract larger online audiences",
+              "inPassage": "Long-term digital sharing",
+              "meaningVi": "không có số liệu so sánh lượng khán giả online vs trực tiếp"
+            }
+          ],
+          "explanation": "Tác giả nhắc 'digital sharing' như một giải pháp tích cực nhưng không hề so sánh lượng người xem bản quét 3D với triển lãm trực tiếp → NOT GIVEN."
+        },
+        {
+          "id": "pt-ynng-q8",
+          "number": 8,
+          "type": "ynng",
+          "prompt": "Refusing to engage with repatriation requests could damage the credibility of major museums.",
+          "answer": "YES",
+          "evidenceQuote": "Ignoring repatriation requests altogether risks eroding public trust in the very institutions meant to celebrate human history.",
+          "evidenceSentenceId": "pt-ynng-p2-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "damage the credibility",
+              "inPassage": "risks eroding public trust",
+              "meaningVi": "có nguy cơ làm xói mòn lòng tin công chúng"
+            }
+          ],
+          "explanation": "Tác giả cảnh báo phớt lờ yêu cầu hồi hương có nguy cơ xói mòn niềm tin công chúng vào các bảo tàng → YES."
+        }
+      ]
+    },
+    {
+      "id": "pt-ynng-p3",
+      "title": "Passage 3: The Myth of Endless Multitasking",
+      "topic": "Cognitive Science",
+      "instruction": "Do the following statements agree with the views of the writer? Choose YES, NO, or NOT GIVEN.",
+      "paragraphs": [
+        {
+          "id": "pt-ynng-p3-a",
+          "sentences": [
+            {
+              "id": "pt-ynng-p3-s1",
+              "en": "Modern job advertisements routinely praise 'skilled multitaskers,' yet cognitive neuroscientists have known for years that the human prefrontal cortex does not execute two demanding mental tasks simultaneously.",
+              "vi": "Các tin tuyển dụng hiện đại thường xuyên ca ngợi 'người đa nhiệm giỏi', nhưng các nhà khoa học thần kinh nhận thức từ lâu biết rằng vỏ não trước trán của con người không thực hiện đồng thời hai tác vụ trí óc đòi hỏi cao."
+            },
+            {
+              "id": "pt-ynng-p3-s2",
+              "en": "What feels like seamless multitasking is actually rapid task-switching, and every switch imposes an invisible 'attention residue' penalty that slows comprehension and multiplies errors.",
+              "vi": "Điều tưởng như đa nhiệm mượt mà thực chất là chuyển đổi tác vụ liên tục, và mỗi lần chuyển gây ra khoản tổn thất vô hình gọi là 'dư lượng chú ý' làm chậm khả năng hiểu và nhân lên lỗi sai."
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "id": "pt-ynng-p3-b",
+          "sentences": [
+            {
+              "id": "pt-ynng-p3-s3",
+              "en": "Ironically, chronic heavy multitaskers consistently overestimate their own efficiency while performing worse on memory-filtering tests than peers who work on one project at a time.",
+              "vi": "Trớ trêu thay, những người thường xuyên đa nhiệm nặng lại luôn đánh giá quá cao hiệu suất bản thân trong khi đạt điểm kém hơn ở bài kiểm tra lọc trí nhớ so với người làm từng việc một."
+            },
+            {
+              "id": "pt-ynng-p3-s4",
+              "en": "Employers would therefore gain far more by rewarding uninterrupted deep work than by expecting instantaneous replies to every chat notification.",
+              "vi": "Do đó doanh nghiệp sẽ thu lợi nhiều hơn hẳn bằng cách khen thưởng làm việc sâu không gián đoạn thay vì kỳ vọng phản hồi tức thì mọi thông báo chat."
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "questions": [
+        {
+          "id": "pt-ynng-q9",
+          "number": 9,
+          "type": "ynng",
+          "prompt": "Job descriptions that celebrate multitasking reflect how the human brain genuinely handles complex cognitive work.",
+          "answer": "NO",
+          "evidenceQuote": "the human prefrontal cortex does not execute two demanding mental tasks simultaneously.",
+          "evidenceSentenceId": "pt-ynng-p3-s1",
+          "paraphraseMap": [
+            {
+              "inQuestion": "genuinely handles",
+              "inPassage": "does not execute two demanding mental tasks simultaneously",
+              "meaningVi": "não không xử lý đồng thời hai việc đòi hỏi cao"
+            }
+          ],
+          "explanation": "Tác giả đối lập tin tuyển dụng với sự thật thần kinh học ('yet... does not execute simultaneously') → NO."
+        },
+        {
+          "id": "pt-ynng-q10",
+          "number": 10,
+          "type": "ynng",
+          "prompt": "People who frequently multitask tend to have an inflated impression of how productive they really are.",
+          "answer": "YES",
+          "evidenceQuote": "chronic heavy multitaskers consistently overestimate their own efficiency",
+          "evidenceSentenceId": "pt-ynng-p3-s3",
+          "paraphraseMap": [
+            {
+              "inQuestion": "inflated impression of how productive they are",
+              "inPassage": "consistently overestimate their own efficiency",
+              "meaningVi": "luôn đánh giá quá cao hiệu suất của chính mình"
+            }
+          ],
+          "explanation": "'overestimate their own efficiency' khớp 100% với 'inflated impression of how productive they really are' → YES."
+        },
+        {
+          "id": "pt-ynng-q11",
+          "number": 11,
+          "type": "ynng",
+          "prompt": "Software engineers suffer greater attention residue from chat notifications than marketing professionals do.",
+          "answer": "NOT GIVEN",
+          "evidenceQuote": "expecting instantaneous replies to every chat notification.",
+          "evidenceSentenceId": "pt-ynng-p3-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "Software engineers vs marketing",
+              "inPassage": "every chat notification",
+              "meaningVi": "không so sánh hai ngành nghề này"
+            }
+          ],
+          "explanation": "Bài viết nói chung cho nhân viên công sở, không hề so sánh kỹ sư phần mềm với nhân viên tiếp thị → NOT GIVEN."
+        },
+        {
+          "id": "pt-ynng-q12",
+          "number": 12,
+          "type": "ynng",
+          "prompt": "Companies should value focused uninterrupted work more than instant responses to chat messages.",
+          "answer": "YES",
+          "evidenceQuote": "Employers would therefore gain far more by rewarding uninterrupted deep work than by expecting instantaneous replies to every chat notification.",
+          "evidenceSentenceId": "pt-ynng-p3-s4",
+          "paraphraseMap": [
+            {
+              "inQuestion": "value focused work more than instant responses",
+              "inPassage": "gain far more by rewarding uninterrupted deep work than by expecting instantaneous replies",
+              "meaningVi": "khen thưởng làm việc sâu thay vì ép trả lời chat tức thì"
+            }
+          ],
+          "explanation": "Câu kết thể hiện rõ lời khuyên trực tiếp của tác giả dành cho doanh nghiệp → YES."
+        }
+      ]
+    }
+  ],
+  "drillCount": 3,
+  "questionCount": 12
+}

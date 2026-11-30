@@ -2,6 +2,7 @@ import { supabase } from '../lib/supabase';
 import {
   AttemptRecord,
   GrammarTopicProgress,
+  IeltsAttemptRecord,
   ListeningQuestionProgress,
   ReadingQuestionProgress,
   ToeicExamHistoryItem,
@@ -35,6 +36,7 @@ export const PROGRESS_STORAGE_KEYS = {
   CUSTOM_VIDEOS: 'tmh_custom_videos_v1',
   WRONG_QUESTIONS: 'tmh_wrong_questions_v1',
   EXAM_HISTORY: 'tmh_toeic_exam_history_v1',
+  IELTS_HISTORY: 'tmh_ielts_history_v1',
   WRITING_HISTORY: 'tmh_writing_history_v1',
   WRITING_DRAFTS: 'tmh_writing_drafts_v1',
   UPDATED_AT: 'tmh_progress_updated_at_v1',
@@ -64,6 +66,7 @@ export interface LearningProgressSnapshot {
   customVideos: VideoDetailItem[];
   wrongQuestions: WrongQuestionRecord[];
   examHistory: ToeicExamHistoryItem[];
+  ieltsHistory: IeltsAttemptRecord[];
   writingHistory: WritingSubmissionRecord[];
   writingDrafts: Record<string, string>;
   updatedAt: number;
@@ -83,6 +86,7 @@ interface UserProgressRow {
     progress?: Record<string, ReadingQuestionProgress>;
     highlights?: Record<string, string[]>;
     grammarProgress?: Record<string, GrammarTopicProgress>;
+    ieltsHistory?: IeltsAttemptRecord[];
   } | null;
   listening_progress: {
     attempts?: AttemptRecord[];
@@ -126,6 +130,7 @@ export function createEmptySnapshot(): LearningProgressSnapshot {
     customVideos: [],
     wrongQuestions: [],
     examHistory: [],
+    ieltsHistory: [],
     writingHistory: [],
     writingDrafts: {},
     updatedAt: 0,
@@ -146,6 +151,7 @@ export function hasMeaningfulProgress(snap: LearningProgressSnapshot): boolean {
     snap.customVideos.length > 0 ||
     snap.wrongQuestions.length > 0 ||
     snap.examHistory.length > 0 ||
+    (snap.ieltsHistory?.length || 0) > 0 ||
     snap.writingHistory.length > 0 ||
     Object.keys(snap.writingDrafts).some((k) => Boolean(snap.writingDrafts[k]?.trim())) ||
     snap.profile.xp > 0 ||
@@ -262,6 +268,9 @@ function rowToSnapshot(row: UserProgressRow): LearningProgressSnapshot {
     examHistory: Array.isArray(row.toeic_history?.examHistory)
       ? row.toeic_history!.examHistory!
       : [],
+    ieltsHistory: Array.isArray(row.reading_progress?.ieltsHistory)
+      ? row.reading_progress!.ieltsHistory!
+      : [],
     writingHistory: Array.isArray(row.writing_history?.submissions)
       ? row.writing_history!.submissions!
       : [],
@@ -289,6 +298,7 @@ function snapshotToRow(userId: string, snap: LearningProgressSnapshot): UserProg
       progress: snap.readingProgress,
       highlights: snap.readingHighlights,
       grammarProgress: snap.grammarProgress,
+      ieltsHistory: (snap.ieltsHistory || []).slice(0, 80),
     },
     listening_progress: {
       attempts: listeningAttempts.slice(0, 80),
@@ -482,6 +492,15 @@ export function mergeProgressSnapshots(
     .sort((a, b) => b.timestamp - a.timestamp)
     .slice(0, 60);
 
+  // 8b. IELTS attempt history — deduplicated by id
+  const ieltsMap = new Map<string, IeltsAttemptRecord>();
+  for (const item of [...(cloud.ieltsHistory || []), ...(local.ieltsHistory || [])]) {
+    if (item?.id) ieltsMap.set(item.id, item);
+  }
+  const ieltsHistory = Array.from(ieltsMap.values())
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .slice(0, 80);
+
   // 9. Writing history — deduplicated by id
   const writingMap = new Map<string, WritingSubmissionRecord>();
   for (const w of [...cloud.writingHistory, ...local.writingHistory]) {
@@ -537,6 +556,7 @@ export function mergeProgressSnapshots(
     customVideos,
     wrongQuestions,
     examHistory,
+    ieltsHistory,
     writingHistory,
     writingDrafts,
     updatedAt: Math.max(local.updatedAt, cloud.updatedAt, Date.now()),
