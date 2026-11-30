@@ -335,6 +335,13 @@ function clampScore(val: unknown, max: number): number {
   return Math.max(0, Math.min(max, Math.round(num * 10) / 10));
 }
 
+function roundToHalfBand(val: unknown): number {
+  const num = typeof val === 'number' ? val : Number(val);
+  if (!Number.isFinite(num)) return 0;
+  const clamped = Math.max(0, Math.min(9, num));
+  return Math.round(clamped * 2) / 2;
+}
+
 function normalizePos(val: unknown): WordPOS {
   const s = String(val || '').toLowerCase().trim();
   if (s === 'n' || s === 'noun') return 'n';
@@ -344,12 +351,61 @@ function normalizePos(val: unknown): WordPOS {
   return 'phrase';
 }
 
-function normalizeEvaluation(raw: Record<string, unknown>, fallbackChecklist: string[]): WritingEvaluationResult {
-  const overallScore = clampScore(raw.overallScore, 10);
-  const rawCefr = String(raw.cefrLevel || 'B1').toUpperCase();
+function normalizeEvaluation(
+  raw: Record<string, unknown>,
+  fallbackChecklist: string[],
+  mode: WritingMode = 'translation',
+  ieltsTaskType?: 'task1' | 'task2'
+): WritingEvaluationResult {
+  const isIelts = mode === 'ielts';
+
+  const cs = (raw.criteriaScores && typeof raw.criteriaScores === 'object'
+    ? (raw.criteriaScores as Record<string, unknown>)
+    : {}) as Record<string, unknown>;
+
+  const rawOverall = isIelts ? roundToHalfBand(raw.overallScore) : clampScore(raw.overallScore, 10);
+
+  const criteriaScores = isIelts
+    ? {
+        grammar: roundToHalfBand(cs.grammar ?? rawOverall),
+        vocabulary: roundToHalfBand(cs.vocabulary ?? rawOverall),
+        coherenceNaturalness: roundToHalfBand(cs.coherenceNaturalness ?? rawOverall),
+        taskAccuracy: roundToHalfBand(cs.taskAccuracy ?? rawOverall),
+      }
+    : {
+        grammar: clampScore(cs.grammar ?? rawOverall, 10),
+        vocabulary: clampScore(cs.vocabulary ?? rawOverall, 10),
+        coherenceNaturalness: clampScore(cs.coherenceNaturalness ?? rawOverall, 10),
+        taskAccuracy: clampScore(cs.taskAccuracy ?? rawOverall, 10),
+      };
+
+  // Official IELTS rounding: average of 4 criteria rounded to nearest 0.5 when overall is absent/0
+  const overallScore = isIelts
+    ? rawOverall > 0
+      ? rawOverall
+      : roundToHalfBand(
+          (criteriaScores.grammar +
+            criteriaScores.vocabulary +
+            criteriaScores.coherenceNaturalness +
+            criteriaScores.taskAccuracy) /
+            4
+        )
+    : rawOverall;
+
+  const rawCefr = String(raw.cefrLevel || '').toUpperCase();
   const cefrLevel: WritingEvaluationResult['cefrLevel'] =
     rawCefr === 'A2' || rawCefr === 'B1' || rawCefr === 'B2' || rawCefr === 'C1' || rawCefr === 'C2'
       ? rawCefr
+      : isIelts
+      ? overallScore >= 8.5
+        ? 'C2'
+        : overallScore >= 7.0
+        ? 'C1'
+        : overallScore >= 5.5
+        ? 'B2'
+        : overallScore >= 4.5
+        ? 'B1'
+        : 'A2'
       : overallScore >= 8.5
       ? 'C1'
       : overallScore >= 7
@@ -358,14 +414,22 @@ function normalizeEvaluation(raw: Record<string, unknown>, fallbackChecklist: st
       ? 'B1'
       : 'A2';
 
-  const toeicWritingEstimate = Math.round(
-    Math.max(0, Math.min(200, Number(raw.toeicWritingEstimate) || overallScore * 20))
-  );
+  const toeicWritingEstimate = isIelts
+    ? Math.round(Math.max(0, Math.min(200, (overallScore / 9) * 200)))
+    : Math.round(Math.max(0, Math.min(200, Number(raw.toeicWritingEstimate) || overallScore * 20)));
 
   const rawVerdict = String(raw.verdictLabel || '').trim();
   const verdictLabel: WritingEvaluationResult['verdictLabel'] =
     rawVerdict === 'Chưa đạt' || rawVerdict === 'Khá ổn' || rawVerdict === 'Tốt' || rawVerdict === 'Xuất sắc'
       ? rawVerdict
+      : isIelts
+      ? overallScore >= 7.5
+        ? 'Xuất sắc'
+        : overallScore >= 6.5
+        ? 'Tốt'
+        : overallScore >= 5.0
+        ? 'Khá ổn'
+        : 'Chưa đạt'
       : overallScore >= 8.5
       ? 'Xuất sắc'
       : overallScore >= 7
@@ -373,17 +437,6 @@ function normalizeEvaluation(raw: Record<string, unknown>, fallbackChecklist: st
       : overallScore >= 5
       ? 'Khá ổn'
       : 'Chưa đạt';
-
-  const cs = (raw.criteriaScores && typeof raw.criteriaScores === 'object'
-    ? (raw.criteriaScores as Record<string, unknown>)
-    : {}) as Record<string, unknown>;
-
-  const criteriaScores = {
-    grammar: clampScore(cs.grammar ?? overallScore, 10),
-    vocabulary: clampScore(cs.vocabulary ?? overallScore, 10),
-    coherenceNaturalness: clampScore(cs.coherenceNaturalness ?? overallScore, 10),
-    taskAccuracy: clampScore(cs.taskAccuracy ?? overallScore, 10),
-  };
 
   const inlineCorrections: WritingInlineCorrection[] = Array.isArray(raw.inlineCorrections)
     ? raw.inlineCorrections
@@ -432,6 +485,8 @@ function normalizeEvaluation(raw: Record<string, unknown>, fallbackChecklist: st
 
   return {
     overallScore,
+    scoringScale: isIelts ? 'ielts-9' : 'toeic-10',
+    ...(isIelts && ieltsTaskType ? { ieltsTaskType } : {}),
     cefrLevel,
     toeicWritingEstimate,
     verdictLabel,
@@ -499,6 +554,8 @@ export interface EvaluateWritingParams {
   apiKey: string;
   model: GeminiModelId;
   mode: WritingMode;
+  ieltsTask?: 'task1' | 'task2';
+  ieltsSubtype?: string;
   promptTitle: string;
   sourcePassage: string;
   sourceLanguage: 'vi' | 'en';
@@ -515,21 +572,104 @@ export async function evaluateWritingWithGemini(
     throw new Error('Chưa cấu hình Gemini API Key. Hãy bấm "⚙ Cài đặt Gemini API" ở góc trên phải để nhập khóa miễn phí.');
   }
 
-  const modeDescription =
-    params.mode === 'translation'
-      ? 'Bài tập DỊCH & VIẾT ĐOẠN VĂN (Việt → Anh): đánh giá chặt độ sát nghĩa so với đoạn tiếng Việt gốc, phát hiện lỗi dịch word-by-word (Vietlish), sai thì, thiếu mạo từ/giới từ và lỗi collocation.'
-      : params.mode === 'toeic-email'
-      ? 'Bài thi TOEIC WRITING Questions 6–7 (Respond to a Written Request): đánh giá phong cách email công sở chuyên nghiệp, mức độ hoàn thành đủ các yêu cầu trong đề, ngữ pháp và độ tự nhiên.'
-      : params.mode === 'opinion'
-      ? 'Bài thi TOEIC WRITING Question 8 / Paraphrase & Summary: đánh giá lập luận rõ ràng, cấu trúc câu linh hoạt, từ nối học thuật/công sở và khả năng diễn đạt ý không chép nguyên văn đoạn gốc.'
-      : 'Bài tập TỰ TẠO (Custom Passage): đánh giá bài viết tiếng Anh của người học dựa trên đoạn văn gốc và yêu cầu cụ thể do người học nhập.';
-
   const checklistBlock =
     params.checklist.length > 0
       ? params.checklist.map((c, idx) => `${idx + 1}. ${c}`).join('\n')
       : '1. Truyền tải đầy đủ, chính xác ý chính của đề bài.\n2. Ngữ pháp chuẩn xác và diễn đạt tiếng Anh tự nhiên.';
 
-  const systemPrompt = `Bạn là Giám khảo chấm thi TOEIC Writing (ETS) & Chuyên gia giảng dạy Tiếng Anh Thương mại cao cấp cho người Việt.
+  const isIelts = params.mode === 'ielts';
+  const isIeltsTask1 = params.ieltsTask === 'task1';
+
+  const modeDescription = isIelts
+    ? isIeltsTask1
+      ? `Bài thi IELTS WRITING TASK 1 (${params.ieltsSubtype || 'Academic / General Training'}): yêu cầu tối thiểu 150 từ. Chấm nghiêm ngặt theo 4 tiêu chí chính thức của IELTS (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy). Với Academic Task 1, bắt buộc kiểm tra Overview, chọn lọc số liệu/so sánh chính xác và không đưa ý kiến cá nhân; với General Letter, kiểm tra đủ 3 bullet points và đúng giọng văn (Formal/Semi-formal).`
+      : `Bài thi IELTS WRITING TASK 2 (${params.ieltsSubtype || 'Essay'}): yêu cầu tối thiểu 250 từ. Chấm nghiêm ngặt theo 4 tiêu chí chính thức của IELTS (Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy). Kiểm tra lập trường rõ ràng (position), phát triển luận điểm có chiều sâu, liên kết đoạn mượt mà, từ vựng học thuật và cấu trúc câu phức.`
+    : params.mode === 'translation'
+    ? 'Bài tập DỊCH & VIẾT ĐOẠN VĂN (Việt → Anh): đánh giá chặt độ sát nghĩa so với đoạn tiếng Việt gốc, phát hiện lỗi dịch word-by-word (Vietlish), sai thì, thiếu mạo từ/giới từ và lỗi collocation.'
+    : params.mode === 'toeic-email'
+    ? 'Bài thi TOEIC WRITING Questions 6–7 (Respond to a Written Request): đánh giá phong cách email công sở chuyên nghiệp, mức độ hoàn thành đủ các yêu cầu trong đề, ngữ pháp và độ tự nhiên.'
+    : params.mode === 'opinion'
+    ? 'Bài thi TOEIC WRITING Question 8 / Paraphrase & Summary: đánh giá lập luận rõ ràng, cấu trúc câu linh hoạt, từ nối học thuật/công sở và khả năng diễn đạt ý không chép nguyên văn đoạn gốc.'
+    : 'Bài tập TỰ TẠO (Custom Passage): đánh giá bài viết tiếng Anh của người học dựa trên đoạn văn gốc và yêu cầu cụ thể do người học nhập.';
+
+  const systemPrompt = isIelts
+    ? `Bạn là Giám khảo chấm thi IELTS Writing chính thức (Certified IELTS Examiner) giàu kinh nghiệm hướng dẫn học viên Việt Nam nâng từ Band 5.5–6.5 lên Band 7.5–8.0+.
+Hãy chấm bài viết IELTS của học viên trung thực, nghiêm khắc đúng chuẩn Band Descriptors của British Council / IDP và giải thích sâu sắc, dễ hiểu bằng tiếng Việt.
+
+LOẠI BÀI THI: ${modeDescription}
+TIÊU ĐỀ ĐỀ BÀI: ${params.promptTitle}
+
+ĐỀ BÀI & DỮ LIỆU GỐC:
+"""
+${params.sourcePassage}
+"""
+
+YÊU CẦU ĐỀ BÀI:
+${params.instructions}
+
+CHECKLIST TIÊU CHÍ CẦN ĐẠT:
+${checklistBlock}
+
+BÀI VIẾT CỦA HỌC VIÊN:
+"""
+${params.userText}
+"""
+
+HÃY TRẢ VỀ DUY NHẤT MỘT JSON OBJECT HỢP LỆ THEO ĐÚNG CẤU TRÚC SAU (không thêm bất kỳ chữ hay markdown nào ngoài JSON):
+{
+  "overallScore": 6.5,
+  "cefrLevel": "B2",
+  "toeicWritingEstimate": 145,
+  "verdictLabel": "Tốt",
+  "summaryFeedbackVi": "2-3 câu nhận xét thẳng thắn chuẩn giám khảo IELTS bằng tiếng Việt: chỉ rõ Band hiện tại, điểm mạnh nhất và 1-2 rào cản chính đang giữ điểm dưới Band 7.0+.",
+  "criteriaScores": {
+    "taskAccuracy": 6.5,
+    "coherenceNaturalness": 6.5,
+    "vocabulary": 6.0,
+    "grammar": 6.5
+  },
+  "inlineCorrections": [
+    {
+      "original": "trích chính xác cụm từ/câu bị lỗi hoặc diễn đạt dưới Band 7.0 từ bài của học viên",
+      "corrected": "cụm từ/câu đã sửa chuẩn học thuật IELTS Band 7.5+",
+      "errorType": "Chọn 1 trong: Task Achievement / Response | Coherence & Cohesion | Lexical Resource | Grammatical Range | Ngữ pháp | Từ vựng / Collocation | Diễn đạt chưa học thuật",
+      "explanationVi": "Giải thích ngắn gọn theo tiêu chí IELTS vì sao cần sửa để tăng Band."
+    }
+  ],
+  "checklistEvaluation": [
+    {
+      "requirement": "nhắc lại đúng từng mục trong checklist",
+      "status": "met | partial | missed",
+      "noteVi": "Nhận xét ngắn gọn học viên đã đáp ứng tốt chỗ nào hoặc còn thiếu gì."
+    }
+  ],
+  "faithfulnessSummaryVi": "1-2 câu đánh giá tổng thể mức độ đáp ứng yêu cầu ${isIeltsTask1 ? 'Task Achievement (Overview, số liệu/chi tiết chính, tone & đủ 150+ từ)' : 'Task Response (trả lời hết các vế câu hỏi, lập trường nhất quán, độ sâu lập luận & đủ 250+ từ)'}.",
+  "smoothRevision": "Bản sửa mượt (IELTS Band 6.5–7.0): giữ nguyên dàn ý và lập luận của học viên, sửa lỗi ngữ pháp, cải thiện từ nối và diễn đạt tự nhiên hơn.",
+  "upgradedVersion": "Bản nâng cấp chuẩn IELTS Band 7.5–8.0: viết lại đầy đủ bố cục chuẩn mực (${isIeltsTask1 ? '160–200 từ' : '260–310 từ'}), dùng từ vựng học thuật chính xác, collocations đắt giá và đa dạng cấu trúc câu phức.",
+  "vocabTakeaways": [
+    {
+      "word": "từ vựng / collocation học thuật Band 7.5+ trích từ bản nâng cấp",
+      "pos": "n | v | adj | adv | phrase",
+      "ipa": "/phiên âm IPA chuẩn/",
+      "meaningVi": "nghĩa tiếng Việt ngắn gọn, sát ngữ cảnh IELTS",
+      "exampleEn": "1 câu ví dụ chuẩn văn phong IELTS Writing.",
+      "exampleVi": "Dịch tiếng Việt câu ví dụ."
+    }
+  ]
+}
+
+QUY TẮC CHẤM IELTS BẮT BUỘC:
+- ÁNH XẠ 4 TIÊU CHÍ CHÍNH THỨC:
+  * criteriaScores.taskAccuracy = ${isIeltsTask1 ? 'Task Achievement (TA)' : 'Task Response (TR)'}
+  * criteriaScores.coherenceNaturalness = Coherence & Cohesion (CC)
+  * criteriaScores.vocabulary = Lexical Resource (LR)
+  * criteriaScores.grammar = Grammatical Range & Accuracy (GRA)
+- THANG ĐIỂM BAND IELTS: overallScore và cả 4 criteriaScores BẮT BUỘC nằm trên thang 0.0–9.0 và làm tròn theo bước 0.5 (ví dụ: 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0). overallScore phải bằng trung bình cộng 4 tiêu chí làm tròn tới 0.5 gần nhất.
+- Nếu bài quá ngắn (dưới ${isIeltsTask1 ? '120' : '200'} từ), lạc đề hoặc viết bằng tiếng Việt, phải hạ điểm Task Achievement/Response trung thực (1.0–4.5, verdictLabel: "Chưa đạt").
+- verdictLabel chỉ chọn 1 trong 4 nhãn: "Chưa đạt" (<5.0), "Khá ổn" (5.0–6.0), "Tốt" (6.5–7.0), "Xuất sắc" (>=7.5).
+- inlineCorrections: liệt kê tối đa 10 điểm cần sửa/nâng cấp quan trọng nhất.
+- vocabTakeaways: trích xuất từ 4 đến 6 từ/collocations học thuật Band 7.5+ đắt giá nhất có trong upgradedVersion.`
+    : `Bạn là Giám khảo chấm thi TOEIC Writing (ETS) & Chuyên gia giảng dạy Tiếng Anh Thương mại cao cấp cho người Việt.
 Hãy chấm bài viết tiếng Anh của học viên một cách trung thực, thẳng thắn, sâu sắc và dễ hiểu bằng tiếng Việt.
 
 LOẠI BÀI TẬP: ${modeDescription}
@@ -666,7 +806,7 @@ QUY TẮC CHẤM BẮT BUỘC:
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
         throw new GeminiJsonParseError();
       }
-      return normalizeEvaluation(parsed, params.checklist);
+      return normalizeEvaluation(parsed, params.checklist, params.mode, params.ieltsTask);
     } catch (err) {
       if (err instanceof GeminiJsonParseError) {
         lastParseFailure = true;

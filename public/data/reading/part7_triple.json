@@ -2267,5 +2267,1820 @@
         }
       }
     ]
+  },
+  {
+    "id": "p7-triple-06",
+    "title": "Triple 6: Tờ rơi Hội nghị Kiến trúc Xanh, Đơn Đăng ký & Email Xác nhận Lịch Workshop",
+    "passageCountType": "triple",
+    "topic": "Hội nghị Quốc tế (Brochure + Registration Form + Email)",
+    "passages": [
+      {
+        "id": "p7-t6-doc1",
+        "tabLabel": "Passage 1: Event Brochure",
+        "genre": "Advertisement",
+        "title": "EuroGreen Architecture Forum — Milan • November 12–13",
+        "headerMeta": [
+          {
+            "label": "Venue",
+            "value": "Palazzo delle Arti, Milan"
+          },
+          {
+            "label": "Website",
+            "value": "www.eurogreenforum.eu"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t6-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-t6-s1",
+                "en": "Join 600 urban planners, civil engineers, and sustainability directors at the 10th Annual EuroGreen Architecture Forum.",
+                "vi": "Hãy cùng 600 nhà quy hoạch đô thị, kỹ sư xây dựng và giám đốc phát triển bền vững tham dự Diễn đàn Kiến trúc Xanh EuroGreen thường niên lần thứ 10."
+              },
+              {
+                "id": "p7-t6-s2",
+                "en": "Registration passes grant full entry to keynote lectures and the exhibition hall; hands-on technical workshops on Day 2 require separate seat selection at no extra fee for Full-Pass holders.",
+                "vi": "Thẻ đăng ký cho phép vào cửa toàn bộ các bài phát biểu chính và khu triển lãm; các buổi thực hành kỹ thuật Ngày 2 yêu cầu chọn chỗ riêng và hoàn toàn miễn phí cho người giữ Vé Trọn gói."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "Registration Pass Options",
+          "headers": [
+            "Pass Type",
+            "Early-Bird (by Oct 15)",
+            "Standard (after Oct 15)",
+            "Included Perks"
+          ],
+          "rows": [
+            {
+              "id": "p7-t6-r1",
+              "cells": [
+                "One-Day Pass",
+                "€240",
+                "€290",
+                "Lectures + Exhibit Hall (1 day)"
+              ],
+              "viNote": "Vé 1 ngày: €240 sớm / €290 chuẩn"
+            },
+            {
+              "id": "p7-t6-r2",
+              "cells": [
+                "Full Forum Pass",
+                "€420",
+                "€510",
+                "Both days + Day 2 Workshop + Networking Dinner"
+              ],
+              "viNote": "Vé Trọn gói: €420 sớm / €510 chuẩn + Workshop Ngày 2 + Tiệc tối"
+            },
+            {
+              "id": "p7-t6-r3",
+              "cells": [
+                "Student / Academic",
+                "€180",
+                "€220",
+                "Both days lectures + Exhibit Hall (valid ID required)"
+              ],
+              "viNote": "Vé Sinh viên/Học giả: €180 sớm / €220 chuẩn"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p7-t6-doc2",
+        "tabLabel": "Passage 2: Registration Form",
+        "genre": "Invoice / Form",
+        "title": "EuroGreen Forum — Online Registration Summary #EG-704",
+        "headerMeta": [
+          {
+            "label": "Attendee",
+            "value": "Matteo Conti — UrbanEdge Architects (Turin)"
+          },
+          {
+            "label": "Submitted On",
+            "value": "October 11"
+          },
+          {
+            "label": "Pass Selected",
+            "value": "Full Forum Pass"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t6-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-t6-s3",
+                "en": "Day 2 Workshop Selection (1st Choice): Timber Skyscraper Structural Modeling (2:00 P.M. – 4:30 P.M., Studio B).",
+                "vi": "Lựa chọn Workshop Ngày 2 (Nguyện vọng 1): Mô phỏng Kết cấu Nhà chọc trời bằng Gỗ (14:00 – 16:30, Phòng B)."
+              },
+              {
+                "id": "p7-t6-s4",
+                "en": "Day 2 Workshop Selection (Backup Choice): Passive Cooling Facade Systems (2:00 P.M. – 4:30 P.M., Studio D). Dietary Preference for Networking Dinner: Vegetarian.",
+                "vi": "Lựa chọn Workshop Ngày 2 (Dự phòng): Hệ thống Mặt dựng Làm mát Thụ động (14:00 – 16:30, Phòng D). Yêu cầu ăn uống Tiệc tối Kết nối: Ăn chay."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p7-t6-doc3",
+        "tabLabel": "Passage 3: Organizer Email",
+        "genre": "Email",
+        "title": "Update on Your Day 2 Workshop Seat — Registration #EG-704",
+        "headerMeta": [
+          {
+            "label": "From",
+            "value": "Sofia Rossi <srossi@eurogreenforum.eu>"
+          },
+          {
+            "label": "To",
+            "value": "Matteo Conti <mconti@urbanedge.it>"
+          },
+          {
+            "label": "Date",
+            "value": "October 29"
+          },
+          {
+            "label": "Subject",
+            "value": "Important Workshop Schedule Update (#EG-704)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t6-doc3-p1",
+            "sentences": [
+              {
+                "id": "p7-t6-s5",
+                "en": "Dear Mr. Conti, Thank you for registering early for the EuroGreen Architecture Forum and for your prompt payment. We are writing to inform you that due to overwhelming interest, the Timber Skyscraper workshop reached full capacity yesterday.",
+                "vi": "Kính gửi ông Conti, Cảm ơn ông đã đăng ký sớm cho Diễn đàn Kiến trúc Xanh EuroGreen và thanh toán nhanh chóng. Chúng tôi viết thư này để thông báo rằng do lượng quan tâm quá lớn, buổi workshop Nhà chọc trời bằng Gỗ đã kín chỗ vào hôm qua."
+              },
+              {
+                "id": "p7-t6-s6",
+                "en": "We have automatically placed you in your backup workshop, which will now be led by visiting professor Henrik Lindholm from Copenhagen in Studio D.",
+                "vi": "Chúng tôi đã tự động xếp ông vào buổi workshop dự phòng, vốn sẽ do giáo sư thỉnh giảng Henrik Lindholm đến từ Copenhagen hướng dẫn tại Phòng D."
+              }
+            ]
+          },
+          {
+            "id": "p7-t6-doc3-p2",
+            "sentences": [
+              {
+                "id": "p7-t6-s7",
+                "en": "In addition, our catering chef has noted your dietary request for the November 12 evening banquet. Please pick up your printed name badge at the Palazzo delle Arti lobby starting at 8:00 A.M. on November 12.",
+                "vi": "Ngoài ra, bếp trưởng tiệc của chúng tôi đã ghi nhận yêu cầu ẩm thực của ông cho tiệc tối ngày 12/11. Vui lòng nhận thẻ tên bản in tại sảnh Palazzo delle Arti bắt đầu từ 8:00 sáng ngày 12/11."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-t6-q1",
+        "questionNumber": 191,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "How much did Mr. Conti pay for his conference registration?",
+        "options": {
+          "A": "€180",
+          "B": "€240",
+          "C": "€420",
+          "D": "€510"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo loại vé + ngày đăng ký (Passage 1 + 2)",
+            "signal": "Passage 2: Matteo Conti chọn 'Full Forum Pass' vào ngày 'October 11' (trước hạn Early-Bird Oct 15 trên Passage 1) → €420!"
+          },
+          "translation": {
+            "questionVi": "Ông Conti đã trả bao nhiêu tiền đăng ký hội nghị?",
+            "optionsVi": {
+              "A": "€180",
+              "B": "€240",
+              "C": "€420",
+              "D": "€510"
+            }
+          },
+          "proof": {
+            "explanation": "Đơn đăng ký (P2) cho thấy ông Conti đặt Full Forum Pass ngày 11/10 — sớm hơn hạn Early-Bird (15/10) ghi ở bảng P1. Mức giá ưu đãi sớm của Full Forum Pass là €420.",
+            "evidenceQuote": "Full Forum Pass | Early-Bird (by Oct 15): €420",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t6-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Giá vé sinh viên.",
+            "B": "Loại — Giá vé 1 ngày.",
+            "C": "ĐÚNG — Full Forum Pass đăng ký trước 15/10 (11/10) có giá €420.",
+            "D": "Loại — €510 là giá chuẩn sau ngày 15/10."
+          },
+          "keyTakeaways": {
+            "formula": "Full Forum Pass + Oct 11 (≤ Oct 15 Early-Bird) = €420",
+            "commonTrap": "Bẫy (D) quên kiểm tra ngày nộp đơn 11/10 so với hạn ưu đãi 15/10!",
+            "paraphrases": [
+              {
+                "textInPassage": "Submitted On: October 11 (Early-Bird by Oct 15)",
+                "textInAnswer": "€420",
+                "meaningVi": "giá vé trọn gói đăng ký sớm 420 euro"
+              }
+            ]
+          },
+          "applyRule": "Luôn kiểm tra NGÀY ĐĂNG KÝ ở Passage 2 đối chiếu với hạn Early-Bird ở Passage 1.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Đơn đăng ký)",
+            "clue1Text": "Submitted On: October 11 | Pass Selected: Full Forum Pass.",
+            "clue2Label": "Passage 1 (Bảng giá)",
+            "clue2Text": "Full Forum Pass: Early-Bird (by Oct 15) = €420.",
+            "deduction": "Đăng ký ngày 11/10 hưởng giá Early-Bird €420 → Chọn (C)."
+          }
+        }
+      },
+      {
+        "id": "p7-t6-q2",
+        "questionNumber": 192,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Which workshop will Professor Henrik Lindholm teach?",
+        "options": {
+          "A": "Urban Transit Greening",
+          "B": "Timber Skyscraper Structural Modeling",
+          "C": "Passive Cooling Facade Systems",
+          "D": "Net-Zero Concrete Engineering"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo 2 đoạn (Backup Choice + Email)",
+            "signal": "Passage 3: Ông Conti được xếp vào 'backup workshop' do GS. Henrik Lindholm dạy ở Studio D. Passage 2: Backup Choice là 'Passive Cooling Facade Systems' (Studio D)!"
+          },
+          "translation": {
+            "questionVi": "Giáo sư Henrik Lindholm sẽ giảng dạy buổi workshop nào?",
+            "optionsVi": {
+              "A": "Xanh hóa Giao thông Đô thị",
+              "B": "Mô phỏng Kết cấu Nhà chọc trời bằng Gỗ",
+              "C": "Hệ thống Mặt dựng Làm mát Thụ động",
+              "D": "Kỹ thuật Bê tông Phát thải Ròng Bằng Không"
+            }
+          },
+          "proof": {
+            "explanation": "Email (P3) cho biết GS. Henrik Lindholm dẫn dắt 'backup workshop' tại Studio D. Tra đơn đăng ký (P2), lựa chọn dự phòng ở Studio D là 'Passive Cooling Facade Systems'.",
+            "evidenceQuote": "Day 2 Workshop Selection (Backup Choice): Passive Cooling Facade Systems (2:00 P.M. – 4:30 P.M., Studio D).",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t6-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không có trong bài.",
+            "B": "Loại — Đây là nguyện vọng 1 đã kín chỗ.",
+            "C": "ĐÚNG — Passive Cooling Facade Systems là workshop dự phòng tại Studio D.",
+            "D": "Loại — Không có trong bài."
+          },
+          "keyTakeaways": {
+            "formula": "backup workshop in Studio D (P3) → Passive Cooling Facade Systems (P2)",
+            "commonTrap": "Nhầm với nguyện vọng 1 (Timber Skyscraper) vì tên đó xuất hiện trực tiếp trong Email P3!",
+            "paraphrases": [
+              {
+                "textInPassage": "your backup workshop ... in Studio D",
+                "textInAnswer": "Passive Cooling Facade Systems",
+                "meaningVi": "workshop Hệ thống Mặt dựng Làm mát Thụ động"
+              }
+            ]
+          },
+          "applyRule": "Khi Passage 3 chỉ nói chung chung ('your backup choice'), lập tức quay về Passage 2 tra đúng tên cụ thể!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 3 (Email BTC)",
+            "clue1Text": "placed you in your backup workshop, led by Prof. Henrik Lindholm in Studio D.",
+            "clue2Label": "Passage 2 (Đơn đăng ký)",
+            "clue2Text": "Backup Choice: Passive Cooling Facade Systems (Studio D).",
+            "deduction": "GS. Henrik Lindholm dạy Passive Cooling Facade Systems → Chọn (C)."
+          }
+        }
+      },
+      {
+        "id": "p7-t6-q3",
+        "questionNumber": 193,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "On what date will Mr. Conti attend the Passive Cooling Facade Systems workshop?",
+        "options": {
+          "A": "October 11",
+          "B": "October 29",
+          "C": "November 12",
+          "D": "November 13"
+        },
+        "correctAnswer": "D",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo cả 3 đoạn (Ngày sự kiện Day 2)",
+            "signal": "Passage 1: Hội nghị diễn ra 'November 12–13' và workshop tổ chức vào 'Day 2' → Ngày 2 chính là November 13!"
+          },
+          "translation": {
+            "questionVi": "Ông Conti sẽ tham dự buổi workshop Hệ thống Mặt dựng Làm mát Thụ động vào ngày nào?",
+            "optionsVi": {
+              "A": "Ngày 11 tháng Mười",
+              "B": "Ngày 29 tháng Mười",
+              "C": "Ngày 12 tháng Mười Một",
+              "D": "Ngày 13 tháng Mười Một"
+            }
+          },
+          "proof": {
+            "explanation": "Tiêu đề Passage 1 ghi diễn đàn diễn ra ngày 12–13/11, và các buổi thực hành kỹ thuật diễn ra vào 'Day 2' (ngày thứ hai) → chính là ngày 13/11.",
+            "evidenceQuote": "EuroGreen Architecture Forum — Milan • November 12–13 ... hands-on technical workshops on Day 2",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t6-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Ngày nộp đơn đăng ký.",
+            "B": "Loại — Ngày gửi email xác nhận.",
+            "C": "Loại — Ngày 12/11 là Day 1 (ngày khai mạc và tiệc tối).",
+            "D": "ĐÚNG — Day 2 của chuỗi ngày 12–13/11 là ngày 13/11."
+          },
+          "keyTakeaways": {
+            "formula": "Forum Nov 12–13 + Workshops on Day 2 → November 13",
+            "commonTrap": "Chọn nhầm ngày 12/11 vì thấy ngày này xuất hiện hai lần ở Email P3!",
+            "paraphrases": [
+              {
+                "textInPassage": "workshops on Day 2 (Nov 12–13)",
+                "textInAnswer": "November 13",
+                "meaningVi": "ngày 13 tháng Mười Một"
+              }
+            ]
+          },
+          "applyRule": "Luôn chuyển đổi các mốc tương đối ('Day 1', 'Day 2') sang ngày lịch thực tế ở tiêu đề Passage 1.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Lịch diễn đàn)",
+            "clue1Text": "November 12–13 | hands-on technical workshops on Day 2.",
+            "clue2Label": "Passage 2 & 3 (Workshop dự phòng)",
+            "clue2Text": "Day 2 Workshop Selection → Passive Cooling Facade Systems.",
+            "deduction": "Day 2 là ngày 13/11 → Chọn (D)."
+          }
+        }
+      },
+      {
+        "id": "p7-t6-q4",
+        "questionNumber": 194,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "What special meal has been arranged for Mr. Conti on November 12?",
+        "options": {
+          "A": "A gluten-free lunch",
+          "B": "A vegetarian dinner",
+          "C": "A seafood platter",
+          "D": "A dairy-free breakfast"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo yêu cầu ăn uống (Passage 2 + 3)",
+            "signal": "Passage 3: Bếp trưởng đã ghi nhận 'your dietary request for the November 12 evening banquet'. Passage 2: 'Dietary Preference for Networking Dinner: Vegetarian'."
+          },
+          "translation": {
+            "questionVi": "Bữa ăn đặc biệt nào đã được chuẩn bị cho ông Conti vào ngày 12/11?",
+            "optionsVi": {
+              "A": "Bữa trưa không gluten",
+              "B": "Bữa tối ăn chay",
+              "C": "Đĩa hải sản",
+              "D": "Bữa sáng không sữa"
+            }
+          },
+          "proof": {
+            "explanation": "Email (P3) xác nhận đã ghi nhận yêu cầu ăn uống cho tiệc tối 12/11 ('evening banquet'). Đối chiếu đơn đăng ký (P2), yêu cầu của ông Conti là 'Vegetarian' (ăn chay).",
+            "evidenceQuote": "Dietary Preference for Networking Dinner: Vegetarian.",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t6-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không nhắc gluten-free.",
+            "B": "ĐÚNG — Bữa tối ăn chay ('Vegetarian' cho tiệc tối 12/11).",
+            "C": "Loại — Không nhắc hải sản.",
+            "D": "Loại — Không nhắc bữa sáng."
+          },
+          "keyTakeaways": {
+            "formula": "evening banquet (P3) + Dietary Preference: Vegetarian (P2) → vegetarian dinner",
+            "commonTrap": "Quên ghép 'evening banquet' ở P3 với 'Vegetarian' ở P2.",
+            "paraphrases": [
+              {
+                "textInPassage": "your dietary request for the evening banquet",
+                "textInAnswer": "a vegetarian dinner",
+                "meaningVi": "bữa tối ăn chay"
+              }
+            ]
+          },
+          "applyRule": "Cụm 'your dietary request' ở Passage 3 luôn chỉ ngược về mục Preferences trong đơn đăng ký ở Passage 2.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 3 (Email xác nhận)",
+            "clue1Text": "catering chef has noted your dietary request for the November 12 evening banquet.",
+            "clue2Label": "Passage 2 (Đơn đăng ký)",
+            "clue2Text": "Dietary Preference for Networking Dinner: Vegetarian.",
+            "deduction": "Suất ăn đặc biệt là bữa tối ăn chay → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-t6-q5",
+        "questionNumber": 195,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What does Ms. Rossi instruct Mr. Conti to do on the morning of November 12?",
+        "options": {
+          "A": "Pay an extra workshop fee",
+          "B": "Collect his name badge at the venue lobby",
+          "C": "Call Professor Lindholm to confirm his seat",
+          "D": "Show a student identification card"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Hướng dẫn hành động sáng 12/11 (Passage 3)",
+            "signal": "Câu cuối Passage 3: 'Please pick up your printed name badge at the Palazzo delle Arti lobby starting at 8:00 A.M. on November 12.'"
+          },
+          "translation": {
+            "questionVi": "Bà Rossi hướng dẫn ông Conti làm gì vào sáng ngày 12/11?",
+            "optionsVi": {
+              "A": "Đóng thêm phí workshop",
+              "B": "Nhận thẻ tên tại sảnh địa điểm tổ chức",
+              "C": "Gọi GS. Lindholm xác nhận chỗ",
+              "D": "Xuất trình thẻ sinh viên"
+            }
+          },
+          "proof": {
+            "explanation": "Câu cuối Email P3 ghi rõ ông Conti cần lấy thẻ tên bản in tại sảnh Palazzo delle Arti từ 8:00 sáng ngày 12/11.",
+            "evidenceQuote": "Please pick up your printed name badge at the Palazzo delle Arti lobby starting at 8:00 A.M. on November 12.",
+            "evidencePassageIndex": 2,
+            "evidenceSentenceId": "p7-t6-s7"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Full Pass miễn phí workshop và ông đã thanh toán xong.",
+            "B": "ĐÚNG — 'pick up your printed name badge at the lobby' = Collect his name badge at the venue lobby.",
+            "C": "Loại — Chỗ đã được tự động xếp.",
+            "D": "Loại — Ông dùng Full Forum Pass, không phải Student Pass."
+          },
+          "keyTakeaways": {
+            "formula": "pick up your printed name badge = collect his name badge",
+            "commonTrap": "Bẫy (D) trộn điều kiện của Student Pass vào người giữ Full Pass.",
+            "paraphrases": [
+              {
+                "textInPassage": "pick up your printed name badge",
+                "textInAnswer": "Collect his name badge",
+                "meaningVi": "nhận thẻ tên của ông ấy"
+              }
+            ]
+          },
+          "applyRule": "Câu cuối của Passage 3 trong Triple Passage thường chứa trực tiếp một yêu cầu hành động cho câu 195/200."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-triple-07",
+    "title": "Triple 7: Bài đánh giá Nhà hàng, Thực đơn Tiệc lưu động & Email Đặt tiệc Hội nghị",
+    "passageCountType": "triple",
+    "topic": "Ẩm thực & Dịch vụ Đặt tiệc (Article + Menu Table + Email)",
+    "passages": [
+      {
+        "id": "p7-t7-doc1",
+        "tabLabel": "Passage 1: Food Review",
+        "genre": "Article",
+        "title": "Saffron & Olive Brings Mediterranean Flavors to Corporate Catering",
+        "headerMeta": [
+          {
+            "label": "Publication",
+            "value": "Chicago Culinary Weekly"
+          },
+          {
+            "label": "Byline",
+            "value": "Nora Alvarez • April 8"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t7-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-t7-s1",
+                "en": "Known for its bustling West Loop bistro, Saffron & Olive has quietly built one of Chicago's most reliable corporate catering divisions over the past two years.",
+                "vi": "Nổi tiếng với quán ăn sôi động ở khu West Loop, Saffron & Olive đã âm thầm xây dựng một trong những bộ phận cung cấp tiệc doanh nghiệp đáng tin cậy nhất Chicago suốt hai năm qua."
+              },
+              {
+                "id": "p7-t7-s2",
+                "en": "Chef Tariq Haddad prepares every catering dish the same morning using locally harvested herbs and olive oil imported directly from family groves in Crete.",
+                "vi": "Đầu bếp Tariq Haddad chế biến mọi món tiệc ngay trong buổi sáng cùng ngày bằng thảo mộc thu hoạch tại địa phương và dầu ô-liu nhập trực tiếp từ các vườn gia đình ở đảo Crete."
+              }
+            ]
+          },
+          {
+            "id": "p7-t7-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-t7-s3",
+                "en": "Highlights from my recent tasting included the slow-roasted lemon herb chicken and a standout warm chickpea-and-spinach stew that easily steals the spotlight as a plant-based main course.",
+                "vi": "Điểm nhấn trong buổi thử món gần đây của tôi gồm món gà nướng thảo mộc chanh chín chậm và món hầm đậu gà rau bina nóng hổi nổi bật hoàn toàn xứng đáng làm món chính thuần thực vật."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p7-t7-doc2",
+        "tabLabel": "Passage 2: Catering Menu",
+        "genre": "Schedule / Table",
+        "title": "Saffron & Olive — Corporate Catering Packages (Minimum 25 Guests)",
+        "headerMeta": [
+          {
+            "label": "Booking Lead Time",
+            "value": "At least 5 business days ahead"
+          },
+          {
+            "label": "Setup & Delivery",
+            "value": "$95 flat fee (waived for orders over $2,000)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t7-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-t7-s4",
+                "en": "All buffet packages include biodegradable plates, cloth napkins, chafing warmers, and serving utensils. Beverage service (mint iced tea & sparkling water) may be added for $4 per person.",
+                "vi": "Mọi gói buffet đều bao gồm đĩa phân hủy sinh học, khăn ăn vải, khay giữ nóng và dụng cụ gắp thức ăn. Gói đồ uống (trà đá bạc hà & nước khoáng có ga) có thể bổ sung với giá $4 mỗi người."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "Buffet Tier Options",
+          "headers": [
+            "Package",
+            "Price / Guest",
+            "Main Entrées Included",
+            "Sides & Desserts"
+          ],
+          "rows": [
+            {
+              "id": "p7-t7-r1",
+              "cells": [
+                "Executive Mezze",
+                "$28",
+                "Grilled Halloumi & Falafel Platter",
+                "Hummus, pita, baklava bites"
+              ],
+              "viNote": "Executive Mezze: $28/khách (đồ chay phô mai nướng & falafel)"
+            },
+            {
+              "id": "p7-t7-r2",
+              "cells": [
+                "Mediterranean Classic",
+                "$36",
+                "Lemon Herb Chicken + Chickpea-Spinach Stew",
+                "Saffron rice, Greek salad, orange almond cake"
+              ],
+              "viNote": "Mediterranean Classic: $36/khách (Gà nướng thảo mộc + Đậu gà hầm rau bina)"
+            },
+            {
+              "id": "p7-t7-r3",
+              "cells": [
+                "Harbor Feast",
+                "$48",
+                "Herb-Crusted Sea Bass + Braised Lamb",
+                "Roasted vegetables, tabbouleh, pistachio tart"
+              ],
+              "viNote": "Harbor Feast: $48/khách (Cá vược + Cừu hầm)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p7-t7-doc3",
+        "tabLabel": "Passage 3: Client Email",
+        "genre": "Email",
+        "title": "Catering Order for May 21 — Midwest Design Forum",
+        "headerMeta": [
+          {
+            "label": "From",
+            "value": "Rachel Kim <rkim@midwestdesign.org>"
+          },
+          {
+            "label": "To",
+            "value": "catering@saffronandolive.com"
+          },
+          {
+            "label": "Date",
+            "value": "May 6"
+          },
+          {
+            "label": "Subject",
+            "value": "Buffet Booking for 60 Attendees"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t7-doc3-p1",
+            "sentences": [
+              {
+                "id": "p7-t7-s5",
+                "en": "Hello Chef Haddad and Team, After reading Nora Alvarez's glowing review in Chicago Culinary Weekly, our organizing committee would love to book Saffron & Olive for our luncheon on Thursday, May 21.",
+                "vi": "Xin chào Đầu bếp Haddad và đội ngũ, Sau khi đọc bài đánh giá khen ngợi của Nora Alvarez trên Chicago Culinary Weekly, ban tổ chức chúng tôi rất muốn đặt Saffron & Olive cho bữa tiệc trưa vào thứ Năm ngày 21/5."
+              },
+              {
+                "id": "p7-t7-s6",
+                "en": "We expect 60 guests and would like to order the package featuring the two signature entrées praised in Ms. Alvarez's article, along with the optional beverage service for everyone.",
+                "vi": "Chúng tôi dự kiến có 60 khách và muốn đặt gói có hai món chính đặc trưng được khen trong bài báo của cô Alvarez, kèm theo dịch vụ đồ uống bổ sung cho tất cả mọi người."
+              }
+            ]
+          },
+          {
+            "id": "p7-t7-doc3-p2",
+            "sentences": [
+              {
+                "id": "p7-t7-s7",
+                "en": "Please confirm the total invoice amount and let us know whether your team can set up the chafing warmers in Conference Hall 2 by 11:30 A.M., thirty minutes before lunch begins.",
+                "vi": "Vui lòng xác nhận tổng số tiền hóa đơn và cho chúng tôi biết đội ngũ của quý vị có thể bố trí khay giữ nóng tại Hội trường 2 trước 11:30 sáng, ba mươi phút trước giờ ăn trưa hay không."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-t7-q1",
+        "questionNumber": 196,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "According to the article, what is special about Saffron & Olive's catering dishes?",
+        "options": {
+          "A": "They are cooked the same morning using imported Crete olive oil.",
+          "B": "They are prepared at a central kitchen in Crete.",
+          "C": "They are served exclusively at the West Loop bistro.",
+          "D": "They contain only plant-based ingredients."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết bài đánh giá (Passage 1)",
+            "signal": "Câu 2 P1 ghi đầu bếp nấu mọi món tiệc ngay trong buổi sáng cùng ngày với dầu ô-liu nhập trực tiếp từ Crete."
+          },
+          "translation": {
+            "questionVi": "Theo bài báo, món ăn tiệc của Saffron & Olive có điểm gì đặc biệt?",
+            "optionsVi": {
+              "A": "Được nấu ngay trong buổi sáng cùng ngày với dầu ô-liu nhập từ Crete.",
+              "B": "Được chế biến tại bếp trung tâm ở đảo Crete.",
+              "C": "Chỉ phục vụ độc quyền tại quán khu West Loop.",
+              "D": "Chỉ chứa nguyên liệu thuần thực vật."
+            }
+          },
+          "proof": {
+            "explanation": "Câu 2 đoạn 1 nêu rõ: 'prepares every catering dish the same morning using locally harvested herbs and olive oil imported directly from family groves in Crete.'",
+            "evidenceQuote": "prepares every catering dish the same morning using locally harvested herbs and olive oil imported directly from family groves in Crete.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t7-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Nấu tươi ngay trong sáng đó bằng dầu ô-liu nhập từ Crete.",
+            "B": "Loại — Chỉ dầu ô-liu nhập từ Crete, nhà hàng ở Chicago.",
+            "C": "Loại — Phục vụ giao tiệc lưu động doanh nghiệp khắp Chicago.",
+            "D": "Loại — Có cả món gà, cá, thịt cừu."
+          },
+          "keyTakeaways": {
+            "formula": "prepared the same morning + olive oil imported from Crete",
+            "commonTrap": "Bẫy địa điểm (B) đánh tráo nơi trồng ô-liu thành nơi đặt bếp.",
+            "paraphrases": [
+              {
+                "textInPassage": "prepares every catering dish the same morning",
+                "textInAnswer": "cooked the same morning",
+                "meaningVi": "được nấu ngay buổi sáng cùng ngày"
+              }
+            ]
+          },
+          "applyRule": "Đọc cẩn thận mối quan hệ giữa nơi nấu và xuất xứ nguyên liệu."
+        }
+      },
+      {
+        "id": "p7-t7-q2",
+        "questionNumber": 197,
+        "questionType": "Liên kết chéo 3 đoạn (Triple Cross-Passage)",
+        "prompt": "Which catering package does Ms. Kim want to order?",
+        "options": {
+          "A": "Executive Mezze",
+          "B": "Mediterranean Classic",
+          "C": "Harbor Feast",
+          "D": "West Loop Bistro Special"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo cả 3 đoạn (Email → Article → Menu)",
+            "signal": "P3: Muốn đặt gói có 2 món chính được khen trong bài báo của cô Alvarez. P1: 2 món đó là 'lemon herb chicken' & 'chickpea-and-spinach stew'. P2: Gói chứa đúng 2 món đó là 'Mediterranean Classic'!"
+          },
+          "translation": {
+            "questionVi": "Cô Kim muốn đặt gói tiệc nào?",
+            "optionsVi": {
+              "A": "Executive Mezze",
+              "B": "Mediterranean Classic",
+              "C": "Harbor Feast",
+              "D": "West Loop Bistro Special"
+            }
+          },
+          "proof": {
+            "explanation": "Chuỗi suy luận 3 đoạn: P3 (đặt gói gồm 2 món chính được Nora Alvarez khen) → P1 (Lemon Herb Chicken + Chickpea-Spinach Stew) → P2 (bảng thực đơn: gói Mediterranean Classic, $36/khách).",
+            "evidenceQuote": "Mediterranean Classic | $36 | Lemon Herb Chicken + Chickpea-Spinach Stew",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t7-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Gồm Halloumi & Falafel.",
+            "B": "ĐÚNG — Mediterranean Classic gồm đúng 2 món chính trong bài đánh giá.",
+            "C": "Loại — Gồm cá vược & thịt cừu.",
+            "D": "Loại — Không tồn tại tên gói này."
+          },
+          "keyTakeaways": {
+            "formula": "P3 (2 entrées in Alvarez's article) → P1 (Chicken + Chickpea Stew) → P2 (Mediterranean Classic)",
+            "commonTrap": "Không nối qua Passage 1 để tìm tên 2 món ăn trước khi tra bảng Passage 2.",
+            "paraphrases": [
+              {
+                "textInPassage": "two signature entrées praised in Ms. Alvarez's article",
+                "textInAnswer": "Mediterranean Classic",
+                "meaningVi": "gói Mediterranean Classic"
+              }
+            ]
+          },
+          "applyRule": "Bài Triple Passage kinh điển: P3 giấu tên món qua lời khen ở P1 → phải nối P3 → P1 → P2!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 3 + Passage 1 (2 món được khen)",
+            "clue1Text": "P3: two signature entrées praised by Alvarez → P1: lemon herb chicken + chickpea-and-spinach stew.",
+            "clue2Label": "Passage 2 (Bảng thực đơn)",
+            "clue2Text": "Mediterranean Classic ($36): Lemon Herb Chicken + Chickpea-Spinach Stew.",
+            "deduction": "Gói cô Kim đặt là Mediterranean Classic → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-t7-q3",
+        "questionNumber": 198,
+        "questionType": "Liên kết chéo & Tính toán (Triple Math)",
+        "prompt": "How much will the catering order cost in total, including delivery if applicable?",
+        "options": {
+          "A": "$2,160",
+          "B": "$2,255",
+          "C": "$2,400",
+          "D": "$2,495"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo tính tổng hóa đơn (60 khách × ($36 + $4) + phí ship miễn phí)",
+            "signal": "60 khách × ($36 gói Mediterranean Classic + $4 đồ uống) = 60 × $40 = $2,400. Vì $2,400 > $2,000 nên phí giao hàng $95 ĐƯỢC MIỄN ('waived for orders over $2,000') → Tổng đúng $2,400!"
+          },
+          "translation": {
+            "questionVi": "Tổng chi phí đơn đặt tiệc (bao gồm phí giao hàng nếu có) là bao nhiêu?",
+            "optionsVi": {
+              "A": "$2,160",
+              "B": "$2,255",
+              "C": "$2,400",
+              "D": "$2,495"
+            }
+          },
+          "proof": {
+            "explanation": "Tính từng khoản: (1) Gói Mediterranean Classic $36 × 60 = $2,160; (2) Đồ uống bổ sung $4 × 60 = $240 → Tổng đồ ăn & uống = $2,400; (3) Passage 2 miễn phí giao hàng & setup $95 cho đơn trên $2,000 → Tổng cuối = $2,400.",
+            "evidenceQuote": "Setup & Delivery: $95 flat fee (waived for orders over $2,000)",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t7-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Quên cộng tiền đồ uống $4 × 60 ($240).",
+            "B": "Loại — Quên cộng đồ uống và cộng nhầm phí ship $95.",
+            "C": "ĐÚNG — 60 × ($36 + $4) = $2,400, miễn phí giao hàng $95 vì vượt $2,000.",
+            "D": "Loại — Cộng nhầm thêm phí ship $95 dù đơn đã vượt ngưỡng $2,000!"
+          },
+          "keyTakeaways": {
+            "formula": "60 × ($36 + $4) = $2,400 (> $2,000 → $0 delivery) = $2,400",
+            "commonTrap": "Hai bẫy siêu gắt: (1) quên cộng đồ uống $4/người; (2) quên miễn phí $95 khi đơn trên $2,000!",
+            "paraphrases": [
+              {
+                "textInPassage": "waived for orders over $2,000",
+                "textInAnswer": "$2,400 total with free delivery",
+                "meaningVi": "tổng 2.400 đô la miễn phí giao hàng"
+              }
+            ]
+          },
+          "applyRule": "Khi tính tổng tiền Triple Passage, lập bảng 3 dòng: Gói chính + Phụ phí chọn thêm (beverages) + Kiểm tra ngưỡng miễn phí ship!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Bảng giá & Điều kiện ship)",
+            "clue1Text": "Mediterranean Classic $36 + Beverages $4 = $40/guest | Delivery $95 waived over $2,000.",
+            "clue2Label": "Passage 3 (Số lượng đặt)",
+            "clue2Text": "60 guests + optional beverage service for everyone.",
+            "deduction": "60 × $40 = $2,400 (> $2,000 nên miễn $95 ship) → Chọn (C)."
+          }
+        }
+      },
+      {
+        "id": "p7-t7-q4",
+        "questionNumber": 199,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What time does the Midwest Design Forum luncheon begin?",
+        "options": {
+          "A": "11:00 A.M.",
+          "B": "11:30 A.M.",
+          "C": "12:00 P.M.",
+          "D": "12:30 P.M."
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Suy luận giờ từ mốc '30 minutes before' (Passage 3)",
+            "signal": "Câu cuối P3: bố trí xong trước 11:30 A.M., 'thirty minutes before lunch begins' → 11:30 + 30 phút = 12:00 P.M.!"
+          },
+          "translation": {
+            "questionVi": "Bữa tiệc trưa của Diễn đàn Thiết kế Trung Tây bắt đầu lúc mấy giờ?",
+            "optionsVi": {
+              "A": "11:00 sáng",
+              "B": "11:30 sáng",
+              "C": "12:00 trưa",
+              "D": "12:30 trưa"
+            }
+          },
+          "proof": {
+            "explanation": "Email P3 yêu cầu setup khay giữ nóng xong trước 11:30 A.M., tức 30 phút TRƯỚC khi bữa trưa bắt đầu → giờ bắt đầu ăn trưa là 12:00 P.M.",
+            "evidenceQuote": "set up the chafing warmers in Conference Hall 2 by 11:30 A.M., thirty minutes before lunch begins.",
+            "evidencePassageIndex": 2,
+            "evidenceSentenceId": "p7-t7-s7"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Trừ nhầm 30 phút thay vì cộng.",
+            "B": "Loại — 11:30 là giờ hoàn tất bố trí bàn tiệc.",
+            "C": "ĐÚNG — 11:30 A.M. + 30 phút = 12:00 P.M.",
+            "D": "Loại — Cộng sai 1 tiếng."
+          },
+          "keyTakeaways": {
+            "formula": "11:30 A.M. = 30 minutes before lunch → Lunch = 12:00 P.M.",
+            "commonTrap": "Thấy con số '11:30 A.M.' rồi chọn vội (B) mà quên đọc cụm 'thirty minutes before'!",
+            "paraphrases": [
+              {
+                "textInPassage": "by 11:30 A.M., thirty minutes before lunch begins",
+                "textInAnswer": "12:00 P.M.",
+                "meaningVi": "12 giờ trưa"
+              }
+            ]
+          },
+          "applyRule": "Gặp mốc giờ kèm 'X minutes before/after', nhớ tính cộng/trừ cẩn thận."
+        }
+      },
+      {
+        "id": "p7-t7-q5",
+        "questionNumber": 200,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "What is included in Ms. Kim's order without needing to pay extra?",
+        "options": {
+          "A": "Mint iced tea",
+          "B": "Pistachio tart",
+          "C": "Chafing warmers and cloth napkins",
+          "D": "Waitstaff cleanup until 4:00 P.M."
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết đã bao gồm trong gói (Passage 2)",
+            "signal": "Đoạn mở đầu P2 ghi rõ: 'All buffet packages include biodegradable plates, cloth napkins, chafing warmers, and serving utensils.'"
+          },
+          "translation": {
+            "questionVi": "Thứ gì đã bao gồm trong đơn đặt của cô Kim mà không phải trả thêm tiền?",
+            "optionsVi": {
+              "A": "Trà đá bạc hà",
+              "B": "Bánh tart hạt dẻ cười",
+              "C": "Khay giữ nóng và khăn ăn vải",
+              "D": "Nhân viên dọn dẹp đến 4:00 chiều"
+            }
+          },
+          "proof": {
+            "explanation": "Menu P2 khẳng định mọi gói buffet đều đi kèm sẵn khăn ăn vải ('cloth napkins') và khay giữ nóng ('chafing warmers') mà không tính phụ phí.",
+            "evidenceQuote": "All buffet packages include biodegradable plates, cloth napkins, chafing warmers, and serving utensils.",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t7-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Trà đá bạc hà nằm trong gói đồ uống trả thêm $4/người.",
+            "B": "Loại — Bánh pistachio tart thuộc gói Harbor Feast, không phải gói cô Kim chọn.",
+            "C": "ĐÚNG — Đã bao gồm miễn phí trong mọi gói buffet.",
+            "D": "Loại — Không nhắc tới dọn dẹp đến 4h chiều."
+          },
+          "keyTakeaways": {
+            "formula": "All buffet packages include ... cloth napkins, chafing warmers",
+            "commonTrap": "Nhầm món tráng miệng của gói khác (Harbor Feast) sang gói Mediterranean Classic.",
+            "paraphrases": [
+              {
+                "textInPassage": "include ... cloth napkins, chafing warmers",
+                "textInAnswer": "included without paying extra",
+                "meaningVi": "đã bao gồm khay giữ nóng và khăn vải"
+              }
+            ]
+          },
+          "applyRule": "So sánh kỹ phần 'include' chung cho tất cả gói vs phần 'may be added for $X'."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-triple-08",
+    "title": "Triple 8: Chính sách Hội viên Hãng bay, Vé Điện tử & Email Yêu cầu Đổi Chuyến",
+    "passageCountType": "triple",
+    "topic": "Hàng không & Công tác (Notice + Itinerary + Email)",
+    "passages": [
+      {
+        "id": "p7-t8-doc1",
+        "tabLabel": "Passage 1: Loyalty Notice",
+        "genre": "Notice",
+        "title": "SkyBridge Airlines — Updated MilePlus Tier Benefits",
+        "headerMeta": [
+          {
+            "label": "Effective",
+            "value": "January 1"
+          },
+          {
+            "label": "Program",
+            "value": "MilePlus Frequent Flyer"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t8-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-t8-s1",
+                "en": "SkyBridge Airlines has refreshed its MilePlus membership perks to give frequent business travelers greater flexibility when schedules shift unexpectedly.",
+                "vi": "Hãng hàng không SkyBridge vừa làm mới các đặc quyền hội viên MilePlus nhằm mang lại sự linh hoạt cao hơn cho khách công tác thường xuyên khi lịch trình thay đổi đột xuất."
+              },
+              {
+                "id": "p7-t8-s2",
+                "en": "Standard Economy tickets carry a $75 same-day flight change fee unless the passenger holds Gold or Platinum status, in which case one same-day change per trip is completely free.",
+                "vi": "Vé Phổ thông Tiêu chuẩn chịu phí đổi chuyến trong ngày là 75 đô la trừ khi hành khách giữ hạng Vàng hoặc Bạch kim; trong trường hợp đó một lần đổi chuyến trong ngày mỗi hành trình được hoàn toàn miễn phí."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "MilePlus Annual Tier Summary",
+          "headers": [
+            "Tier",
+            "Qualifying Miles",
+            "Checked Bags Free",
+            "Lounge Access",
+            "Same-Day Change Fee"
+          ],
+          "rows": [
+            {
+              "id": "p7-t8-r1",
+              "cells": [
+                "Silver",
+                "25,000 miles",
+                "1 bag",
+                "Discounted ($25)",
+                "$75"
+              ],
+              "viNote": "Hạng Bạc: 1 kiện, phòng chờ $25, đổi chuyến $75"
+            },
+            {
+              "id": "p7-t8-r2",
+              "cells": [
+                "Gold",
+                "50,000 miles",
+                "2 bags",
+                "Complimentary",
+                "$0 (1 free/trip)"
+              ],
+              "viNote": "Hạng Vàng: 2 kiện, phòng chờ miễn phí, đổi chuyến miễn phí"
+            },
+            {
+              "id": "p7-t8-r3",
+              "cells": [
+                "Platinum",
+                "85,000 miles",
+                "3 bags",
+                "Complimentary + 1 guest",
+                "$0 (1 free/trip)"
+              ],
+              "viNote": "Hạng Bạch kim: 3 kiện, phòng chờ miễn phí + 1 khách, đổi chuyến miễn phí"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p7-t8-doc2",
+        "tabLabel": "Passage 2: Flight Itinerary",
+        "genre": "Invoice / Form",
+        "title": "SkyBridge Airlines — E-Ticket Confirmation #SB-99214",
+        "headerMeta": [
+          {
+            "label": "Passenger",
+            "value": "Hanna Lindstrom"
+          },
+          {
+            "label": "MilePlus Tier",
+            "value": "Gold Member (#MP-60481)"
+          },
+          {
+            "label": "Fare Class",
+            "value": "Standard Economy"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t8-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-t8-s3",
+                "en": "Outbound Flight SB 308: Thursday, March 19 • Depart Boston (BOS) 8:15 A.M. → Arrive Toronto (YYZ) 10:05 A.M. • Seat 14C (Aisle).",
+                "vi": "Chuyến đi SB 308: Thứ Năm 19/3 • Khởi hành Boston (BOS) 8:15 sáng → Đến Toronto (YYZ) 10:05 sáng • Ghế 14C (Lối đi)."
+              },
+              {
+                "id": "p7-t8-s4",
+                "en": "Return Flight SB 315: Friday, March 20 • Depart Toronto (YYZ) 4:30 P.M. → Arrive Boston (BOS) 6:15 P.M. • Seat 12A (Window).",
+                "vi": "Chuyến về SB 315: Thứ Sáu 20/3 • Khởi hành Toronto (YYZ) 4:30 chiều → Đến Boston (BOS) 6:15 tối • Ghế 12A (Cửa sổ)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p7-t8-doc3",
+        "tabLabel": "Passage 3: Customer Email",
+        "genre": "Email",
+        "title": "Same-Day Return Flight Change Request (#SB-99214)",
+        "headerMeta": [
+          {
+            "label": "From",
+            "value": "Hanna Lindstrom <hlindstrom@beaconmed.com>"
+          },
+          {
+            "label": "To",
+            "value": "golddesk@skybridgeair.com"
+          },
+          {
+            "label": "Date",
+            "value": "March 19, 7:10 P.M."
+          },
+          {
+            "label": "Subject",
+            "value": "Rebooking Return Flight SB 315 on March 20"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t8-doc3-p1",
+            "sentences": [
+              {
+                "id": "p7-t8-s5",
+                "en": "Hello SkyBridge Gold Desk, My client audit in Toronto has been extended by three hours tomorrow afternoon, so I will not be able to reach Pearson Airport in time for Flight SB 315.",
+                "vi": "Xin chào Quầy Hỗ trợ Hạng Vàng SkyBridge, Buổi kiểm toán khách hàng của tôi tại Toronto chiều mai bị kéo dài thêm ba giờ, nên tôi không thể ra kịp Sân bay Pearson cho Chuyến bay SB 315."
+              },
+              {
+                "id": "p7-t8-s6",
+                "en": "Could you move my March 20 return booking to the later nonstop flight, SB 321, departing Toronto at 8:00 P.M.? If an aisle seat is available, I would prefer that over my original window seat.",
+                "vi": "Quý vị có thể chuyển vé khứ hồi ngày 20/3 của tôi sang chuyến bay thẳng muộn hơn là SB 321, khởi hành từ Toronto lúc 8:00 tối không? Nếu còn ghế lối đi, tôi muốn chọn ghế đó thay cho ghế cửa sổ ban đầu."
+              }
+            ]
+          },
+          {
+            "id": "p7-t8-doc3-p2",
+            "sentences": [
+              {
+                "id": "p7-t8-s7",
+                "en": "Also, since I will be arriving at the airport early after my meeting wraps up, I plan to stop by your Toronto Maple Lounge for a couple of hours before boarding—please confirm my membership still covers entry.",
+                "vi": "Ngoài ra, vì tôi sẽ ra sân bay sớm sau khi cuộc họp kết thúc, tôi dự định ghé Phòng chờ Toronto Maple của hãng vài tiếng trước giờ lên máy bay—vui lòng xác nhận thẻ hội viên của tôi vẫn bao gồm quyền vào phòng chờ."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-t8-q1",
+        "questionNumber": 191,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "How much will Ms. Lindstrom have to pay to switch from Flight SB 315 to Flight SB 321?",
+        "options": {
+          "A": "$0",
+          "B": "$25",
+          "C": "$75",
+          "D": "$150"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo hạng hội viên & phí đổi chuyến (Passage 1 + 2 + 3)",
+            "signal": "P2: Ms. Lindstrom là 'Gold Member'. P3: Đổi sang chuyến muộn hơn cùng ngày March 20 ('same-day flight change'). P1: Hạng Gold được miễn phí ($0) cho 1 lần đổi chuyến trong ngày!"
+          },
+          "translation": {
+            "questionVi": "Bà Lindstrom sẽ phải trả bao nhiêu tiền để đổi từ Chuyến SB 315 sang Chuyến SB 321?",
+            "optionsVi": {
+              "A": "$0 (Miễn phí)",
+              "B": "$25",
+              "C": "$75",
+              "D": "$150"
+            }
+          },
+          "proof": {
+            "explanation": "Dù vé là Standard Economy (thường mất $75 đổi chuyến), Passage 2 ghi rõ bà Lindstrom là hội viên hạng Gold. Theo Passage 1, hội viên Gold được miễn phí ($0) cho một lần đổi chuyến trong ngày.",
+            "evidenceQuote": "Gold | 50,000 miles | 2 bags | Complimentary | $0 (1 free/trip)",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t8-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Hội viên hạng Gold được miễn phí 1 lần đổi chuyến trong ngày ($0).",
+            "B": "Loại — $25 là phí phòng chờ giảm giá của hạng Silver.",
+            "C": "Loại — $75 là phí của khách thường/Silver (bẫy Standard Economy!).",
+            "D": "Loại — Không có mức $150."
+          },
+          "keyTakeaways": {
+            "formula": "Gold Member (P2) + Same-Day Change (P3) → $0 fee (P1)",
+            "commonTrap": "Bẫy cực gắt: chỉ nhìn 'Standard Economy' ở P2 mà quên kiểm tra hạng hội viên 'Gold' ngay dòng phía trên!",
+            "paraphrases": [
+              {
+                "textInPassage": "Gold status ... one same-day change per trip is completely free",
+                "textInAnswer": "$0",
+                "meaningVi": "miễn phí đổi chuyến"
+              }
+            ]
+          },
+          "applyRule": "Trong bài vé máy bay, luôn kiểm tra đồng thời HAI dòng: Fare Class (hạng vé) VÀ Loyalty Tier (hạng hội viên)!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 + 3 (Hạng thẻ & Yêu cầu)",
+            "clue1Text": "Gold Member + move March 20 flight SB 315 to later flight SB 321 on March 20.",
+            "clue2Label": "Passage 1 (Đặc quyền Gold)",
+            "clue2Text": "Gold Same-Day Change Fee: $0 (1 free/trip).",
+            "deduction": "Bà Lindstrom được đổi chuyến miễn phí ($0) → Chọn (A)."
+          }
+        }
+      },
+      {
+        "id": "p7-t8-q2",
+        "questionNumber": 192,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Where is Ms. Lindstrom most likely located when she writes the e-mail on March 19?",
+        "options": {
+          "A": "In Boston",
+          "B": "In Toronto",
+          "C": "On board Flight SB 308",
+          "D": "At the Toronto Maple Lounge"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Suy luận vị trí theo ngày giờ (Passage 2 + 3)",
+            "signal": "P2: Chuyến đi SB 308 hạ cánh tại Toronto lúc 10:05 sáng ngày 19/3. P3: Bà viết email lúc 7:10 tối ngày 19/3 về buổi kiểm toán ở Toronto chiều mai → bà đang ở Toronto!"
+          },
+          "translation": {
+            "questionVi": "Nhiều khả năng bà Lindstrom đang ở đâu khi viết email vào ngày 19/3?",
+            "optionsVi": {
+              "A": "Ở Boston",
+              "B": "Ở Toronto",
+              "C": "Đang trên chuyến bay SB 308",
+              "D": "Đang tại Phòng chờ Toronto Maple"
+            }
+          },
+          "proof": {
+            "explanation": "Vé điện tử (P2) cho thấy chuyến SB 308 đáp xuống Toronto từ 10:05 A.M. ngày 19/3. Bà gửi email lúc 7:10 P.M. cùng ngày 19/3 ('tomorrow afternoon' = 20/3) nên lúc đó bà đã có mặt tại Toronto.",
+            "evidenceQuote": "Outbound Flight SB 308: Thursday, March 19 • Depart Boston (BOS) 8:15 A.M. → Arrive Toronto (YYZ) 10:05 A.M.",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t8-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Bà đã rời Boston từ sáng 19/3.",
+            "B": "ĐÚNG — Đã hạ cánh tại Toronto từ 10:05 sáng, viết email lúc 7:10 tối cùng ngày.",
+            "C": "Loại — Chuyến bay đã đáp cách đó 9 tiếng.",
+            "D": "Loại — Bà dự định ghé phòng chờ vào ngày mai 20/3 trước chuyến về."
+          },
+          "keyTakeaways": {
+            "formula": "Arrived Toronto 10:05 A.M. Mar 19 → E-mail sent 7:10 P.M. Mar 19 → In Toronto",
+            "commonTrap": "Không đối chiếu mốc giờ bay ở P2 với dấu thời gian gửi email ở P3.",
+            "paraphrases": [
+              {
+                "textInPassage": "Arrive Toronto (YYZ) 10:05 A.M. ... Date: March 19, 7:10 P.M.",
+                "textInAnswer": "In Toronto",
+                "meaningVi": "đang ở Toronto"
+              }
+            ]
+          },
+          "applyRule": "Câu hỏi suy luận vị trí hành khách luôn so sánh ngày giờ hạ cánh (P2) với mốc Date/Time của Email (P3).",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Giờ hạ cánh)",
+            "clue1Text": "March 19: Arrive Toronto (YYZ) 10:05 A.M.",
+            "clue2Label": "Passage 3 (Thời điểm gửi thư)",
+            "clue2Text": "Date: March 19, 7:10 P.M.",
+            "deduction": "Lúc 7:10 tối ngày 19/3 bà đang ở Toronto → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-t8-q3",
+        "questionNumber": 193,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "Why can Ms. Lindstrom not take Flight SB 315?",
+        "options": {
+          "A": "The flight was canceled due to weather.",
+          "B": "Her business meeting in Toronto will run longer than planned.",
+          "C": "She wants to travel with a colleague who booked SB 321.",
+          "D": "She lost her checked baggage on the way to Toronto."
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Lý do đổi chuyến bay (Passage 3)",
+            "signal": "Câu 1 P3: 'My client audit in Toronto has been extended by three hours tomorrow afternoon'."
+          },
+          "translation": {
+            "questionVi": "Vì sao bà Lindstrom không thể đi Chuyến bay SB 315?",
+            "optionsVi": {
+              "A": "Chuyến bay bị hủy do thời tiết.",
+              "B": "Cuộc làm việc của bà tại Toronto kéo dài hơn dự kiến.",
+              "C": "Bà muốn đi cùng đồng nghiệp đặt chuyến SB 321.",
+              "D": "Bà bị thất lạc hành lý ký gửi trên đường tới Toronto."
+            }
+          },
+          "proof": {
+            "explanation": "Email P3 giải thích rõ buổi kiểm toán khách hàng tại Toronto kéo dài thêm 3 tiếng nên bà không kịp ra sân bay cho chuyến 4:30 chiều.",
+            "evidenceQuote": "My client audit in Toronto has been extended by three hours tomorrow afternoon, so I will not be able to reach Pearson Airport in time for Flight SB 315.",
+            "evidencePassageIndex": 2,
+            "evidenceSentenceId": "p7-t8-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không có tin hủy chuyến.",
+            "B": "ĐÚNG — 'client audit ... extended by three hours' = business meeting will run longer than planned.",
+            "C": "Loại — Không nhắc đồng nghiệp nào.",
+            "D": "Loại — Không nhắc thất lạc hành lý."
+          },
+          "keyTakeaways": {
+            "formula": "client audit has been extended = meeting will run longer than planned",
+            "commonTrap": "Câu trực tiếp ở đoạn đầu Passage 3.",
+            "paraphrases": [
+              {
+                "textInPassage": "client audit ... has been extended by three hours",
+                "textInAnswer": "business meeting will run longer than planned",
+                "meaningVi": "buổi làm việc kéo dài hơn dự kiến"
+              }
+            ]
+          },
+          "applyRule": "Tìm từ khóa 'so I will not be able to' trong Passage 3."
+        }
+      },
+      {
+        "id": "p7-t8-q4",
+        "questionNumber": 194,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "What is true about Ms. Lindstrom's planned visit to the Toronto Maple Lounge?",
+        "options": {
+          "A": "She must pay a $25 entry fee.",
+          "B": "She can enter for free, but cannot bring a free guest.",
+          "C": "She can bring one complimentary guest with her.",
+          "D": "Standard Economy passengers are barred from the lounge."
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo quyền lợi phòng chờ theo hạng Gold vs Platinum (Passage 1 + 2)",
+            "signal": "P2: Hạng Gold. P1: Gold được 'Complimentary' (miễn phí cho bản thân), còn 'Complimentary + 1 guest' là đặc quyền của hạng Platinum!"
+          },
+          "translation": {
+            "questionVi": "Điều nào đúng về dự định ghé Phòng chờ Toronto Maple của bà Lindstrom?",
+            "optionsVi": {
+              "A": "Bà phải trả phí vào cửa 25 đô la.",
+              "B": "Bà được vào miễn phí nhưng không kèm khách đi cùng miễn phí.",
+              "C": "Bà có thể dẫn thêm một khách miễn phí.",
+              "D": "Hành khách Phổ thông Tiêu chuẩn bị cấm vào phòng chờ."
+            }
+          },
+          "proof": {
+            "explanation": "Tra bảng quyền lợi Passage 1 tại hàng Gold: 'Lounge Access: Complimentary' (chỉ riêng Platinum mới có '+ 1 guest', còn Silver mới phải trả $25).",
+            "evidenceQuote": "Gold | Lounge Access: Complimentary (vs. Platinum: Complimentary + 1 guest)",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t8-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — $25 là mức của hạng Silver.",
+            "B": "ĐÚNG — Hạng Gold vào phòng chờ miễn phí cho cá nhân (không kèm +1 khách miễn phí như Platinum).",
+            "C": "Loại — Bẫy đặc quyền của hạng Platinum!",
+            "D": "Loại — Quyền vào phòng chờ phụ thuộc hạng hội viên MilePlus."
+          },
+          "keyTakeaways": {
+            "formula": "Gold = Complimentary lounge (solo) ≠ Platinum = Complimentary + 1 guest",
+            "commonTrap": "Nhầm quyền lợi '+ 1 guest' của Platinum sang Gold.",
+            "paraphrases": [
+              {
+                "textInPassage": "Lounge Access: Complimentary",
+                "textInAnswer": "can enter for free, without a free guest",
+                "meaningVi": "được vào miễn phí cho cá nhân"
+              }
+            ]
+          },
+          "applyRule": "Đọc đối chiếu cực kỹ hai hàng liền kề (Gold vs Platinum) trong bảng đặc quyền hội viên!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Hạng hội viên)",
+            "clue1Text": "MilePlus Tier: Gold Member.",
+            "clue2Label": "Passage 1 (Bảng Lounge Access)",
+            "clue2Text": "Gold: Complimentary | Platinum: Complimentary + 1 guest.",
+            "deduction": "Hạng Gold được vào miễn phí cho cá nhân, không kèm khách miễn phí → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-t8-q5",
+        "questionNumber": 195,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Which seat preference does Ms. Lindstrom request for Flight SB 321?",
+        "options": {
+          "A": "The same window seat (12A)",
+          "B": "An aisle seat similar to her outbound flight",
+          "C": "A front-row business-class seat",
+          "D": "An emergency-exit seat"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo loại ghế chuyến đi & chuyến về (Passage 2 + 3)",
+            "signal": "P3: Bà muốn 'an aisle seat ... over my original window seat'. P2: Chuyến đi SB 308 bà ngồi 'Seat 14C (Aisle)' → ghế lối đi giống chuyến đi!"
+          },
+          "translation": {
+            "questionVi": "Bà Lindstrom yêu cầu loại ghế nào cho Chuyến bay SB 321?",
+            "optionsVi": {
+              "A": "Vẫn ghế cửa sổ cũ (12A)",
+              "B": "Một ghế lối đi giống như chuyến đi của bà",
+              "C": "Một ghế hạng thương gia hàng đầu",
+              "D": "Một ghế gần cửa thoát hiểm"
+            }
+          },
+          "proof": {
+            "explanation": "Email P3 bà nêu rõ thích ghế lối đi ('aisle seat') thay cho ghế cửa sổ ban đầu (12A). Ở Passage 2, ghế chuyến đi SB 308 của bà là 14C (Aisle) — tức cùng loại ghế lối đi.",
+            "evidenceQuote": "If an aisle seat is available, I would prefer that over my original window seat.",
+            "evidencePassageIndex": 2,
+            "evidenceSentenceId": "p7-t8-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Bà muốn ĐỔI khỏi ghế cửa sổ 12A.",
+            "B": "ĐÚNG — Yêu cầu 'aisle seat' (giống ghế 14C Aisle trên chuyến đi SB 308).",
+            "C": "Loại — Không yêu cầu nâng hạng thương gia.",
+            "D": "Loại — Không nhắc cửa thoát hiểm."
+          },
+          "keyTakeaways": {
+            "formula": "aisle seat (P3) = same type as Seat 14C Aisle on outbound SB 308 (P2)",
+            "commonTrap": "Nhầm lẫn ghế chuyến đi (14C Aisle) với ghế chuyến về cũ (12A Window).",
+            "paraphrases": [
+              {
+                "textInPassage": "prefer an aisle seat",
+                "textInAnswer": "aisle seat similar to her outbound flight",
+                "meaningVi": "ghế lối đi giống chuyến đi"
+              }
+            ]
+          },
+          "applyRule": "Kiểm tra cả hai dòng Outbound và Return trên vé điện tử khi câu hỏi nhắc tới ghế ngồi.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 3 (Yêu cầu ghế mới)",
+            "clue1Text": "If an aisle seat is available, I would prefer that over my original window seat.",
+            "clue2Label": "Passage 2 (Ghế chuyến đi)",
+            "clue2Text": "Outbound Flight SB 308: Seat 14C (Aisle).",
+            "deduction": "Bà muốn ghế lối đi giống chuyến đi → Chọn (B)."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-triple-09",
+    "title": "Triple 9: Thông báo Trợ cấp Tiết kiệm Điện, Danh sách Nhà thầu & Email Báo giá Đèn LED",
+    "passageCountType": "triple",
+    "topic": "Đấu thầu & Năng lượng Xanh (Notice + Vendor List + Email)",
+    "passages": [
+      {
+        "id": "p7-t9-doc1",
+        "tabLabel": "Passage 1: Grant Announcement",
+        "genre": "Notice",
+        "title": "City of Portland — Commercial Green Lighting Rebate Program",
+        "headerMeta": [
+          {
+            "label": "Agency",
+            "value": "Portland Office of Energy Efficiency"
+          },
+          {
+            "label": "Application Window",
+            "value": "April 1 – June 30"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t9-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-t9-s1",
+                "en": "To help local businesses lower electricity costs, the City of Portland will reimburse 40 percent of total equipment and installation expenses for commercial LED lighting retrofits, up to a maximum rebate of $12,000 per building.",
+                "vi": "Nhằm giúp các doanh nghiệp địa phương giảm chi phí điện, Thành phố Portland sẽ hoàn trả 40 phần trăm tổng chi phí thiết bị và lắp đặt cho các dự án nâng cấp đèn LED thương mại, tối đa 12.000 đô la mỗi tòa nhà."
+              },
+              {
+                "id": "p7-t9-s2",
+                "en": "To qualify for the rebate, property owners must hire a contractor from the city's Approved Green Vendor Registry and submit a pre-approval cost quote before installation begins.",
+                "vi": "Để đủ điều kiện nhận trợ cấp, chủ tòa nhà phải thuê một nhà thầu từ Danh sách Nhà cung cấp Xanh Được Phê duyệt của thành phố và nộp báo giá phê duyệt trước khi bắt đầu lắp đặt."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p7-t9-doc2",
+        "tabLabel": "Passage 2: Approved Vendor Registry",
+        "genre": "Schedule / Table",
+        "title": "City of Portland — Approved Green Lighting Contractors (2026 Registry)",
+        "headerMeta": [
+          {
+            "label": "Updated",
+            "value": "March 25"
+          },
+          {
+            "label": "Minimum Warranty Required",
+            "value": "5 years on LED fixtures"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t9-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-t9-s3",
+                "en": "All contractors listed below hold active state electrical licenses and meet city insurance benchmarks. Firms specializing in High-Bay Warehouses carry specialized lift equipment for ceilings above 8 meters.",
+                "vi": "Tất cả nhà thầu dưới đây đều có giấy phép điện cấp bang còn hiệu lực và đạt chuẩn bảo hiểm thành phố. Các công ty chuyên về Kho trần cao có thiết bị nâng chuyên dụng cho trần trên 8 mét."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "Approved Lighting Contractors",
+          "headers": [
+            "Company Name",
+            "Specialty",
+            "Warranty Offered",
+            "Typical Lead Time"
+          ],
+          "rows": [
+            {
+              "id": "p7-t9-r1",
+              "cells": [
+                "BrightPath Electric",
+                "Retail Stores & Showrooms",
+                "5 years",
+                "2 weeks"
+              ],
+              "viNote": "BrightPath: Cửa hàng bán lẻ, bảo hành 5 năm, chờ 2 tuần"
+            },
+            {
+              "id": "p7-t9-r2",
+              "cells": [
+                "Cascade Lumen Systems",
+                "High-Bay Warehouses & Factories",
+                "7 years",
+                "3 weeks"
+              ],
+              "viNote": "Cascade Lumen: Kho trần cao & nhà máy, bảo hành 7 năm, chờ 3 tuần"
+            },
+            {
+              "id": "p7-t9-r3",
+              "cells": [
+                "Willamette Eco-Power",
+                "Office Towers & Parking Garages",
+                "6 years",
+                "2 weeks"
+              ],
+              "viNote": "Willamette Eco-Power: Tòa văn phòng & nhà xe, bảo hành 6 năm, chờ 2 tuần"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p7-t9-doc3",
+        "tabLabel": "Passage 3: Contractor Quote Email",
+        "genre": "Email",
+        "title": "Pre-Approval LED Retrofit Quote — Riverfront Cold Storage Warehouse",
+        "headerMeta": [
+          {
+            "label": "From",
+            "value": "Gavin Brooks <gbrooks@cascadelumen.com>"
+          },
+          {
+            "label": "To",
+            "value": "Maya Patel <mpatel@riverfrontstorage.com>"
+          },
+          {
+            "label": "Date",
+            "value": "April 14"
+          },
+          {
+            "label": "Subject",
+            "value": "LED Lighting Proposal for Building 2 (10-Meter Ceiling)"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-t9-doc3-p1",
+            "sentences": [
+              {
+                "id": "p7-t9-s4",
+                "en": "Dear Ms. Patel, Following our on-site walkthrough of Riverfront Cold Storage's Building 2 yesterday, I am pleased to submit our turnkey LED retrofit quote for your 10-meter-high warehouse bays.",
+                "vi": "Kính gửi bà Patel, Sau buổi khảo sát thực địa Tòa nhà 2 của Riverfront Cold Storage hôm qua, tôi xin gửi bảng báo giá trọn gói nâng cấp đèn LED cho các khoang kho cao 10 mét của quý công ty."
+              },
+              {
+                "id": "p7-t9-s5",
+                "en": "The total cost for 160 industrial high-bay LED fixtures, scissor-lift rental, and certified electrical installation comes to $25,000, backed by our full seven-year fixture warranty.",
+                "vi": "Tổng chi phí cho 160 bộ đèn LED công nghiệp trần cao, thuê xe nâng cắt kéo và lắp đặt điện có chứng chỉ là 25.000 đô la, kèm chế độ bảo hành đèn trọn vẹn bảy năm của chúng tôi."
+              }
+            ]
+          },
+          {
+            "id": "p7-t9-doc3-p2",
+            "sentences": [
+              {
+                "id": "p7-t9-s6",
+                "en": "Once you forward this quote to the Portland Office of Energy Efficiency and receive written pre-approval, our crew can begin installation after our standard scheduling lead time and finish within four nights so daytime forklift traffic is never disrupted.",
+                "vi": "Ngay khi bà chuyển báo giá này cho Văn phòng Hiệu quả Năng lượng Portland và nhận chấp thuận bằng văn bản, đội ngũ của chúng tôi có thể khởi công sau thời gian chờ xếp lịch tiêu chuẩn và hoàn tất trong bốn đêm để không bao giờ làm gián đoạn lưu thông xe nâng ban ngày."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-t9-q1",
+        "questionNumber": 196,
+        "questionType": "Liên kết chéo & Tính toán (Cross-Passage Math)",
+        "prompt": "How much rebate money can Riverfront Cold Storage expect from the City of Portland for Building 2?",
+        "options": {
+          "A": "$7,500",
+          "B": "$10,000",
+          "C": "$12,000",
+          "D": "$15,000"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo tính mức trợ cấp 40% (Passage 1 + 3)",
+            "signal": "P3: Tổng chi phí trọn gói của Building 2 là $25,000. P1: Thành phố hoàn trả 40% (tối đa $12,000) → 40% × $25,000 = $10,000 (chưa chạm trần $12,000)!"
+          },
+          "translation": {
+            "questionVi": "Riverfront Cold Storage có thể kỳ vọng nhận bao nhiêu tiền trợ cấp từ Thành phố Portland cho Tòa nhà 2?",
+            "optionsVi": {
+              "A": "$7,500",
+              "B": "$10,000",
+              "C": "$12,000",
+              "D": "$15,000"
+            }
+          },
+          "proof": {
+            "explanation": "Báo giá từ Cascade Lumen (nhà thầu hợp lệ trên danh sách P2) có tổng chi phí là $25,000 (P3). Áp dụng tỷ lệ hoàn trả 40% của Thành phố (P1): $25,000 × 0.40 = $10,000 (nhỏ hơn mức trần $12,000 nên nhận đủ $10,000).",
+            "evidenceQuote": "reimburse 40 percent of total equipment and installation expenses ... up to a maximum rebate of $12,000 per building.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t9-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Tính nhầm 30%.",
+            "B": "ĐÚNG — 40% của $25,000 = $10,000 (dưới mức trần $12,000).",
+            "C": "Loại — $12,000 là mức TRẦN tối đa, không phải số tiền nhận mặc định!",
+            "D": "Loại — Vượt quá cả mức trần $12,000."
+          },
+          "keyTakeaways": {
+            "formula": "40% × $25,000 = $10,000 (≤ $12,000 cap) → $10,000",
+            "commonTrap": "Bẫy kinh điển: thấy con số '$12,000' ở P1 rồi chọn vội (C) mà không tính 40% × $25,000!",
+            "paraphrases": [
+              {
+                "textInPassage": "40 percent of total ... up to $12,000",
+                "textInAnswer": "$10,000 rebate",
+                "meaningVi": "khoản hoàn trả 10.000 đô la"
+              }
+            ]
+          },
+          "applyRule": "Khi bài có công thức 'X% up to a maximum of $Y', luôn tính X% trước rồi so với trần $Y — lấy số NHỎ HƠN!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Công thức trợ cấp)",
+            "clue1Text": "40% of total expenses, up to a maximum of $12,000 per building.",
+            "clue2Label": "Passage 3 (Tổng báo giá)",
+            "clue2Text": "Total cost for fixtures + installation = $25,000.",
+            "deduction": "40% × $25,000 = $10,000 (nhỏ hơn trần $12,000) → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-t9-q2",
+        "questionNumber": 197,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Why is Cascade Lumen Systems well suited for Riverfront Cold Storage's Building 2?",
+        "options": {
+          "A": "It offers the shortest lead time on the registry.",
+          "B": "It specializes in high-bay warehouses with ceilings above 8 meters.",
+          "C": "It is the only firm holding a state electrical license.",
+          "D": "It charges no fee for pre-approval paperwork."
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo chuyên môn trần cao 10m > 8m (Passage 2 + 3)",
+            "signal": "P3: Building 2 là kho lạnh có trần cao '10-meter-high'. P2: Cascade Lumen Systems chuyên 'High-Bay Warehouses' với thiết bị nâng chuyên dụng cho trần trên 8 mét!"
+          },
+          "translation": {
+            "questionVi": "Vì sao Cascade Lumen Systems rất phù hợp với Tòa nhà 2 của Riverfront Cold Storage?",
+            "optionsVi": {
+              "A": "Có thời gian chờ ngắn nhất danh sách.",
+              "B": "Chuyên về kho trần cao có chiều cao trần trên 8 mét.",
+              "C": "Là công ty duy nhất có giấy phép điện cấp bang.",
+              "D": "Không tính phí làm hồ sơ phê duyệt trước."
+            }
+          },
+          "proof": {
+            "explanation": "Passage 2 cho biết các hãng chuyên 'High-Bay Warehouses' (chính là Cascade Lumen Systems) có thiết bị nâng chuyên dụng cho trần trên 8m — khớp hoàn hảo với kho trần cao 10m của Riverfront Cold Storage ở Passage 3.",
+            "evidenceQuote": "Cascade Lumen Systems | High-Bay Warehouses & Factories | 7 years | 3 weeks",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-t9-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Lead time 3 tuần là DÀI NHẤT (2 hãng kia là 2 tuần).",
+            "B": "ĐÚNG — Chuyên kho trần cao (>8m), khớp trần 10m của Tòa 2.",
+            "C": "Loại — Cả 3 hãng trong bảng đều có giấy phép điện cấp bang.",
+            "D": "Loại — Không nhắc phí giấy tờ."
+          },
+          "keyTakeaways": {
+            "formula": "10-meter ceiling warehouse (P3) ↔ High-Bay Warehouses >8m (P2)",
+            "commonTrap": "Chọn nhầm (A) khi không so cột Typical Lead Time (3 weeks > 2 weeks).",
+            "paraphrases": [
+              {
+                "textInPassage": "specialized lift equipment for ceilings above 8 meters",
+                "textInAnswer": "specializes in high-bay warehouses with ceilings above 8 meters",
+                "meaningVi": "chuyên kho trần cao trên 8 mét"
+              }
+            ]
+          },
+          "applyRule": "Đối chiếu thông số kỹ thuật giữa email (10-Meter Ceiling) và mô tả chuyên ngành ở bảng P2.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 3 (Thông số tòa nhà)",
+            "clue1Text": "10-meter-high warehouse bays | Gavin Brooks (Cascade Lumen).",
+            "clue2Label": "Passage 2 (Chuyên môn nhà thầu)",
+            "clue2Text": "Cascade Lumen Systems: High-Bay Warehouses (ceilings above 8 meters).",
+            "deduction": "Cascade Lumen chuyên kho trần cao trên 8m → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-t9-q3",
+        "questionNumber": 198,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "How long after receiving city pre-approval will Cascade Lumen Systems be ready to start work?",
+        "options": {
+          "A": "Four days",
+          "B": "Two weeks",
+          "C": "Three weeks",
+          "D": "Five weeks"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo 'standard scheduling lead time' (Passage 2 + 3)",
+            "signal": "P3: Khởi công sau 'our standard scheduling lead time'. P2: Cột 'Typical Lead Time' của Cascade Lumen Systems là '3 weeks'!"
+          },
+          "translation": {
+            "questionVi": "Sau khi nhận phê duyệt trước từ thành phố bao lâu thì Cascade Lumen Systems sẵn sàng khởi công?",
+            "optionsVi": {
+              "A": "Bốn ngày",
+              "B": "Hai tuần",
+              "C": "Ba tuần",
+              "D": "Năm tuần"
+            }
+          },
+          "proof": {
+            "explanation": "Email P3 ghi đội thi công sẽ bắt đầu sau 'our standard scheduling lead time'. Tra bảng P2 tại dòng Cascade Lumen Systems, cột Typical Lead Time là '3 weeks'.",
+            "evidenceQuote": "our crew can begin installation after our standard scheduling lead time",
+            "evidencePassageIndex": 2,
+            "evidenceSentenceId": "p7-t9-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — 'four nights' là thời gian THI CÔNG, không phải thời gian chờ khởi công.",
+            "B": "Loại — 2 tuần là của hai công ty còn lại.",
+            "C": "ĐÚNG — Typical Lead Time của Cascade Lumen Systems trên bảng P2 là 3 weeks.",
+            "D": "Loại — Không có mốc 5 tuần."
+          },
+          "keyTakeaways": {
+            "formula": "standard scheduling lead time (P3) → Typical Lead Time: 3 weeks (P2)",
+            "commonTrap": "Bẫy (A) nhầm thời gian thi công ('finish within four nights') với thời gian chờ khởi công ('lead time')!",
+            "paraphrases": [
+              {
+                "textInPassage": "standard scheduling lead time",
+                "textInAnswer": "Typical Lead Time: 3 weeks",
+                "meaningVi": "thời gian chờ xếp lịch 3 tuần"
+              }
+            ]
+          },
+          "applyRule": "Khi P3 dùng cụm chung ('our standard lead time'), tra ngay cột tương ứng trong bảng P2.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 3 (Email báo giá)",
+            "clue1Text": "begin installation after our standard scheduling lead time (Cascade Lumen).",
+            "clue2Label": "Passage 2 (Bảng nhà thầu)",
+            "clue2Text": "Cascade Lumen Systems | Typical Lead Time: 3 weeks.",
+            "deduction": "Thời gian chờ khởi công là 3 tuần → Chọn (C)."
+          }
+        }
+      },
+      {
+        "id": "p7-t9-q4",
+        "questionNumber": 199,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What must Ms. Patel do BEFORE installation starts in order to qualify for the rebate?",
+        "options": {
+          "A": "Pay the full $25,000 invoice upfront",
+          "B": "Submit the cost quote to the city energy office for pre-approval",
+          "C": "Close Building 2 for four consecutive days",
+          "D": "Purchase a separate five-year fixture warranty"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Điều kiện bắt buộc trước khi lắp đặt (Passage 1 + 3)",
+            "signal": "P1 & P3 đều nhấn mạnh phải nộp báo giá cho Văn phòng Hiệu quả Năng lượng Portland và nhận chấp thuận trước ('pre-approval') rồi mới thi công."
+          },
+          "translation": {
+            "questionVi": "Bà Patel phải làm gì TRƯỚC khi bắt đầu lắp đặt để đủ điều kiện nhận trợ cấp?",
+            "optionsVi": {
+              "A": "Thanh toán trước toàn bộ hóa đơn $25,000",
+              "B": "Nộp báo giá cho văn phòng năng lượng thành phố để phê duyệt trước",
+              "C": "Đóng cửa Tòa nhà 2 trong bốn ngày liên tiếp",
+              "D": "Mua thêm gói bảo hành đèn 5 năm riêng"
+            }
+          },
+          "proof": {
+            "explanation": "Cả Passage 1 ('submit a pre-approval cost quote before installation begins') và Passage 3 ('forward this quote to the Portland Office of Energy Efficiency and receive written pre-approval') đều khẳng định bước này.",
+            "evidenceQuote": "submit a pre-approval cost quote before installation begins.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-t9-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không yêu cầu trả trước 100% để nhận trợ cấp.",
+            "B": "ĐÚNG — Phải gửi báo giá lên văn phòng năng lượng thành phố xin phê duyệt trước.",
+            "C": "Loại — Thi công ban đêm ('four nights') nên ban ngày vẫn hoạt động bình thường.",
+            "D": "Loại — Bảo hành 7 năm đã kèm sẵn."
+          },
+          "keyTakeaways": {
+            "formula": "forward this quote ... receive written pre-approval = submit cost quote for pre-approval",
+            "commonTrap": "Không có bẫy khó nếu đọc kỹ từ khóa 'before installation begins'.",
+            "paraphrases": [
+              {
+                "textInPassage": "submit a pre-approval cost quote before installation",
+                "textInAnswer": "submit the cost quote ... for pre-approval",
+                "meaningVi": "nộp báo giá xin phê duyệt trước"
+              }
+            ]
+          },
+          "applyRule": "Các câu hỏi về quy trình (BEFORE X) thường được nhắc lại nhất quán ở cả Passage 1 và Passage 3."
+        }
+      },
+      {
+        "id": "p7-t9-q5",
+        "questionNumber": 200,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "Why does Mr. Brooks propose completing the installation at night?",
+        "options": {
+          "A": "To take advantage of lower nighttime electricity rates",
+          "B": "To avoid interfering with daytime forklift operations",
+          "C": "Because scissor lifts cannot be rented during daytime hours",
+          "D": "Because the city requires commercial electrical work after dark"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Lý do thi công ban đêm (Passage 3)",
+            "signal": "Câu cuối P3: 'finish within four nights so daytime forklift traffic is never disrupted'."
+          },
+          "translation": {
+            "questionVi": "Vì sao ông Brooks đề xuất hoàn tất việc lắp đặt vào ban đêm?",
+            "optionsVi": {
+              "A": "Để tận dụng giá điện ban đêm thấp hơn",
+              "B": "Để tránh làm gián đoạn hoạt động xe nâng ban ngày",
+              "C": "Vì không thể thuê xe nâng cắt kéo vào ban ngày",
+              "D": "Vì thành phố yêu cầu làm điện thương mại sau khi trời tối"
+            }
+          },
+          "proof": {
+            "explanation": "Câu cuối Email P3 nêu lý do rất trực tiếp: làm trong 4 đêm để không làm gián đoạn lưu thông xe nâng ban ngày ('so daytime forklift traffic is never disrupted').",
+            "evidenceQuote": "finish within four nights so daytime forklift traffic is never disrupted.",
+            "evidencePassageIndex": 2,
+            "evidenceSentenceId": "p7-t9-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không nhắc tới biểu giá điện đêm.",
+            "B": "ĐÚNG — 'so daytime forklift traffic is never disrupted' = avoid interfering with daytime forklift operations.",
+            "C": "Loại — Không nhắc hạn chế thuê xe nâng.",
+            "D": "Loại — Không có quy định thành phố như vậy."
+          },
+          "keyTakeaways": {
+            "formula": "daytime forklift traffic is never disrupted = avoid interfering with daytime forklift operations",
+            "commonTrap": "Câu kết bài rõ ràng, chỉ cần paraphrase 'disrupted' ↔ 'interfering with'.",
+            "paraphrases": [
+              {
+                "textInPassage": "so daytime forklift traffic is never disrupted",
+                "textInAnswer": "avoid interfering with daytime forklift operations",
+                "meaningVi": "tránh làm gián đoạn hoạt động xe nâng ban ngày"
+              }
+            ]
+          },
+          "applyRule": "Chú ý mệnh đề chỉ mục đích sau từ 'so / so that' ở cuối Passage 3."
+        }
+      }
+    ]
   }
 ]

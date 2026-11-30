@@ -586,7 +586,7 @@ export const ReadingPart5View: React.FC<ReadingPart5ViewProps> = ({ mode, meta }
                       className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:from-blue-500 hover:to-indigo-500 transition"
                     >
                       <CheckCircle2 className="h-4 w-4" />
-                      Nộp câu &amp; Xem giải thích 5 bước
+                      Kiểm tra đáp án
                     </button>
                   </div>
                 )}

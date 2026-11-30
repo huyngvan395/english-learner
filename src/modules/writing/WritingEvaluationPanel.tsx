@@ -35,7 +35,13 @@ function getVerdictStyle(verdict: WritingSubmissionRecord['evaluation']['verdict
   return 'border-rose-400/50 bg-rose-500/20 text-rose-200';
 }
 
-function getScoreBarColor(score: number): string {
+function getScoreBarColor(score: number, isIelts = false): string {
+  if (isIelts) {
+    if (score >= 7.5) return 'from-emerald-500 to-teal-400';
+    if (score >= 6.5) return 'from-blue-500 to-cyan-400';
+    if (score >= 5.0) return 'from-amber-500 to-yellow-400';
+    return 'from-rose-500 to-orange-400';
+  }
   if (score >= 8.5) return 'from-emerald-500 to-teal-400';
   if (score >= 7.0) return 'from-blue-500 to-cyan-400';
   if (score >= 5.0) return 'from-amber-500 to-yellow-400';
@@ -66,6 +72,8 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
   const [showCompare, setShowCompare] = useState(false);
 
   const ev = submission.evaluation;
+  const isIelts = submission.mode === 'ielts' || ev.scoringScale === 'ielts-9';
+  const maxScale = isIelts ? 9 : 10;
 
   const handleCopy = async (text: string, key: 'smooth' | 'upgraded') => {
     try {
@@ -77,12 +85,36 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
     }
   };
 
-  const criteriaRows = [
-    { label: 'Ngữ pháp (Grammar)', score: ev.criteriaScores.grammar },
-    { label: 'Từ vựng & Collocations (Vocabulary)', score: ev.criteriaScores.vocabulary },
-    { label: 'Độ tự nhiên & Mạch lạc (Coherence & Naturalness)', score: ev.criteriaScores.coherenceNaturalness },
-    { label: 'Hoàn thành yêu cầu / Sát nghĩa (Task & Accuracy)', score: ev.criteriaScores.taskAccuracy },
-  ];
+  const criteriaRows = isIelts
+    ? [
+        {
+          label:
+            ev.ieltsTaskType === 'task1'
+              ? 'Task Achievement (Hoàn thành yêu cầu Task 1)'
+              : ev.ieltsTaskType === 'task2'
+              ? 'Task Response (Trả lời trọng tâm Task 2)'
+              : 'Task Achievement / Response',
+          score: ev.criteriaScores.taskAccuracy,
+        },
+        {
+          label: 'Coherence & Cohesion (Mạch lạc & Liên kết)',
+          score: ev.criteriaScores.coherenceNaturalness,
+        },
+        {
+          label: 'Lexical Resource (Vốn từ vựng học thuật)',
+          score: ev.criteriaScores.vocabulary,
+        },
+        {
+          label: 'Grammatical Range & Accuracy (Đa dạng & Chính xác ngữ pháp)',
+          score: ev.criteriaScores.grammar,
+        },
+      ]
+    : [
+        { label: 'Ngữ pháp (Grammar)', score: ev.criteriaScores.grammar },
+        { label: 'Từ vựng & Collocations (Vocabulary)', score: ev.criteriaScores.vocabulary },
+        { label: 'Độ tự nhiên & Mạch lạc (Coherence & Naturalness)', score: ev.criteriaScores.coherenceNaturalness },
+        { label: 'Hoàn thành yêu cầu / Sát nghĩa (Task & Accuracy)', score: ev.criteriaScores.taskAccuracy },
+      ];
 
   // Compare with earliest attempt on same prompt if >= 2 attempts exist
   const orderedPromptHistory = [...promptHistory].sort((a, b) => a.timestamp - b.timestamp);
@@ -100,10 +132,17 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
           <div className="flex items-center gap-4">
             <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl border-2 border-indigo-400/50 bg-indigo-950/60 shadow-inner">
+              {isIelts && (
+                <span className="text-[10px] font-black uppercase tracking-wider text-violet-300 mb-0.5">
+                  Band
+                </span>
+              )}
               <span className="text-2xl font-black text-white leading-none">
                 {ev.overallScore.toFixed(1)}
               </span>
-              <span className="text-[11px] font-bold text-indigo-300 mt-1">/ 10 điểm</span>
+              <span className="text-[11px] font-bold text-indigo-300 mt-1">
+                {isIelts ? '/ 9.0 IELTS' : '/ 10 điểm'}
+              </span>
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -113,9 +152,15 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
                 <span className="rounded-full border border-indigo-400/40 bg-indigo-500/20 px-2.5 py-0.5 text-xs font-bold text-indigo-200">
                   CEFR {ev.cefrLevel}
                 </span>
-                <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs font-bold text-slate-300">
-                  Ước lượng TOEIC Writing: {ev.toeicWritingEstimate}/200
-                </span>
+                {isIelts ? (
+                  <span className="rounded-full border border-violet-400/40 bg-violet-500/20 px-2.5 py-0.5 text-xs font-bold text-violet-200">
+                    IELTS {ev.ieltsTaskType === 'task1' ? 'Task 1' : ev.ieltsTaskType === 'task2' ? 'Task 2' : 'Writing'} • 4 Tiêu chí chuẩn
+                  </span>
+                ) : (
+                  <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs font-bold text-slate-300">
+                    Ước lượng TOEIC Writing: {ev.toeicWritingEstimate}/200
+                  </span>
+                )}
               </div>
               <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
                 {ev.summaryFeedbackVi}
@@ -141,14 +186,16 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {criteriaRows.map((c) => (
             <div key={c.label} className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5">
-              <div className="flex items-center justify-between text-xs mb-2">
+              <div className="flex items-center justify-between gap-2 text-xs mb-2">
                 <span className="font-bold text-slate-200">{c.label}</span>
-                <span className="font-extrabold text-white">{c.score.toFixed(1)}/10</span>
+                <span className="font-extrabold text-white shrink-0">
+                  {isIelts ? `Band ${c.score.toFixed(1)}` : `${c.score.toFixed(1)}/10`}
+                </span>
               </div>
               <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
                 <div
-                  className={`h-full rounded-full bg-gradient-to-r ${getScoreBarColor(c.score)} transition-all duration-500`}
-                  style={{ width: `${Math.min(100, c.score * 10)}%` }}
+                  className={`h-full rounded-full bg-gradient-to-r ${getScoreBarColor(c.score, isIelts)} transition-all duration-500`}
+                  style={{ width: `${Math.min(100, (c.score / maxScale) * 100)}%` }}
                 />
               </div>
             </div>
@@ -272,7 +319,7 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div>
               <span className="rounded-md bg-blue-500/20 border border-blue-400/30 px-2 py-0.5 text-[10px] font-extrabold uppercase text-blue-200">
-                Band B1/B2 • Giữ nguyên ý bạn viết
+                {isIelts ? 'IELTS Band 6.5–7.0 • Giữ nguyên ý bạn viết' : 'Band B1/B2 • Giữ nguyên ý bạn viết'}
               </span>
               <h4 className="mt-1.5 text-sm font-extrabold text-white">
                 4A. Bản sửa mượt (Tối ưu câu chữ của bạn)
@@ -306,11 +353,13 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div>
               <span className="rounded-md bg-violet-500/20 border border-violet-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-violet-200">
-                Band C1 • TOEIC Writing 180–200
+                {isIelts ? 'IELTS Band 7.5–8.0 • Chuẩn học thuật' : 'Band C1 • TOEIC Writing 180–200'}
               </span>
               <h4 className="mt-1.5 text-sm font-extrabold text-white flex items-center gap-1.5">
                 <Sparkles className="h-4 w-4 text-violet-400" />
-                4B. Bản nâng cấp chuyên nghiệp (Chuẩn bản xứ)
+                {isIelts
+                  ? '4B. Bản nâng cấp IELTS Band 7.5–8.0'
+                  : '4B. Bản nâng cấp chuyên nghiệp (Chuẩn bản xứ)'}
               </h4>
             </div>
             <button
@@ -468,7 +517,7 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
                 <Award className="h-3.5 w-3.5 text-amber-400" />
                 <span>Lần {rec.attemptNumber}</span>
                 <span className="rounded bg-black/30 px-1.5 py-0.5 text-emerald-300">
-                  {rec.evaluation.overallScore.toFixed(1)}/10
+                  {isIelts ? `Band ${rec.evaluation.overallScore.toFixed(1)}` : `${rec.evaluation.overallScore.toFixed(1)}/10`}
                 </span>
                 <span className="text-[10px] text-slate-400">
                   {new Date(rec.timestamp).toLocaleTimeString('vi-VN', {
@@ -486,7 +535,12 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
             <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-slate-300">Lần 1 ({firstAttempt.wordCount} từ)</span>
-                <span className="text-amber-300">{firstAttempt.evaluation.overallScore.toFixed(1)}/10 • {firstAttempt.evaluation.cefrLevel}</span>
+                <span className="text-amber-300">
+                  {isIelts
+                    ? `Band ${firstAttempt.evaluation.overallScore.toFixed(1)}`
+                    : `${firstAttempt.evaluation.overallScore.toFixed(1)}/10`}{' '}
+                  • {firstAttempt.evaluation.cefrLevel}
+                </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
                 {firstAttempt.userText}
@@ -495,7 +549,12 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
             <div className="rounded-2xl border border-emerald-500/35 bg-emerald-950/15 p-4 space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-emerald-200">Lần {latestAttempt.attemptNumber} ({latestAttempt.wordCount} từ)</span>
-                <span className="text-emerald-300">{latestAttempt.evaluation.overallScore.toFixed(1)}/10 • {latestAttempt.evaluation.cefrLevel}</span>
+                <span className="text-emerald-300">
+                  {isIelts
+                    ? `Band ${latestAttempt.evaluation.overallScore.toFixed(1)}`
+                    : `${latestAttempt.evaluation.overallScore.toFixed(1)}/10`}{' '}
+                  • {latestAttempt.evaluation.cefrLevel}
+                </span>
               </div>
               <p className="text-xs text-slate-100 leading-relaxed whitespace-pre-line">
                 {latestAttempt.userText}

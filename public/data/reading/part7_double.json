@@ -3255,5 +3255,1320 @@
         }
       }
     ]
+  },
+  {
+    "id": "p7-double-09",
+    "title": "Double 9: Trang Web Bảng giá Không gian Sự kiện & Email Hỏi Đặt tiệc Doanh nghiệp",
+    "passageCountType": "double",
+    "topic": "Tổ chức Sự kiện & Báo giá (Web Page + Email)",
+    "passages": [
+      {
+        "id": "p7-d9-doc1",
+        "tabLabel": "Passage 1: Venue Web Page",
+        "genre": "Web Page",
+        "title": "Bayfront Pavilion — Corporate Event Spaces & Packages",
+        "headerMeta": [
+          {
+            "label": "Website",
+            "value": "www.bayfrontpavilion.com/corporate"
+          },
+          {
+            "label": "Location",
+            "value": "Harbor District, San Diego"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-d9-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-d9-s1",
+                "en": "Bayfront Pavilion offers three waterfront event halls tailored for annual summits, product launches, and executive banquets.",
+                "vi": "Bayfront Pavilion cung cấp ba sảnh sự kiện ven biển được thiết kế riêng cho hội nghị thường niên, ra mắt sản phẩm và tiệc chiêu đãi lãnh đạo."
+              },
+              {
+                "id": "p7-d9-s2",
+                "en": "Every rental package includes high-definition projection screens, wireless microphones, dedicated event Wi-Fi, and complimentary valet parking for up to 40 vehicles.",
+                "vi": "Mỗi gói thuê đều bao gồm màn hình chiếu độ nét cao, micro không dây, Wi-Fi sự kiện riêng và dịch vụ đỗ xe miễn phí cho tối đa 40 xe."
+              }
+            ]
+          },
+          {
+            "id": "p7-d9-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-d9-s3",
+                "en": "Events booked Monday through Thursday qualify for a 15% weekday discount off the base hall rental fee.",
+                "vi": "Các sự kiện đặt từ thứ Hai đến thứ Năm được giảm 15% phí thuê sảnh cơ bản ngày thường."
+              },
+              {
+                "id": "p7-d9-s4",
+                "en": "In-house catering packages start at $65 per guest; outside caterers are not permitted except for specialty celebration cakes from licensed bakeries.",
+                "vi": "Gói ẩm thực nội bộ bắt đầu từ 65 đô la mỗi khách; không cho phép đơn vị tiệc ngoài trừ bánh chúc mừng đặc biệt từ các tiệm bánh có giấy phép."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "Hall Specifications & Full-Day Base Rates",
+          "headers": [
+            "Event Hall",
+            "Banquet Capacity",
+            "Full-Day Base Rate",
+            "Key Feature"
+          ],
+          "rows": [
+            {
+              "id": "p7-d9-r1",
+              "cells": [
+                "Coral Terrace",
+                "Up to 80 guests",
+                "$2,400",
+                "Open-air ocean balcony"
+              ],
+              "viNote": "Coral Terrace: Tối đa 80 khách, $2,400, ban công biển mở"
+            },
+            {
+              "id": "p7-d9-r2",
+              "cells": [
+                "Marina Ballroom",
+                "Up to 180 guests",
+                "$4,000",
+                "Built-in stage & lighting rig"
+              ],
+              "viNote": "Marina Ballroom: Tối đa 180 khách, $4,000, sân khấu & dàn đèn sẵn"
+            },
+            {
+              "id": "p7-d9-r3",
+              "cells": [
+                "Pacific Grand Hall",
+                "Up to 350 guests",
+                "$6,800",
+                "Divisible soundproof partitions"
+              ],
+              "viNote": "Pacific Grand Hall: Tối đa 350 khách, $6,800, vách ngăn cách âm linh hoạt"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p7-d9-doc2",
+        "tabLabel": "Passage 2: Inquiry Email",
+        "genre": "Email",
+        "title": "Corporate Event Inquiry — October 15",
+        "headerMeta": [
+          {
+            "label": "From",
+            "value": "Tessa Lind <tlind@vervebiotech.com>"
+          },
+          {
+            "label": "To",
+            "value": "events@bayfrontpavilion.com"
+          },
+          {
+            "label": "Date",
+            "value": "August 12"
+          },
+          {
+            "label": "Subject",
+            "value": "Annual Sales Awards Banquet — 145 Guests"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-d9-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-d9-s5",
+                "en": "Hello Bayfront Events Team, Verve Biotech is planning our Annual Sales Awards Banquet on Thursday, October 15, and we expect approximately 145 employees and regional partners to attend.",
+                "vi": "Xin chào Đội Sự kiện Bayfront, Verve Biotech đang lên kế hoạch cho Tiệc Trao giải Kinh doanh Thường niên vào thứ Năm ngày 15/10, dự kiến khoảng 145 nhân viên và đối tác khu vực tham dự."
+              },
+              {
+                "id": "p7-d9-s6",
+                "en": "Because our ceremony features live musical interludes and award presentations, we definitely need a hall with a built-in stage and professional lighting.",
+                "vi": "Vì buổi lễ có tiết mục âm nhạc trực tiếp và phần trao giải, chúng tôi chắc chắn cần một sảnh có sân khấu cố định và hệ thống ánh sáng chuyên nghiệp."
+              }
+            ]
+          },
+          {
+            "id": "p7-d9-doc2-p2",
+            "sentences": [
+              {
+                "id": "p7-d9-s7",
+                "en": "We would like to select your $65 in-house dinner package for all guests, and we also plan to bring a custom anniversary cake from SweetPeak Artisan Bakery.",
+                "vi": "Chúng tôi muốn chọn gói tiệc tối nội bộ $65 cho toàn bộ khách mời, đồng thời dự định mang một chiếc bánh kỷ niệm đặt riêng từ Tiệm bánh SweetPeak Artisan."
+              },
+              {
+                "id": "p7-d9-s8",
+                "en": "Could you send a preliminary cost estimate reflecting any applicable weekday savings, and let us know whether SweetPeak needs to submit proof of its food-handling license in advance?",
+                "vi": "Quý vị có thể gửi bảng dự toán chi phí sơ bộ đã trừ ưu đãi ngày thường (nếu áp dụng), và cho chúng tôi biết liệu SweetPeak có cần nộp trước bản sao giấy phép vệ sinh thực phẩm không?"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-d9-q1",
+        "questionNumber": 176,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "According to the Web page, what is included in every hall rental package?",
+        "options": {
+          "A": "Complimentary dinner for 40 guests",
+          "B": "Wireless microphones and event Wi-Fi",
+          "C": "Live musical entertainment",
+          "D": "A custom celebration cake"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết tiện ích kèm gói thuê (Passage 1)",
+            "signal": "Câu 2 đoạn 1 liệt kê: projection screens, wireless microphones, dedicated event Wi-Fi, valet parking cho 40 xe."
+          },
+          "translation": {
+            "questionVi": "Theo trang web, tiện ích nào có trong mọi gói thuê sảnh?",
+            "optionsVi": {
+              "A": "Bữa tối miễn phí cho 40 khách",
+              "B": "Micro không dây và Wi-Fi sự kiện",
+              "C": "Biểu diễn âm nhạc trực tiếp",
+              "D": "Bánh chúc mừng đặt riêng"
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 1 trang web nêu rõ: 'Every rental package includes high-definition projection screens, wireless microphones, dedicated event Wi-Fi, and complimentary valet parking for up to 40 vehicles.'",
+            "evidenceQuote": "Every rental package includes high-definition projection screens, wireless microphones, dedicated event Wi-Fi",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d9-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Con số 40 là số xe đỗ miễn phí, không phải bữa tối miễn phí.",
+            "B": "ĐÚNG — Micro không dây và Wi-Fi sự kiện bao gồm trong mọi gói.",
+            "C": "Loại — Khách hàng tự tổ chức nhạc, không bao gồm sẵn.",
+            "D": "Loại — Bánh từ tiệm ngoài khách tự mang."
+          },
+          "keyTakeaways": {
+            "formula": "Every rental package includes ... wireless microphones, dedicated event Wi-Fi",
+            "commonTrap": "Bẫy số 40 (40 vehicles ≠ 40 dinners).",
+            "paraphrases": [
+              {
+                "textInPassage": "wireless microphones, dedicated event Wi-Fi",
+                "textInAnswer": "Wireless microphones and event Wi-Fi",
+                "meaningVi": "micro không dây và Wi-Fi sự kiện"
+              }
+            ]
+          },
+          "applyRule": "Đọc kỹ danh sách đi sau 'includes' ở Passage 1."
+        }
+      },
+      {
+        "id": "p7-d9-q2",
+        "questionNumber": 177,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Which event hall best suits Verve Biotech's requirements?",
+        "options": {
+          "A": "Coral Terrace",
+          "B": "Marina Ballroom",
+          "C": "Pacific Grand Hall",
+          "D": "Harbor Lounge"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo sức chứa & tính năng (Passage 1 + 2)",
+            "signal": "Verve Biotech có 145 khách + cần 'built-in stage and professional lighting' → đối chiếu bảng Passage 1 khớp chính xác Marina Ballroom (Up to 180 guests, Built-in stage & lighting rig)."
+          },
+          "translation": {
+            "questionVi": "Sảnh sự kiện nào phù hợp nhất với yêu cầu của Verve Biotech?",
+            "optionsVi": {
+              "A": "Coral Terrace",
+              "B": "Marina Ballroom",
+              "C": "Pacific Grand Hall",
+              "D": "Harbor Lounge"
+            }
+          },
+          "proof": {
+            "explanation": "Email (Passage 2) cho biết công ty có 145 khách (vượt sức chứa 80 khách của Coral Terrace) và yêu cầu 'a built-in stage and professional lighting'. Trên bảng Passage 1, sảnh duy nhất có 'Built-in stage & lighting rig' (sức chứa 180 khách) là Marina Ballroom.",
+            "evidenceQuote": "Marina Ballroom | Up to 180 guests | $4,000 | Built-in stage & lighting rig",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d9-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Chỉ chứa tối đa 80 khách (không đủ cho 145 người) và không có sân khấu.",
+            "B": "ĐÚNG — Đủ sức chứa 145/180 khách và có sẵn sân khấu + dàn đèn.",
+            "C": "Loại — Điểm nổi bật là vách ngăn cách âm, không nhắc sân khấu sẵn.",
+            "D": "Loại — Tên không có trong bài."
+          },
+          "keyTakeaways": {
+            "formula": "145 guests + built-in stage & lighting → Marina Ballroom",
+            "commonTrap": "Chỉ kiểm tra sức chứa mà quên đối chiếu yêu cầu 'built-in stage'.",
+            "paraphrases": [
+              {
+                "textInPassage": "built-in stage and professional lighting",
+                "textInAnswer": "Built-in stage & lighting rig",
+                "meaningVi": "sân khấu cố định và dàn đèn"
+              }
+            ]
+          },
+          "applyRule": "Khi Passage 2 nêu từ 2 tiêu chí trở lên (số khách + tiện ích), đối chiếu cả hai cột trên bảng Passage 1.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Yêu cầu khách hàng)",
+            "clue1Text": "145 employees and regional partners + need a hall with a built-in stage and professional lighting.",
+            "clue2Label": "Passage 1 (Bảng sảnh sự kiện)",
+            "clue2Text": "Marina Ballroom | Up to 180 guests | $4,000 | Built-in stage & lighting rig.",
+            "deduction": "Sảnh đáp ứng cả sức chứa lẫn sân khấu & đèn là Marina Ballroom → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d9-q3",
+        "questionNumber": 178,
+        "questionType": "Liên kết chéo & Tính toán (Cross-Passage Math)",
+        "prompt": "How much will Verve Biotech pay for the hall rental fee after the discount?",
+        "options": {
+          "A": "$2,040",
+          "B": "$3,400",
+          "C": "$4,000",
+          "D": "$5,780"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo tính giá sau chiết khấu 15% (Passage 1 + 2)",
+            "signal": "Sự kiện diễn ra vào Thursday, October 15 (trong khung Monday–Thursday → được giảm 15%). Giá gốc Marina Ballroom là $4,000 → giảm 15% ($600) còn $3,400!"
+          },
+          "translation": {
+            "questionVi": "Verve Biotech sẽ trả bao nhiêu tiền thuê sảnh sau khi áp dụng giảm giá?",
+            "optionsVi": {
+              "A": "$2,040",
+              "B": "$3,400",
+              "C": "$4,000",
+              "D": "$5,780"
+            }
+          },
+          "proof": {
+            "explanation": "Sảnh phù hợp là Marina Ballroom có giá gốc $4,000 (Passage 1). Vì sự kiện tổ chức vào Thứ Năm 15/10 (Passage 2), đủ điều kiện hưởng giảm giá 15% ngày thường (Mon–Thu): $4,000 × 0.85 = $3,400.",
+            "evidenceQuote": "Events booked Monday through Thursday qualify for a 15% weekday discount off the base hall rental fee.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d9-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — $2,040 là giá sau giảm của Coral Terrace ($2,400 × 0.85).",
+            "B": "ĐÚNG — $4,000 - 15% ($600) = $3,400.",
+            "C": "Loại — $4,000 là giá chưa trừ 15% ngày thường.",
+            "D": "Loại — $5,780 là giá sau giảm của Pacific Grand Hall ($6,800 × 0.85)."
+          },
+          "keyTakeaways": {
+            "formula": "Thursday (Mon–Thu) → 15% off Marina Ballroom ($4,000) = $3,400",
+            "commonTrap": "Bẫy (C) quên trừ 15% giảm giá cho ngày thứ Năm!",
+            "paraphrases": [
+              {
+                "textInPassage": "15% weekday discount off the base hall rental fee",
+                "textInAnswer": "$3,400 ($4,000 × 85%)",
+                "meaningVi": "giá thuê sảnh sau giảm 15%"
+              }
+            ]
+          },
+          "applyRule": "Luôn kiểm tra THỨ TRONG TUẦN của sự kiện ở Passage 2 xem có khớp chính sách giảm giá ngày thường ở Passage 1 không!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Ngày tổ chức & Sảnh)",
+            "clue1Text": "Thursday, October 15 → Marina Ballroom ($4,000).",
+            "clue2Label": "Passage 1 (Ưu đãi ngày thường)",
+            "clue2Text": "Monday through Thursday qualify for a 15% weekday discount.",
+            "deduction": "$4,000 × (1 - 0.15) = $3,400 → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d9-q4",
+        "questionNumber": 179,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "Why does Ms. Lind mention SweetPeak Artisan Bakery?",
+        "options": {
+          "A": "To complain about a delayed cake order",
+          "B": "To ask about documentation needed to bring an outside cake",
+          "C": "To request that Bayfront hire SweetPeak for dinner catering",
+          "D": "To recommend a new bakery in the Harbor District"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Mục đích nhắc tên đối tác (Passage 2)",
+            "signal": "Ms. Lind định mang bánh kỷ niệm từ SweetPeak và hỏi xem tiệm có cần nộp trước bằng chứng giấy phép vệ sinh thực phẩm không."
+          },
+          "translation": {
+            "questionVi": "Vì sao bà Lind nhắc tới Tiệm bánh SweetPeak Artisan?",
+            "optionsVi": {
+              "A": "Để phàn nàn về đơn bánh bị trễ",
+              "B": "Để hỏi về giấy tờ cần nộp khi mang bánh từ bên ngoài vào",
+              "C": "Để yêu cầu Bayfront thuê SweetPeak nấu tiệc tối",
+              "D": "Để giới thiệu một tiệm bánh mới ở khu Harbor"
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 2 email viết: 'let us know whether SweetPeak needs to submit proof of its food-handling license in advance?' — hỏi về giấy tờ cần thiết để đáp ứng quy định 'licensed bakeries' ở Passage 1.",
+            "evidenceQuote": "let us know whether SweetPeak needs to submit proof of its food-handling license in advance?",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-d9-s8"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không có khiếu nại nào.",
+            "B": "ĐÚNG — Hỏi liệu tiệm bánh có cần nộp trước giấy phép hay không.",
+            "C": "Loại — Tiệc tối dùng gói $65 nội bộ của Bayfront.",
+            "D": "Loại — Không phải thư giới thiệu."
+          },
+          "keyTakeaways": {
+            "formula": "submit proof of its food-handling license = documentation needed",
+            "commonTrap": "Quên đọc câu hỏi cuối email.",
+            "paraphrases": [
+              {
+                "textInPassage": "proof of its food-handling license",
+                "textInAnswer": "documentation needed",
+                "meaningVi": "giấy tờ chứng minh giấy phép cần nộp"
+              }
+            ]
+          },
+          "applyRule": "Câu hỏi 'Why does X mention Y?' luôn kiểm tra động từ ngay quanh tên Y trong đoạn đó."
+        }
+      },
+      {
+        "id": "p7-d9-q5",
+        "questionNumber": 180,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "What is true about Verve Biotech's catering plan?",
+        "options": {
+          "A": "It violates Bayfront Pavilion's outside food policy.",
+          "B": "It is allowed if SweetPeak holds a valid license.",
+          "C": "It costs less than $65 per guest.",
+          "D": "It excludes regional partners from dinner."
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo kiểm tra tính hợp lệ chính sách (Passage 1 + 2)",
+            "signal": "Passage 1 cho phép ngoại lệ duy nhất: 'specialty celebration cakes from licensed bakeries'. Verve Biotech dùng tiệc tối nội bộ + mang bánh từ tiệm SweetPeak → hoàn toàn hợp lệ nếu SweetPeak có giấy phép!"
+          },
+          "translation": {
+            "questionVi": "Điều nào đúng về kế hoạch ẩm thực của Verve Biotech?",
+            "optionsVi": {
+              "A": "Nó vi phạm chính sách đồ ăn bên ngoài của Bayfront Pavilion.",
+              "B": "Nó được phép nếu SweetPeak có giấy phép hợp lệ.",
+              "C": "Nó có giá dưới 65 đô la mỗi khách.",
+              "D": "Nó không bao gồm đối tác khu vực trong bữa tối."
+            }
+          },
+          "proof": {
+            "explanation": "Kết hợp quy định Passage 1 ('outside caterers are not permitted except for specialty celebration cakes from licensed bakeries') với kế hoạch Passage 2 (đặt tiệc tối nội bộ $65 + mang bánh kỷ niệm từ SweetPeak) → hoàn toàn được phép miễn tiệm bánh có giấy phép.",
+            "evidenceQuote": "outside caterers are not permitted except for specialty celebration cakes from licensed bakeries.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d9-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không vi phạm vì rơi đúng vào ngoại lệ bánh chúc mừng.",
+            "B": "ĐÚNG — Hợp lệ khi SweetPeak có giấy phép ('licensed bakeries').",
+            "C": "Loại — Gói chọn đúng mức $65 mỗi khách.",
+            "D": "Loại — Email nói chọn gói cho 'all guests' (gồm cả nhân viên và đối tác)."
+          },
+          "keyTakeaways": {
+            "formula": "not permitted except for cakes from licensed bakeries → allowed if licensed",
+            "commonTrap": "Chỉ đọc 'outside caterers are not permitted' mà bỏ qua phần ngoại lệ 'except for...'!",
+            "paraphrases": [
+              {
+                "textInPassage": "except for specialty celebration cakes from licensed bakeries",
+                "textInAnswer": "allowed if SweetPeak holds a valid license",
+                "meaningVi": "được phép nếu tiệm bánh có giấy phép"
+              }
+            ]
+          },
+          "applyRule": "Cực kỳ cảnh giác với từ 'except for / unless' trong các quy định của Passage 1!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Ngoại lệ đồ ăn ngoài)",
+            "clue1Text": "outside caterers are not permitted except for specialty celebration cakes from licensed bakeries.",
+            "clue2Label": "Passage 2 (Kế hoạch Verve Biotech)",
+            "clue2Text": "select your $65 in-house dinner package + bring a custom anniversary cake from SweetPeak.",
+            "deduction": "Kế hoạch hợp lệ nếu SweetPeak có giấy phép → Chọn (B)."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-double-10",
+    "title": "Double 10: Bản Ghi nhớ Đào tạo Quản lý & Lịch Hội thảo Nâng cao Năng lực",
+    "passageCountType": "double",
+    "topic": "Đào tạo Nhân sự (Memo + Schedule Table)",
+    "passages": [
+      {
+        "id": "p7-d10-doc1",
+        "tabLabel": "Passage 1: HR Memo",
+        "genre": "Memo",
+        "title": "Mandatory Leadership Development Series for New Supervisors",
+        "headerMeta": [
+          {
+            "label": "To",
+            "value": "All Newly Promoted Team Leads"
+          },
+          {
+            "label": "From",
+            "value": "Alicia Gomez, Director of Learning & Development"
+          },
+          {
+            "label": "Date",
+            "value": "February 3"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-d10-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-d10-s1",
+                "en": "Congratulations again on your recent promotion to team lead at Northstar Logistics. To help you succeed in your new role, Human Resources requires all newly promoted supervisors to complete two leadership workshops before the end of March.",
+                "vi": "Một lần nữa chúc mừng bạn vừa được thăng chức trưởng nhóm tại Northstar Logistics. Để giúp bạn thành công ở vai trò mới, Phòng Nhân sự yêu cầu toàn bộ quản lý mới thăng chức hoàn thành hai buổi hội thảo lãnh đạo trước cuối tháng Ba."
+              },
+              {
+                "id": "p7-d10-s2",
+                "en": "Every participant must take Module A (Effective Performance Coaching), which is mandatory, plus one elective workshop chosen from Modules B, C, or D.",
+                "vi": "Mỗi học viên bắt buộc tham gia Học phần A (Huấn luyện Hiệu suất Hiệu quả), cộng thêm một buổi tự chọn từ Học phần B, C hoặc D."
+              }
+            ]
+          },
+          {
+            "id": "p7-d10-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-d10-s3",
+                "en": "Registration closes 48 hours before each session so trainers can prepare printed case-study binders. Note that sessions held in the Virtual Studio are open to both remote and on-site staff, whereas classroom sessions are limited to 16 attendees.",
+                "vi": "Đăng ký đóng trước mỗi buổi học 48 giờ để giảng viên chuẩn bị tài liệu tình huống bản in. Lưu ý rằng các buổi tại Phòng Ảo mở cho cả nhân viên từ xa lẫn tại văn phòng, trong khi lớp học trực tiếp giới hạn 16 học viên."
+              },
+              {
+                "id": "p7-d10-s4",
+                "en": "Because Module D involves budget-forecasting spreadsheets, participants enrolling in that session must bring a company laptop installed with FinancePro 4.0.",
+                "vi": "Vì Học phần D sử dụng bảng tính dự báo ngân sách, học viên đăng ký buổi đó phải mang theo laptop công ty đã cài sẵn FinancePro 4.0."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p7-d10-doc2",
+        "tabLabel": "Passage 2: Workshop Schedule",
+        "genre": "Schedule / Table",
+        "title": "March Leadership Workshop Calendar — Northstar Logistics",
+        "headerMeta": [
+          {
+            "label": "Registration Portal",
+            "value": "intranet.northstarlogistics.com/learning"
+          },
+          {
+            "label": "Support",
+            "value": "learning@northstarlogistics.com"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-d10-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-d10-s5",
+                "en": "All workshop times are listed in Central Standard Time (CST). Certificates are issued automatically once attendance is verified by the facilitator.",
+                "vi": "Tất cả giờ hội thảo được ghi theo giờ Chuẩn Miền Trung (CST). Chứng chỉ được cấp tự động ngay khi giảng viên xác nhận điểm danh."
+              },
+              {
+                "id": "p7-d10-s6",
+                "en": "Note: Due to trainer travel, the March 18 session of Module C has been moved from Room 302 to the Virtual Studio.",
+                "vi": "Lưu ý: Do lịch công tác của giảng viên, buổi Học phần C ngày 18/3 đã được chuyển từ Phòng 302 sang Phòng Ảo (Virtual Studio)."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "March Training Sessions",
+          "headers": [
+            "Module",
+            "Workshop Title",
+            "Date & Time",
+            "Location",
+            "Facilitator"
+          ],
+          "rows": [
+            {
+              "id": "p7-d10-r1",
+              "cells": [
+                "Module A",
+                "Effective Performance Coaching",
+                "March 10 • 9:00–12:00",
+                "Room 204",
+                "Dr. Owen Grant"
+              ],
+              "viNote": "Học phần A (Bắt buộc): 10/3, Phòng 204, TS. Owen Grant"
+            },
+            {
+              "id": "p7-d10-r2",
+              "cells": [
+                "Module B",
+                "Cross-Department Conflict Resolution",
+                "March 14 • 1:00–4:00",
+                "Virtual Studio",
+                "Mei-Hua Zhou"
+              ],
+              "viNote": "Học phần B: 14/3, Phòng Ảo, Mei-Hua Zhou"
+            },
+            {
+              "id": "p7-d10-r3",
+              "cells": [
+                "Module C",
+                "Leading Hybrid Warehouse Teams",
+                "March 18 • 9:00–12:00",
+                "Room 302*",
+                "Carlos Reyes"
+              ],
+              "viNote": "Học phần C: 18/3, Phòng 302* (đã chuyển sang Virtual Studio), Carlos Reyes"
+            },
+            {
+              "id": "p7-d10-r4",
+              "cells": [
+                "Module D",
+                "Departmental Budget Planning",
+                "March 25 • 1:00–4:00",
+                "Room 204",
+                "Priya Deshmukh"
+              ],
+              "viNote": "Học phần D: 25/3, Phòng 204, Priya Deshmukh"
+            }
+          ]
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-d10-q1",
+        "questionNumber": 181,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "Who is the memo addressed to?",
+        "options": {
+          "A": "External training facilitators",
+          "B": "Recently promoted team leads",
+          "C": "FinancePro software engineers",
+          "D": "All warehouse delivery drivers"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Đối tượng nhận memo (Passage 1)",
+            "signal": "Header 'To: All Newly Promoted Team Leads' và câu đầu chúc mừng mới thăng chức trưởng nhóm."
+          },
+          "translation": {
+            "questionVi": "Bản ghi nhớ gửi tới đối tượng nào?",
+            "optionsVi": {
+              "A": "Các giảng viên đào tạo bên ngoài",
+              "B": "Các trưởng nhóm mới được thăng chức gần đây",
+              "C": "Các kỹ sư phần mềm FinancePro",
+              "D": "Tất cả tài xế giao hàng kho"
+            }
+          },
+          "proof": {
+            "explanation": "Mục 'To' và câu 1 ghi rõ: 'All Newly Promoted Team Leads' = Recently promoted team leads.",
+            "evidenceQuote": "Congratulations again on your recent promotion to team lead at Northstar Logistics.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d10-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không gửi giảng viên ngoài.",
+            "B": "ĐÚNG — Các trưởng nhóm mới được thăng chức.",
+            "C": "Loại — FinancePro chỉ là phần mềm dùng trong Module D.",
+            "D": "Loại — Không gửi toàn bộ tài xế."
+          },
+          "keyTakeaways": {
+            "formula": "Newly Promoted Team Leads = Recently promoted team leads",
+            "commonTrap": "Câu mở điểm nhanh từ dòng To và câu đầu.",
+            "paraphrases": [
+              {
+                "textInPassage": "All Newly Promoted Team Leads",
+                "textInAnswer": "Recently promoted team leads",
+                "meaningVi": "các trưởng nhóm mới thăng chức"
+              }
+            ]
+          },
+          "applyRule": "Luôn kiểm tra dòng To/From ở đầu Memo cho câu hỏi đầu tiên."
+        }
+      },
+      {
+        "id": "p7-d10-q2",
+        "questionNumber": 182,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Which facilitator leads the workshop that every new supervisor MUST attend?",
+        "options": {
+          "A": "Dr. Owen Grant",
+          "B": "Mei-Hua Zhou",
+          "C": "Carlos Reyes",
+          "D": "Priya Deshmukh"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo học phần bắt buộc & tên giảng viên (Passage 1 + 2)",
+            "signal": "Passage 1: Module A là bắt buộc ('mandatory'). Passage 2: Người dạy Module A là Dr. Owen Grant."
+          },
+          "translation": {
+            "questionVi": "Giảng viên nào dẫn dắt buổi hội thảo mà mọi quản lý mới BẮT BUỘC phải tham gia?",
+            "optionsVi": {
+              "A": "TS. Owen Grant",
+              "B": "Mei-Hua Zhou",
+              "C": "Carlos Reyes",
+              "D": "Priya Deshmukh"
+            }
+          },
+          "proof": {
+            "explanation": "Memo (Passage 1) quy định mọi học viên bắt buộc học Module A. Tra bảng lịch (Passage 2), giảng viên phụ trách Module A là Dr. Owen Grant.",
+            "evidenceQuote": "Module A | Effective Performance Coaching | March 10 • 9:00–12:00 | Room 204 | Dr. Owen Grant",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-d10-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Dr. Owen Grant giảng dạy Module A (bắt buộc).",
+            "B": "Loại — Dạy Module B (tự chọn).",
+            "C": "Loại — Dạy Module C (tự chọn).",
+            "D": "Loại — Dạy Module D (tự chọn)."
+          },
+          "keyTakeaways": {
+            "formula": "Mandatory = Module A (Passage 1) → Facilitator = Dr. Owen Grant (Passage 2)",
+            "commonTrap": "Bỏ qua việc ghép thông tin hai đoạn và đoán tên giảng viên.",
+            "paraphrases": [
+              {
+                "textInPassage": "Module A ... is mandatory",
+                "textInAnswer": "Dr. Owen Grant",
+                "meaningVi": "TS. Owen Grant dạy học phần bắt buộc"
+              }
+            ]
+          },
+          "applyRule": "Tìm danh mục bắt buộc ở Passage 1 rồi tra cột Facilitator tương ứng ở Passage 2.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Quy định bắt buộc)",
+            "clue1Text": "Every participant must take Module A (Effective Performance Coaching), which is mandatory.",
+            "clue2Label": "Passage 2 (Bảng giảng viên)",
+            "clue2Text": "Module A | Effective Performance Coaching | Dr. Owen Grant.",
+            "deduction": "Giảng viên dạy học phần bắt buộc là Dr. Owen Grant → Chọn (A)."
+          }
+        }
+      },
+      {
+        "id": "p7-d10-q3",
+        "questionNumber": 183,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "What should attendees bring to Priya Deshmukh's workshop?",
+        "options": {
+          "A": "A printed case-study binder",
+          "B": "A company laptop with specific software",
+          "C": "A wireless microphone",
+          "D": "A written conflict report"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo tên giảng viên & yêu cầu chuẩn bị (Passage 1 + 2)",
+            "signal": "Passage 2: Priya Deshmukh dạy Module D. Passage 1: Học viên đăng ký Module D phải mang 'a company laptop installed with FinancePro 4.0'."
+          },
+          "translation": {
+            "questionVi": "Học viên nên mang gì tới buổi hội thảo của Priya Deshmukh?",
+            "optionsVi": {
+              "A": "Tập tài liệu tình huống in sẵn",
+              "B": "Laptop công ty có cài phần mềm cụ thể",
+              "C": "Micro không dây",
+              "D": "Báo cáo xung đột bằng văn bản"
+            }
+          },
+          "proof": {
+            "explanation": "Bảng Passage 2 cho thấy Priya Deshmukh dạy Module D. Theo câu 4 Passage 1, người học Module D bắt buộc mang laptop công ty có sẵn FinancePro 4.0.",
+            "evidenceQuote": "participants enrolling in that session must bring a company laptop installed with FinancePro 4.0.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d10-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Tập tài liệu tình huống là do giảng viên chuẩn bị ('so trainers can prepare').",
+            "B": "ĐÚNG — Laptop công ty cài sẵn FinancePro 4.0.",
+            "C": "Loại — Không nhắc tới micro.",
+            "D": "Loại — Không nhắc tới báo cáo xung đột."
+          },
+          "keyTakeaways": {
+            "formula": "Priya Deshmukh → Module D → company laptop with FinancePro 4.0",
+            "commonTrap": "Chọn nhầm (A) vì thấy chữ 'printed case-study binders' nhưng đó là việc của giảng viên!",
+            "paraphrases": [
+              {
+                "textInPassage": "a company laptop installed with FinancePro 4.0",
+                "textInAnswer": "a company laptop with specific software",
+                "meaningVi": "laptop công ty cài phần mềm chuyên dụng"
+              }
+            ]
+          },
+          "applyRule": "Kết nối theo chuỗi: Tên giảng viên (P2) → Mã học phần (P2) → Yêu cầu riêng của học phần (P1).",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Giảng viên & Học phần)",
+            "clue1Text": "Module D | Departmental Budget Planning | Priya Deshmukh.",
+            "clue2Label": "Passage 1 (Yêu cầu Module D)",
+            "clue2Text": "participants enrolling in that session must bring a company laptop installed with FinancePro 4.0.",
+            "deduction": "Học viên lớp Priya Deshmukh phải mang laptop cài FinancePro 4.0 → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d10-q4",
+        "questionNumber": 184,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Which two workshops can remote employees attend?",
+        "options": {
+          "A": "Modules A and B",
+          "B": "Modules B and C",
+          "C": "Modules C and D",
+          "D": "Modules A and D"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo + Chú thích đổi phòng (Passage 1 + 2)",
+            "signal": "Passage 1: Chỉ buổi tại Virtual Studio mới mở cho nhân viên remote. Passage 2: Module B ở Virtual Studio + Ghi chú chuyển Module C từ Room 302 sang Virtual Studio → Modules B and C!"
+          },
+          "translation": {
+            "questionVi": "Hai buổi hội thảo nào mà nhân viên làm việc từ xa có thể tham dự?",
+            "optionsVi": {
+              "A": "Học phần A và B",
+              "B": "Học phần B và C",
+              "C": "Học phần C và D",
+              "D": "Học phần A và D"
+            }
+          },
+          "proof": {
+            "explanation": "Memo (P1) nêu các buổi tại 'Virtual Studio' mở cho nhân viên làm việc từ xa. Trên bảng (P2), Module B vốn ở Virtual Studio, và dòng Note cuối P2 thông báo Module C ngày 18/3 vừa chuyển sang Virtual Studio → cả B và C đều mở cho nhân viên remote!",
+            "evidenceQuote": "the March 18 session of Module C has been moved from Room 302 to the Virtual Studio.",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-d10-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Module A học trực tiếp tại Room 204.",
+            "B": "ĐÚNG — Module B (sẵn ở Virtual Studio) + Module C (mới chuyển sang Virtual Studio theo Note).",
+            "C": "Loại — Module D học tại Room 204.",
+            "D": "Loại — Cả A và D đều ở Room 204."
+          },
+          "keyTakeaways": {
+            "formula": "Virtual Studio = open to remote staff (P1) + Module B & moved Module C (P2) → B & C",
+            "commonTrap": "Bẫy cực đỉnh: quên đọc dòng 'Note' có dấu hoa thị (*) dưới bảng nên chỉ thấy mỗi Module B ở Virtual Studio!",
+            "paraphrases": [
+              {
+                "textInPassage": "moved from Room 302 to the Virtual Studio",
+                "textInAnswer": "remote employees can attend Module C",
+                "meaningVi": "chuyển sang phòng ảo cho nhân viên từ xa"
+              }
+            ]
+          },
+          "applyRule": "Trong TOEIC Part 7, DẤU HOA THỊ (*) hoặc dòng 'Note:' dưới bảng gần như 100% là đáp án của một câu hỏi!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Điều kiện học từ xa)",
+            "clue1Text": "sessions held in the Virtual Studio are open to both remote and on-site staff.",
+            "clue2Label": "Passage 2 (Bảng + Note đổi địa điểm)",
+            "clue2Text": "Module B (Virtual Studio) + Note: Module C moved from Room 302 to Virtual Studio.",
+            "deduction": "Hai học phần mở cho nhân viên từ xa là Modules B và C → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d10-q5",
+        "questionNumber": 185,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "By when must a supervisor register for Module D?",
+        "options": {
+          "A": "March 10",
+          "B": "March 18",
+          "C": "March 23",
+          "D": "March 25"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo tính hạn chót đăng ký (48 hours before)",
+            "signal": "Passage 1: Đóng đăng ký 48 giờ (2 ngày) trước buổi học. Passage 2: Module D học ngày March 25 → hạn chót đăng ký là March 23!"
+          },
+          "translation": {
+            "questionVi": "Quản lý phải đăng ký Học phần D muộn nhất vào ngày nào?",
+            "optionsVi": {
+              "A": "Ngày 10 tháng Ba",
+              "B": "Ngày 18 tháng Ba",
+              "C": "Ngày 23 tháng Ba",
+              "D": "Ngày 25 tháng Ba"
+            }
+          },
+          "proof": {
+            "explanation": "Memo (P1) nêu 'Registration closes 48 hours before each session'. Bảng lịch (P2) ghi Module D diễn ra ngày 25/3 lúc 1:00 chiều → trừ đi 48 giờ (2 ngày) là ngày 23/3.",
+            "evidenceQuote": "Registration closes 48 hours before each session",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d10-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Ngày học Module A.",
+            "B": "Loại — Ngày học Module C.",
+            "C": "ĐÚNG — 25/3 trừ 48 giờ (2 ngày) = 23/3.",
+            "D": "Loại — 25/3 là ngày diễn ra lớp học, đã quá hạn đăng ký."
+          },
+          "keyTakeaways": {
+            "formula": "March 25 - 48 hours (2 days) = March 23",
+            "commonTrap": "Chọn nhầm ngày diễn ra buổi học (March 25) thay vì trừ đi 48 giờ!",
+            "paraphrases": [
+              {
+                "textInPassage": "closes 48 hours before each session",
+                "textInAnswer": "register by March 23",
+                "meaningVi": "hạn đăng ký trước 48 giờ là 23/3"
+              }
+            ]
+          },
+          "applyRule": "Gặp con số '48 hours / 3 days in advance', luôn trừ ngược từ ngày sự kiện trên bảng lịch.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Hạn đóng đăng ký)",
+            "clue1Text": "Registration closes 48 hours before each session.",
+            "clue2Label": "Passage 2 (Ngày học Module D)",
+            "clue2Text": "Module D | March 25 • 1:00–4:00.",
+            "deduction": "25/3 trừ 2 ngày = hạn chót đăng ký ngày 23/3 → Chọn (C)."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-double-11",
+    "title": "Double 11: Hóa đơn Thiết bị Phòng thu & Email Khiếu nại Giao thiếu Phụ kiện",
+    "passageCountType": "double",
+    "topic": "Mua sắm & Khiếu nại Đơn hàng (Invoice + Email)",
+    "passages": [
+      {
+        "id": "p7-d11-doc1",
+        "tabLabel": "Passage 1: Order Invoice",
+        "genre": "Invoice / Form",
+        "title": "SoundWave Pro Audio — Order Confirmation & Invoice #SW-4419",
+        "headerMeta": [
+          {
+            "label": "Customer",
+            "value": "Bayside Podcast Studio (Attn: Leo Martin)"
+          },
+          {
+            "label": "Order Date",
+            "value": "September 4"
+          },
+          {
+            "label": "Shipping Method",
+            "value": "Standard Ground — Free on orders over $1,000"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-d11-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-d11-s1",
+                "en": "Thank you for shopping with SoundWave Pro Audio. All items listed below have been inspected and packed at our Chicago distribution center.",
+                "vi": "Cảm ơn quý khách đã mua hàng tại SoundWave Pro Audio. Mọi sản phẩm dưới đây đã được kiểm tra và đóng gói tại trung tâm phân phối Chicago của chúng tôi."
+              },
+              {
+                "id": "p7-d11-s2",
+                "en": "Any damaged or missing items must be reported within 7 calendar days of delivery so we can ship complimentary express replacements.",
+                "vi": "Mọi mặt hàng hư hỏng hoặc giao thiếu phải được báo cáo trong vòng 7 ngày kể từ lúc nhận hàng để chúng tôi gửi hàng thay thế chuyển phát nhanh miễn phí."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "Itemized Purchase Summary — Invoice #SW-4419",
+          "headers": [
+            "SKU",
+            "Item Description",
+            "Qty",
+            "Unit Price",
+            "Subtotal"
+          ],
+          "rows": [
+            {
+              "id": "p7-d11-r1",
+              "cells": [
+                "MIC-900",
+                "StudioCardioid Condenser Microphone",
+                "2",
+                "$320.00",
+                "$640.00"
+              ],
+              "viNote": "2 micro phòng thu StudioCardioid: $640"
+            },
+            {
+              "id": "p7-d11-r2",
+              "cells": [
+                "ARM-210",
+                "Heavy-Duty Boom Mic Arm",
+                "2",
+                "$85.00",
+                "$170.00"
+              ],
+              "viNote": "2 tay đỡ micro chịu lực: $170"
+            },
+            {
+              "id": "p7-d11-r3",
+              "cells": [
+                "INT-404",
+                "4-Channel USB Audio Interface",
+                "1",
+                "$290.00",
+                "$290.00"
+              ],
+              "viNote": "1 bộ giao diện âm thanh USB 4 kênh: $290"
+            },
+            {
+              "id": "p7-d11-r4",
+              "cells": [
+                "CBL-15X",
+                "Shielded XLR Cable (3m)",
+                "4",
+                "$25.00",
+                "$100.00"
+              ],
+              "viNote": "4 dây cáp XLR chống nhiễu: $100 | Tổng đơn = $1,200"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p7-d11-doc2",
+        "tabLabel": "Passage 2: Customer Email",
+        "genre": "Email",
+        "title": "Missing Items from Invoice #SW-4419",
+        "headerMeta": [
+          {
+            "label": "From",
+            "value": "Leo Martin <leo@baysidepodcast.com>"
+          },
+          {
+            "label": "To",
+            "value": "support@soundwavepro.com"
+          },
+          {
+            "label": "Date",
+            "value": "September 11"
+          },
+          {
+            "label": "Subject",
+            "value": "Incomplete Delivery — Order #SW-4419"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-d11-doc2-p1",
+            "sentences": [
+              {
+                "id": "p7-d11-s3",
+                "en": "Dear SoundWave Support Team, Our studio received the shipment for Invoice #SW-4419 yesterday, September 10, and most of the equipment arrived in excellent condition.",
+                "vi": "Kính gửi Đội Hỗ trợ SoundWave, Phòng thu của chúng tôi đã nhận lô hàng của Hóa đơn #SW-4419 vào hôm qua ngày 10/9, và hầu hết thiết bị đều ở tình trạng rất tốt."
+              },
+              {
+                "id": "p7-d11-s4",
+                "en": "However, when we opened the accessory box, we discovered that only two of the four 3-meter XLR cables were enclosed, and one of the heavy-duty boom arms had a cracked desk clamp.",
+                "vi": "Tuy nhiên, khi mở hộp phụ kiện, chúng tôi phát hiện chỉ có hai trong số bốn sợi cáp XLR dài 3 mét được đóng kèm, và một trong hai tay đỡ micro chịu lực bị nứt ngàm kẹp bàn."
+              }
+            ]
+          },
+          {
+            "id": "p7-d11-doc2-p2",
+            "sentences": [
+              {
+                "id": "p7-d11-s5",
+                "en": "We are launching a new daily interview series on Monday, September 14, so we urgently need the two missing cables and a replacement clamp—or a full replacement arm—sent as quickly as possible.",
+                "vi": "Chúng tôi sẽ khai sóng loạt phỏng vấn hằng ngày mới vào thứ Hai ngày 14/9, nên chúng tôi rất cần hai sợi cáp còn thiếu và một ngàm kẹp thay thế—hoặc nguyên một tay đỡ mới—được gửi sớm nhất có thể."
+              },
+              {
+                "id": "p7-d11-s6",
+                "en": "I have attached photos of the cracked clamp and the packing slip for your verification. Please confirm whether we need to ship the damaged arm back to Chicago.",
+                "vi": "Tôi đã đính kèm ảnh chụp ngàm kẹp bị nứt và phiếu đóng gói để quý công ty xác minh. Vui lòng xác nhận xem chúng tôi có cần gửi trả tay đỡ bị hỏng về Chicago hay không."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-d11-q1",
+        "questionNumber": 186,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "Why did Bayside Podcast Studio qualify for free ground shipping?",
+        "options": {
+          "A": "It placed the order before September 1.",
+          "B": "Its total purchase exceeded $1,000.",
+          "C": "It is located in Chicago.",
+          "D": "It enrolled in a studio loyalty membership."
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Suy luận từ tổng hóa đơn (Passage 1)",
+            "signal": "Header ghi 'Free on orders over $1,000'. Cộng cột Subtotal: $640 + $170 + $290 + $100 = $1,200 (> $1,000)."
+          },
+          "translation": {
+            "questionVi": "Vì sao Bayside Podcast Studio đủ điều kiện miễn phí giao hàng tiêu chuẩn?",
+            "optionsVi": {
+              "A": "Đặt hàng trước ngày 1 tháng Chín.",
+              "B": "Tổng giá trị đơn hàng vượt quá 1.000 đô la.",
+              "C": "Nằm ngay tại thành phố Chicago.",
+              "D": "Đăng ký gói thành viên thân thiết."
+            }
+          },
+          "proof": {
+            "explanation": "Hóa đơn ghi rõ điều kiện miễn phí vận chuyển: 'Free on orders over $1,000'. Tổng 4 dòng sản phẩm là $1,200, vượt ngưỡng $1,000.",
+            "evidenceQuote": "Shipping Method: Standard Ground — Free on orders over $1,000",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d11-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Đơn đặt ngày 4/9.",
+            "B": "ĐÚNG — Tổng hóa đơn là $1,200, vượt mức $1,000.",
+            "C": "Loại — Kho của người bán ở Chicago, không phải khách hàng.",
+            "D": "Loại — Không nhắc tới thẻ thành viên."
+          },
+          "keyTakeaways": {
+            "formula": "$640 + $170 + $290 + $100 = $1,200 > $1,000 → Free shipping",
+            "commonTrap": "Quên cộng nhẩm cột Subtotal trên hóa đơn.",
+            "paraphrases": [
+              {
+                "textInPassage": "Free on orders over $1,000",
+                "textInAnswer": "total purchase exceeded $1,000",
+                "meaningVi": "tổng đơn hàng vượt 1.000 đô la"
+              }
+            ]
+          },
+          "applyRule": "Khi hóa đơn không in sẵn dòng Total mà có điều kiện 'over $X', hãy cộng nhanh cột Subtotal!"
+        }
+      },
+      {
+        "id": "p7-d11-q2",
+        "questionNumber": 187,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "Which SKU corresponds to the item that arrived with a physical defect?",
+        "options": {
+          "A": "MIC-900",
+          "B": "ARM-210",
+          "C": "INT-404",
+          "D": "CBL-15X"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo lỗi sản phẩm & mã SKU (Passage 1 + 2)",
+            "signal": "Passage 2: 'one of the heavy-duty boom arms had a cracked desk clamp'. Passage 1: Heavy-Duty Boom Mic Arm có mã SKU là ARM-210."
+          },
+          "translation": {
+            "questionVi": "Mã SKU nào tương ứng với sản phẩm giao tới bị lỗi hư hỏng vật lý?",
+            "optionsVi": {
+              "A": "MIC-900",
+              "B": "ARM-210",
+              "C": "INT-404",
+              "D": "CBL-15X"
+            }
+          },
+          "proof": {
+            "explanation": "Email (Passage 2) báo 'one of the heavy-duty boom arms had a cracked desk clamp'. Đối chiếu bảng hóa đơn (Passage 1), Heavy-Duty Boom Mic Arm mang mã SKU ARM-210.",
+            "evidenceQuote": "ARM-210 | Heavy-Duty Boom Mic Arm | 2 | $85.00 | $170.00",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d11-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Micro không bị báo lỗi.",
+            "B": "ĐÚNG — ARM-210 (Heavy-Duty Boom Mic Arm) bị nứt ngàm kẹp.",
+            "C": "Loại — Audio Interface không bị lỗi.",
+            "D": "Loại — CBL-15X là cáp bị giao THIẾU, không phải bị nứt hỏng."
+          },
+          "keyTakeaways": {
+            "formula": "cracked desk clamp on boom arm (P2) → ARM-210 (P1)",
+            "commonTrap": "Nhầm giữa mặt hàng giao thiếu (CBL-15X) và mặt hàng bị hư hỏng vật lý (ARM-210).",
+            "paraphrases": [
+              {
+                "textInPassage": "one of the heavy-duty boom arms had a cracked desk clamp",
+                "textInAnswer": "ARM-210",
+                "meaningVi": "tay đỡ micro bị nứt ngàm kẹp"
+              }
+            ]
+          },
+          "applyRule": "Phân biệt kỹ hai nhóm sự cố trong email: missing (thiếu) vs. damaged/cracked (hỏng vật lý).",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Sự cố hư hỏng)",
+            "clue1Text": "one of the heavy-duty boom arms had a cracked desk clamp.",
+            "clue2Label": "Passage 1 (Bảng mã SKU)",
+            "clue2Text": "ARM-210 | Heavy-Duty Boom Mic Arm.",
+            "deduction": "Mã SKU của sản phẩm bị lỗi vật lý là ARM-210 → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d11-q3",
+        "questionNumber": 188,
+        "questionType": "Liên kết chéo & Tính toán (Cross-Passage Math)",
+        "prompt": "What is the total value of the missing XLR cables?",
+        "options": {
+          "A": "$25.00",
+          "B": "$50.00",
+          "C": "$85.00",
+          "D": "$100.00"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo tính giá trị hàng giao thiếu (Passage 1 + 2)",
+            "signal": "Passage 2: Chỉ nhận 2 trong 4 dây cáp → thiếu 2 dây cáp. Passage 1: Đơn giá 1 dây CBL-15X là $25.00 → 2 × $25.00 = $50.00!"
+          },
+          "translation": {
+            "questionVi": "Tổng giá trị của số dây cáp XLR bị giao thiếu là bao nhiêu?",
+            "optionsVi": {
+              "A": "$25.00",
+              "B": "$50.00",
+              "C": "$85.00",
+              "D": "$100.00"
+            }
+          },
+          "proof": {
+            "explanation": "Đơn hàng mua 4 dây cáp XLR giá $25/dây (Passage 1). Leo báo chỉ nhận được 2 dây, tức thiếu 2 dây (Passage 2) → giá trị số cáp thiếu là 2 × $25.00 = $50.00.",
+            "evidenceQuote": "only two of the four 3-meter XLR cables were enclosed",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-d11-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Giá của 1 sợi cáp.",
+            "B": "ĐÚNG — Thiếu 2 sợi × $25.00 = $50.00.",
+            "C": "Loại — Giá của 1 tay đỡ micro.",
+            "D": "Loại — Tổng giá của cả 4 sợi cáp."
+          },
+          "keyTakeaways": {
+            "formula": "Missing 2 cables × $25.00 unit price = $50.00",
+            "commonTrap": "Nhìn cột Subtotal thấy $100.00 rồi chọn vội (D) mà quên trừ 2 sợi đã nhận!",
+            "paraphrases": [
+              {
+                "textInPassage": "two missing cables",
+                "textInAnswer": "$50.00 (2 × $25.00)",
+                "meaningVi": "hai dây cáp thiếu trị giá 50 đô la"
+              }
+            ]
+          },
+          "applyRule": "Đọc kỹ đề hỏi giá trị của phần BỊ THIẾU ('missing'), không phải cả dòng hóa đơn.",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 2 (Số lượng thiếu)",
+            "clue1Text": "only two of the four 3-meter XLR cables were enclosed (thiếu 2 dây).",
+            "clue2Label": "Passage 1 (Đơn giá)",
+            "clue2Text": "CBL-15X | Shielded XLR Cable (3m) | Unit Price: $25.00.",
+            "deduction": "2 × $25.00 = $50.00 → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d11-q4",
+        "questionNumber": 189,
+        "questionType": "Liên kết chéo (Cross-Passage)",
+        "prompt": "What will SoundWave Pro Audio likely do for Bayside Podcast Studio?",
+        "options": {
+          "A": "Charge an extra fee for express shipping",
+          "B": "Send replacements via free express shipping",
+          "C": "Refuse the claim because the 7-day window passed",
+          "D": "Refund the entire $1,200 invoice automatically"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Liên kết chéo kiểm tra thời hạn báo lỗi 7 ngày (Passage 1 + 2)",
+            "signal": "Nhận hàng 10/9, báo lỗi ngay 11/9 (chỉ 1 ngày — nằm gọn trong hạn 7 ngày của Passage 1) → đủ điều kiện nhận 'complimentary express replacements'!"
+          },
+          "translation": {
+            "questionVi": "SoundWave Pro Audio nhiều khả năng sẽ làm gì cho Bayside Podcast Studio?",
+            "optionsVi": {
+              "A": "Tính thêm phí chuyển phát nhanh",
+              "B": "Gửi hàng thay thế qua chuyển phát nhanh miễn phí",
+              "C": "Từ chối yêu cầu vì đã quá hạn 7 ngày",
+              "D": "Tự động hoàn toàn bộ hóa đơn $1,200"
+            }
+          },
+          "proof": {
+            "explanation": "Hóa đơn (P1) cam kết gửi hàng thay thế chuyển phát nhanh miễn phí ('complimentary express replacements') nếu báo trong 7 ngày kể từ ngày nhận. Leo nhận hàng 10/9 và gửi email ngày 11/9 (mới 1 ngày) → chắc chắn được gửi bù chuyển phát nhanh miễn phí.",
+            "evidenceQuote": "Any damaged or missing items must be reported within 7 calendar days of delivery so we can ship complimentary express replacements.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-d11-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Chính sách miễn phí ('complimentary') khi báo đúng hạn.",
+            "B": "ĐÚNG — Báo sau 1 ngày (10/9 → 11/9), đủ điều kiện nhận thay thế chuyển phát nhanh miễn phí.",
+            "C": "Loại — Bẫy ngày đặt 4/9 vs ngày gửi 11/9! Hạn 7 ngày tính từ ngày NHẬN HÀNG (delivery = Sept 10).",
+            "D": "Loại — Leo chỉ cần gửi bù cáp và tay đỡ, không yêu cầu hủy cả đơn."
+          },
+          "keyTakeaways": {
+            "formula": "Delivery Sept 10 → Report Sept 11 (1 day ≤ 7 days) → complimentary express replacements",
+            "commonTrap": "Bẫy tính nhầm mốc 7 ngày từ ngày đặt hàng (4/9) thay vì ngày nhận hàng (10/9)!",
+            "paraphrases": [
+              {
+                "textInPassage": "complimentary express replacements",
+                "textInAnswer": "replacements via free express shipping",
+                "meaningVi": "hàng thay thế chuyển phát nhanh miễn phí"
+              }
+            ]
+          },
+          "applyRule": "Luôn kiểm tra kỹ hạn bảo hành/khiếu nại tính từ 'order date' hay 'delivery date'!",
+          "crossPassageLogic": {
+            "clue1Label": "Passage 1 (Chính sách đổi bù)",
+            "clue1Text": "reported within 7 calendar days of delivery → complimentary express replacements.",
+            "clue2Label": "Passage 2 (Ngày nhận & ngày báo)",
+            "clue2Text": "Received September 10, reported September 11 (sau 1 ngày).",
+            "deduction": "Đủ điều kiện gửi hàng thay thế chuyển phát nhanh miễn phí → Chọn (B)."
+          }
+        }
+      },
+      {
+        "id": "p7-d11-q5",
+        "questionNumber": 190,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "Why is the replacement shipment urgent for Mr. Martin?",
+        "options": {
+          "A": "His studio is moving to Chicago next week.",
+          "B": "A new daily interview show begins on September 14.",
+          "C": "The manufacturer warranty expires on September 12.",
+          "D": "He needs to return the entire order by Friday."
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Lý do gấp trong Email (Passage 2)",
+            "signal": "Câu 5 email nêu rõ: 'We are launching a new daily interview series on Monday, September 14'."
+          },
+          "translation": {
+            "questionVi": "Vì sao lô hàng thay thế lại cấp bách đối với ông Martin?",
+            "optionsVi": {
+              "A": "Phòng thu sắp chuyển tới Chicago tuần tới.",
+              "B": "Một loạt phỏng vấn hằng ngày mới bắt đầu vào ngày 14/9.",
+              "C": "Bảo hành nhà sản xuất hết hạn ngày 12/9.",
+              "D": "Ông cần trả toàn bộ đơn trước thứ Sáu."
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 2 email giải thích lý do cần hàng gấp là vì phòng thu chuẩn bị khai sóng chuỗi phỏng vấn hằng ngày mới vào thứ Hai 14/9.",
+            "evidenceQuote": "We are launching a new daily interview series on Monday, September 14, so we urgently need the two missing cables",
+            "evidencePassageIndex": 1,
+            "evidenceSentenceId": "p7-d11-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Kho của SoundWave mới ở Chicago.",
+            "B": "ĐÚNG — Ra mắt loạt phỏng vấn hằng ngày vào thứ Hai 14/9.",
+            "C": "Loại — Không nhắc hết hạn bảo hành ngày 12/9.",
+            "D": "Loại — Chỉ hỏi có cần gửi trả tay đỡ hỏng không."
+          },
+          "keyTakeaways": {
+            "formula": "launching a new daily interview series = new daily interview show begins",
+            "commonTrap": "Đọc lướt bỏ qua vế nguyên nhân trước từ 'so'.",
+            "paraphrases": [
+              {
+                "textInPassage": "launching a new daily interview series",
+                "textInAnswer": "new daily interview show begins",
+                "meaningVi": "loạt phỏng vấn hằng ngày mới bắt đầu"
+              }
+            ]
+          },
+          "applyRule": "Tìm từ khóa 'urgently / as quickly as possible' trong Passage 2 và đọc ngay vế trước nó."
+        }
+      }
+    ]
   }
 ]

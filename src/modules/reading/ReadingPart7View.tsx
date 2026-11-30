@@ -693,7 +693,7 @@ export const ReadingPart7View: React.FC<ReadingPart7ViewProps> = ({ mode, meta }
                         className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 disabled:opacity-40 px-4 py-2 text-xs font-bold text-white"
                       >
                         <CheckCircle2 className="h-4 w-4" />
-                        Kiểm tra &amp; Xem dẫn chứng
+                        Kiểm tra đáp án
                       </button>
                     </div>
                   )}

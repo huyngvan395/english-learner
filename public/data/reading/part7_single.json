@@ -3293,5 +3293,1169 @@
         }
       }
     ]
+  },
+  {
+    "id": "p7-single-13",
+    "title": "Single 13: Chuỗi Tin nhắn Nhóm Xử lý Sự cố Gian hàng Hội chợ Thực phẩm",
+    "passageCountType": "single",
+    "topic": "Vận hành Sự kiện (Text Message Chain + Intention)",
+    "passages": [
+      {
+        "id": "p7-s13-doc1",
+        "tabLabel": "Text Message Chain",
+        "genre": "Text Message Chain",
+        "title": "Expo Setup Team Chat (June 11)",
+        "headerMeta": [
+          {
+            "label": "Channel",
+            "value": "Booth #214 — Pacific Food Expo"
+          },
+          {
+            "label": "Participants",
+            "value": "Nadia, Carlos, Ken"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-s13-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-s13-s1",
+                "en": "Nadia (8:12 A.M.): Morning everyone! I just arrived at Exhibition Hall B with the sample coolers, and our booth frame is already assembled.",
+                "vi": "Nadia (8:12 sáng): Chào buổi sáng mọi người! Mình vừa tới Sảnh Triển lãm B cùng các thùng giữ lạnh hàng mẫu, và khung gian hàng của chúng ta đã được dựng sẵn rồi."
+              },
+              {
+                "id": "p7-s13-s2",
+                "en": "Carlos (8:15 A.M.): Great news. Are the promotional banners and price cards there too? The courier promised delivery to the loading bay by 8:00.",
+                "vi": "Carlos (8:15 sáng): Tin tốt quá. Biểu ngữ quảng bá và bảng giá đã có ở đó chưa? Bên giao nhận hứa giao tới bến bốc dỡ trước 8 giờ."
+              }
+            ]
+          },
+          {
+            "id": "p7-s13-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-s13-s3",
+                "en": "Nadia (8:17 A.M.): Only the banners arrived. The crate with the printed price cards and recipe booklets is missing from the manifest.",
+                "vi": "Nadia (8:17 sáng): Chỉ mới có biểu ngữ tới thôi. Thùng chứa bảng giá in sẵn và sổ tay công thức không thấy trên phiếu giao hàng."
+              },
+              {
+                "id": "p7-s13-s4",
+                "en": "Ken (8:19 A.M.): Don't panic. I still have the finalized PDF files on my laptop, and there's a 24-hour copy center two blocks west of the convention center.",
+                "vi": "Ken (8:19 sáng): Đừng lo lắng. Mình vẫn giữ file PDF bản cuối trên laptop, và có một tiệm in mở 24 giờ cách trung tâm hội nghị hai dãy nhà về phía tây."
+              }
+            ]
+          },
+          {
+            "id": "p7-s13-doc1-p3",
+            "sentences": [
+              {
+                "id": "p7-s13-s5",
+                "en": "Carlos (8:21 A.M.): That's a lifesaver! Could you print 200 booklets and five laminated price cards right away?",
+                "vi": "Carlos (8:21 sáng): Đúng là cứu tinh! Bạn in ngay giúp 200 cuốn sổ tay và năm bảng giá ép nhựa được không?"
+              },
+              {
+                "id": "p7-s13-s6",
+                "en": "Ken (8:22 A.M.): On it. I'll expense the receipt and meet you both at Booth 214 before doors open at 10:00 A.M.",
+                "vi": "Ken (8:22 sáng): Đang làm ngay đây. Mình sẽ giữ hóa đơn thanh toán công ty và gặp hai bạn tại Gian 214 trước khi mở cửa lúc 10:00 sáng."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-s13-q1",
+        "questionNumber": 147,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What items have NOT arrived at Booth #214?",
+        "options": {
+          "A": "The sample coolers",
+          "B": "The booth frame",
+          "C": "The promotional banners",
+          "D": "The recipe booklets"
+        },
+        "correctAnswer": "D",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết phủ định (Text Message Chain)",
+            "signal": "Nadia báo thùng chứa 'printed price cards and recipe booklets is missing from the manifest'."
+          },
+          "translation": {
+            "questionVi": "Những vật phẩm nào CHƯA tới Gian hàng #214?",
+            "optionsVi": {
+              "A": "Các thùng giữ lạnh mẫu",
+              "B": "Khung gian hàng",
+              "C": "Các biểu ngữ quảng bá",
+              "D": "Các cuốn sổ tay công thức"
+            }
+          },
+          "proof": {
+            "explanation": "Tại 8:17 A.M., Nadia nhắn rõ: 'Only the banners arrived. The crate with the printed price cards and recipe booklets is missing'.",
+            "evidenceQuote": "The crate with the printed price cards and recipe booklets is missing from the manifest.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s13-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Nadia đã tự mang thùng giữ lạnh tới lúc 8:12.",
+            "B": "Loại — Khung gian hàng đã dựng sẵn.",
+            "C": "Loại — Biểu ngữ đã tới nơi.",
+            "D": "ĐÚNG — Sổ tay công thức (recipe booklets) bị thiếu trên phiếu giao."
+          },
+          "keyTakeaways": {
+            "formula": "missing from the manifest = have NOT arrived",
+            "commonTrap": "Nhầm lẫn vật đã tới ('banners') với vật bị thiếu ('price cards and recipe booklets').",
+            "paraphrases": [
+              {
+                "textInPassage": "recipe booklets is missing",
+                "textInAnswer": "have not arrived",
+                "meaningVi": "sổ tay công thức chưa tới"
+              }
+            ]
+          },
+          "applyRule": "Với câu hỏi NOT/missing trong tin nhắn nhóm, gạch chân rõ hai nhóm: đã đến vs. bị thiếu."
+        }
+      },
+      {
+        "id": "p7-s13-q2",
+        "questionNumber": 148,
+        "questionType": "Ý định người nói (Speaker Intention)",
+        "prompt": "At 8:21 A.M., what does Carlos mean when he writes, \"That's a lifesaver!\"?",
+        "options": {
+          "A": "He thinks Ken's solution will solve an urgent problem.",
+          "B": "He wants Ken to call an emergency medical technician.",
+          "C": "He believes the expo opening will be delayed.",
+          "D": "He is relieved that the courier found the missing crate."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Giải mã ý định câu nói trong chuỗi tin nhắn",
+            "signal": "Ngay trước 8:21, Ken đề nghị tự đem file PDF ra tiệm in 24 giờ gần đó in bù → Carlos khen 'That's a lifesaver!' nghĩa là giải pháp đó cứu nguy kịp thời cho sự cố gấp."
+          },
+          "translation": {
+            "questionVi": "Lúc 8:21 sáng, Carlos có ý gì khi viết \"That's a lifesaver!\"?",
+            "optionsVi": {
+              "A": "Anh ấy cho rằng giải pháp của Ken sẽ xử lý được sự cố khẩn cấp.",
+              "B": "Anh ấy muốn Ken gọi nhân viên y tế khẩn cấp.",
+              "C": "Anh ấy tin rằng giờ mở cửa hội chợ sẽ bị hoãn.",
+              "D": "Anh ấy nhẹ nhõm vì bên giao nhận đã tìm thấy thùng hàng."
+            }
+          },
+          "proof": {
+            "explanation": "Thành ngữ 'a lifesaver' trong giao tiếp công sở nghĩa là một giải pháp/người giúp cứu nguy đúng lúc cấp bách. Ở đây Ken đề xuất tự ra tiệm in gần đó in lại trước giờ mở cửa 10:00.",
+            "evidenceQuote": "Carlos (8:21 A.M.): That's a lifesaver! Could you print 200 booklets and five laminated price cards right away?",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s13-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Khen ngợi giải pháp in thay thế kịp thời của Ken.",
+            "B": "Loại — Bẫy dịch đen chữ 'lifesaver' sang y tế.",
+            "C": "Loại — Không hề có tin hoãn giờ mở cửa.",
+            "D": "Loại — Bên giao nhận chưa tìm thấy thùng hàng."
+          },
+          "keyTakeaways": {
+            "formula": "That's a lifesaver! = That solution resolves an urgent problem just in time",
+            "commonTrap": "Bẫy dịch nghĩa đen của thành ngữ (lifesaver ≠ cấp cứu y tế).",
+            "paraphrases": [
+              {
+                "textInPassage": "That's a lifesaver!",
+                "textInAnswer": "solves an urgent problem",
+                "meaningVi": "cứu nguy kịp thời"
+              }
+            ]
+          },
+          "applyRule": "Với câu hỏi ý định trong Text Message Chain, luôn đọc 1–2 tin nhắn ngay TRƯỚC câu trích dẫn để nắm ngữ cảnh."
+        }
+      },
+      {
+        "id": "p7-s13-q3",
+        "questionNumber": 149,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What will Ken do next?",
+        "options": {
+          "A": "Contact the courier company",
+          "B": "Go to a nearby print shop",
+          "C": "Assemble the booth display",
+          "D": "Deliver sample coolers to Hall B"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Hành động tiếp theo (Detail)",
+            "signal": "Ken nói 'On it' sau khi Carlos nhờ in 200 booklets và 5 price cards tại 'a 24-hour copy center two blocks west'."
+          },
+          "translation": {
+            "questionVi": "Ken sẽ làm gì tiếp theo?",
+            "optionsVi": {
+              "A": "Liên hệ công ty giao nhận",
+              "B": "Đến một tiệm in gần đó",
+              "C": "Lắp ráp khu trưng bày gian hàng",
+              "D": "Giao thùng giữ lạnh tới Sảnh B"
+            }
+          },
+          "proof": {
+            "explanation": "Ken nhắc tới 'a 24-hour copy center two blocks west' và đáp 'On it' khi Carlos yêu cầu in 200 sổ tay và 5 bảng giá → anh sẽ tới tiệm in gần đó.",
+            "evidenceQuote": "there's a 24-hour copy center two blocks west ... On it.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s13-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không ai nói sẽ gọi hãng giao nhận.",
+            "B": "ĐÚNG — '24-hour copy center two blocks west' = a nearby print shop.",
+            "C": "Loại — Khung gian hàng đã dựng xong từ trước.",
+            "D": "Loại — Nadia đã mang thùng giữ lạnh đến rồi."
+          },
+          "keyTakeaways": {
+            "formula": "copy center two blocks west = nearby print shop",
+            "commonTrap": "Không nhận ra 'copy center' đồng nghĩa với 'print shop'.",
+            "paraphrases": [
+              {
+                "textInPassage": "a 24-hour copy center two blocks west",
+                "textInAnswer": "a nearby print shop",
+                "meaningVi": "một tiệm in gần đó"
+              }
+            ]
+          },
+          "applyRule": "Chú ý cặp paraphrase kinh điển: copy center ↔ print shop; two blocks away ↔ nearby."
+        }
+      },
+      {
+        "id": "p7-s13-q4",
+        "questionNumber": 150,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "What is indicated about the printing costs?",
+        "options": {
+          "A": "Nadia will split the bill with Carlos.",
+          "B": "The copy center offers free prints for exhibitors.",
+          "C": "The company will reimburse Ken for the expense.",
+          "D": "Ken has already prepaid the printing fee online."
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Suy luận từ cụm 'expense the receipt'",
+            "signal": "Ken viết 'I'll expense the receipt' = anh sẽ nộp hóa đơn để công ty hoàn trả chi phí công tác."
+          },
+          "translation": {
+            "questionVi": "Điều gì được ngụ ý về chi phí in ấn?",
+            "optionsVi": {
+              "A": "Nadia sẽ chia đôi hóa đơn với Carlos.",
+              "B": "Tiệm in in miễn phí cho đơn vị triển lãm.",
+              "C": "Công ty sẽ hoàn trả chi phí đó cho Ken.",
+              "D": "Ken đã trả trước phí in qua mạng."
+            }
+          },
+          "proof": {
+            "explanation": "Động từ thương mại 'to expense a receipt / purchase' có nghĩa là đưa khoản chi vào báo cáo công tác phí để công ty thanh toán/hoàn ứng lại.",
+            "evidenceQuote": "I'll expense the receipt and meet you both at Booth 214 before doors open at 10:00 A.M.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s13-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không nhắc tới việc chia tiền.",
+            "B": "Loại — Có hóa đơn thanh toán nên không miễn phí.",
+            "C": "ĐÚNG — 'expense the receipt' = công ty hoàn trả chi phí cho nhân viên.",
+            "D": "Loại — Ken chưa trả tiền trước trên mạng."
+          },
+          "keyTakeaways": {
+            "formula": "expense a receipt = submit a receipt for company reimbursement",
+            "commonTrap": "Không biết nghĩa động từ công sở của 'expense'.",
+            "paraphrases": [
+              {
+                "textInPassage": "I'll expense the receipt",
+                "textInAnswer": "The company will reimburse Ken",
+                "meaningVi": "công ty sẽ hoàn ứng cho Ken"
+              }
+            ]
+          },
+          "applyRule": "Ghi nhớ từ vựng công sở 800+: động từ 'expense [a meal/receipt/flight]' = tính vào công tác phí để công ty hoàn tiền."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-single-14",
+    "title": "Single 14: Thông báo Tuyển dụng Quản lý Dự án Năng lượng Mặt trời",
+    "passageCountType": "single",
+    "topic": "Tuyển dụng Nhân sự (Job Posting + Vocabulary & NOT)",
+    "passages": [
+      {
+        "id": "p7-s14-doc1",
+        "tabLabel": "Job Posting",
+        "genre": "Web Page",
+        "title": "Careers at Helios Grid Solutions — Solar Project Manager (Austin, TX)",
+        "headerMeta": [
+          {
+            "label": "Department",
+            "value": "Commercial Installations"
+          },
+          {
+            "label": "Employment Type",
+            "value": "Full-Time / Hybrid"
+          },
+          {
+            "label": "Application Deadline",
+            "value": "July 28"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-s14-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-s14-s1",
+                "en": "Helios Grid Solutions is seeking an experienced Solar Project Manager to oversee commercial rooftop installations across central Texas.",
+                "vi": "Helios Grid Solutions đang tìm kiếm một Quản lý Dự án Năng lượng Mặt trời giàu kinh nghiệm để giám sát các dự án lắp đặt áp mái thương mại trên khắp miền trung Texas."
+              },
+              {
+                "id": "p7-s14-s2",
+                "en": "The selected candidate will coordinate licensed electrical subcontractors, maintain project budgets, and ensure every site meets municipal safety codes.",
+                "vi": "Ứng viên trúng tuyển sẽ điều phối các nhà thầu phụ điện có giấy phép, quản lý ngân sách dự án và đảm bảo mọi công trình tuân thủ quy chuẩn an toàn thành phố."
+              }
+            ]
+          },
+          {
+            "id": "p7-s14-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-s14-s3",
+                "en": "Qualifications include a bachelor's degree in electrical or mechanical engineering, at least five years of commercial construction oversight, and fluency with project-scheduling software.",
+                "vi": "Yêu cầu năng lực gồm bằng cử nhân kỹ thuật điện hoặc cơ khí, ít nhất năm năm giám sát xây dựng thương mại và thành thạo phần mềm lập tiến độ dự án."
+              },
+              {
+                "id": "p7-s14-s4",
+                "en": "Candidates who hold a valid NABCEP solar certification will receive priority consideration during screening.",
+                "vi": "Các ứng viên sở hữu chứng chỉ năng lượng mặt trời NABCEP còn hiệu lực sẽ được ưu tiên xem xét trong vòng sàng lọc."
+              }
+            ]
+          },
+          {
+            "id": "p7-s14-doc1-p3",
+            "sentences": [
+              {
+                "id": "p7-s14-s5",
+                "en": "We offer a competitive base salary, performance bonuses, comprehensive medical coverage, and a company-provided electric pickup truck for site visits.",
+                "vi": "Chúng tôi mang lại mức lương cơ bản cạnh tranh, thưởng hiệu suất, bảo hiểm y tế toàn diện và một xe bán tải điện do công ty cung cấp cho các chuyến đi thực địa."
+              },
+              {
+                "id": "p7-s14-s6",
+                "en": "To apply, submit a résumé and a list of three completed commercial installations through our online careers portal; e-mailed applications will not be reviewed.",
+                "vi": "Để ứng tuyển, hãy nộp sơ yếu lý lịch và danh sách ba dự án thương mại đã hoàn thành qua cổng tuyển dụng trực tuyến; các hồ sơ gửi qua email sẽ không được xem xét."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-s14-q1",
+        "questionNumber": 151,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What is one responsibility of the Solar Project Manager?",
+        "options": {
+          "A": "Designing residential solar panels",
+          "B": "Managing licensed electrical subcontractors",
+          "C": "Writing municipal building codes",
+          "D": "Selling electric vehicles to contractors"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết trách nhiệm công việc",
+            "signal": "Đoạn 1 ghi 'coordinate licensed electrical subcontractors' = quản lý/điều phối các nhà thầu phụ điện có giấy phép."
+          },
+          "translation": {
+            "questionVi": "Một trong các trách nhiệm của Quản lý Dự án Năng lượng Mặt trời là gì?",
+            "optionsVi": {
+              "A": "Thiết kế tấm pin mặt trời dân dụng",
+              "B": "Quản lý các nhà thầu phụ điện có giấy phép",
+              "C": "Soạn thảo quy chuẩn xây dựng thành phố",
+              "D": "Bán xe điện cho nhà thầu"
+            }
+          },
+          "proof": {
+            "explanation": "Câu 2 đoạn 1 nêu rõ: 'The selected candidate will coordinate licensed electrical subcontractors, maintain project budgets, and ensure every site meets municipal safety codes.'",
+            "evidenceQuote": "The selected candidate will coordinate licensed electrical subcontractors",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s14-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Dự án là thương mại ('commercial rooftop'), không phải thiết kế pin dân dụng.",
+            "B": "ĐÚNG — 'coordinate' được paraphrase thành 'Managing'.",
+            "C": "Loại — Đảm bảo tuân thủ quy chuẩn, không phải viết luật.",
+            "D": "Loại — Công ty cấp xe bán tải điện cho nhân viên đi công trình, không bán xe."
+          },
+          "keyTakeaways": {
+            "formula": "coordinate subcontractors = manage subcontractors",
+            "commonTrap": "Bẫy từ lặp: 'municipal safety codes' (C) và 'electric pickup truck' (D) đều xuất hiện nhưng sai động từ.",
+            "paraphrases": [
+              {
+                "textInPassage": "coordinate licensed electrical subcontractors",
+                "textInAnswer": "managing licensed electrical subcontractors",
+                "meaningVi": "điều phối các nhà thầu phụ điện"
+              }
+            ]
+          },
+          "applyRule": "Đừng chỉ soi danh từ trùng khớp; hãy kiểm tra đúng ĐỘNG TỪ đi kèm trong đề!"
+        }
+      },
+      {
+        "id": "p7-s14-q2",
+        "questionNumber": 152,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What gives an applicant an advantage during screening?",
+        "options": {
+          "A": "Living outside central Texas",
+          "B": "Having a NABCEP solar certification",
+          "C": "Submitting an application via e-mail",
+          "D": "Owning a personal pickup truck"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Paraphrase lợi thế ưu tiên ('priority consideration')",
+            "signal": "Câu 4 ghi ứng viên có chứng chỉ NABCEP hợp lệ sẽ nhận 'priority consideration' (được ưu tiên xem xét)."
+          },
+          "translation": {
+            "questionVi": "Điều gì mang lại lợi thế cho ứng viên ở vòng sàng lọc?",
+            "optionsVi": {
+              "A": "Sống bên ngoài miền trung Texas",
+              "B": "Có chứng chỉ năng lượng mặt trời NABCEP",
+              "C": "Nộp hồ sơ qua email",
+              "D": "Sở hữu xe bán tải cá nhân"
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 2 khẳng định: 'Candidates who hold a valid NABCEP solar certification will receive priority consideration during screening.'",
+            "evidenceQuote": "Candidates who hold a valid NABCEP solar certification will receive priority consideration during screening.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s14-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không nhắc tới lợi thế sống ngoài khu vực.",
+            "B": "ĐÚNG — 'receive priority consideration' = gives an applicant an advantage.",
+            "C": "Loại — Hồ sơ gửi qua email thậm chí KHÔNG được xem xét!",
+            "D": "Loại — Công ty cung cấp sẵn xe bán tải điện."
+          },
+          "keyTakeaways": {
+            "formula": "priority consideration = an advantage / preferred qualification",
+            "commonTrap": "Không chú ý cụm phủ định 'e-mailed applications will not be reviewed'.",
+            "paraphrases": [
+              {
+                "textInPassage": "receive priority consideration",
+                "textInAnswer": "gives an applicant an advantage",
+                "meaningVi": "mang lại lợi thế ưu tiên"
+              }
+            ]
+          },
+          "applyRule": "Trong Job Posting, luôn lưu ý cặp từ: 'required / mandatory' (bắt buộc) vs. 'preferred / priority consideration' (lợi thế cộng thêm)."
+        }
+      },
+      {
+        "id": "p7-s14-q3",
+        "questionNumber": 153,
+        "questionType": "Câu hỏi phủ định (NOT)",
+        "prompt": "Which of the following is NOT listed as a benefit of the position?",
+        "options": {
+          "A": "Health insurance",
+          "B": "Performance-based bonuses",
+          "C": "A company vehicle",
+          "D": "Tuition reimbursement"
+        },
+        "correctAnswer": "D",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Câu hỏi NOT (Lọc danh sách phúc lợi)",
+            "signal": "Đoạn 3 liệt kê: base salary, performance bonuses (B), comprehensive medical coverage (A), company-provided electric pickup truck (C) → không có Tuition reimbursement (D)."
+          },
+          "translation": {
+            "questionVi": "Điều nào sau đây KHÔNG được liệt kê là phúc lợi của vị trí này?",
+            "optionsVi": {
+              "A": "Bảo hiểm sức khỏe",
+              "B": "Thưởng theo hiệu suất",
+              "C": "Xe công ty cấp",
+              "D": "Hoàn trả học phí"
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 3 nêu 4 phúc lợi: lương cơ bản, thưởng hiệu suất (B), bảo hiểm y tế toàn diện ('medical coverage' = A), và xe bán tải điện công ty cấp (C). Không hề nhắc đến hỗ trợ học phí (D).",
+            "evidenceQuote": "We offer a competitive base salary, performance bonuses, comprehensive medical coverage, and a company-provided electric pickup truck",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s14-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Có ('comprehensive medical coverage').",
+            "B": "Loại — Có ('performance bonuses').",
+            "C": "Loại — Có ('company-provided electric pickup truck').",
+            "D": "ĐÚNG — Hoàn trả học phí (Tuition reimbursement) không xuất hiện trong bài."
+          },
+          "keyTakeaways": {
+            "formula": "medical coverage = health insurance | pickup truck = company vehicle",
+            "commonTrap": "Không nhận ra 'comprehensive medical coverage' chính là paraphrase của 'Health insurance'.",
+            "paraphrases": [
+              {
+                "textInPassage": "comprehensive medical coverage",
+                "textInAnswer": "Health insurance",
+                "meaningVi": "bảo hiểm y tế toàn diện"
+              }
+            ]
+          },
+          "applyRule": "Với câu hỏi NOT về phúc lợi, gạch bỏ lần lượt 3 mục có trong câu 'We offer...' để chốt đáp án còn sót."
+        }
+      },
+      {
+        "id": "p7-s14-q4",
+        "questionNumber": 154,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "How should candidates apply for the job?",
+        "options": {
+          "A": "By mailing a résumé to the Austin office",
+          "B": "By uploading materials on the company's Web site",
+          "C": "By sending an e-mail to the commercial division",
+          "D": "By calling the human resources manager"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Cách thức nộp hồ sơ",
+            "signal": "Câu cuối: 'submit ... through our online careers portal; e-mailed applications will not be reviewed'."
+          },
+          "translation": {
+            "questionVi": "Ứng viên nên nộp hồ sơ ứng tuyển bằng cách nào?",
+            "optionsVi": {
+              "A": "Gửi sơ yếu lý lịch qua bưu điện tới văn phòng Austin",
+              "B": "Tải tài liệu lên trang web của công ty",
+              "C": "Gửi email cho bộ phận thương mại",
+              "D": "Gọi điện cho trưởng phòng nhân sự"
+            }
+          },
+          "proof": {
+            "explanation": "Câu cuối chỉ rõ ứng viên phải nộp qua cổng tuyển dụng trực tuyến ('online careers portal' = company's Web site) và nhấn mạnh không nhận hồ sơ qua email.",
+            "evidenceQuote": "submit a résumé and a list of three completed commercial installations through our online careers portal",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s14-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không yêu cầu gửi thư bưu điện.",
+            "B": "ĐÚNG — 'online careers portal' = company's Web site.",
+            "C": "Loại — Bài viết cấm rõ: 'e-mailed applications will not be reviewed'.",
+            "D": "Loại — Không nhắc gọi điện."
+          },
+          "keyTakeaways": {
+            "formula": "online careers portal = company's Web site",
+            "commonTrap": "Thấy chữ 'e-mailed' ở câu cuối rồi chọn vội (C) mà bỏ qua chữ 'NOT' phía sau.",
+            "paraphrases": [
+              {
+                "textInPassage": "through our online careers portal",
+                "textInAnswer": "uploading materials on the company's Web site",
+                "meaningVi": "tải hồ sơ lên trang web công ty"
+              }
+            ]
+          },
+          "applyRule": "Luôn đọc hết câu cuối của Job Posting để tránh bẫy 'will not be accepted/reviewed'."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-single-15",
+    "title": "Single 15: Thông báo & Lịch Nâng cấp Mạng Wi-Fi 6 tại Khu Văn phòng Lakeside",
+    "passageCountType": "single",
+    "topic": "CNTT & Lịch bảo trì (Notice + Schedule Table)",
+    "passages": [
+      {
+        "id": "p7-s15-doc1",
+        "tabLabel": "IT Upgrade Notice",
+        "genre": "Notice",
+        "title": "Campus-Wide Wi-Fi 6 Network Upgrade Schedule",
+        "headerMeta": [
+          {
+            "label": "Issued By",
+            "value": "Enterprise Network Services"
+          },
+          {
+            "label": "Effective Dates",
+            "value": "August 10 – August 13"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-s15-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-s15-s1",
+                "en": "To boost wireless bandwidth and eliminate dead zones across the Lakeside Office Park, Enterprise Network Services will replace all ceiling access points next week.",
+                "vi": "Nhằm tăng băng thông không dây và loại bỏ các vùng mất sóng khắp Khu Văn phòng Lakeside, Phòng Dịch vụ Mạng Doanh nghiệp sẽ thay toàn bộ bộ phát trần vào tuần tới."
+              },
+              {
+                "id": "p7-s15-s2",
+                "en": "Each building wing will experience an intermittent wireless outage lasting approximately 90 minutes during its assigned time slot, though wired Ethernet ports at desks will continue working uninterrupted.",
+                "vi": "Mỗi phân khu tòa nhà sẽ gặp gián đoạn Wi-Fi ngắt quãng kéo dài khoảng 90 phút trong khung giờ được phân bổ, tuy nhiên các cổng mạng dây Ethernet tại bàn vẫn hoạt động liên tục."
+              }
+            ]
+          },
+          {
+            "id": "p7-s15-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-s15-s3",
+                "en": "Employees with client video calls scheduled during their floor's upgrade window may either connect via an Ethernet cable or book a temporary desk in the Innovation Commons on the ground floor of Building A.",
+                "vi": "Nhân viên có cuộc gọi video với khách hàng trùng khung giờ nâng cấp của tầng mình có thể cắm dây mạng Ethernet hoặc đặt bàn làm việc tạm tại khu Innovation Commons ở tầng trệt Tòa A."
+              },
+              {
+                "id": "p7-s15-s4",
+                "en": "Please note that after the upgrade is finished, all staff laptops will automatically reconnect using existing employee credentials—no password reset is required.",
+                "vi": "Xin lưu ý rằng sau khi nâng cấp hoàn tất, toàn bộ laptop của nhân viên sẽ tự động kết nối lại bằng thông tin đăng nhập hiện có—không cần đặt lại mật khẩu."
+              }
+            ]
+          }
+        ],
+        "table": {
+          "title": "Wi-Fi 6 Replacement Timetable (August 10–13)",
+          "headers": [
+            "Date",
+            "Building & Floors",
+            "Scheduled Window",
+            "Lead Technician"
+          ],
+          "rows": [
+            {
+              "id": "p7-s15-r1",
+              "cells": [
+                "Monday, Aug 10",
+                "Building A — Floors 1–3",
+                "7:00 A.M. – 9:00 A.M.",
+                "Priya Nair"
+              ],
+              "viNote": "Thứ Hai 10/8: Tòa A tầng 1-3 (7h-9h), KT trưởng Priya Nair"
+            },
+            {
+              "id": "p7-s15-r2",
+              "cells": [
+                "Tuesday, Aug 11",
+                "Building A — Floors 4–6",
+                "1:00 P.M. – 3:00 P.M.",
+                "Priya Nair"
+              ],
+              "viNote": "Thứ Ba 11/8: Tòa A tầng 4-6 (13h-15h), KT trưởng Priya Nair"
+            },
+            {
+              "id": "p7-s15-r3",
+              "cells": [
+                "Wednesday, Aug 12",
+                "Building B — All Floors",
+                "9:30 A.M. – 11:30 A.M.",
+                "Devon Brooks"
+              ],
+              "viNote": "Thứ Tư 12/8: Tòa B tất cả các tầng (9h30-11h30), KT trưởng Devon Brooks"
+            },
+            {
+              "id": "p7-s15-r4",
+              "cells": [
+                "Thursday, Aug 13",
+                "Building C — R&D Labs",
+                "6:00 P.M. – 8:00 P.M.",
+                "Hannah Seo"
+              ],
+              "viNote": "Thứ Năm 13/8: Tòa C phòng lab R&D (18h-20h), KT trưởng Hannah Seo"
+            }
+          ]
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-s15-q1",
+        "questionNumber": 155,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What will NOT be affected during the upgrade windows?",
+        "options": {
+          "A": "Ceiling access points",
+          "B": "Wired desk connections",
+          "C": "Wireless bandwidth in Building B",
+          "D": "Conference rooms on Floor 5"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết không bị ảnh hưởng",
+            "signal": "Câu 2 nêu rõ: 'wired Ethernet ports at desks will continue working uninterrupted'."
+          },
+          "translation": {
+            "questionVi": "Điều gì sẽ KHÔNG bị ảnh hưởng trong các khung giờ nâng cấp?",
+            "optionsVi": {
+              "A": "Các bộ phát trần",
+              "B": "Các kết nối mạng dây tại bàn",
+              "C": "Băng thông không dây tại Tòa B",
+              "D": "Các phòng họp ở tầng 5"
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 1 giải thích rõ dù Wi-Fi gián đoạn 90 phút, các cổng mạng dây Ethernet tại bàn làm việc vẫn chạy bình thường không gián đoạn ('continue working uninterrupted').",
+            "evidenceQuote": "though wired Ethernet ports at desks will continue working uninterrupted.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s15-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Bộ phát trần chính là thứ bị tháo ra thay mới.",
+            "B": "ĐÚNG — 'wired Ethernet ports at desks' = Wired desk connections.",
+            "C": "Loại — Wi-Fi ở Tòa B sẽ gián đoạn sáng thứ Tư.",
+            "D": "Loại — Tầng 5 Tòa A thuộc diện nâng cấp chiều thứ Ba."
+          },
+          "keyTakeaways": {
+            "formula": "wired Ethernet ports ... continue working uninterrupted = NOT affected",
+            "commonTrap": "Đọc lướt mệnh đề 'though...' ở nửa sau câu dài.",
+            "paraphrases": [
+              {
+                "textInPassage": "wired Ethernet ports at desks",
+                "textInAnswer": "Wired desk connections",
+                "meaningVi": "kết nối mạng dây tại bàn"
+              }
+            ]
+          },
+          "applyRule": "Trong thông báo bảo trì CNTT, luôn để ý các vế bắt đầu bằng 'though / however' vì đó là ngoại lệ hay bị hỏi nhất."
+        }
+      },
+      {
+        "id": "p7-s15-q2",
+        "questionNumber": 156,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "According to the timetable, when will the upgrade take place outside regular daytime hours?",
+        "options": {
+          "A": "On Monday, August 10",
+          "B": "On Tuesday, August 11",
+          "C": "On Wednesday, August 12",
+          "D": "On Thursday, August 13"
+        },
+        "correctAnswer": "D",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Đọc bảng lịch bảo trì",
+            "signal": "Dòng 4 bảng: Thứ Năm 13/8 (Building C — R&D Labs) nâng cấp từ 6:00 P.M. – 8:00 P.M. (buổi tối ngoài giờ hành chính)."
+          },
+          "translation": {
+            "questionVi": "Theo bảng lịch, đợt nâng cấp nào diễn ra ngoài giờ làm việc ban ngày thông thường?",
+            "optionsVi": {
+              "A": "Thứ Hai 10/8",
+              "B": "Thứ Ba 11/8",
+              "C": "Thứ Tư 12/8",
+              "D": "Thứ Năm 13/8"
+            }
+          },
+          "proof": {
+            "explanation": "Đối chiếu 4 khung giờ trong bảng: thứ Hai (7–9 sáng), thứ Ba (1–3 chiều), thứ Tư (9:30–11:30 sáng), riêng thứ Năm (6:00 P.M. – 8:00 P.M.) diễn ra vào buổi tối.",
+            "evidenceQuote": "Thursday, Aug 13 | Building C — R&D Labs | 6:00 P.M. – 8:00 P.M. | Hannah Seo",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s15-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — 7:00–9:00 sáng.",
+            "B": "Loại — 1:00–3:00 chiều.",
+            "C": "Loại — 9:30–11:30 sáng.",
+            "D": "ĐÚNG — 6:00–8:00 tối thứ Năm 13/8 là khung giờ buổi tối."
+          },
+          "keyTakeaways": {
+            "formula": "6:00 P.M. – 8:00 P.M. = outside regular daytime hours / evening",
+            "commonTrap": "Không để ý ký hiệu A.M. vs P.M. trong bảng.",
+            "paraphrases": [
+              {
+                "textInPassage": "6:00 P.M. – 8:00 P.M.",
+                "textInAnswer": "outside regular daytime hours",
+                "meaningVi": "ngoài giờ ban ngày thông thường"
+              }
+            ]
+          },
+          "applyRule": "Khi câu hỏi nhắc giờ giấc/ngày trong bảng, quét cột 'Scheduled Window' trước để đối chiếu cực nhanh."
+        }
+      },
+      {
+        "id": "p7-s15-q3",
+        "questionNumber": 157,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "Where can employees go if they need a temporary workspace during an outage?",
+        "options": {
+          "A": "To the R&D Labs in Building C",
+          "B": "To the ground floor of Building A",
+          "C": "To the Network Services office",
+          "D": "To Floor 6 of Building A"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Vị trí làm việc tạm thời",
+            "signal": "Đoạn 2 chỉ rõ: 'book a temporary desk in the Innovation Commons on the ground floor of Building A'."
+          },
+          "translation": {
+            "questionVi": "Nhân viên có thể đi đâu nếu cần chỗ làm việc tạm trong lúc mất mạng?",
+            "optionsVi": {
+              "A": "Tới phòng lab R&D ở Tòa C",
+              "B": "Tới tầng trệt Tòa A",
+              "C": "Tới phòng Dịch vụ Mạng",
+              "D": "Tới tầng 6 Tòa A"
+            }
+          },
+          "proof": {
+            "explanation": "Câu 3 ghi rõ nhân viên có cuộc gọi video có thể đặt bàn tạm tại 'the Innovation Commons on the ground floor of Building A'.",
+            "evidenceQuote": "book a temporary desk in the Innovation Commons on the ground floor of Building A.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s15-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Tòa C là phòng lab R&D, không phải khu làm việc tạm.",
+            "B": "ĐÚNG — Tầng trệt Tòa A (Innovation Commons).",
+            "C": "Loại — Không nhắc tới làm việc tại phòng CNTT.",
+            "D": "Loại — Tầng 6 Tòa A bị nâng cấp chiều thứ Ba."
+          },
+          "keyTakeaways": {
+            "formula": "temporary desk ... on the ground floor of Building A = temporary workspace",
+            "commonTrap": "Nhầm tầng trệt với các tầng đang nâng cấp ở bảng.",
+            "paraphrases": [
+              {
+                "textInPassage": "book a temporary desk in the Innovation Commons on the ground floor",
+                "textInAnswer": "temporary workspace on the ground floor of Building A",
+                "meaningVi": "chỗ làm việc tạm ở tầng trệt Tòa A"
+              }
+            ]
+          },
+          "applyRule": "Tìm từ khóa 'temporary' trong đoạn văn sẽ dẫn thẳng tới đáp án."
+        }
+      },
+      {
+        "id": "p7-s15-q4",
+        "questionNumber": 158,
+        "questionType": "Suy luận (Inference)",
+        "prompt": "What must employees do to log back into Wi-Fi after the upgrade?",
+        "options": {
+          "A": "Request a new password from Priya Nair",
+          "B": "Reinstall the network driver",
+          "C": "Nothing, as laptops will reconnect automatically",
+          "D": "Register their laptop serial numbers"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết tự động kết nối lại",
+            "signal": "Câu cuối: 'all staff laptops will automatically reconnect using existing employee credentials—no password reset is required'."
+          },
+          "translation": {
+            "questionVi": "Nhân viên phải làm gì để đăng nhập lại Wi-Fi sau khi nâng cấp?",
+            "optionsVi": {
+              "A": "Xin mật khẩu mới từ Priya Nair",
+              "B": "Cài lại trình điều khiển mạng",
+              "C": "Không cần làm gì vì laptop sẽ tự kết nối lại",
+              "D": "Đăng ký số sê-ri laptop"
+            }
+          },
+          "proof": {
+            "explanation": "Câu 4 khẳng định máy tính nhân viên sẽ tự động kết nối lại bằng thông tin đăng nhập cũ và không cần đổi mật khẩu.",
+            "evidenceQuote": "all staff laptops will automatically reconnect using existing employee credentials—no password reset is required.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s15-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Bài nêu rõ không cần đặt lại mật khẩu.",
+            "B": "Loại — Không yêu cầu cài driver.",
+            "C": "ĐÚNG — Máy tự kết nối lại không cần thao tác gì.",
+            "D": "Loại — Không nhắc đăng ký số sê-ri."
+          },
+          "keyTakeaways": {
+            "formula": "automatically reconnect — no password reset required = Nothing needs to be done",
+            "commonTrap": "Thấy chữ 'password reset' rồi đọc lướt bỏ mất chữ 'no' đứng trước!",
+            "paraphrases": [
+              {
+                "textInPassage": "automatically reconnect ... no password reset is required",
+                "textInAnswer": "Nothing, as laptops will reconnect automatically",
+                "meaningVi": "không cần làm gì vì máy tự kết nối lại"
+              }
+            ]
+          },
+          "applyRule": "Chú ý dấu gạch ngang (—) ở câu cuối thông báo IT: ETS rất thích giấu đáp án ngay sau dấu gạch ngang."
+        }
+      }
+    ]
+  },
+  {
+    "id": "p7-single-16",
+    "title": "Single 16: Bài báo Khánh thành Trung tâm Rang xay Cà phê Đặc sản tại Seattle",
+    "passageCountType": "single",
+    "topic": "Doanh nghiệp & Xuất khẩu (Article + Sentence Insertion & Vocab)",
+    "passages": [
+      {
+        "id": "p7-s16-doc1",
+        "tabLabel": "Business Article",
+        "genre": "Article",
+        "title": "Cascadia Roasters Opens Flagship Tasting Center and Cold-Brew Plant",
+        "headerMeta": [
+          {
+            "label": "Publication",
+            "value": "Pacific Northwest Commerce"
+          },
+          {
+            "label": "Date",
+            "value": "October 14"
+          }
+        ],
+        "paragraphs": [
+          {
+            "id": "p7-s16-doc1-p1",
+            "sentences": [
+              {
+                "id": "p7-s16-s1",
+                "en": "SEATTLE — Specialty coffee company Cascadia Roasters unveiled its 22,000-square-foot flagship roasting and tasting center in Seattle's Ballard district on Monday. — [1] —",
+                "vi": "SEATTLE — Hãng cà phê đặc sản Cascadia Roasters hôm thứ Hai đã khánh thành trung tâm rang xay và thưởng thức chủ lực rộng 22.000 bộ vuông tại quận Ballard ở Seattle. — [1] —"
+              },
+              {
+                "id": "p7-s16-s2",
+                "en": "The glass-walled facility combines an automated cold-brew bottling line with a public café where guests can observe small-batch roasting firsthand.",
+                "vi": "Cơ sở vách kính này kết hợp dây chuyền đóng chai cà phê ủ lạnh tự động với quán cà phê công cộng nơi thực khách có thể trực tiếp quan sát quá trình rang mẻ nhỏ."
+              }
+            ]
+          },
+          {
+            "id": "p7-s16-doc1-p2",
+            "sentences": [
+              {
+                "id": "p7-s16-s3",
+                "en": "Founder Maya Lin explained that the new bottling line will triple Cascadia's output of ready-to-drink cold brew, allowing the company to supply supermarket chains across California and Oregon for the first time. — [2] —",
+                "vi": "Nhà sáng lập Maya Lin giải thích rằng dây chuyền đóng chai mới sẽ tăng gấp ba sản lượng cà phê ủ lạnh đóng chai sẵn của Cascadia, giúp công ty lần đầu tiên cung cấp cho các chuỗi siêu thị khắp California và Oregon. — [2] —"
+              },
+              {
+                "id": "p7-s16-s4",
+                "en": "Previously, the brand's bottled beverages were sold solely through independent cafés in Washington State. — [3] —",
+                "vi": "Trước đây, các loại đồ uống đóng chai của thương hiệu chỉ được bán độc quyền qua các quán cà phê độc lập tại bang Washington. — [3] —"
+              }
+            ]
+          },
+          {
+            "id": "p7-s16-doc1-p3",
+            "sentences": [
+              {
+                "id": "p7-s16-s5",
+                "en": "To mark the launch, Cascadia will host free weekend cupping workshops throughout November led by head roaster Luis Ortega. — [4] —",
+                "vi": "Để kỷ niệm dịp ra mắt, Cascadia sẽ tổ chức các buổi thử nếm cà phê miễn phí vào cuối tuần suốt tháng Mười Một do nghệ nhân rang trưởng Luis Ortega dẫn dắt. — [4] —"
+              },
+              {
+                "id": "p7-s16-s6",
+                "en": "Because seating is capped at 18 participants per session, visitors are advised to reserve a spot on the company's Web site at least three days ahead.",
+                "vi": "Vì chỗ ngồi giới hạn tối đa 18 người mỗi buổi, khách tham quan được khuyên đặt chỗ trước trên trang web công ty ít nhất ba ngày."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p7-s16-q1",
+        "questionNumber": 159,
+        "questionType": "Ý chính (Main Idea)",
+        "prompt": "What is the article mainly about?",
+        "options": {
+          "A": "A shortage of coffee beans in Oregon",
+          "B": "The opening of a new coffee production and visitor facility",
+          "C": "A merger between two supermarket chains",
+          "D": "The retirement of Cascadia Roasters' founder"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Ý chính bài báo (Main Idea)",
+            "signal": "Tiêu đề và câu mở đầu đều nói Cascadia Roasters khai trương trung tâm rang xay, thưởng thức và nhà máy đóng chai cold-brew mới tại Seattle."
+          },
+          "translation": {
+            "questionVi": "Bài báo chủ yếu nói về điều gì?",
+            "optionsVi": {
+              "A": "Tình trạng thiếu hạt cà phê ở Oregon",
+              "B": "Việc khánh thành một cơ sở sản xuất và đón khách cà phê mới",
+              "C": "Thương vụ sáp nhập hai chuỗi siêu thị",
+              "D": "Việc nghỉ hưu của nhà sáng lập Cascadia Roasters"
+            }
+          },
+          "proof": {
+            "explanation": "Ngay tiêu đề ('Opens Flagship Tasting Center and Cold-Brew Plant') và đoạn 1 nêu rõ chủ đề chính là lễ khánh thành cơ sở kết hợp sản xuất đóng chai và đón khách tham quan/thưởng thức.",
+            "evidenceQuote": "Cascadia Roasters unveiled its 22,000-square-foot flagship roasting and tasting center in Seattle's Ballard district on Monday.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s16-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không nhắc tới thiếu hạt cà phê.",
+            "B": "ĐÚNG — Cơ sở mới kết hợp sản xuất ('bottling line') và đón khách ('public café / tasting center').",
+            "C": "Loại — Không có thương vụ sáp nhập siêu thị.",
+            "D": "Loại — Maya Lin vẫn đang điều hành công ty."
+          },
+          "keyTakeaways": {
+            "formula": "roasting and tasting center + bottling line = production and visitor facility",
+            "commonTrap": "Chọn chi tiết phụ (supermarket chains) thay vì ý bao trùm toàn bài.",
+            "paraphrases": [
+              {
+                "textInPassage": "flagship roasting and tasting center",
+                "textInAnswer": "new coffee production and visitor facility",
+                "meaningVi": "cơ sở sản xuất và đón khách cà phê mới"
+              }
+            ]
+          },
+          "applyRule": "Câu hỏi Main Idea của bài báo luôn nằm gọn trong tiêu đề + 2 câu đầu tiên."
+        }
+      },
+      {
+        "id": "p7-s16-q2",
+        "questionNumber": 160,
+        "questionType": "Từ vựng theo ngữ cảnh (Vocab in Context)",
+        "prompt": "The word \"solely\" in paragraph 2, line 4, is closest in meaning to",
+        "options": {
+          "A": "exclusively",
+          "B": "recently",
+          "C": "temporarily",
+          "D": "locally"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Từ vựng trong ngữ cảnh ('solely' = exclusively / only)",
+            "signal": "'sold solely through independent cafés' = trước đây CHỈ được bán độc quyền qua các quán cà phê độc lập → đồng nghĩa với 'exclusively'."
+          },
+          "translation": {
+            "questionVi": "Từ \"solely\" trong đoạn 2 có nghĩa gần nhất với từ nào?",
+            "optionsVi": {
+              "A": "độc quyền / duy nhất",
+              "B": "gần đây",
+              "C": "tạm thời",
+              "D": "tại địa phương"
+            }
+          },
+          "proof": {
+            "explanation": "Bối cảnh đối lập 'for the first time' (lần đầu mở rộng sang siêu thị California & Oregon) với trước đây 'sold solely through independent cafés in Washington' → 'solely' = only / exclusively.",
+            "evidenceQuote": "Previously, the brand's bottled beverages were sold solely through independent cafés in Washington State.",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s16-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'solely' = only / exclusively (chỉ duy nhất).",
+            "B": "Loại — 'recently' (gần đây) sai nghĩa.",
+            "C": "Loại — 'temporarily' (tạm thời) sai nghĩa.",
+            "D": "Loại — 'locally' (tại địa phương) là bẫy ngữ cảnh 'Washington State', không phải nghĩa của từ 'solely'."
+          },
+          "keyTakeaways": {
+            "formula": "solely = only = exclusively = purely",
+            "commonTrap": "Bẫy cực hay: thấy nhắc 'Washington State' rồi chọn nhầm 'locally'!",
+            "paraphrases": [
+              {
+                "textInPassage": "sold solely through",
+                "textInAnswer": "sold exclusively through",
+                "meaningVi": "chỉ được bán độc quyền qua"
+              }
+            ]
+          },
+          "applyRule": "Với câu hỏi 'closest in meaning to', hãy thay trực tiếp từng đáp án vào câu để kiểm tra nghĩa gốc của từ."
+        }
+      },
+      {
+        "id": "p7-s16-q3",
+        "questionNumber": 161,
+        "questionType": "Thông tin chi tiết (Detail)",
+        "prompt": "What is mentioned about the November cupping workshops?",
+        "options": {
+          "A": "They require an $18 admission fee.",
+          "B": "They will be held on weekday mornings.",
+          "C": "They have limited seating capacity.",
+          "D": "They are restricted to supermarket buyers."
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chi tiết sự kiện (Detail)",
+            "signal": "Câu cuối: 'seating is capped at 18 participants per session' = số chỗ ngồi giới hạn (limited seating capacity)."
+          },
+          "translation": {
+            "questionVi": "Điều gì được nhắc tới về các buổi thử nếm cà phê tháng Mười Một?",
+            "optionsVi": {
+              "A": "Yêu cầu phí vào cửa 18 đô la.",
+              "B": "Tổ chức vào sáng các ngày trong tuần.",
+              "C": "Có sức chứa chỗ ngồi giới hạn.",
+              "D": "Chỉ dành cho người thu mua siêu thị."
+            }
+          },
+          "proof": {
+            "explanation": "Câu cuối đoạn 3 nêu rõ 'seating is capped at 18 participants per session' (= limited seating capacity), còn vé vào cửa thì miễn phí ('free weekend cupping workshops').",
+            "evidenceQuote": "Because seating is capped at 18 participants per session, visitors are advised to reserve a spot",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s16-s6"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Bẫy số 18! 18 là số NGƯỜI tối đa, còn buổi thử nếm là MIỄN PHÍ ('free').",
+            "B": "Loại — Diễn ra vào cuối tuần ('weekend'), không phải ngày thường.",
+            "C": "ĐÚNG — 'capped at 18 participants' = limited seating capacity.",
+            "D": "Loại — Mở cho công chúng ('visitors')."
+          },
+          "keyTakeaways": {
+            "formula": "seating is capped at 18 = limited seating capacity",
+            "commonTrap": "Bẫy con số 18 kinh điển của ETS: biến '18 người' thành '$18 phí vào cửa' ở đáp án (A)!",
+            "paraphrases": [
+              {
+                "textInPassage": "seating is capped at 18 participants",
+                "textInAnswer": "have limited seating capacity",
+                "meaningVi": "có sức chứa chỗ ngồi giới hạn"
+              }
+            ]
+          },
+          "applyRule": "Luôn kiểm tra ĐƠN VỊ đi kèm con số trong bài đọc ($18 ≠ 18 participants)."
+        }
+      },
+      {
+        "id": "p7-s16-q4",
+        "questionNumber": 162,
+        "questionType": "Chèn câu vào vị trí [1]-[4] (Text Insertion)",
+        "prompt": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"That expansion marks a major milestone for the eight-year-old roaster.\"",
+        "options": {
+          "A": "[1]",
+          "B": "[2]",
+          "C": "[3]",
+          "D": "[4]"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 7 — Chèn câu vào vị trí [1]–[4] (Quy chiếu 'That expansion')",
+            "signal": "Câu trước [2] nói mở rộng cung cấp lần đầu tiên cho các chuỗi siêu thị khắp California và Oregon → 'That expansion' tại [2] quy chiếu chuẩn xác việc mở rộng thị trường sang 2 bang mới!"
+          },
+          "translation": {
+            "questionVi": "Câu \"Bước mở rộng đó đánh dấu một cột mốc quan trọng đối với hãng rang xay tám năm tuổi này\" phù hợp nhất ở vị trí nào?",
+            "optionsVi": {
+              "A": "Vị trí [1]",
+              "B": "Vị trí [2]",
+              "C": "Vị trí [3]",
+              "D": "Vị trí [4]"
+            }
+          },
+          "proof": {
+            "explanation": "Ngay trước vị trí [2], câu 3 nói dây chuyền mới tăng gấp ba sản lượng và giúp công ty lần đầu cung cấp cho các chuỗi siêu thị ở California & Oregon. Đặt 'That expansion marks a major milestone...' tại [2] nối mượt sang câu 4 so sánh với quá khứ ('Previously... solely in Washington State').",
+            "evidenceQuote": "allowing the company to supply supermarket chains across California and Oregon for the first time. — [2] —",
+            "evidencePassageIndex": 0,
+            "evidenceSentenceId": "p7-s16-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — [1] mới chỉ nói lễ khai trương nhà máy ở Seattle, chưa nói về mở rộng thị trường sang bang khác.",
+            "B": "ĐÚNG — [2] quy chiếu trực tiếp vào đợt mở rộng thị trường sang California & Oregon ở câu ngay trước.",
+            "C": "Loại — [3] đứng sau câu kể quá khứ chỉ bán ở Washington nên 'That expansion' bị ngắt mạch.",
+            "D": "Loại — [4] nói về sự kiện thử nếm cà phê miễn phí, không phải mở rộng kinh doanh."
+          },
+          "keyTakeaways": {
+            "formula": "Mở rộng sang thị trường mới (California & Oregon) → 'That expansion marks a major milestone...' → So sánh quá khứ ('Previously...')",
+            "commonTrap": "Dễ phân vân giữa [2] và [3]; nhớ rằng 'That expansion' phải đứng NGAY SAU câu nói về việc mở rộng!",
+            "paraphrases": [
+              {
+                "textInPassage": "supply supermarket chains across California and Oregon",
+                "textInAnswer": "That expansion",
+                "meaningVi": "bước mở rộng đó"
+              }
+            ]
+          },
+          "applyRule": "Với câu hỏi chèn vị trí [1]–[4], khoanh ngay cụm quy chiếu ('That expansion', 'This change') rồi đặt ngay sau câu chứa đối tượng tương ứng."
+        }
+      }
+    ]
   }
 ]

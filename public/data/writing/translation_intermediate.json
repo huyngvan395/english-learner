@@ -15,14 +15,41 @@
       "Bày tỏ mong muốn được thông cảm và hợp tác lâu dài"
     ],
     "vocabHints": [
-      { "phrase": "sincerely apologize for the delay", "pos": "phrase", "meaningVi": "thành thật xin lỗi về sự chậm trễ" },
-      { "phrase": "severe port congestion", "pos": "n", "meaningVi": "tình trạng ùn tắc cảng nghiêm trọng" },
-      { "phrase": "clear customs", "pos": "phrase", "meaningVi": "thông quan hàng hóa" },
-      { "phrase": "make up for the inconvenience", "pos": "phrase", "meaningVi": "bù đắp cho sự bất tiện" },
-      { "phrase": "waive the entire shipping fee", "pos": "phrase", "meaningVi": "miễn toàn bộ phí vận chuyển" },
-      { "phrase": "appreciate your patience and understanding", "pos": "phrase", "meaningVi": "trân trọng sự kiên nhẫn và thông cảm" }
+      {
+        "phrase": "sincerely apologize for the delay",
+        "pos": "phrase",
+        "meaningVi": "thành thật xin lỗi về sự chậm trễ"
+      },
+      {
+        "phrase": "severe port congestion",
+        "pos": "n",
+        "meaningVi": "tình trạng ùn tắc cảng nghiêm trọng"
+      },
+      {
+        "phrase": "clear customs",
+        "pos": "phrase",
+        "meaningVi": "thông quan hàng hóa"
+      },
+      {
+        "phrase": "make up for the inconvenience",
+        "pos": "phrase",
+        "meaningVi": "bù đắp cho sự bất tiện"
+      },
+      {
+        "phrase": "waive the entire shipping fee",
+        "pos": "phrase",
+        "meaningVi": "miễn toàn bộ phí vận chuyển"
+      },
+      {
+        "phrase": "appreciate your patience and understanding",
+        "pos": "phrase",
+        "meaningVi": "trân trọng sự kiên nhẫn và thông cảm"
+      }
     ],
-    "recommendedWords": { "min": 95, "max": 145 },
+    "recommendedWords": {
+      "min": 95,
+      "max": 145
+    },
     "recommendedMinutes": 12
   },
   {
@@ -41,14 +68,41 @@
       "Khẳng định ngày ra mắt đầu tháng sau không bị ảnh hưởng và chi phí trong ngân sách"
     ],
     "vocabHints": [
-      { "phrase": "weekly progress update", "pos": "n", "meaningVi": "bản cập nhật tiến độ hàng tuần" },
-      { "phrase": "right on schedule", "pos": "phrase", "meaningVi": "đúng theo lộ trình" },
-      { "phrase": "two days behind schedule", "pos": "phrase", "meaningVi": "chậm tiến độ hai ngày" },
-      { "phrase": "identify the root cause", "pos": "phrase", "meaningVi": "xác định nguyên nhân gốc rễ" },
-      { "phrase": "resolve the issue completely", "pos": "phrase", "meaningVi": "khắc phục triệt để vấn đề" },
-      { "phrase": "well within the approved budget", "pos": "phrase", "meaningVi": "nằm gọn trong ngân sách đã duyệt" }
+      {
+        "phrase": "weekly progress update",
+        "pos": "n",
+        "meaningVi": "bản cập nhật tiến độ hàng tuần"
+      },
+      {
+        "phrase": "right on schedule",
+        "pos": "phrase",
+        "meaningVi": "đúng theo lộ trình"
+      },
+      {
+        "phrase": "two days behind schedule",
+        "pos": "phrase",
+        "meaningVi": "chậm tiến độ hai ngày"
+      },
+      {
+        "phrase": "identify the root cause",
+        "pos": "phrase",
+        "meaningVi": "xác định nguyên nhân gốc rễ"
+      },
+      {
+        "phrase": "resolve the issue completely",
+        "pos": "phrase",
+        "meaningVi": "khắc phục triệt để vấn đề"
+      },
+      {
+        "phrase": "well within the approved budget",
+        "pos": "phrase",
+        "meaningVi": "nằm gọn trong ngân sách đã duyệt"
+      }
     ],
-    "recommendedWords": { "min": 95, "max": 145 },
+    "recommendedWords": {
+      "min": 95,
+      "max": 145
+    },
     "recommendedMinutes": 12
   },
   {
@@ -67,14 +121,41 @@
       "Nhắc nhở tắt máy tính & rút phích cắm chiều thứ Sáu và cảm ơn sự hợp tác"
     ],
     "vocabHints": [
-      { "phrase": "central air-conditioning system", "pos": "n", "meaningVi": "hệ thống điều hòa trung tâm" },
-      { "phrase": "during the maintenance window", "pos": "phrase", "meaningVi": "trong khung giờ bảo trì" },
-      { "phrase": "be temporarily disconnected", "pos": "phrase", "meaningVi": "bị ngắt kết nối tạm thời" },
-      { "phrase": "be advised to relocate to", "pos": "phrase", "meaningVi": "được khuyến nghị chuyển sang" },
-      { "phrase": "unplug personal electronic devices", "pos": "phrase", "meaningVi": "rút phích cắm thiết bị điện cá nhân" },
-      { "phrase": "run smoothly", "pos": "phrase", "meaningVi": "diễn ra suôn sẻ" }
+      {
+        "phrase": "central air-conditioning system",
+        "pos": "n",
+        "meaningVi": "hệ thống điều hòa trung tâm"
+      },
+      {
+        "phrase": "during the maintenance window",
+        "pos": "phrase",
+        "meaningVi": "trong khung giờ bảo trì"
+      },
+      {
+        "phrase": "be temporarily disconnected",
+        "pos": "phrase",
+        "meaningVi": "bị ngắt kết nối tạm thời"
+      },
+      {
+        "phrase": "be advised to relocate to",
+        "pos": "phrase",
+        "meaningVi": "được khuyến nghị chuyển sang"
+      },
+      {
+        "phrase": "unplug personal electronic devices",
+        "pos": "phrase",
+        "meaningVi": "rút phích cắm thiết bị điện cá nhân"
+      },
+      {
+        "phrase": "run smoothly",
+        "pos": "phrase",
+        "meaningVi": "diễn ra suôn sẻ"
+      }
     ],
-    "recommendedWords": { "min": 95, "max": 150 },
+    "recommendedWords": {
+      "min": 95,
+      "max": 150
+    },
     "recommendedMinutes": 12
   },
   {
@@ -93,14 +174,41 @@
       "Nêu ưu đãi chốt trước ngày 30 (+2 tháng miễn phí & 1 buổi đào tạo) và tài liệu đính kèm"
     ],
     "vocabHints": [
-      { "phrase": "request budget approval for", "pos": "phrase", "meaningVi": "đề xuất phê duyệt ngân sách cho" },
-      { "phrase": "annual license subscription", "pos": "n", "meaningVi": "gói bản quyền thường niên" },
-      { "phrase": "outdated offline version", "pos": "n", "meaningVi": "phiên bản ngoại tuyến cũ" },
-      { "phrase": "cut revision time by nearly 30%", "pos": "phrase", "meaningVi": "rút ngắn thời gian chỉnh sửa gần 30%" },
-      { "phrase": "minimize version-control errors", "pos": "phrase", "meaningVi": "giảm thiểu lỗi đồng bộ phiên bản" },
-      { "phrase": "itemized quote and cost comparison", "pos": "n", "meaningVi": "báo giá chi tiết và bảng so sánh chi phí" }
+      {
+        "phrase": "request budget approval for",
+        "pos": "phrase",
+        "meaningVi": "đề xuất phê duyệt ngân sách cho"
+      },
+      {
+        "phrase": "annual license subscription",
+        "pos": "n",
+        "meaningVi": "gói bản quyền thường niên"
+      },
+      {
+        "phrase": "outdated offline version",
+        "pos": "n",
+        "meaningVi": "phiên bản ngoại tuyến cũ"
+      },
+      {
+        "phrase": "cut revision time by nearly 30%",
+        "pos": "phrase",
+        "meaningVi": "rút ngắn thời gian chỉnh sửa gần 30%"
+      },
+      {
+        "phrase": "minimize version-control errors",
+        "pos": "phrase",
+        "meaningVi": "giảm thiểu lỗi đồng bộ phiên bản"
+      },
+      {
+        "phrase": "itemized quote and cost comparison",
+        "pos": "n",
+        "meaningVi": "báo giá chi tiết và bảng so sánh chi phí"
+      }
     ],
-    "recommendedWords": { "min": 100, "max": 150 },
+    "recommendedWords": {
+      "min": 100,
+      "max": 150
+    },
     "recommendedMinutes": 12
   },
   {
@@ -119,14 +227,41 @@
       "Nêu lịch họp đánh giá tiếp theo (10:00 sáng ngày 25/8) và mời phản hồi chỉnh sửa"
     ],
     "vocabHints": [
-      { "phrase": "ensure both teams are aligned", "pos": "phrase", "meaningVi": "đảm bảo cả hai bên thống nhất" },
-      { "phrase": "summarize the three key decisions", "pos": "phrase", "meaningVi": "tóm tắt ba quyết định chính" },
-      { "phrase": "reallocate / increase the digital ad budget", "pos": "phrase", "meaningVi": "tăng ngân sách quảng cáo số" },
-      { "phrase": "deliver all three promotional videos", "pos": "phrase", "meaningVi": "bàn giao toàn bộ ba video quảng bá" },
-      { "phrase": "be scheduled for August 25 at 10:00 A.M.", "pos": "phrase", "meaningVi": "được ấn định vào 10h sáng 25/8" },
-      { "phrase": "require any additions or corrections", "pos": "phrase", "meaningVi": "cần bổ sung hoặc hiệu chỉnh" }
+      {
+        "phrase": "ensure both teams are aligned",
+        "pos": "phrase",
+        "meaningVi": "đảm bảo cả hai bên thống nhất"
+      },
+      {
+        "phrase": "summarize the three key decisions",
+        "pos": "phrase",
+        "meaningVi": "tóm tắt ba quyết định chính"
+      },
+      {
+        "phrase": "reallocate / increase the digital ad budget",
+        "pos": "phrase",
+        "meaningVi": "tăng ngân sách quảng cáo số"
+      },
+      {
+        "phrase": "deliver all three promotional videos",
+        "pos": "phrase",
+        "meaningVi": "bàn giao toàn bộ ba video quảng bá"
+      },
+      {
+        "phrase": "be scheduled for August 25 at 10:00 A.M.",
+        "pos": "phrase",
+        "meaningVi": "được ấn định vào 10h sáng 25/8"
+      },
+      {
+        "phrase": "require any additions or corrections",
+        "pos": "phrase",
+        "meaningVi": "cần bổ sung hoặc hiệu chỉnh"
+      }
     ],
-    "recommendedWords": { "min": 95, "max": 145 },
+    "recommendedWords": {
+      "min": 95,
+      "max": 145
+    },
     "recommendedMinutes": 12
   },
   {
@@ -145,14 +280,41 @@
       "Dự báo tác động tích cực lên mức độ hài lòng khách hàng trong quý tới"
     ],
     "vocabHints": [
-      { "phrase": "double in volume", "pos": "phrase", "meaningVi": "tăng gấp đôi về số lượng" },
-      { "phrase": "log manually in a shared spreadsheet", "pos": "phrase", "meaningVi": "ghi nhận thủ công trên bảng tính dùng chung" },
-      { "phrase": "be overlooked / fall through the cracks", "pos": "phrase", "meaningVi": "bị bỏ sót" },
-      { "phrase": "automated ticketing system", "pos": "n", "meaningVi": "hệ thống phân loại phiếu hỗ trợ tự động" },
-      { "phrase": "comprehensive FAQ page", "pos": "n", "meaningVi": "trang Câu hỏi thường gặp chi tiết" },
-      { "phrase": "customer satisfaction ratings", "pos": "n", "meaningVi": "tỷ lệ hài lòng của khách hàng" }
+      {
+        "phrase": "double in volume",
+        "pos": "phrase",
+        "meaningVi": "tăng gấp đôi về số lượng"
+      },
+      {
+        "phrase": "log manually in a shared spreadsheet",
+        "pos": "phrase",
+        "meaningVi": "ghi nhận thủ công trên bảng tính dùng chung"
+      },
+      {
+        "phrase": "be overlooked / fall through the cracks",
+        "pos": "phrase",
+        "meaningVi": "bị bỏ sót"
+      },
+      {
+        "phrase": "automated ticketing system",
+        "pos": "n",
+        "meaningVi": "hệ thống phân loại phiếu hỗ trợ tự động"
+      },
+      {
+        "phrase": "comprehensive FAQ page",
+        "pos": "n",
+        "meaningVi": "trang Câu hỏi thường gặp chi tiết"
+      },
+      {
+        "phrase": "customer satisfaction ratings",
+        "pos": "n",
+        "meaningVi": "tỷ lệ hài lòng của khách hàng"
+      }
     ],
-    "recommendedWords": { "min": 100, "max": 150 },
+    "recommendedWords": {
+      "min": 100,
+      "max": 150
+    },
     "recommendedMinutes": 12
   },
   {
@@ -171,14 +333,41 @@
       "Yêu cầu xác nhận tham dự trước thứ Ba để chuẩn bị thẻ khách & tài liệu"
     ],
     "vocabHints": [
-      { "phrase": "data visualization projects", "pos": "n", "meaningVi": "các dự án trực quan hóa dữ liệu" },
-      { "phrase": "be pleased to invite you to an on-site interview", "pos": "phrase", "meaningVi": "trân trọng mời bạn dự phỏng vấn trực tiếp" },
-      { "phrase": "short fifteen-minute case study", "pos": "n", "meaningVi": "bài tập tình huống ngắn 15 phút" },
-      { "phrase": "assess analytical thinking", "pos": "phrase", "meaningVi": "đánh giá tư duy phân tích" },
-      { "phrase": "confirm your attendance by Tuesday", "pos": "phrase", "meaningVi": "xác nhận tham dự trước thứ Ba" },
-      { "phrase": "arrange a visitor pass", "pos": "phrase", "meaningVi": "chuẩn bị thẻ khách" }
+      {
+        "phrase": "data visualization projects",
+        "pos": "n",
+        "meaningVi": "các dự án trực quan hóa dữ liệu"
+      },
+      {
+        "phrase": "be pleased to invite you to an on-site interview",
+        "pos": "phrase",
+        "meaningVi": "trân trọng mời bạn dự phỏng vấn trực tiếp"
+      },
+      {
+        "phrase": "short fifteen-minute case study",
+        "pos": "n",
+        "meaningVi": "bài tập tình huống ngắn 15 phút"
+      },
+      {
+        "phrase": "assess analytical thinking",
+        "pos": "phrase",
+        "meaningVi": "đánh giá tư duy phân tích"
+      },
+      {
+        "phrase": "confirm your attendance by Tuesday",
+        "pos": "phrase",
+        "meaningVi": "xác nhận tham dự trước thứ Ba"
+      },
+      {
+        "phrase": "arrange a visitor pass",
+        "pos": "phrase",
+        "meaningVi": "chuẩn bị thẻ khách"
+      }
     ],
-    "recommendedWords": { "min": 95, "max": 145 },
+    "recommendedWords": {
+      "min": 95,
+      "max": 145
+    },
     "recommendedMinutes": 12
   },
   {
@@ -197,14 +386,41 @@
       "Cam kết lưu đủ hóa đơn nộp cổng thanh toán nội bộ & sẵn sàng xử lý thủ tục duyệt vé"
     ],
     "vocabHints": [
-      { "phrase": "three-day business trip", "pos": "n", "meaningVi": "chuyến công tác ba ngày" },
-      { "phrase": "inspect potential branch locations", "pos": "phrase", "meaningVi": "khảo sát địa điểm mở chi nhánh" },
-      { "phrase": "airport shuttle / transfer", "pos": "n", "meaningVi": "xe đưa đón sân bay" },
-      { "phrase": "retain all itemized receipts", "pos": "phrase", "meaningVi": "lưu giữ đầy đủ hóa đơn chi tiết" },
-      { "phrase": "internal reimbursement portal", "pos": "n", "meaningVi": "cổng thanh toán hoàn chi phí nội bộ" },
-      { "phrase": "prior to issuing the flight tickets", "pos": "phrase", "meaningVi": "trước khi xuất vé máy bay" }
+      {
+        "phrase": "three-day business trip",
+        "pos": "n",
+        "meaningVi": "chuyến công tác ba ngày"
+      },
+      {
+        "phrase": "inspect potential branch locations",
+        "pos": "phrase",
+        "meaningVi": "khảo sát địa điểm mở chi nhánh"
+      },
+      {
+        "phrase": "airport shuttle / transfer",
+        "pos": "n",
+        "meaningVi": "xe đưa đón sân bay"
+      },
+      {
+        "phrase": "retain all itemized receipts",
+        "pos": "phrase",
+        "meaningVi": "lưu giữ đầy đủ hóa đơn chi tiết"
+      },
+      {
+        "phrase": "internal reimbursement portal",
+        "pos": "n",
+        "meaningVi": "cổng thanh toán hoàn chi phí nội bộ"
+      },
+      {
+        "phrase": "prior to issuing the flight tickets",
+        "pos": "phrase",
+        "meaningVi": "trước khi xuất vé máy bay"
+      }
     ],
-    "recommendedWords": { "min": 95, "max": 150 },
+    "recommendedWords": {
+      "min": 95,
+      "max": 150
+    },
     "recommendedMinutes": 12
   },
   {
@@ -223,14 +439,41 @@
       "Đề nghị phía đối tác chia sẻ case study 20 phút và hẹn cuộc gọi tuần tới"
     ],
     "vocabHints": [
-      { "phrase": "co-host a complimentary webinar", "pos": "phrase", "meaningVi": "đồng tổ chức hội thảo trực tuyến miễn phí" },
-      { "phrase": "eco-friendly packaging solutions", "pos": "n", "meaningVi": "giải pháp đóng gói thân thiện môi trường" },
-      { "phrase": "small and medium-sized retailers", "pos": "n", "meaningVi": "các doanh nghiệp bán lẻ vừa và nhỏ" },
-      { "phrase": "handle live-streaming logistics", "pos": "phrase", "meaningVi": "đảm nhận khâu kỹ thuật phát sóng trực tuyến" },
-      { "phrase": "present a twenty-minute real-world case study", "pos": "phrase", "meaningVi": "trình bày nghiên cứu tình huống thực tế 20 phút" },
-      { "phrase": "align on a detailed timeline", "pos": "phrase", "meaningVi": "thống nhất lịch trình chi tiết" }
+      {
+        "phrase": "co-host a complimentary webinar",
+        "pos": "phrase",
+        "meaningVi": "đồng tổ chức hội thảo trực tuyến miễn phí"
+      },
+      {
+        "phrase": "eco-friendly packaging solutions",
+        "pos": "n",
+        "meaningVi": "giải pháp đóng gói thân thiện môi trường"
+      },
+      {
+        "phrase": "small and medium-sized retailers",
+        "pos": "n",
+        "meaningVi": "các doanh nghiệp bán lẻ vừa và nhỏ"
+      },
+      {
+        "phrase": "handle live-streaming logistics",
+        "pos": "phrase",
+        "meaningVi": "đảm nhận khâu kỹ thuật phát sóng trực tuyến"
+      },
+      {
+        "phrase": "present a twenty-minute real-world case study",
+        "pos": "phrase",
+        "meaningVi": "trình bày nghiên cứu tình huống thực tế 20 phút"
+      },
+      {
+        "phrase": "align on a detailed timeline",
+        "pos": "phrase",
+        "meaningVi": "thống nhất lịch trình chi tiết"
+      }
     ],
-    "recommendedWords": { "min": 100, "max": 155 },
+    "recommendedWords": {
+      "min": 100,
+      "max": 155
+    },
     "recommendedMinutes": 12
   },
   {
@@ -249,14 +492,412 @@
       "Trình bày kế hoạch tài trợ khóa thuyết trình thương mại 6 tuần và mục tiêu cho quý tới"
     ],
     "vocabHints": [
-      { "phrase": "exceed the quarterly revenue target by 12%", "pos": "phrase", "meaningVi": "vượt mục tiêu doanh thu quý 12%" },
-      { "phrase": "annual contract renewal rate", "pos": "n", "meaningVi": "tỷ lệ gia hạn hợp đồng thường niên" },
-      { "phrase": "amid fierce market competition", "pos": "phrase", "meaningVi": "giữa bối cảnh cạnh tranh gay gắt" },
-      { "phrase": "struggle to deliver technical pitches", "pos": "phrase", "meaningVi": "gặp khó khăn khi thuyết trình sản phẩm kỹ thuật" },
-      { "phrase": "sponsor a six-week business presentation course", "pos": "phrase", "meaningVi": "tài trợ khóa học thuyết trình thương mại 6 tuần" },
-      { "phrase": "large-scale international accounts", "pos": "n", "meaningVi": "các hợp đồng quốc tế quy mô lớn" }
+      {
+        "phrase": "exceed the quarterly revenue target by 12%",
+        "pos": "phrase",
+        "meaningVi": "vượt mục tiêu doanh thu quý 12%"
+      },
+      {
+        "phrase": "annual contract renewal rate",
+        "pos": "n",
+        "meaningVi": "tỷ lệ gia hạn hợp đồng thường niên"
+      },
+      {
+        "phrase": "amid fierce market competition",
+        "pos": "phrase",
+        "meaningVi": "giữa bối cảnh cạnh tranh gay gắt"
+      },
+      {
+        "phrase": "struggle to deliver technical pitches",
+        "pos": "phrase",
+        "meaningVi": "gặp khó khăn khi thuyết trình sản phẩm kỹ thuật"
+      },
+      {
+        "phrase": "sponsor a six-week business presentation course",
+        "pos": "phrase",
+        "meaningVi": "tài trợ khóa học thuyết trình thương mại 6 tuần"
+      },
+      {
+        "phrase": "large-scale international accounts",
+        "pos": "n",
+        "meaningVi": "các hợp đồng quốc tế quy mô lớn"
+      }
     ],
-    "recommendedWords": { "min": 100, "max": 155 },
+    "recommendedWords": {
+      "min": 100,
+      "max": 155
+    },
     "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m11",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Đề xuất áp dụng mô hình làm việc kết hợp (Hybrid Work)",
+    "category": "Quản trị & Công sở",
+    "sourceLanguage": "vi",
+    "passage": "Sau giai đoạn thử nghiệm kéo dài ba tháng, mô hình làm việc kết hợp ba ngày tại văn phòng và hai ngày làm việc từ xa đã mang lại nhiều tín hiệu tích cực cho đội ngũ thiết kế. Thời gian di chuyển giảm giúp nhân viên tập trung sâu hơn vào các đầu việc sáng tạo, đồng thời mức độ hài lòng trong công việc cũng tăng đáng kể. Tuy nhiên, để tránh gián đoạn trao đổi giữa các bộ phận, chúng tôi đề xuất quy định thứ Ba và thứ Năm là hai ngày cố định toàn đội có mặt tại văn phòng để họp tiến độ và đánh giá sản phẩm trực tiếp.",
+    "instructions": "Dịch bản đề xuất công sở sang tiếng Anh chuyên nghiệp, sử dụng mạch chuyển ý mượt mà giữa kết quả thí điểm và giải pháp phối hợp nhóm.",
+    "checklist": [
+      "Nêu kết quả tích cực sau 3 tháng thử nghiệm mô hình hybrid (3 ngày văn phòng / 2 ngày từ xa)",
+      "Chỉ ra 2 lợi ích: giảm thời gian di chuyển giúp tập trung sáng tạo & tăng mức độ hài lòng",
+      "Đề xuất giải pháp tránh gián đoạn trao đổi: chốt thứ Ba & thứ Năm là ngày họp trực tiếp",
+      "Dùng từ nối học thuật/công sở ('Following...', 'However...', 'in order to...') tự nhiên"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "three-month pilot period",
+        "pos": "phrase",
+        "meaningVi": "giai đoạn thử nghiệm ba tháng"
+      },
+      {
+        "phrase": "hybrid work model",
+        "pos": "n",
+        "meaningVi": "mô hình làm việc kết hợp"
+      },
+      {
+        "phrase": "reduced commute time",
+        "pos": "phrase",
+        "meaningVi": "thời gian di chuyển giảm"
+      },
+      {
+        "phrase": "job satisfaction",
+        "pos": "n",
+        "meaningVi": "mức độ hài lòng trong công việc"
+      },
+      {
+        "phrase": "prevent communication gaps",
+        "pos": "phrase",
+        "meaningVi": "tránh gián đoạn trao đổi"
+      },
+      {
+        "phrase": "in-person progress reviews",
+        "pos": "phrase",
+        "meaningVi": "họp đánh giá tiến độ trực tiếp"
+      }
+    ],
+    "recommendedWords": {
+      "min": 90,
+      "max": 130
+    },
+    "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m12",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Mở đầu bài thuyết trình ra mắt tính năng ứng dụng mới",
+    "category": "Thuyết trình & Công nghệ",
+    "sourceLanguage": "vi",
+    "passage": "Chào mừng quý đối tác và anh chị đồng nghiệp đã có mặt trong buổi giới thiệu sản phẩm hôm nay. Trong suốt năm qua, chúng tôi đã lắng nghe hàng nghìn phản hồi từ người dùng doanh nghiệp về nhu cầu tự động hóa quy trình lập hóa đơn và theo dõi công nợ. Chính vì vậy, hôm nay tôi rất hào hứng được giới thiệu phiên bản SmartLedger 3.0 — giải pháp giúp rút ngắn thời gian xử lý chứng từ tới sáu mươi phần trăm nhờ công nghệ nhận diện ký tự thông minh. Trong mười lăm phút tới, chúng ta sẽ cùng xem bản demo trực tiếp và thảo luận về lộ trình triển khai cho từng quy mô doanh nghiệp.",
+    "instructions": "Dịch lời mở đầu bài thuyết trình sang tiếng Anh thương mại truyền cảm hứng, ngắn gọn, có nhịp điệu nói tự nhiên trước khán giả.",
+    "checklist": [
+      "Chào mừng đối tác và đồng nghiệp tham dự buổi giới thiệu sản phẩm",
+      "Nêu bối cảnh lắng nghe hàng nghìn phản hồi về tự động hóa hóa đơn và theo dõi công nợ",
+      "Giới thiệu SmartLedger 3.0 giúp rút ngắn 60% thời gian xử lý nhờ nhận diện ký tự thông minh",
+      "Nêu lộ trình 15 phút tiếp theo: xem demo trực tiếp và thảo luận kế hoạch triển khai"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "automate invoicing workflows",
+        "pos": "phrase",
+        "meaningVi": "tự động hóa quy trình lập hóa đơn"
+      },
+      {
+        "phrase": "track accounts receivable",
+        "pos": "phrase",
+        "meaningVi": "theo dõi công nợ"
+      },
+      {
+        "phrase": "cut processing time by 60%",
+        "pos": "phrase",
+        "meaningVi": "rút ngắn 60% thời gian xử lý"
+      },
+      {
+        "phrase": "optical character recognition",
+        "pos": "n",
+        "meaningVi": "công nghệ nhận diện ký tự"
+      },
+      {
+        "phrase": "walk through a live demo",
+        "pos": "phrase",
+        "meaningVi": "xem bản demo trực tiếp"
+      },
+      {
+        "phrase": "rollout roadmap",
+        "pos": "n",
+        "meaningVi": "lộ trình triển khai"
+      }
+    ],
+    "recommendedWords": {
+      "min": 95,
+      "max": 135
+    },
+    "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m13",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Khiếu nại hãng hàng không về thất lạc hành lý trong chuyến công tác",
+    "category": "Du lịch & Khiếu nại",
+    "sourceLanguage": "vi",
+    "passage": "Kính gửi Bộ phận Chăm sóc Khách hàng, tôi viết thư này để phản ánh về việc chiếc vali ký gửi của tôi bị thất lạc trên chuyến bay VN218 từ Hà Nội đi Tokyo vào ngày 10 tháng Mười. Dù tôi đã điền đầy đủ biên bản khai báo tại sân bay Narita ngay khi hạ cánh, đến nay đã hơn 48 giờ tôi vẫn chưa nhận được bất kỳ cập nhật nào về vị trí hành lý. Vì trong vali có toàn bộ trang phục công sở và tài liệu phục vụ hội nghị ngày mai, tôi buộc phải mua sắm các vật dụng thiết yếu thay thế. Đề nghị quý hãng ưu tiên truy tìm hành lý khẩn cấp và hướng dẫn thủ tục bồi hoàn các chi phí phát sinh này.",
+    "instructions": "Dịch thư khiếu nại sang tiếng Anh trang trọng, dứt khoát nhưng lịch sự, đúng văn phong khách hàng doanh nhân.",
+    "checklist": [
+      "Nêu rõ mã chuyến bay VN218 (Hà Nội – Tokyo, 10/10) và tình trạng thất lạc hành lý ký gửi",
+      "Phản ánh việc đã khai báo tại sân bay Narita nhưng sau 48 giờ vẫn chưa có cập nhật",
+      "Giải thích tác động: trang phục & tài liệu hội nghị ở trong vali nên phải mua đồ thay thế",
+      "Yêu cầu hãng ưu tiên truy tìm gấp và hướng dẫn hoàn trả chi phí phát sinh"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "checked baggage / luggage",
+        "pos": "n",
+        "meaningVi": "hành lý ký gửi"
+      },
+      {
+        "phrase": "file a missing-baggage report",
+        "pos": "phrase",
+        "meaningVi": "điền biên bản khai báo thất lạc"
+      },
+      {
+        "phrase": "receive no status update",
+        "pos": "phrase",
+        "meaningVi": "chưa nhận được cập nhật tình trạng"
+      },
+      {
+        "phrase": "essential replacement items",
+        "pos": "phrase",
+        "meaningVi": "các vật dụng thiết yếu thay thế"
+      },
+      {
+        "phrase": "prioritize locating my suitcase",
+        "pos": "phrase",
+        "meaningVi": "ưu tiên truy tìm vali của tôi"
+      },
+      {
+        "phrase": "reimbursement procedure",
+        "pos": "n",
+        "meaningVi": "thủ tục bồi hoàn chi phí"
+      }
+    ],
+    "recommendedWords": {
+      "min": 95,
+      "max": 140
+    },
+    "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m14",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Thông báo chuyển đổi dữ liệu sang hệ thống lưu trữ đám mây mới",
+    "category": "Công nghệ & Vận hành",
+    "sourceLanguage": "vi",
+    "passage": "Nhằm nâng cao mức độ bảo mật và khả năng truy cập từ xa cho toàn công ty, phòng Công nghệ Thông tin sẽ tiến hành chuyển toàn bộ dữ liệu dự án từ máy chủ nội bộ sang nền tảng đám mây CloudVault vào cuối tuần này. Quá trình di chuyển dữ liệu bắt đầu lúc 10 giờ tối thứ Sáu và dự kiến hoàn tất trước 6 giờ sáng Chủ Nhật. Trong thời gian này, nhân viên sẽ tạm thời không thể chỉnh sửa các tệp dùng chung. Trước khi tan làm ngày thứ Sáu, vui lòng sao lưu mọi bản nháp quan trọng trên máy cá nhân và đăng xuất khỏi phần mềm quản lý tài liệu.",
+    "instructions": "Dịch thông báo kỹ thuật nội bộ sang tiếng Anh mạch lạc, rõ ràng mốc thời gian và các bước nhân viên cần thực hiện.",
+    "checklist": [
+      "Nêu mục tiêu nâng cao bảo mật và truy cập từ xa khi chuyển sang nền tảng CloudVault",
+      "Ghi rõ khung thời gian chuyển đổi (10:00 P.M. thứ Sáu → trước 6:00 A.M. Chủ Nhật)",
+      "Cảnh báo tạm thời không thể chỉnh sửa các tệp dùng chung trong thời gian di chuyển",
+      "Nhắc nhân viên sao lưu bản nháp quan trọng và đăng xuất trước khi tan làm thứ Sáu"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "migrate project data",
+        "pos": "phrase",
+        "meaningVi": "chuyển đổi dữ liệu dự án"
+      },
+      {
+        "phrase": "on-premise / local server",
+        "pos": "n",
+        "meaningVi": "máy chủ nội bộ"
+      },
+      {
+        "phrase": "cloud storage platform",
+        "pos": "n",
+        "meaningVi": "nền tảng lưu trữ đám mây"
+      },
+      {
+        "phrase": "temporarily unavailable for editing",
+        "pos": "phrase",
+        "meaningVi": "tạm thời không thể chỉnh sửa"
+      },
+      {
+        "phrase": "back up critical drafts",
+        "pos": "phrase",
+        "meaningVi": "sao lưu các bản nháp quan trọng"
+      },
+      {
+        "phrase": "log out of the system",
+        "pos": "phrase",
+        "meaningVi": "đăng xuất khỏi hệ thống"
+      }
+    ],
+    "recommendedWords": {
+      "min": 90,
+      "max": 130
+    },
+    "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m15",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Đàm phán điều chỉnh thời hạn giao hàng & chiết khấu với nhà cung cấp",
+    "category": "Thương mại & Đàm phán",
+    "sourceLanguage": "vi",
+    "passage": "Cảm ơn anh đã gửi bảng báo giá chi tiết cho đơn hàng 5.000 bộ bao bì giấy thân thiện môi trường của công ty chúng tôi. Chúng tôi rất ấn tượng với chất lượng mẫu thử và mong muốn hợp tác lâu dài cùng quý công ty cho cả năm tài chính tới. Tuy nhiên, do chiến dịch bán hàng mùa lễ hội năm nay khởi động sớm hơn dự kiến, chúng tôi cần nhận đợt giao hàng đầu tiên gồm 2.000 bộ chậm nhất vào ngày 15 tháng Mười Một. Nếu quý công ty có thể đáp ứng tiến độ này và xem xét mức chiết khấu 5% cho đơn đặt hàng số lượng lớn, chúng tôi sẵn sàng ký hợp đồng ngay trong tuần này.",
+    "instructions": "Dịch email đàm phán B2B sang tiếng Anh lịch sự, khéo léo kết hợp lời khen mẫu thử với điều kiện tiến độ và chiết khấu.",
+    "checklist": [
+      "Cảm ơn báo giá cho 5.000 bộ bao bì thân thiện môi trường và khen chất lượng mẫu thử",
+      "Bày tỏ mong muốn hợp tác lâu dài trong năm tài chính tới",
+      "Yêu cầu đợt giao đầu 2.000 bộ chậm nhất ngày 15/11 vì chiến dịch lễ hội bắt đầu sớm",
+      "Đề xuất chiết khấu 5% cho đơn số lượng lớn đổi lại cam kết ký hợp đồng ngay trong tuần"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "eco-friendly paper packaging",
+        "pos": "n",
+        "meaningVi": "bao bì giấy thân thiện môi trường"
+      },
+      {
+        "phrase": "upcoming fiscal year",
+        "pos": "n",
+        "meaningVi": "năm tài chính tới"
+      },
+      {
+        "phrase": "initial shipment / first batch",
+        "pos": "n",
+        "meaningVi": "đợt giao hàng đầu tiên"
+      },
+      {
+        "phrase": "meet this delivery timeline",
+        "pos": "phrase",
+        "meaningVi": "đáp ứng tiến độ giao hàng này"
+      },
+      {
+        "phrase": "bulk order discount",
+        "pos": "n",
+        "meaningVi": "chiết khấu đơn hàng số lượng lớn"
+      },
+      {
+        "phrase": "finalize / sign the contract",
+        "pos": "phrase",
+        "meaningVi": "ký kết hợp đồng"
+      }
+    ],
+    "recommendedWords": {
+      "min": 95,
+      "max": 140
+    },
+    "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m16",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Tóm tắt kết quả khảo sát mức độ hài lòng của học viên",
+    "category": "Giáo dục & Chất lượng",
+    "sourceLanguage": "vi",
+    "passage": "Kết quả khảo sát sau khóa học từ hơn 320 học viên trong học kỳ vừa qua cho thấy 91% người học đánh giá cao phương pháp giảng dạy thực hành và sự tận tâm của đội ngũ giảng viên. Phần lớn học viên nhận xét rằng các bài tập tình huống sát thực tế đã giúp họ tự tin hơn hẳn khi giao tiếp bằng tiếng Anh tại nơi làm việc. Dù vậy, gần một phần tư số người tham gia phản ánh rằng thời lượng luyện nói theo cặp trên lớp vẫn còn hơi ngắn. Tiếp thu ý kiến này, trung tâm sẽ điều chỉnh giáo trình từ tháng sau để tăng thêm mười lăm phút thực hành hội thoại ở mỗi buổi học.",
+    "instructions": "Dịch báo cáo tóm tắt khảo sát sang tiếng Anh khách quan, kết hợp số liệu tỷ lệ phần trăm và hành động cải tiến cụ thể.",
+    "checklist": [
+      "Nêu quy mô khảo sát (hơn 320 học viên) và tỷ lệ 91% đánh giá cao phương pháp thực hành & giảng viên",
+      "Trích nhận xét tích cực: bài tập tình huống giúp tự tin giao tiếp tiếng Anh nơi công sở",
+      "Chỉ ra góp ý từ gần 1/4 học viên: thời lượng luyện nói theo cặp còn hơi ngắn",
+      "Nêu hành động cải tiến từ tháng sau: tăng thêm 15 phút thực hành hội thoại mỗi buổi"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "post-course satisfaction survey",
+        "pos": "n",
+        "meaningVi": "khảo sát mức độ hài lòng sau khóa học"
+      },
+      {
+        "phrase": "hands-on teaching approach",
+        "pos": "phrase",
+        "meaningVi": "phương pháp giảng dạy thực hành"
+      },
+      {
+        "phrase": "real-world case studies",
+        "pos": "n",
+        "meaningVi": "bài tập tình huống sát thực tế"
+      },
+      {
+        "phrase": "nearly a quarter of respondents",
+        "pos": "phrase",
+        "meaningVi": "gần một phần tư người tham gia"
+      },
+      {
+        "phrase": "pair speaking practice",
+        "pos": "phrase",
+        "meaningVi": "luyện nói theo cặp"
+      },
+      {
+        "phrase": "revise the curriculum",
+        "pos": "phrase",
+        "meaningVi": "điều chỉnh giáo trình"
+      }
+    ],
+    "recommendedWords": {
+      "min": 95,
+      "max": 140
+    },
+    "recommendedMinutes": 12
+  },
+  {
+    "id": "wr-tr-m17",
+    "mode": "translation",
+    "difficulty": "Trung bình",
+    "title": "Giới thiệu dự án du lịch sinh thái cộng đồng tới đối tác lữ hành",
+    "category": "Du lịch bền vững",
+    "sourceLanguage": "vi",
+    "passage": "Nằm cách trung tâm Đà Lạt khoảng hai mươi cây số, dự án du lịch sinh thái Rừng Thông Xanh mang đến cho du khách quốc tế trải nghiệm hòa mình vào thiên nhiên nguyên sơ kết hợp tìm hiểu nông nghiệp hữu cơ địa phương. Toàn bộ khu lưu trú được xây dựng từ vật liệu gỗ tái chế và vận hành bằng điện mặt trời nhằm giảm thiểu tối đa dấu chân carbon. Đặc biệt, hai mươi phần trăm doanh thu từ các tour trải nghiệm được trích trực tiếp vào quỹ bảo tồn rừng và đào tạo nghề cho thanh niên bản địa. Chúng tôi rất mong được hợp tác với các công ty lữ hành để đưa tuyến điểm này vào hành trình khám phá Tây Nguyên năm tới.",
+    "instructions": "Dịch đoạn giới thiệu dự án du lịch bền vững sang tiếng Anh lôi cuốn, giàu từ vựng về môi trường và hợp tác lữ hành.",
+    "checklist": [
+      "Giới thiệu vị trí (cách trung tâm Đà Lạt ~20km) và trải nghiệm thiên nhiên + nông nghiệp hữu cơ",
+      "Nêu thiết kế xanh: gỗ tái chế, điện mặt trời nhằm giảm thiểu dấu chân carbon",
+      "Trích số liệu 20% doanh thu đóng góp cho bảo tồn rừng và đào tạo nghề thanh niên bản địa",
+      "Bày tỏ mong muốn hợp tác với công ty lữ hành đưa vào hành trình Tây Nguyên năm tới"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "community-based ecotourism",
+        "pos": "n",
+        "meaningVi": "du lịch sinh thái cộng đồng"
+      },
+      {
+        "phrase": "reclaimed / recycled timber",
+        "pos": "n",
+        "meaningVi": "gỗ tái chế"
+      },
+      {
+        "phrase": "minimize the carbon footprint",
+        "pos": "phrase",
+        "meaningVi": "giảm thiểu dấu chân carbon"
+      },
+      {
+        "phrase": "forest conservation fund",
+        "pos": "n",
+        "meaningVi": "quỹ bảo tồn rừng"
+      },
+      {
+        "phrase": "vocational training for local youth",
+        "pos": "phrase",
+        "meaningVi": "đào tạo nghề cho thanh niên bản địa"
+      },
+      {
+        "phrase": "tour operators / travel agencies",
+        "pos": "n",
+        "meaningVi": "các công ty lữ hành"
+      }
+    ],
+    "recommendedWords": {
+      "min": 95,
+      "max": 145
+    },
+    "recommendedMinutes": 13
   }
 ]

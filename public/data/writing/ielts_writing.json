@@ -1,0 +1,1237 @@
+[
+  {
+    "id": "wr-ielts-t1-01",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • Academic Line Graph",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 1 (Line Graph): Tỷ lệ sử dụng Năng lượng Tái tạo tại 4 Quốc gia (2005–2025)",
+    "category": "Năng lượng & Môi trường",
+    "sourceLanguage": "en",
+    "passage": "The line graph (summarized in the data table below) illustrates the percentage of total electricity generated from renewable sources in four countries — Germany, Spain, Japan, and Brazil — between 2005 and 2025.\n\nSummarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "instructions": "Viết báo cáo học thuật IELTS Task 1 tối thiểu 150 từ trong 20 phút. Tuyệt đối KHÔNG đưa ý kiến cá nhân; tập trung vào xu hướng tổng quát (Overview), so sánh mức cao nhất/thấp nhất và tốc độ tăng trưởng nổi bật.",
+    "outlineHints": [
+      "Introduction (1 câu): Paraphrase đề bài (biểu đồ so sánh tỷ trọng điện tái tạo ở 4 quốc gia giai đoạn 2005–2025).",
+      "Overview (2 câu): Nêu 2 đặc điểm lớn nhất — cả 4 nước đều tăng trưởng, Brazil luôn dẫn đầu còn Đức có tốc độ bứt phá mạnh nhất.",
+      "Body 1: So sánh nhóm dẫn đầu & tăng nhanh (Brazil tăng đều 68% → 84%; Đức vọt gấp hơn 4 lần từ 10% → 48%).",
+      "Body 2: So sánh nhóm còn lại (Tây Ban Nha tăng ổn định 18% → 46% gần bắt kịp Đức; Nhật Bản tăng chậm nhất từ 9% → 24%)."
+    ],
+    "checklist": [
+      "Đạt tối thiểu 150 từ, chia 4 đoạn rõ ràng (Introduction, Overview, Body 1, Body 2)",
+      "Có đoạn Overview nêu rõ xu hướng chung (cả 4 nước tăng; Brazil cao nhất; Đức tăng mạnh nhất)",
+      "Trích dẫn chính xác số liệu mốc đầu (2005), giữa và cuối (2025) kèm so sánh đối chiếu",
+      "Dùng đa dạng ngôn ngữ mô tả xu hướng tăng/tỷ lệ và thì quá khứ đơn chuẩn xác"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "account for the largest share",
+        "pos": "phrase",
+        "meaningVi": "chiếm tỷ trọng lớn nhất"
+      },
+      {
+        "phrase": "experience a fourfold surge",
+        "pos": "phrase",
+        "meaningVi": "chứng kiến mức tăng gấp bốn lần"
+      },
+      {
+        "phrase": "maintain a dominant lead",
+        "pos": "phrase",
+        "meaningVi": "duy trì vị thế dẫn đầu áp đảo"
+      },
+      {
+        "phrase": "by contrast / conversely",
+        "pos": "phrase",
+        "meaningVi": "ngược lại"
+      },
+      {
+        "phrase": "climb steadily from ... to ...",
+        "pos": "phrase",
+        "meaningVi": "tăng đều từ ... lên ..."
+      },
+      {
+        "phrase": "narrow the gap with",
+        "pos": "phrase",
+        "meaningVi": "thu hẹp khoảng cách với"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20,
+    "dataTable": {
+      "title": "Share of Electricity Generated from Renewable Sources (%)",
+      "headers": [
+        "Country",
+        "2005",
+        "2010",
+        "2015",
+        "2020",
+        "2025"
+      ],
+      "rows": [
+        [
+          "Brazil",
+          "68%",
+          "72%",
+          "75%",
+          "80%",
+          "84%"
+        ],
+        [
+          "Germany",
+          "10%",
+          "17%",
+          "29%",
+          "41%",
+          "48%"
+        ],
+        [
+          "Spain",
+          "18%",
+          "25%",
+          "33%",
+          "39%",
+          "46%"
+        ],
+        [
+          "Japan",
+          "9%",
+          "11%",
+          "15%",
+          "20%",
+          "24%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wr-ielts-t1-02",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • Academic Bar Chart",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 1 (Bar Chart): Chi tiêu Hộ gia đình theo 5 Hạng mục tại 3 Thành phố",
+    "category": "Kinh tế & Đời sống",
+    "sourceLanguage": "en",
+    "passage": "The bar chart (represented in the table below) compares the average percentage of monthly household income spent on five major categories — Housing, Food, Transport, Healthcare, and Leisure — in Singapore, London, and Tokyo in 2024.\n\nSummarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "instructions": "Viết báo cáo IELTS Academic Task 1 (tối thiểu 150 từ). Gom nhóm thông minh theo hạng mục chi tiêu lớn nhất vs. nhỏ nhất thay vì liệt kê rời rạc từng ô.",
+    "outlineHints": [
+      "Introduction: Paraphrase đề bài (so sánh tỷ trọng phân bổ thu nhập hộ gia đình hàng tháng cho 5 mục tại 3 thành phố năm 2024).",
+      "Overview: Nhà ở (Housing) là khoản chi lớn nhất ở cả 3 thành phố (cao nhất tại London), trong khi Y tế & Giải trí chiếm tỷ lệ nhỏ nhất.",
+      "Body 1: Phân tích 2 hạng mục chiếm tỷ trọng cao nhất (Housing: London 38%, Singapore 32%, Tokyo 29%; Food: Tokyo cao nhất 24%, Singapore 22%, London 18%).",
+      "Body 2: So sánh 3 hạng mục còn lại (Transport đồng đều 12–15%; Healthcare cao hơn ở Singapore & Tokyo ~10–11% so với London 5%; Leisure cao nhất tại London 16%)."
+    ],
+    "checklist": [
+      "Đủ 150+ từ với bố cục 4 đoạn chuẩn Academic Task 1",
+      "Có đoạn Overview tổng quát không chứa số liệu chi tiết rườm rà",
+      "So sánh ngang giữa 3 thành phố trong cùng hạng mục thay vì chỉ liệt kê từng thành phố",
+      "Dùng đúng cấu trúc so sánh phần trăm ('the proportion of', 'roughly twice as much as')"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "allocate the highest proportion to",
+        "pos": "phrase",
+        "meaningVi": "phân bổ tỷ trọng cao nhất cho"
+      },
+      {
+        "phrase": "outstrip / exceed",
+        "pos": "v",
+        "meaningVi": "vượt qua"
+      },
+      {
+        "phrase": "a comparable percentage",
+        "pos": "phrase",
+        "meaningVi": "một tỷ lệ tương đương"
+      },
+      {
+        "phrase": "nearly double the figure for",
+        "pos": "phrase",
+        "meaningVi": "gần gấp đôi con số của"
+      },
+      {
+        "phrase": "expenditure on housing",
+        "pos": "phrase",
+        "meaningVi": "chi tiêu cho nhà ở"
+      },
+      {
+        "phrase": "respectively",
+        "pos": "adv",
+        "meaningVi": "tương ứng theo thứ tự"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20,
+    "dataTable": {
+      "title": "Average Monthly Household Spending Distribution (2024, % of Income)",
+      "headers": [
+        "Category",
+        "London",
+        "Singapore",
+        "Tokyo"
+      ],
+      "rows": [
+        [
+          "Housing",
+          "38%",
+          "32%",
+          "29%"
+        ],
+        [
+          "Food & Groceries",
+          "18%",
+          "22%",
+          "24%"
+        ],
+        [
+          "Transport",
+          "14%",
+          "15%",
+          "13%"
+        ],
+        [
+          "Healthcare",
+          "5%",
+          "11%",
+          "10%"
+        ],
+        [
+          "Leisure & Dining",
+          "16%",
+          "12%",
+          "14%"
+        ],
+        [
+          "Savings / Other",
+          "9%",
+          "8%",
+          "10%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wr-ielts-t1-03",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • Academic Pie Charts",
+    "difficulty": "Cơ bản",
+    "title": "IELTS Task 1 (Pie Charts): Nguồn Khách tham quan Bảo tàng Quốc gia (2010 vs. 2024)",
+    "category": "Văn hóa & Du lịch",
+    "sourceLanguage": "en",
+    "passage": "The two pie charts (detailed below) compare how visitors learned about the National History Museum in 2010 and 2024, based on annual visitor surveys (total visitors: 420,000 in 2010 and 780,000 in 2024).\n\nSummarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "instructions": "Viết báo cáo IELTS Academic Task 1 (150+ từ). Chú ý vừa so sánh sự dịch chuyển tỷ trọng phần trăm vừa đề cập tổng lượng khách đã tăng gần gấp đôi từ 420.000 lên 780.000.",
+    "outlineHints": [
+      "Introduction: Paraphrase đề bài (hai biểu đồ tròn so sánh các kênh thông tin giúp du khách biết tới Bảo tàng năm 2010 và 2024).",
+      "Overview: Tổng lượt khách tăng gần gấp đôi; kênh trực tuyến (mạng xã hội & website) bùng nổ để chiếm đa số năm 2024, còn báo in & tờ rơi lao dốc mạnh.",
+      "Body 1: Phân tích nhóm tăng trưởng mạnh (Social Media tăng gấp 8 lần từ 5% → 40%; Museum Website tăng 14% → 25%).",
+      "Body 2: Phân tích nhóm sụt giảm hoặc ổn định (Print Ads & Brochures giảm từ 36% → 8%; Travel Guidebooks giảm 22% → 7%; Word of Mouth giữ ổn định ~20–23%)."
+    ],
+    "checklist": [
+      "Đề cập cả thay đổi về tỷ lệ phần trăm lẫn tổng số lượt khách (420,000 → 780,000)",
+      "Có Overview rõ ràng chỉ ra sự chuyển dịch từ kênh truyền thống sang kỹ thuật số",
+      "So sánh tỷ lệ tăng/giảm chính xác bằng cụm phân số hoặc bội số ('eightfold increase', 'two-fifths')",
+      "Không đưa ra suy đoán nguyên nhân ngoài dữ liệu cho sẵn"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "witness a dramatic shift toward",
+        "pos": "phrase",
+        "meaningVi": "chứng kiến sự chuyển dịch mạnh sang"
+      },
+      {
+        "phrase": "account for two-fifths of",
+        "pos": "phrase",
+        "meaningVi": "chiếm hai phần năm (40%)"
+      },
+      {
+        "phrase": "plummet / decline sharply",
+        "pos": "phrase",
+        "meaningVi": "lao dốc mạnh"
+      },
+      {
+        "phrase": "remain relatively stable",
+        "pos": "phrase",
+        "meaningVi": "duy trì tương đối ổn định"
+      },
+      {
+        "phrase": "traditional print media",
+        "pos": "phrase",
+        "meaningVi": "truyền thông in ấn truyền thống"
+      },
+      {
+        "phrase": "nearly double in total volume",
+        "pos": "phrase",
+        "meaningVi": "tăng gần gấp đôi về tổng lượng"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20,
+    "dataTable": {
+      "title": "How Visitors Discovered the National History Museum (% of Visitors)",
+      "headers": [
+        "Information Channel",
+        "2010 (420,000 visitors)",
+        "2024 (780,000 visitors)"
+      ],
+      "rows": [
+        [
+          "Social Media Platforms",
+          "5%",
+          "40%"
+        ],
+        [
+          "Museum Official Website",
+          "14%",
+          "25%"
+        ],
+        [
+          "Word of Mouth / Friends",
+          "23%",
+          "20%"
+        ],
+        [
+          "Print Ads & Brochures",
+          "36%",
+          "8%"
+        ],
+        [
+          "Travel Guidebooks",
+          "22%",
+          "7%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wr-ielts-t1-04",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • Academic Table",
+    "difficulty": "Nâng cao",
+    "title": "IELTS Task 1 (Table): So sánh Hệ thống Tàu điện ngầm tại 5 Thành phố Lớn",
+    "category": "Hạ tầng & Giao thông",
+    "sourceLanguage": "en",
+    "passage": "The table below presents key statistics on underground railway networks in five major cities: London, Tokyo, Paris, Seoul, and Singapore.\n\nSummarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "instructions": "Viết báo cáo IELTS Task 1 (150+ từ) cho bảng đa biến (năm khai trương, chiều dài tuyến, số nhà ga, lượng khách/năm). Gom nhóm logic thay vì đọc từng dòng rời rạc.",
+    "outlineHints": [
+      "Introduction: Paraphrase đề bài (bảng cung cấp dữ liệu so sánh tuổi đời, chiều dài, số ga và lưu lượng hành khách của 5 hệ thống metro lớn).",
+      "Overview: Các hệ thống lâu đời nhất (London, Paris) có quy mô tuyến/ga lớn, nhưng các mạng lưới châu Á (Tokyo, Seoul) phục vụ lượng khách cao hơn hẳn; Singapore trẻ nhất và nhỏ gọn nhất.",
+      "Body 1: So sánh tuổi đời & quy mô hạ tầng (London mở sớm nhất 1863 và dài nhất 402 km; Seoul & Tokyo có độ dài 310–353 km; Paris ngắn hơn 226 km nhưng dày đặc tới 308 ga; Singapore mới nhất 1987, 230 km, 134 ga).",
+      "Body 2: So sánh mật độ hành khách hàng năm (Tokyo dẫn đầu tuyệt đối 3.1 tỷ lượt, tiếp theo là Seoul 2.5 tỷ; Paris 1.5 tỷ và London 1.2 tỷ dù lâu đời; Singapore thấp nhất 0.95 tỷ)."
+    ],
+    "checklist": [
+      "Đạt 150+ từ và chia nhóm so sánh theo chỉ số (hạ tầng vs. lưu lượng hành khách)",
+      "Overview nêu rõ tương quan giữa quy mô/tuổi đời và mật độ sử dụng",
+      "Dùng cấu trúc so sánh nhất/hơn chính xác ('the oldest and most extensive', 'despite being significantly shorter')",
+      "Giữ đúng đơn vị (kilometers, stations, billion passengers per year)"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "the oldest and most extensive network",
+        "pos": "phrase",
+        "meaningVi": "mạng lưới lâu đời và rộng lớn nhất"
+      },
+      {
+        "phrase": "annual ridership / passenger volume",
+        "pos": "n",
+        "meaningVi": "lưu lượng hành khách hằng năm"
+      },
+      {
+        "phrase": "by a wide margin",
+        "pos": "phrase",
+        "meaningVi": "với cách biệt rất lớn"
+      },
+      {
+        "phrase": "in stark contrast to",
+        "pos": "phrase",
+        "meaningVi": "trái ngược hoàn toàn với"
+      },
+      {
+        "phrase": "compact yet heavily utilized",
+        "pos": "phrase",
+        "meaningVi": "nhỏ gọn nhưng được khai thác mật độ cao"
+      },
+      {
+        "phrase": "rank first in terms of",
+        "pos": "phrase",
+        "meaningVi": "đứng đầu xét về mặt"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20,
+    "dataTable": {
+      "title": "Comparison of Five Major Underground Railway Systems",
+      "headers": [
+        "City",
+        "Year Opened",
+        "Route Length (km)",
+        "Number of Stations",
+        "Annual Passengers (Billions)"
+      ],
+      "rows": [
+        [
+          "London",
+          "1863",
+          "402",
+          "272",
+          "1.20"
+        ],
+        [
+          "Paris",
+          "1900",
+          "226",
+          "308",
+          "1.50"
+        ],
+        [
+          "Tokyo",
+          "1927",
+          "310",
+          "286",
+          "3.10"
+        ],
+        [
+          "Seoul",
+          "1974",
+          "353",
+          "337",
+          "2.50"
+        ],
+        [
+          "Singapore",
+          "1987",
+          "230",
+          "134",
+          "0.95"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wr-ielts-t1-05",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • Academic Process Diagram",
+    "difficulty": "Nâng cao",
+    "title": "IELTS Task 1 (Process): Quy trình Tái chế Chai Nhựa PET thành Sợi Vải May mặc",
+    "category": "Sản xuất & Tái chế",
+    "sourceLanguage": "en",
+    "passage": "The process below outlines the eight linear stages involved in recycling used PET plastic bottles into polyester fabric for clothing manufacturing.\n\nSummarize the information by selecting and reporting the main features, describing every stage clearly in sequence.",
+    "instructions": "Viết báo cáo mô tả quy trình (Process Diagram) tối thiểu 150 từ. Bắt buộc sử dụng thì Hiện tại đơn, linh hoạt thể BỊ ĐỘNG ('are sorted', 'are shredded') và từ nối trình tự (Initially, Subsequently, Once..., Finally).",
+    "outlineHints": [
+      "Introduction: Paraphrase đề bài (quy trình tuyến tính gồm 8 công đoạn biến chai nhựa PET đã qua sử dụng thành sợi vải may mặc).",
+      "Overview: Gồm 8 bước chia làm hai pha chính — thu gom & xử lý sơ chế (bước 1–4) và nấu chảy kéo sợi dệt vải (bước 5–8).",
+      "Body 1 (Bước 1–4): Thu gom từ thùng tái chế → phân loại tự động theo màu & loại nhựa → rửa sạch, gỡ nhãn/nắp → nghiền thành mảnh nhựa nhỏ (flakes).",
+      "Body 2 (Bước 5–8): Sấy khô và nung chảy mảnh nhựa ở 260°C → ép qua đầu phun tạo sợi mảnh → xe thành cuộn chỉ polyester → dệt thành cuộn vải xuất xưởng."
+    ],
+    "checklist": [
+      "Mô tả đầy đủ cả 8 công đoạn theo đúng thứ tự, không bỏ sót bước nào",
+      "Sử dụng thành thạo thể bị động thì Hiện tại đơn ('is/are + V3/ed')",
+      "Dùng đa dạng từ nối trình tự ('At the initial stage', 'Following this', 'Once dried', 'In the final phase')",
+      "Có đoạn Overview tóm tắt tổng số bước, điểm đầu (used PET bottles) và thành phẩm cuối (polyester fabric)"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "a linear eight-stage process",
+        "pos": "phrase",
+        "meaningVi": "một quy trình tuyến tính gồm tám công đoạn"
+      },
+      {
+        "phrase": "be sorted by color and resin type",
+        "pos": "phrase",
+        "meaningVi": "được phân loại theo màu sắc và loại nhựa"
+      },
+      {
+        "phrase": "be shredded into tiny flakes",
+        "pos": "phrase",
+        "meaningVi": "được nghiền nhỏ thành các mảnh nhựa"
+      },
+      {
+        "phrase": "undergo high-temperature melting",
+        "pos": "phrase",
+        "meaningVi": "trải qua công đoạn nấu chảy ở nhiệt độ cao"
+      },
+      {
+        "phrase": "be extruded into fine filaments",
+        "pos": "phrase",
+        "meaningVi": "được ép phun thành các sợi mảnh"
+      },
+      {
+        "phrase": "be woven into finished fabric",
+        "pos": "phrase",
+        "meaningVi": "được dệt thành vải thành phẩm"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20,
+    "dataTable": {
+      "title": "Stages in Recycling PET Plastic Bottles into Polyester Fabric",
+      "headers": [
+        "Stage",
+        "Process Step",
+        "Key Mechanical / Thermal Action"
+      ],
+      "rows": [
+        [
+          "1",
+          "Collection",
+          "Used PET bottles collected from curbside recycling bins & transported to facility"
+        ],
+        [
+          "2",
+          "Optical Sorting",
+          "Optical sensors separate clear PET bottles from colored plastics & caps"
+        ],
+        [
+          "3",
+          "Washing & Stripping",
+          "Hot water & detergent remove labels, adhesives, and food residue"
+        ],
+        [
+          "4",
+          "Shredding",
+          "Clean bottles are crushed and shredded into small plastic flakes"
+        ],
+        [
+          "5",
+          "Drying & Melting",
+          "Flakes are dried thoroughly and melted at 260°C in an industrial furnace"
+        ],
+        [
+          "6",
+          "Extrusion",
+          "Molten plastic is forced through tiny spinneret holes to form thin fibers"
+        ],
+        [
+          "7",
+          "Spinning",
+          "Cooled fibers are stretched and spun onto spools of polyester yarn"
+        ],
+        [
+          "8",
+          "Weaving",
+          "Yarn spools are woven on automated looms into rolls of clothing fabric"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wr-ielts-t1-06",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • Academic Map Comparison",
+    "difficulty": "Nâng cao",
+    "title": "IELTS Task 1 (Maps): Sự Thay đổi của Khu Bến cảng Harborview (2000 vs. Hiện tại)",
+    "category": "Quy hoạch Đô thị",
+    "sourceLanguage": "en",
+    "passage": "The two maps (summarized by zone below) illustrate how the Harborview Waterfront district has been redeveloped between 2000 and the present day.\n\nSummarize the information by selecting and reporting the main features, highlighting major structural additions, replacements, and preserved areas.",
+    "instructions": "Viết báo cáo so sánh bản đồ (Maps) tối thiểu 150 từ. Kết hợp chính xác thì Quá khứ đơn (năm 2000), Hiện tại hoàn thành bị động ('has been converted into') và phương hướng (to the north, along the waterfront).",
+    "outlineHints": [
+      "Introduction: Paraphrase đề bài (hai bản đồ minh họa sự tái thiết của khu ven sông Harborview từ năm 2000 đến nay).",
+      "Overview: Chuyển mình hoàn toàn từ cảng công nghiệp/kho bãi sang khu phức hợp thương mại, công viên và giải trí cho công chúng; giữ lại duy nhất ngọn hải đăng lịch sử.",
+      "Body 1 (Khu Bắc & Bờ Tây): 3 kho hàng cũ bị phá bỏ để xây bảo tàng hàng hải & quảng trường đi bộ; bãi container phía Tây chuyển thành công viên ven sông có đường đạp xe.",
+      "Body 2 (Khu Đông, Nam & Giao thông): Cầu tàu hàng hóa nâng cấp thành bến du thuyền & phà chở khách; tuyến đường sắt chở hàng thay bằng tuyến tàu điện nhẹ (light rail); ngọn hải đăng phía Đông Nam được bảo tồn nguyên vẹn."
+    ],
+    "checklist": [
+      "Đủ 150+ từ với Overview chỉ rõ sự chuyển đổi chức năng (industrial port → public commercial & leisure hub)",
+      "Dùng chuẩn ngôn ngữ bản đồ ('demolished', 'converted into', 'replaced by', 'remained intact')",
+      "Sử dụng chính xác giới từ phương hướng (in the northern sector, along the western shoreline)",
+      "Chia đúng thì Quá khứ đơn (2000) và Hiện tại hoàn thành bị động (has been transformed)"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "undergo extensive redevelopment",
+        "pos": "phrase",
+        "meaningVi": "trải qua đợt tái thiết sâu rộng"
+      },
+      {
+        "phrase": "be demolished to make way for",
+        "pos": "phrase",
+        "meaningVi": "bị phá bỏ để nhường chỗ cho"
+      },
+      {
+        "phrase": "be converted into a waterfront park",
+        "pos": "phrase",
+        "meaningVi": "được chuyển đổi thành công viên ven sông"
+      },
+      {
+        "phrase": "remain completely intact",
+        "pos": "phrase",
+        "meaningVi": "được giữ nguyên vẹn hoàn toàn"
+      },
+      {
+        "phrase": "along the southern boundary",
+        "pos": "phrase",
+        "meaningVi": "dọc theo ranh giới phía nam"
+      },
+      {
+        "phrase": "industrial-to-recreational transformation",
+        "pos": "phrase",
+        "meaningVi": "sự chuyển đổi từ công nghiệp sang giải trí"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20,
+    "dataTable": {
+      "title": "Harborview Waterfront Zone-by-Zone Redevelopment (2000 vs. Present)",
+      "headers": [
+        "Zone / Direction",
+        "Year 2000 Layout",
+        "Present-Day Layout"
+      ],
+      "rows": [
+        [
+          "North Waterfront",
+          "Three brick shipping warehouses",
+          "Maritime Museum + public pedestrian plaza"
+        ],
+        [
+          "West Shoreline",
+          "Open-air cargo container yard",
+          "Riverside park with cycling paths & cafés"
+        ],
+        [
+          "East Pier",
+          "Commercial freight docking pier",
+          "Passenger ferry terminal & yacht marina"
+        ],
+        [
+          "South Boundary",
+          "Freight railway line & truck road",
+          "Electric light-rail transit line & tree-lined boulevard"
+        ],
+        [
+          "Southeast Corner",
+          "19th-century stone lighthouse",
+          "Preserved intact as heritage landmark"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wr-ielts-t1-07",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • General Training Formal Letter",
+    "difficulty": "Cơ bản",
+    "title": "IELTS Task 1 (GT Formal Letter): Thư Phản ánh Dịch vụ Hội nghị tại Khách sạn",
+    "category": "Thư trang trọng (Formal)",
+    "sourceLanguage": "en",
+    "passage": "Your company recently held a two-day business conference at a hotel, and you were disappointed with several aspects of the service.\n\nWrite a formal letter to the hotel manager. In your letter:\n• Explain why you are writing and give details of your conference booking\n• Describe the specific problems your team experienced during the event\n• Say what action or compensation you expect the hotel to take\n\nWrite at least 150 words. You do NOT need to write any addresses. Begin your letter as follows: Dear Sir or Madam,",
+    "instructions": "Viết thư khiếu nại trang trọng IELTS General Training Task 1 (tối thiểu 150 từ). Đáp ứng đầy đủ cả 3 gạch đầu dòng, giữ giọng văn trang trọng, không dùng viết tắt (don't/I'm) và kết thư chuẩn 'Yours faithfully,'.",
+    "outlineHints": [
+      "Opening (Dear Sir or Madam,): Nêu rõ mục đích viết thư phàn nàn về hội nghị 2 ngày của công ty (ghi rõ ngày & phòng họp).",
+      "Body 1 (Vấn đề gặp phải): Nêu 2–3 sự cố cụ thể (máy chiếu/âm thanh lỗi gây trễ phiên sáng; tiệc trà trưa phục vụ muộn và thiếu suất ăn chay đã đặt trước).",
+      "Body 2 (Yêu cầu xử lý): Đề nghị hoàn lại một phần phí thuê hội trường (ví dụ 25%) và rà soát quy trình kiểm tra thiết bị trước sự kiện.",
+      "Closing: Mong nhận phản hồi bằng văn bản trong vòng 7 ngày làm việc + kết thư trang trọng 'Yours faithfully,'."
+    ],
+    "checklist": [
+      "Đáp ứng trọn vẹn cả 3 yêu cầu gạch đầu dòng (mục đích & thông tin đặt phòng, sự cố cụ thể, yêu cầu khắc phục)",
+      "Duy trì văn phong trang trọng nhất quán (không dùng từ viết tắt như don't/can't)",
+      "Mở thư đúng 'Dear Sir or Madam,' và kết thư chuẩn 'Yours faithfully,'",
+      "Đạt tối thiểu 150 từ với lập luận lịch sự nhưng dứt khoát"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "express my formal dissatisfaction with",
+        "pos": "phrase",
+        "meaningVi": "bày tỏ sự không hài lòng chính thức với"
+      },
+      {
+        "phrase": "audiovisual equipment malfunction",
+        "pos": "phrase",
+        "meaningVi": "sự cố thiết bị âm thanh hình ảnh"
+      },
+      {
+        "phrase": "fall well below the standards promised",
+        "pos": "phrase",
+        "meaningVi": "thấp hơn nhiều so với tiêu chuẩn đã cam kết"
+      },
+      {
+        "phrase": "request a partial refund",
+        "pos": "phrase",
+        "meaningVi": "yêu cầu hoàn trả một phần chi phí"
+      },
+      {
+        "phrase": "take prompt corrective measures",
+        "pos": "phrase",
+        "meaningVi": "thực hiện các biện pháp khắc phục kịp thời"
+      },
+      {
+        "phrase": "look forward to your written response",
+        "pos": "phrase",
+        "meaningVi": "mong nhận phản hồi bằng văn bản"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20
+  },
+  {
+    "id": "wr-ielts-t1-08",
+    "mode": "ielts",
+    "ieltsTask": "task1",
+    "ieltsSubtype": "Task 1 • General Training Semi-Formal Letter",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 1 (GT Semi-Formal Letter): Thư Đề xuất Tổ chức Khóa Kỹ năng cho Nhóm",
+    "category": "Thư bán trang trọng (Semi-Formal)",
+    "sourceLanguage": "en",
+    "passage": "You have noticed that many colleagues in your department would benefit from a practical training course to improve their workplace skills.\n\nWrite a letter to your line manager. In your letter:\n• Explain what training course you think the department needs\n• Describe how the course would benefit both the staff and the company\n• Suggest practical arrangements for running the course without disrupting daily work\n\nWrite at least 150 words. Begin your letter as follows: Dear [Manager's Name],",
+    "instructions": "Viết thư bán trang trọng gửi quản lý trực tiếp (tối thiểu 150 từ). Giọng văn lịch sự, chuyên nghiệp, mang tính xây dựng và đề xuất phương án thực tế.",
+    "outlineHints": [
+      "Opening (Dear Ms. Nguyen,): Nêu mục đích đề xuất một khóa đào tạo ngắn hạn hữu ích cho phòng ban (VD: kỹ năng phân tích dữ liệu hoặc thuyết trình tiếng Anh).",
+      "Body 1 (Lợi ích kép): Giúp nhân viên làm việc nhanh hơn, giảm sai sót; giúp công ty nâng cao chất lượng báo cáo và giữ chân nhân tài.",
+      "Body 2 (Phương án tổ chức linh hoạt): Đề xuất học vào chiều thứ Sáu (2 tiếng/tuần trong 4 tuần) hoặc chia 2 ca luân phiên để không ảnh hưởng tiến độ khách hàng.",
+      "Closing: Sẵn lòng chuẩn bị báo giá từ 2 đơn vị đào tạo uy tín nếu quản lý đồng ý + 'Kind regards,'."
+    ],
+    "checklist": [
+      "Trả lời đủ cả 3 gạch đầu dòng (tên khóa học, lợi ích cho nhân viên & công ty, phương án xếp lịch không gián đoạn công việc)",
+      "Giữ văn phong bán trang trọng (lịch sự, chuyên nghiệp, có tính thuyết phục)",
+      "Đạt tối thiểu 150 từ, phân đoạn mạch lạc theo từng ý đề bài",
+      "Dùng từ vựng quản trị/đào tạo tự nhiên và kết thư phù hợp ('Best regards,' / 'Kind regards,')"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "bridge a noticeable skill gap",
+        "pos": "phrase",
+        "meaningVi": "lấp đầy khoảng trống kỹ năng đáng kể"
+      },
+      {
+        "phrase": "boost overall team productivity",
+        "pos": "phrase",
+        "meaningVi": "nâng cao năng suất chung của cả nhóm"
+      },
+      {
+        "phrase": "without disrupting client deadlines",
+        "pos": "phrase",
+        "meaningVi": "mà không làm gián đoạn tiến độ khách hàng"
+      },
+      {
+        "phrase": "split staff into two rotating groups",
+        "pos": "phrase",
+        "meaningVi": "chia nhân sự thành hai nhóm luân phiên"
+      },
+      {
+        "phrase": "deliver a strong return on investment",
+        "pos": "phrase",
+        "meaningVi": "mang lại hiệu quả đầu tư cao"
+      },
+      {
+        "phrase": "gather quotes from accredited providers",
+        "pos": "phrase",
+        "meaningVi": "thu thập báo giá từ đơn vị đào tạo uy tín"
+      }
+    ],
+    "recommendedWords": {
+      "min": 150,
+      "max": 210
+    },
+    "recommendedMinutes": 20
+  },
+  {
+    "id": "wr-ielts-t2-01",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Opinion (Agree/Disagree)",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 2 (Opinion): Làm việc từ xa có nên trở thành mặc định cho nhân viên văn phòng?",
+    "category": "Công việc & Xã hội",
+    "sourceLanguage": "en",
+    "passage": "Advances in digital communication have made it possible for many office employees to perform their duties from home. Some people believe that remote work should become the permanent standard for all office-based roles.\n\nTo what extent do you agree or disagree with this view?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+    "instructions": "Viết bài luận IELTS Task 2 dạng Opinion (tối thiểu 250 từ, 40 phút). Khẳng định lập trường rõ ràng ngay trong Introduction (đồng ý một phần / không đồng ý hoàn toàn) và duy trì nhất quán đến kết bài.",
+    "outlineHints": [
+      "Introduction: Paraphrase bối cảnh làm việc từ xa + nêu rõ quan điểm (ví dụ: không đồng ý áp dụng cố định cho MỌI vị trí; mô hình hybrid linh hoạt hợp lý hơn).",
+      "Body 1 (Thừa nhận ưu điểm của Remote Work): Tiết kiệm thời gian đi lại, cân bằng công việc–cuộc sống, giúp công ty tuyển dụng nhân tài xuyên biên giới.",
+      "Body 2 (Phản biện vì sao KHÔNG nên mặc định cho mọi vai trò): Giảm gắn kết nhóm, khó đào tạo nhân sự mới (mentorship), nguy cơ kiệt sức vì ranh giới công việc–đời sống mờ nhạt.",
+      "Conclusion: Khẳng định lại quan điểm (không nên biến remote thành chuẩn bắt buộc duy nhất; nên tùy đặc thù vị trí và áp dụng hybrid)."
+    ],
+    "checklist": [
+      "Đạt tối thiểu 250 từ với cấu trúc 4 đoạn chuẩn mực (Intro, Body 1, Body 2, Conclusion)",
+      "Thể hiện lập trường (position) rõ ràng và nhất quán xuyên suốt bài luận",
+      "Mỗi đoạn thân bài có Topic Sentence rõ ràng, giải thích sâu và ví dụ thực tế cụ thể",
+      "Sử dụng từ nối tự nhiên, đa dạng câu phức và từ vựng chủ đề Workplace Band 7.0+"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "a one-size-fits-all mandate",
+        "pos": "phrase",
+        "meaningVi": "một quy định áp dụng cứng nhắc cho mọi trường hợp"
+      },
+      {
+        "phrase": "work-life boundaries",
+        "pos": "n",
+        "meaningVi": "ranh giới giữa công việc và đời sống"
+      },
+      {
+        "phrase": "spontaneous collaboration",
+        "pos": "phrase",
+        "meaningVi": "sự phối hợp tự phát"
+      },
+      {
+        "phrase": "onboard and mentor junior staff",
+        "pos": "phrase",
+        "meaningVi": "hội nhập và kèm cặp nhân sự mới"
+      },
+      {
+        "phrase": "hybrid arrangement",
+        "pos": "n",
+        "meaningVi": "mô hình làm việc kết hợp"
+      },
+      {
+        "phrase": "alleviate commuting stress",
+        "pos": "phrase",
+        "meaningVi": "giảm bớt áp lực đi lại"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-02",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Opinion (Agree/Disagree)",
+    "difficulty": "Nâng cao",
+    "title": "IELTS Task 2 (Opinion): Đầu tư Ngân sách Nhà nước cho Nghệ thuật hay Y tế & Giáo dục?",
+    "category": "Chính sách công & Văn hóa",
+    "sourceLanguage": "en",
+    "passage": "Some people argue that governments should spend public money solely on essential services such as healthcare and education, rather than funding the arts such as museums, theaters, and public music festivals.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+    "instructions": "Viết bài luận IELTS Task 2 dạng Opinion (250+ từ). Lưu ý chữ 'solely' (CHỈ chi cho y tế & giáo dục) — rất dễ lập luận phản đối quan điểm cực đoan này để đạt điểm Task Response cao!",
+    "outlineHints": [
+      "Introduction: Paraphrase tranh luận phân bổ ngân sách công + nêu rõ quan điểm (dù y tế & giáo dục phải là ưu tiên hàng đầu, việc cắt bỏ hoàn toàn ngân sách cho nghệ thuật là thiển cận).",
+      "Body 1 (Vì sao Y tế & Giáo dục xứng đáng nhận phần lớn ngân sách): Tác động trực tiếp đến tuổi thọ, năng suất lao động và giảm bất bình đẳng xã hội.",
+      "Body 2 (Vì sao vẫn cần một phần ngân sách hợp lý cho Nghệ thuật): Bảo tồn bản sắc văn hóa, nuôi dưỡng sức khỏe tinh thần và kích thích kinh tế du lịch/sáng tạo.",
+      "Conclusion: Tóm lược — không nên đối lập cực đoan; chính phủ cần ưu tiên dịch vụ thiết yếu nhưng vẫn duy trì tài trợ hợp lý cho nghệ thuật."
+    ],
+    "checklist": [
+      "Đạt 250+ từ và xử lý sắc bén từ khóa cực đoan 'solely' trong đề bài",
+      "Phát triển ý cân bằng, giải thích rõ cơ chế kinh tế–xã hội của cả hai nhóm chi tiêu",
+      "Sử dụng cấu trúc nhượng bộ học thuật ('While healthcare undoubtedly warrants...', 'Cutting arts funding entirely would...')",
+      "Không lặp từ 'government / money / arts' nhờ paraphrase linh hoạt (state budgets, public coffers, cultural institutions)"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "allocate public coffers / taxpayer funds",
+        "pos": "phrase",
+        "meaningVi": "phân bổ ngân sách công / tiền thuế"
+      },
+      {
+        "phrase": "vital social infrastructure",
+        "pos": "phrase",
+        "meaningVi": "hạ tầng xã hội thiết yếu"
+      },
+      {
+        "phrase": "preserve cultural heritage",
+        "pos": "phrase",
+        "meaningVi": "bảo tồn di sản văn hóa"
+      },
+      {
+        "phrase": "foster social cohesion and well-being",
+        "pos": "phrase",
+        "meaningVi": "thúc đẩy gắn kết xã hội và đời sống tinh thần"
+      },
+      {
+        "phrase": "generate tourism revenue",
+        "pos": "phrase",
+        "meaningVi": "tạo ra doanh thu du lịch"
+      },
+      {
+        "phrase": "short-sighted policy",
+        "pos": "phrase",
+        "meaningVi": "chính sách thiển cận"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-03",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Discussion (Both Views + Opinion)",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 2 (Discussion): Giáo dục Đại học nên chú trọng Lý thuyết hay Kỹ năng Nghề nghiệp?",
+    "category": "Giáo dục & Nghề nghiệp",
+    "sourceLanguage": "en",
+    "passage": "Some people believe that the primary purpose of universities is to prepare graduates directly for specific careers. Others contend that universities should focus on broad academic knowledge and critical thinking regardless of immediate job demand.\n\nDiscuss both these views and give your own opinion.\n\nWrite at least 250 words.",
+    "instructions": "Viết bài luận IELTS Task 2 dạng Discussion (250+ từ). Bắt buộc phân tích công bằng CẢ HAI quan điểm và thể hiện rõ quan điểm cá nhân của bạn.",
+    "outlineHints": [
+      "Introduction: Giới thiệu tranh luận về sứ mệnh của giáo dục đại học + nêu rõ quan điểm cá nhân (đại học nên kết hợp nền tảng tư duy rộng với thực hành nghề nghiệp).",
+      "Body 1 (Quan điểm 1 — Đào tạo sát nghề nghiệp): Giúp sinh viên giảm thất nghiệp sau tốt nghiệp, đáp ứng nhu cầu nhân lực thực tế của doanh nghiệp, tối ưu chi phí học phí cao.",
+      "Body 2 (Quan điểm 2 — Kiến thức nền tảng & tư duy phản biện + Ý kiến cá nhân): Ngành nghề thay đổi nhanh vì AI nên tư duy phản biện và khả năng tự học giúp thích nghi lâu dài hơn kỹ năng hẹp mau lỗi thời.",
+      "Conclusion: Khẳng định lại sự cân bằng giữa kiến thức nền vững chắc và kỹ năng thực chiến (thực tập, dự án doanh nghiệp)."
+    ],
+    "checklist": [
+      "Thảo luận đầy đủ và công bằng cả hai quan điểm (career readiness vs. broad academic inquiry)",
+      "Thể hiện rõ ràng quan điểm cá nhân (không đứng ngoài trung lập mơ hồ)",
+      "Có ví dụ minh họa thuyết phục (ví dụ tốc độ lỗi thời kỹ năng kỹ thuật trong kỷ nguyên AI)",
+      "Đạt 250+ từ với liên kết mạch lạc và từ vựng giáo dục học thuật"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "vocational / career-oriented training",
+        "pos": "phrase",
+        "meaningVi": "đào tạo định hướng nghề nghiệp"
+      },
+      {
+        "phrase": "graduate employability",
+        "pos": "n",
+        "meaningVi": "khả năng có việc làm của sinh viên tốt nghiệp"
+      },
+      {
+        "phrase": "rapidly evolving labor market",
+        "pos": "phrase",
+        "meaningVi": "thị trường lao động biến đổi nhanh chóng"
+      },
+      {
+        "phrase": "transferable analytical skills",
+        "pos": "phrase",
+        "meaningVi": "kỹ năng phân tích có thể chuyển đổi liên ngành"
+      },
+      {
+        "phrase": "become obsolete quickly",
+        "pos": "phrase",
+        "meaningVi": "nhanh chóng trở nên lỗi thời"
+      },
+      {
+        "phrase": "strike a balance between",
+        "pos": "phrase",
+        "meaningVi": "đạt được sự cân bằng giữa"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-04",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Discussion (Both Views + Opinion)",
+    "difficulty": "Nâng cao",
+    "title": "IELTS Task 2 (Discussion): Trách nhiệm Chống Biến đổi Khí hậu thuộc về Chính phủ hay Cá nhân?",
+    "category": "Môi trường & Chính sách",
+    "sourceLanguage": "en",
+    "passage": "Some people think that individual citizens can do very little to combat climate change and that only governments and major corporations have the power to make a meaningful difference. Others argue that everyday choices made by individuals are equally vital.\n\nDiscuss both these views and give your own opinion.\n\nWrite at least 250 words.",
+    "instructions": "Viết bài luận IELTS Task 2 dạng Discussion (250+ từ). Phân tích sâu vai trò mang tính hệ thống của Chính phủ/Doanh nghiệp và vai trò đòn bẩy thị trường/chính trị của công dân.",
+    "outlineHints": [
+      "Introduction: Giới thiệu tranh luận về chủ thể chính ứng phó biến đổi khí hậu + nêu quan điểm (chính phủ & tập đoàn tạo quy mô chuyển đổi lớn nhất, nhưng hành động tập thể của cá nhân là chất xúc tác không thể thiếu).",
+      "Body 1 (Vai trò quyết định của Chính phủ & Tập đoàn): Phần lớn khí thải đến từ ngành năng lượng và sản xuất nặng; chỉ luật pháp, thuế carbon và đầu tư hạ tầng xanh mới tạo thay đổi mang tính hệ thống.",
+      "Body 2 (Vai trò thiết yếu của Cá nhân & Ý kiến riêng): Thói quen tiêu dùng xanh định hướng chiến lược doanh nghiệp; lá phiếu cử tri gây áp lực buộc chính trị gia ban hành chính sách khí hậu mạnh mẽ.",
+      "Conclusion: Tóm gọn — hai phía bổ trợ lẫn nhau, không thể tách rời nếu muốn đạt mục tiêu phát thải ròng bằng không."
+    ],
+    "checklist": [
+      "Phân tích thấu đáo cả 2 luồng quan điểm và chốt lập trường cá nhân rõ ràng",
+      "Tránh lập luận sáo rỗng ('turn off lights'); phân tích cơ chế kinh tế/chính sách (carbon tax, consumer demand)",
+      "Đạt 250+ từ, sử dụng từ vựng chủ đề Climate & Policy chuẩn Band 7.5+",
+      "Đa dạng cấu trúc câu phức (câu điều kiện, mệnh đề quan hệ, đảo ngữ nhẹ)"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "systemic / structural reform",
+        "pos": "phrase",
+        "meaningVi": "cải cách mang tính hệ thống"
+      },
+      {
+        "phrase": "industrial-scale emissions",
+        "pos": "phrase",
+        "meaningVi": "lượng phát thải quy mô công nghiệp"
+      },
+      {
+        "phrase": "impose carbon pricing / regulations",
+        "pos": "phrase",
+        "meaningVi": "áp dụng thuế carbon / quy định phát thải"
+      },
+      {
+        "phrase": "collective consumer demand",
+        "pos": "phrase",
+        "meaningVi": "nhu cầu tiêu dùng tập thể"
+      },
+      {
+        "phrase": "hold corporations accountable",
+        "pos": "phrase",
+        "meaningVi": "buộc các tập đoàn chịu trách nhiệm"
+      },
+      {
+        "phrase": "net-zero targets",
+        "pos": "n",
+        "meaningVi": "mục tiêu phát thải ròng bằng không"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-05",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Advantages & Disadvantages",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 2 (Adv/Disadv): Xu hướng Mua sắm Trực tuyến Thay thế Cửa hàng Truyền thống",
+    "category": "Thương mại & Công nghệ",
+    "sourceLanguage": "en",
+    "passage": "In many countries, consumers are increasingly purchasing groceries, clothing, and household goods online rather than visiting physical retail stores.\n\nDo the advantages of this development outweigh the disadvantages?\n\nWrite at least 250 words.",
+    "instructions": "Viết bài luận dạng Advantages outweigh Disadvantages (250+ từ). Bắt buộc trả lời trực diện vế nào VƯỢT TRỘI hơn ('outweigh') chứ không chỉ liệt kê ngang nhau.",
+    "outlineHints": [
+      "Introduction: Paraphrase xu hướng bùng nổ thương mại điện tử + trả lời rõ ràng (ví dụ: lợi ích vượt trội hơn nhược điểm nếu quản lý tốt bao bì và hỗ trợ tiểu thương).",
+      "Body 1 (Nhược điểm đáng lưu tâm): Gây áp lực phá sản lên cửa hàng nhỏ địa phương, giảm giao tiếp cộng đồng, gia tăng rác thải bao bì & khí thải giao hàng chặng cuối.",
+      "Body 2 (Lợi ích vượt trội hơn): Tiết kiệm thời gian lớn cho gia đình bận rộn, so sánh giá minh bạch, mở rộng lựa chọn cho người sống ở vùng xa/người khuyết tật, giúp doanh nghiệp nhỏ tiếp cận thị trường toàn quốc.",
+      "Conclusion: Khẳng định lại lợi ích dài hạn lớn hơn bất lợi, nhất là khi dịch vụ logistics xanh phát triển."
+    ],
+    "checklist": [
+      "Trả lời rõ ràng câu hỏi 'outweigh' ngay ở Introduction và Conclusion",
+      "Trình bày cả mặt bất lợi lẫn lợi ích với phân tích sâu, đặt đoạn ủng hộ quan điểm chính ở Body 2 để tạo sức nặng",
+      "Đạt 250+ từ với ví dụ sát thực tế thương mại điện tử",
+      "Sử dụng chính xác các từ vựng chủ đề E-commerce & Retail"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "brick-and-mortar retailers",
+        "pos": "n",
+        "meaningVi": "các cửa hàng bán lẻ truyền thống"
+      },
+      {
+        "phrase": "unparalleled convenience",
+        "pos": "phrase",
+        "meaningVi": "sự tiện lợi chưa từng có"
+      },
+      {
+        "phrase": "transparent price comparison",
+        "pos": "phrase",
+        "meaningVi": "so sánh giá cả minh bạch"
+      },
+      {
+        "phrase": "excessive packaging waste",
+        "pos": "phrase",
+        "meaningVi": "rác thải bao bì quá mức"
+      },
+      {
+        "phrase": "last-mile delivery emissions",
+        "pos": "phrase",
+        "meaningVi": "khí thải giao hàng chặng cuối"
+      },
+      {
+        "phrase": "far outweigh the drawbacks",
+        "pos": "phrase",
+        "meaningVi": "vượt trội hơn hẳn những bất lợi"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-06",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Advantages & Disadvantages",
+    "difficulty": "Nâng cao",
+    "title": "IELTS Task 2 (Adv/Disadv): Sử dụng Công cụ AI trong Học tập ở Bậc Trung học & Đại học",
+    "category": "Giáo dục & AI",
+    "sourceLanguage": "en",
+    "passage": "Students at secondary schools and universities are increasingly using artificial intelligence tools to research topics, check grammar, and draft assignments.\n\nDo the advantages of using AI in education outweigh the disadvantages?\n\nWrite at least 250 words.",
+    "instructions": "Viết bài luận dạng Advantages outweigh Disadvantages (250+ từ). Tập trung phân tích ranh giới giữa 'học tập cá nhân hóa' và 'lệ thuộc/xói mòn tư duy độc lập'.",
+    "outlineHints": [
+      "Introduction: Paraphrase sự phổ biến của AI trong trường học + khẳng định lập trường (lợi ích chỉ vượt trội khi có khung hướng dẫn sư phạm rõ ràng; nếu lạm dụng sẽ gây hại lớn, nhưng nhìn chung mặt tích cực vẫn chiếm ưu thế).",
+      "Body 1 (Rủi ro/Nhược điểm): Gian lận học thuật (đạo văn/nhờ viết hộ), suy giảm kỹ năng tự phân tích và viết độc lập, nguy cơ tin vào thông tin sai lệch (hallucinations).",
+      "Body 2 (Lợi ích vượt trội khi dùng đúng cách): Gia sư cá nhân hóa 24/7 giúp thu hẹp bất bình đẳng học thêm, phản hồi ngữ pháp/lập luận tức thì, rèn kỹ năng làm chủ công nghệ cần thiết cho nghề nghiệp tương lai.",
+      "Conclusion: Nhấn mạnh AI là công cụ hỗ trợ vượt trội nếu nhà trường đổi mới cách đánh giá và dạy đạo đức học thuật."
+    ],
+    "checklist": [
+      "Phân tích sắc sảo cả cơ hội và nguy cơ của AI trong giáo dục",
+      "Trả lời nhất quán câu hỏi 'outweigh' xuyên suốt toàn bài",
+      "Đạt 250+ từ, dùng từ vựng học thuật chính xác (academic integrity, personalized tutoring, over-reliance)",
+      "Có câu chuyển đoạn mượt và ví dụ thực tế thuyết phục"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "academic integrity",
+        "pos": "n",
+        "meaningVi": "sự liêm chính học thuật"
+      },
+      {
+        "phrase": "personalized on-demand tutoring",
+        "pos": "phrase",
+        "meaningVi": "gia sư cá nhân hóa theo yêu cầu"
+      },
+      {
+        "phrase": "erode independent critical thinking",
+        "pos": "phrase",
+        "meaningVi": "xói mòn tư duy phản biện độc lập"
+      },
+      {
+        "phrase": "instant formative feedback",
+        "pos": "phrase",
+        "meaningVi": "phản hồi sửa lỗi tức thì"
+      },
+      {
+        "phrase": "factual inaccuracies",
+        "pos": "n",
+        "meaningVi": "những sai lệch về thông tin"
+      },
+      {
+        "phrase": "pedagogical guidelines",
+        "pos": "phrase",
+        "meaningVi": "khung hướng dẫn sư phạm"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-07",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Problem & Solution",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 2 (Problem/Solution): Tình trạng Chi phí Nhà ở Tăng vọt tại các Đô thị Lớn",
+    "category": "Đô thị hóa & Kinh tế",
+    "sourceLanguage": "en",
+    "passage": "In many major cities around the world, housing prices and rents have risen far faster than average incomes, making it difficult for young professionals and families to afford a place to live.\n\nWhat are the main causes of this problem, and what measures can governments take to address it?\n\nWrite at least 250 words.",
+    "instructions": "Viết bài luận dạng Cause/Problem & Solution (250+ từ). Đảm bảo mỗi giải pháp ở Body 2 gắn trực tiếp với nguyên nhân đã nêu ở Body 1!",
+    "outlineHints": [
+      "Introduction: Paraphrase thực trạng giá nhà vượt xa thu nhập tại đô thị lớn + báo trước sẽ phân tích 2 nguyên nhân cốt lõi và các biện pháp can thiệp của chính phủ.",
+      "Body 1 (Nguyên nhân chính): (1) Dòng người đổ về đô thị tìm việc làm tăng cầu vượt xa cung đất; (2) Hoạt động đầu cơ bất động sản & chuyển đổi căn hộ sang cho thuê ngắn hạn du lịch đẩy giá ảo.",
+      "Body 2 (Giải pháp tương ứng): (1) Đẩy mạnh nhà ở xã hội & nới quy hoạch xây dựng mật độ cao gần tuyến tàu điện, đồng thời phát triển đô thị vệ tinh; (2) Đánh thuế cao bất động sản bỏ trống/đầu cơ thứ hai trở lên và siết quy định cho thuê ngắn hạn.",
+      "Conclusion: Tóm gọn nguyên nhân và nhấn mạnh cần kết hợp tăng nguồn cung với điều tiết đầu cơ."
+    ],
+    "checklist": [
+      "Trả lời cân xứng cả 2 phần câu hỏi: Nguyên nhân chính (Body 1) & Giải pháp của Chính phủ (Body 2)",
+      "Giải pháp mang tính thực thi cao, liên kết trực tiếp với từng nguyên nhân đã phân tích",
+      "Đạt 250+ từ với cấu trúc nhân–quả đa dạng ('stem from', 'exacerbate', 'curb speculative buying')",
+      "Dùng chính xác từ vựng bất động sản & quy hoạch đô thị Band 7.0+"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "outpace wage growth",
+        "pos": "phrase",
+        "meaningVi": "tăng nhanh vượt xa tốc độ tăng lương"
+      },
+      {
+        "phrase": "speculative property investment",
+        "pos": "phrase",
+        "meaningVi": "đầu tư bất động sản mang tính đầu cơ"
+      },
+      {
+        "phrase": "acute housing shortage",
+        "pos": "phrase",
+        "meaningVi": "tình trạng thiếu hụt nhà ở trầm trọng"
+      },
+      {
+        "phrase": "subsidized / affordable social housing",
+        "pos": "phrase",
+        "meaningVi": "nhà ở xã hội giá phải chăng"
+      },
+      {
+        "phrase": "levy higher taxes on vacant homes",
+        "pos": "phrase",
+        "meaningVi": "đánh thuế cao hơn vào nhà bỏ trống"
+      },
+      {
+        "phrase": "decentralize economic hubs",
+        "pos": "phrase",
+        "meaningVi": "phân tán các trung tâm kinh tế ra đô thị vệ tinh"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  },
+  {
+    "id": "wr-ielts-t2-08",
+    "mode": "ielts",
+    "ieltsTask": "task2",
+    "ieltsSubtype": "Task 2 • Two-Part Question",
+    "difficulty": "Trung bình",
+    "title": "IELTS Task 2 (Two-Part Question): Con người Ngày càng Ít Gắn kết với Hàng xóm — Nguyên nhân & Tác động",
+    "category": "Xã hội & Cộng đồng",
+    "sourceLanguage": "en",
+    "passage": "In many modern cities, residents often do not know their neighbors and feel a weaker sense of community than previous generations did.\n\nWhy is this happening, and what effects does it have on individuals and society?\n\nWrite at least 250 words.",
+    "instructions": "Viết bài luận dạng Two-Part Question (250+ từ). Giải quyết trọn vẹn và cân xứng cả câu hỏi 1 (Why is this happening?) lẫn câu hỏi 2 (What effects does it have on individuals AND society?).",
+    "outlineHints": [
+      "Introduction: Paraphrase hiện tượng cư dân đô thị ít quen biết hàng xóm hơn trước + tóm tắt nguyên nhân (lối sống bận rộn, di chuyển chỗ ở, giải trí số) và hệ lụy lên cá nhân & cộng đồng.",
+      "Body 1 (Nguyên nhân — Why): (1) Áp lực công việc và thời gian đi lại dài khiến mọi người ít ở khu dân cư; (2) Tính lưu động nghề nghiệp cao (thường xuyên chuyển nhà thuê) và tương tác mạng xã hội thay thế trò chuyện trực tiếp.",
+      "Body 2 (Tác động lên Cá nhân & Xã hội — Effects): Với cá nhân: gia tăng cảm giác cô đơn, thiếu hỗ trợ khẩn cấp (đặc biệt với người cao tuổi); với xã hội: suy giảm lòng tin cộng đồng, thiếu tinh thần tự giác giữ gìn an ninh và không gian chung.",
+      "Conclusion: Khẳng định lại đây là hệ quả của nhịp sống hiện đại nhưng để lại tổn thất rõ rệt cho cả sức khỏe tinh thần cá nhân lẫn sự gắn kết xã hội."
+    ],
+    "checklist": [
+      "Trả lời đầy đủ cả 2 vế câu hỏi, bao gồm cả tác động lên CÁ NHÂN lẫn XÃ HỘI ở Body 2",
+      "Phát triển ý logic bằng chuỗi nguyên nhân → kết quả rõ ràng kèm ví dụ thực tế",
+      "Đạt 250+ từ, chia 4 đoạn mạch lạc với câu chủ đề rõ ràng",
+      "Sử dụng tốt từ vựng chủ đề Urban Community & Social Cohesion Band 7.0+"
+    ],
+    "vocabHints": [
+      {
+        "phrase": "a waning sense of community",
+        "pos": "phrase",
+        "meaningVi": "cảm giác gắn kết cộng đồng ngày càng phai nhạt"
+      },
+      {
+        "phrase": "high residential mobility",
+        "pos": "phrase",
+        "meaningVi": "tần suất chuyển đổi chỗ ở cao"
+      },
+      {
+        "phrase": "demanding work schedules",
+        "pos": "phrase",
+        "meaningVi": "lịch trình làm việc dày đặc"
+      },
+      {
+        "phrase": "social isolation and loneliness",
+        "pos": "phrase",
+        "meaningVi": "sự cô lập xã hội và cô đơn"
+      },
+      {
+        "phrase": "mutual support network",
+        "pos": "phrase",
+        "meaningVi": "mạng lưới tương trợ lẫn nhau"
+      },
+      {
+        "phrase": "erode neighborhood trust",
+        "pos": "phrase",
+        "meaningVi": "làm xói mòn lòng tin trong khu dân cư"
+      }
+    ],
+    "recommendedWords": {
+      "min": 250,
+      "max": 320
+    },
+    "recommendedMinutes": 40
+  }
+]

@@ -1,0 +1,3290 @@
+[
+  {
+    "id": "p6-s3-01",
+    "title": "Bài 25 (Email): Thông báo Gia hạn Hợp đồng Bảo trì Hệ thống Điều hòa",
+    "genre": "Email",
+    "headerMeta": {
+      "from": "Daniel Cho <dcho@arcticairservices.com>",
+      "to": "Facilities Team <facilities@harborviewplaza.com>",
+      "date": "March 14",
+      "subject": "Annual HVAC Maintenance Contract Renewal"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-01-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-01-s1",
+            "en": "Dear Facilities Team, Our records indicate that Harborview Plaza's annual heating and cooling maintenance agreement is set to [131] _______ on April 30.",
+            "vi": "Kính gửi Đội Cơ sở vật chất, Hồ sơ của chúng tôi cho thấy hợp đồng bảo trì hệ thống sưởi và làm mát thường niên của Harborview Plaza sẽ [131] _______ vào ngày 30 tháng Tư."
+          },
+          {
+            "id": "p6-s3-01-s2",
+            "en": "Over the past twelve months, our certified technicians have completed four seasonal inspections and kept your building's energy consumption well below the regional average.",
+            "vi": "Trong suốt mười hai tháng qua, các kỹ thuật viên có chứng chỉ của chúng tôi đã hoàn tất bốn đợt kiểm tra theo mùa và giữ mức tiêu thụ điện năng của tòa nhà thấp hơn nhiều so với trung bình khu vực."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-01-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-01-s3",
+            "en": "If you renew for another full year before April 15, we will lock in last year's service rate and include complimentary filter replacements. [132] _______.",
+            "vi": "Nếu quý công ty gia hạn trọn một năm nữa trước ngày 15 tháng Tư, chúng tôi sẽ giữ nguyên mức phí dịch vụ năm ngoái và tặng kèm thay bộ lọc miễn phí. [132] _______."
+          },
+          {
+            "id": "p6-s3-01-s4",
+            "en": "To accept this renewal offer, please sign the [133] _______ agreement and return a scanned copy to my e-mail address.",
+            "vi": "Để chấp nhận đề nghị gia hạn này, vui lòng ký bản hợp đồng [133] _______ và gửi lại bản scan về địa chỉ email của tôi."
+          },
+          {
+            "id": "p6-s3-01-s5",
+            "en": "[134] _______ you would like to add coverage for the newly renovated rooftop lounge, I would be happy to prepare a revised quote.",
+            "vi": "[134] _______ quý vị muốn bổ sung hạng mục bảo trì cho khu sảnh tầng thượng mới cải tạo, tôi rất sẵn lòng chuẩn bị báo giá điều chỉnh."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-01-q131",
+        "blankNumber": 131,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "expire",
+          "B": "exceed",
+          "C": "expand",
+          "D": "expect"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ vựng hợp đồng ('set to expire on [date]')",
+            "signal": "Tiêu đề là 'Contract Renewal' (gia hạn hợp đồng) + ngày cụ thể 'on April 30' → hợp đồng sắp 'hết hạn' ('expire')."
+          },
+          "translation": {
+            "questionVi": "Chọn động từ đúng nghĩa cho hợp đồng vào ngày 30/4 tại [131].",
+            "optionsVi": {
+              "A": "hết hạn (expire — chuẩn cho hợp đồng/thẻ/giấy phép)",
+              "B": "vượt quá (exceed a limit)",
+              "C": "mở rộng (expand operations)",
+              "D": "mong đợi (expect)"
+            }
+          },
+          "proof": {
+            "explanation": "Hợp đồng thường niên cần được gia hạn vì sắp hết hạn vào ngày 30/4. Cụm 'be set to expire on [date]' là cấu trúc cực chuẩn trong email gia hạn TOEIC.",
+            "evidenceQuote": "annual heating and cooling maintenance agreement is set to [131] _______ on April 30",
+            "evidenceSentenceId": "p6-s3-01-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'expire' = hết hạn (hợp đồng, giấy phép, thẻ thành viên).",
+            "B": "Loại — 'exceed' (vượt quá) cần tân ngữ đi sau.",
+            "C": "Loại — 'expand' (mở rộng) sai ngữ cảnh gia hạn.",
+            "D": "Loại — 'expect' (mong đợi) sai nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "contract / agreement / warranty / membership + be set to expire on [date]",
+            "commonTrap": "Nhìn 4 từ đều bắt đầu bằng 'ex-' nên dễ chọn nhầm nếu đọc lướt.",
+            "paraphrases": [
+              {
+                "textInPassage": "is set to expire on April 30",
+                "textInAnswer": "will end on April 30",
+                "meaningVi": "sắp hết hạn vào 30/4"
+              }
+            ]
+          },
+          "applyRule": "Gặp chủ đề 'Renewal' (gia hạn) + ngày cụ thể → tìm ngay động từ 'expire' (hết hạn).",
+          "contextBridge": {
+            "beforeCue": "Subject: Annual HVAC Maintenance Contract Renewal",
+            "afterCue": "If you renew for another full year before April 15...",
+            "connectorOrRef": "Chỗ trống [131] • Từ vựng hợp đồng",
+            "logicVi": "Vì hợp đồng sắp hết hạn ('expire') vào 30/4 nên nhà cung cấp gửi email mời gia hạn trước 15/4."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-01-q132",
+        "blankNumber": 132,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "In addition, priority 24-hour emergency repair dispatch will remain part of your plan at no extra cost.",
+          "B": "Our warehouse recently relocated to an industrial park near the airport.",
+          "C": "Please make sure all rooftop doors remain locked during severe thunderstorms.",
+          "D": "Heating bills across the country rose slightly during January."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Bổ sung quyền lợi ưu đãi bằng 'In addition')",
+            "signal": "Câu trước nêu 2 ưu đãi khi gia hạn sớm (giữ giá cũ + thay lọc miễn phí) → [132] bổ sung thêm ưu đãi thứ 3 ('In addition, priority 24-hour emergency repair...') cho gói hợp đồng."
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối tự nhiên nhất vào chỗ trống [132].",
+            "optionsVi": {
+              "A": "Ngoài ra, dịch vụ cử thợ sửa khẩn cấp ưu tiên 24 giờ sẽ vẫn nằm trong gói của quý vị mà không mất thêm phí.",
+              "B": "Nhà kho của chúng tôi gần đây đã chuyển đến khu công nghiệp gần sân bay.",
+              "C": "Vui lòng đảm bảo tất cả cửa tầng thượng đều khóa trong các cơn giông lớn.",
+              "D": "Hóa đơn sưởi ấm trên toàn quốc tăng nhẹ trong tháng Giêng."
+            }
+          },
+          "proof": {
+            "explanation": "Câu trước liệt kê lợi ích của việc gia hạn ('lock in last year's rate and include complimentary filter replacements'). Đáp án (A) dùng 'In addition' bổ sung thêm quyền lợi sửa khẩn cấp miễn phí cho cùng 'your plan', nối mượt sang câu hướng dẫn ký gia hạn ở [133].",
+            "evidenceQuote": "we will lock in last year's service rate and include complimentary filter replacements. [132] _______.",
+            "evidenceSentenceId": "p6-s3-01-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Mở rộng trực tiếp danh sách quyền lợi gia hạn với 'In addition' và 'your plan'.",
+            "B": "Loại — Lạc đề sang địa chỉ nhà kho.",
+            "C": "Loại — Lạc đề sang khóa cửa khi có giông.",
+            "D": "Loại — Thông tin vĩ mô không liên quan tới đề nghị gia hạn."
+          },
+          "keyTakeaways": {
+            "formula": "Câu trước nêu quyền lợi A & B → Câu điền dùng 'In addition / Furthermore' bổ sung quyền lợi C",
+            "commonTrap": "Chọn câu có từ 'rooftop' (C) vì thấy chữ 'rooftop' ở cuối đoạn, nhưng nội dung khóa cửa không ăn nhập ưu đãi gia hạn.",
+            "paraphrases": [
+              {
+                "textInPassage": "at no extra cost",
+                "textInAnswer": "without additional fees",
+                "meaningVi": "không mất thêm chi phí"
+              }
+            ]
+          },
+          "applyRule": "Khi câu trước đang chào mời gói dịch vụ kèm ưu đãi, câu điền vào thường dùng 'In addition / Moreover' liệt kê thêm quyền lợi.",
+          "contextBridge": {
+            "beforeCue": "we will lock in last year's service rate and include complimentary filter replacements.",
+            "afterCue": "To accept this renewal offer, please sign the agreement...",
+            "connectorOrRef": "Chỗ trống [132] • In addition (bổ sung quyền lợi)",
+            "logicVi": "Câu (A) nối mạch chào hàng ưu đãi ngay trước bước kêu gọi ký hợp đồng."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-01-q133",
+        "blankNumber": 133,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "attaching",
+          "B": "attached",
+          "C": "attachment",
+          "D": "attach"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Phân từ làm tính từ (the attached agreement)",
+            "signal": "Giữa 'the' và danh từ 'agreement' → hợp đồng ĐƯỢC đính kèm theo email → dùng quá khứ phân từ 'attached'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng từ đúng bổ nghĩa cho 'agreement' tại [133].",
+            "optionsVi": {
+              "A": "đang đính kèm (V-ing chủ động)",
+              "B": "được đính kèm (V3/ed bị động — chuẩn)",
+              "C": "tệp đính kèm (danh từ)",
+              "D": "đính kèm (V0)"
+            }
+          },
+          "proof": {
+            "explanation": "Tài liệu/hợp đồng được đính kèm theo email luôn dùng tính từ phân từ bị động 'the attached agreement / document / file'.",
+            "evidenceQuote": "please sign the [133] _______ agreement and return a scanned copy",
+            "evidenceSentenceId": "p6-s3-01-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — V-ing mang nghĩa chủ động, hợp đồng không tự đính kèm.",
+            "B": "ĐÚNG — 'the attached agreement' = bản hợp đồng đính kèm.",
+            "C": "Loại — Không viết 'the attachment agreement'.",
+            "D": "Loại — V0 không làm tính từ trước danh từ."
+          },
+          "keyTakeaways": {
+            "formula": "the + attached / enclosed / revised + document / agreement / form",
+            "commonTrap": "Nhầm danh từ ghép 'attachment agreement' thay vì tính từ phân từ 'attached'.",
+            "paraphrases": [
+              {
+                "textInPassage": "the attached agreement",
+                "textInAnswer": "the enclosed contract file",
+                "meaningVi": "bản hợp đồng đính kèm"
+              }
+            ]
+          },
+          "applyRule": "Trong email TOEIC, cứ thấy 'the ___ document/form/agreement/invoice' → chốt ngay 'attached' hoặc 'enclosed'.",
+          "contextBridge": {
+            "beforeCue": "To accept this renewal offer, please sign...",
+            "afterCue": "return a scanned copy to my e-mail address.",
+            "connectorOrRef": "Chỗ trống [133] • the attached agreement",
+            "logicVi": "Khách hàng cần ký vào bản hợp đồng đính kèm theo email này."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-01-q134",
+        "blankNumber": 134,
+        "questionType": "Liên từ & Ngữ cảnh",
+        "options": {
+          "A": "Should",
+          "B": "If",
+          "C": "Despite",
+          "D": "Unless"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Liên từ điều kiện 'If + S + would like to V'",
+            "signal": "Sau chỗ trống là 'you would like to add...' (có trợ động từ 'would like') → không dùng đảo ngữ 'Should' ('Should you would like' sai) → chọn 'If'."
+          },
+          "translation": {
+            "questionVi": "Chọn từ nối điều kiện đúng đầu câu [134].",
+            "optionsVi": {
+              "A": "Nếu (đảo ngữ đi với V0 — sai vì phía sau có 'would like')",
+              "B": "Nếu (liên từ điều kiện chuẩn với 'If you would like to...')",
+              "C": "Mặc dù (giới từ + N)",
+              "D": "Trừ khi (ngược nghĩa hoàn toàn)"
+            }
+          },
+          "proof": {
+            "explanation": "Bẫy siêu hay: nhiều thí sinh quen đảo ngữ 'Should you wish...' nhưng ở đây phía sau đã có sẵn 'would like' ('you would like to add'), nên không thể đặt 'Should' trước 'would like'. 'If you would like to...' là cấu trúc duy nhất đúng ngữ pháp.",
+            "evidenceQuote": "[134] _______ you would like to add coverage for the newly renovated rooftop lounge",
+            "evidenceSentenceId": "p6-s3-01-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Bẫy đảo ngữ! 'Should' phải đi với V0 ('Should you wish'), không đi với 'would like'.",
+            "B": "ĐÚNG — 'If you would like to...' chuẩn ngữ pháp và lịch sự trong email thương mại.",
+            "C": "Loại — 'Despite' là giới từ, không đi với mệnh đề.",
+            "D": "Loại — 'Unless' (trừ khi) làm ngược nghĩa câu."
+          },
+          "keyTakeaways": {
+            "formula": "If + you would like to V, I would be happy to V ≠ Should + you + V0 (không có would)",
+            "commonTrap": "Thấy đầu câu email đề nghị báo giá nên chọn vội 'Should' mà quên nhìn cụm 'would like' đứng ngay sau 'you'!",
+            "paraphrases": [
+              {
+                "textInPassage": "If you would like to add coverage",
+                "textInAnswer": "Should you wish to include additional maintenance",
+                "meaningVi": "Nếu quý vị muốn bổ sung hạng mục bảo trì"
+              }
+            ]
+          },
+          "applyRule": "Chỉ chọn đảo ngữ 'Should' khi động từ sau chủ ngữ là V0 nguyên mẫu; nếu thấy 'would like' → chọn ngay 'If'.",
+          "contextBridge": {
+            "beforeCue": "return a scanned copy to my e-mail address.",
+            "afterCue": "I would be happy to prepare a revised quote.",
+            "connectorOrRef": "Chỗ trống [134] • If you would like to...",
+            "logicVi": "Đề xuất mở rộng phạm vi bảo trì nếu khách hàng có nhu cầu cho tầng thượng mới."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-02",
+    "title": "Bài 26 (Memo): Triển khai Hệ thống Đặt phòng Họp Thông minh Tại Trụ sở Chính",
+    "genre": "Memo",
+    "headerMeta": {
+      "from": "IT Operations & Workplace Services",
+      "to": "All Headquarters Personnel",
+      "date": "May 4",
+      "subject": "Launch of Smart Conference Room Booking Displays"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-02-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-02-s1",
+            "en": "Beginning Monday, May 11, touch-screen tablets installed outside all fourteen conference rooms will go live to [135] _______ room scheduling across our headquarters.",
+            "vi": "Bắt đầu từ thứ Hai, ngày 11 tháng Năm, các máy tính bảng cảm ứng lắp bên ngoài toàn bộ mười bốn phòng họp sẽ đi vào hoạt động nhằm [135] _______ việc đặt lịch phòng trên khắp trụ sở chính."
+          },
+          {
+            "id": "p6-s3-02-s2",
+            "en": "Employees may continue booking rooms through the company calendar app, or they can reserve an unoccupied room directly on the doorway tablet.",
+            "vi": "Nhân viên vẫn có thể tiếp tục đặt phòng qua ứng dụng lịch công ty, hoặc đặt trực tiếp một phòng đang trống ngay trên máy tính bảng ngoài cửa."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-02-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-02-s3",
+            "en": "One key feature of the upgraded system is automatic check-in. [136] _______.",
+            "vi": "Một tính năng cốt lõi của hệ thống nâng cấp là điểm danh tự động. [136] _______."
+          },
+          {
+            "id": "p6-s3-02-s4",
+            "en": "This policy is designed to eliminate so-called 'ghost meetings' that leave rooms [137] _______ unavailable when teams actually need space.",
+            "vi": "Chính sách này được thiết kế để xóa bỏ tình trạng 'cuộc họp ma' vốn khiến phòng họp [137] _______ không thể sử dụng khi các nhóm thực sự cần không gian."
+          },
+          {
+            "id": "p6-s3-02-s5",
+            "en": "A brief video guide demonstrating the check-in screen [138] _______ posted on the employee intranet by Friday afternoon.",
+            "vi": "Một video hướng dẫn ngắn minh họa màn hình điểm danh [138] _______ được đăng tải lên mạng nội bộ nhân viên trước chiều thứ Sáu."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-02-q135",
+        "blankNumber": 135,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "streamline",
+          "B": "suspend",
+          "C": "speculate",
+          "D": "subscribe"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ vựng công nghệ/vận hành ('streamline' = tối ưu hóa, tinh gọn)",
+            "signal": "Lắp bảng cảm ứng đặt phòng họp nhằm 'tinh gọn / hợp lý hóa' quy trình đặt phòng → 'streamline'."
+          },
+          "translation": {
+            "questionVi": "Chọn động từ phù hợp mục đích triển khai thiết bị mới tại [135].",
+            "optionsVi": {
+              "A": "tinh gọn / tối ưu hóa (streamline a process / scheduling)",
+              "B": "tạm đình chỉ (suspend)",
+              "C": "suy đoán / đầu cơ (speculate)",
+              "D": "đăng ký theo dõi (subscribe to)"
+            }
+          },
+          "proof": {
+            "explanation": "Mục đích của việc lắp bảng đặt phòng thông minh là làm cho quy trình đặt lịch phòng trở nên nhanh gọn, hiệu quả hơn → 'streamline room scheduling'.",
+            "evidenceQuote": "touch-screen tablets ... will go live to [135] _______ room scheduling",
+            "evidenceSentenceId": "p6-s3-02-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'streamline' là từ vựng tủ ETS khi nói về tối ưu hóa quy trình bằng công nghệ.",
+            "B": "Loại — 'suspend' (tạm ngưng) trái mục đích.",
+            "C": "Loại — 'speculate' (suy đoán) là nội động từ, sai nghĩa.",
+            "D": "Loại — 'subscribe' đi với 'to', sai nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "streamline + operations / scheduling / workflows / procedures",
+            "commonTrap": "Không nắm nghĩa của 'streamline' (= make faster and simpler).",
+            "paraphrases": [
+              {
+                "textInPassage": "streamline room scheduling",
+                "textInAnswer": "simplify meeting room reservations",
+                "meaningVi": "tinh gọn việc đặt lịch phòng"
+              }
+            ]
+          },
+          "applyRule": "Trong bài đọc về phần mềm/thiết bị văn phòng mới, 'streamline + quy trình' hầu như luôn là đáp án đúng.",
+          "contextBridge": {
+            "beforeCue": "Subject: Launch of Smart Conference Room Booking Displays",
+            "afterCue": "Employees may continue booking rooms through the company calendar app...",
+            "connectorOrRef": "Chỗ trống [135] • streamline scheduling",
+            "logicVi": "Thiết bị mới được lắp đặt nhằm tinh gọn thao tác đặt phòng họp."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-02-q136",
+        "blankNumber": 136,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "If no one taps 'Confirm Arrival' within ten minutes of a meeting's start time, the room will automatically be released for others.",
+          "B": "All conference rooms on the fourth floor were repainted over the weekend.",
+          "C": "Tablets must be returned to the IT equipment desk before employees leave on business trips.",
+          "D": "Several managers have requested additional whiteboards for the training wing."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Giải thích cơ chế của 'automatic check-in' và mở đường cho 'This policy')",
+            "signal": "Câu trước nhắc 'automatic check-in', câu sau nhắc 'This policy is designed to eliminate ghost meetings' → [136] phải giải thích quy tắc check-in tự động hủy phòng nếu không ai đến!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu giải thích chính xác cơ chế tại [136].",
+            "optionsVi": {
+              "A": "Nếu không ai nhấn 'Xác nhận có mặt' trong vòng mười phút kể từ giờ bắt đầu cuộc họp, phòng sẽ tự động được nhả ra cho người khác.",
+              "B": "Tất cả phòng họp ở tầng bốn đã được sơn lại vào cuối tuần.",
+              "C": "Máy tính bảng phải được trả về bàn thiết bị CNTT trước khi nhân viên đi công tác.",
+              "D": "Một số quản lý đã yêu cầu thêm bảng trắng cho khu đào tạo."
+            }
+          },
+          "proof": {
+            "explanation": "Câu [136] nằm giữa 'automatic check-in' (tên tính năng) và 'This policy is designed to eliminate ghost meetings' (mục đích của quy định đó). Chỉ (A) giải thích cơ chế xác nhận trong 10 phút và tự động nhả phòng khi không có người họp.",
+            "evidenceQuote": "One key feature of the upgraded system is automatic check-in. [136] _______.",
+            "evidenceSentenceId": "p6-s3-02-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Giải thích trọn vẹn 'automatic check-in' và là tiền đề trực tiếp cho 'This policy' (xóa cuộc họp ma).",
+            "B": "Loại — Sơn lại tầng 4 không liên quan tới check-in.",
+            "C": "Loại — Bảng gắn cố định ngoài cửa phòng, không phải máy mượn đi công tác.",
+            "D": "Loại — Yêu cầu bảng trắng lạc đề."
+          },
+          "keyTakeaways": {
+            "formula": "Câu trước nêu tên tính năng → Câu điền giải thích cơ chế → Câu sau quy chiếu bằng 'This policy / This feature'",
+            "commonTrap": "Thấy chữ 'Tablets' ở (C) tưởng khớp bài nhưng sai hẳn ngữ cảnh thiết bị gắn cửa.",
+            "paraphrases": [
+              {
+                "textInPassage": "automatically be released for others",
+                "textInAnswer": "become open for another team to book",
+                "meaningVi": "tự động nhả phòng cho nhóm khác"
+              }
+            ]
+          },
+          "applyRule": "Khi câu sau bắt đầu bằng 'This policy / This rule', hãy tìm câu giải thích cụ thể quy định đó ở đáp án.",
+          "contextBridge": {
+            "beforeCue": "One key feature of the upgraded system is automatic check-in.",
+            "afterCue": "This policy is designed to eliminate so-called 'ghost meetings'...",
+            "connectorOrRef": "Chỗ trống [136] • Cơ chế tự nhả phòng sau 10 phút",
+            "logicVi": "Giải thích cách check-in hoạt động và nối thẳng sang cụm 'This policy' ở câu kế tiếp."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-02-q137",
+        "blankNumber": 137,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "unnecessary",
+          "B": "unnecessarily",
+          "C": "necessity",
+          "D": "necessitate"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ loại (Trạng từ bổ nghĩa cho tính từ 'unavailable')",
+            "signal": "Cấu trúc 'leave + rooms + ___ + unavailable (Adj)' → cần TRẠNG TỪ bổ nghĩa cho tính từ 'unavailable' → 'unnecessarily'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng từ loại đúng đứng trước tính từ 'unavailable' tại [137].",
+            "optionsVi": {
+              "A": "không cần thiết (tính từ)",
+              "B": "một cách không cần thiết / vô ích (trạng từ — chuẩn)",
+              "C": "sự cần thiết (danh từ)",
+              "D": "đòi hỏi phải có (động từ)"
+            }
+          },
+          "proof": {
+            "explanation": "Trong cụm 'leave rooms [___] unavailable', tính từ bổ ngữ đã là 'unavailable'. Để bổ nghĩa cho tính từ 'unavailable' (bị khóa không thể dùng một cách không cần thiết), phải chọn trạng từ 'unnecessarily'.",
+            "evidenceQuote": "leave rooms [137] _______ unavailable when teams actually need space",
+            "evidenceSentenceId": "p6-s3-02-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Tính từ không đứng trước bổ nghĩa mức độ cho tính từ 'unavailable'.",
+            "B": "ĐÚNG — 'unnecessarily unavailable' (bị bỏ trống không dùng được một cách lãng phí).",
+            "C": "Loại — Danh từ sai ngữ pháp.",
+            "D": "Loại — Động từ sai ngữ pháp."
+          },
+          "keyTakeaways": {
+            "formula": "leave + O + [Adv (-ly)] + [Adj]",
+            "commonTrap": "Thấy 'leave + O + ___' chọn ngay tính từ 'unnecessary' mà không liếc thấy tính từ 'unavailable' đã có sẵn ngay phía sau!",
+            "paraphrases": [
+              {
+                "textInPassage": "leave rooms unnecessarily unavailable",
+                "textInAnswer": "keep spaces needlessly blocked",
+                "meaningVi": "khiến phòng bị khóa một cách không cần thiết"
+              }
+            ]
+          },
+          "applyRule": "Luôn kiểm tra từ đứng NGAY SAU chỗ trống! Nếu đã có tính từ ('unavailable') → chọn TRẠNG TỪ.",
+          "contextBridge": {
+            "beforeCue": "eliminate so-called 'ghost meetings'",
+            "afterCue": "when teams actually need space.",
+            "connectorOrRef": "Chỗ trống [137] • Adv + Adj (unnecessarily unavailable)",
+            "logicVi": "Các cuộc họp ma khiến phòng bị giữ chỗ không thể sử dụng một cách vô ích."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-02-q138",
+        "blankNumber": 138,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "will be",
+          "B": "was",
+          "C": "has",
+          "D": "is being"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Thì Tương lai đơn bị động với 'by Friday afternoon' (Email ngày May 4 → triển khai May 11)",
+            "signal": "Ngày viết memo là May 4 (thứ Hai), video hướng dẫn sẽ được đăng trước chiều thứ Sáu ('by Friday afternoon') + 'posted' → bị động tương lai 'will be'."
+          },
+          "translation": {
+            "questionVi": "Chọn trợ động từ chia thì & thể đúng tại [138].",
+            "optionsVi": {
+              "A": "sẽ được (bị động tương lai đơn — chuẩn với 'by Friday afternoon')",
+              "B": "đã được (quá khứ đơn — mâu thuẫn ngữ cảnh chưa ra mắt)",
+              "C": "đã (thiếu 'been' để tạo bị động trước 'posted')",
+              "D": "đang được (không khớp hạn chót 'by Friday afternoon')"
+            }
+          },
+          "proof": {
+            "explanation": "Memo được gửi vào đầu tuần (May 4) thông báo hệ thống bắt đầu hoạt động tuần sau (May 11), nên video hướng dẫn 'sẽ được đăng trước chiều thứ Sáu' ('will be posted by Friday afternoon').",
+            "evidenceQuote": "A brief video guide demonstrating the check-in screen [138] _______ posted on the employee intranet by Friday afternoon.",
+            "evidenceSentenceId": "p6-s3-02-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'will be posted by Friday afternoon' khớp thời điểm tương lai và thể bị động.",
+            "B": "Loại — Video chưa được đăng ở quá khứ.",
+            "C": "Loại — 'has posted' là chủ động (video không tự đăng mình).",
+            "D": "Loại — 'is being posted' không đi với hạn chót tương lai 'by Friday afternoon'."
+          },
+          "keyTakeaways": {
+            "formula": "S (vật) + will be + V3/ed + by [mốc tương lai]",
+            "commonTrap": "Thấy 'posted' chọn 'has' vì quên mất thiếu 'been' cho thể bị động.",
+            "paraphrases": [
+              {
+                "textInPassage": "will be posted ... by Friday afternoon",
+                "textInAnswer": "will go online no later than Friday",
+                "meaningVi": "sẽ được đăng tải trước chiều thứ Sáu"
+              }
+            ]
+          },
+          "applyRule": "Trong memo thông báo kế hoạch sắp triển khai + 'by [ngày tương lai]' → luôn ưu tiên bị động tương lai 'will be + V3/ed'.",
+          "contextBridge": {
+            "beforeCue": "Beginning Monday, May 11, touch-screen tablets will go live...",
+            "afterCue": "posted on the employee intranet by Friday afternoon.",
+            "connectorOrRef": "Chỗ trống [138] • will be posted",
+            "logicVi": "Video hướng dẫn sẽ được đưa lên mạng nội bộ trước thứ Sáu để nhân viên xem trước ngày 11/5."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-03",
+    "title": "Bài 27 (Notice): Thông báo Bảo trì Thang máy Chở hàng và Khu vực Bốc dỡ",
+    "genre": "Notice",
+    "headerMeta": {
+      "from": "Oakridge Tower Property Management",
+      "to": "All Commercial Tenants and Delivery Couriers",
+      "date": "June 2",
+      "subject": "Temporary Closure of Freight Elevator B"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-03-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-03-s1",
+            "en": "Please be advised that Freight Elevator B will be taken out of [139] _______ from 7:00 A.M. on Saturday, June 6, until 6:00 P.M. on Sunday, June 7, for mandatory cable inspection.",
+            "vi": "Xin lưu ý rằng Thang máy Chở hàng B sẽ tạm ngừng [139] _______ từ 7:00 sáng thứ Bảy ngày 6/6 đến 6:00 chiều Chủ Nhật ngày 7/6 để kiểm tra cáp bắt buộc."
+          },
+          {
+            "id": "p6-s3-03-s2",
+            "en": "During this maintenance window, Freight Elevator A will remain operational for all deliveries and equipment moves.",
+            "vi": "Trong khung thời gian bảo trì này, Thang máy Chở hàng A sẽ vẫn hoạt động phục vụ mọi hoạt động giao hàng và di chuyển thiết bị."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-03-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-03-s3",
+            "en": "[140] _______, tenants expecting large shipments over the weekend are asked to reserve a loading dock slot at least 24 hours in advance.",
+            "vi": "[140] _______, các khách thuê dự kiến nhận lô hàng lớn vào cuối tuần được đề nghị đặt trước khung giờ bến bốc dỡ ít nhất 24 giờ."
+          },
+          {
+            "id": "p6-s3-03-s4",
+            "en": "Reservations can be submitted through the tenant portal or by calling the security desk. [141] _______.",
+            "vi": "Yêu cầu đặt lịch có thể gửi qua cổng thông tin khách thuê hoặc gọi tới bàn an ninh. [141] _______."
+          },
+          {
+            "id": "p6-s3-03-s5",
+            "en": "We sincerely appreciate your patience and [142] _______ as we complete these essential safety upgrades.",
+            "vi": "Chúng tôi chân thành cảm ơn sự kiên nhẫn và [142] _______ của quý vị trong lúc chúng tôi hoàn tất các hạng mục nâng cấp an toàn thiết yếu này."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-03-q139",
+        "blankNumber": 139,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "service",
+          "B": "order",
+          "C": "reach",
+          "D": "stock"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Collocation bảo trì thiết bị ('take sth out of service' = tạm ngừng vận hành)",
+            "signal": "Cụm cố định trong thông báo bảo trì tòa nhà: 'be taken out of service' (tạm ngừng hoạt động để bảo trì)."
+          },
+          "translation": {
+            "questionVi": "Chọn danh từ ghép đúng với 'taken out of ___' tại [139].",
+            "optionsVi": {
+              "A": "hoạt động / phục vụ — 'taken out of service' = tạm ngừng vận hành (chuẩn)",
+              "B": "hỏng hóc — dùng 'be out of order' (không dùng 'taken out of order')",
+              "C": "tầm với — 'out of reach'",
+              "D": "hết hàng — 'out of stock'"
+            }
+          },
+          "proof": {
+            "explanation": "Trong các thông báo bảo trì thang máy, tàu điện hoặc máy móc, cụm chủ động/bị động chuẩn là 'take [equipment] out of service' (= temporarily shut down for maintenance).",
+            "evidenceQuote": "Freight Elevator B will be taken out of [139] _______ from 7:00 A.M.",
+            "evidenceSentenceId": "p6-s3-03-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'be taken out of service' = được đưa ra khỏi diện vận hành để bảo trì.",
+            "B": "Loại — 'out of order' chỉ tình trạng tự bị hỏng, không đi với động từ 'taken'.",
+            "C": "Loại — 'out of reach' (ngoài tầm với) sai ngữ cảnh.",
+            "D": "Loại — 'out of stock' (hết hàng) dùng trong bán lẻ."
+          },
+          "keyTakeaways": {
+            "formula": "take [equipment/elevator/vehicle] out of service = tạm ngưng vận hành để bảo trì",
+            "commonTrap": "Thấy chữ 'elevator' + 'out of' liền chọn vội 'order' (out of order) mà quên kiểm tra động từ 'taken' đứng trước!",
+            "paraphrases": [
+              {
+                "textInPassage": "will be taken out of service",
+                "textInAnswer": "will be temporarily shut down",
+                "meaningVi": "sẽ tạm ngừng vận hành"
+              }
+            ]
+          },
+          "applyRule": "Phân biệt: tự hỏng → 'be out of order'; chủ động ngắt để bảo trì → 'be taken out of service'.",
+          "contextBridge": {
+            "beforeCue": "Subject: Temporary Closure of Freight Elevator B",
+            "afterCue": "for mandatory cable inspection.",
+            "connectorOrRef": "Chỗ trống [139] • taken out of service",
+            "logicVi": "Ban quản lý chủ động ngắt thang máy B cuối tuần để kiểm tra cáp an toàn."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-03-q140",
+        "blankNumber": 140,
+        "questionType": "Liên từ & Ngữ cảnh",
+        "options": {
+          "A": "However",
+          "B": "Therefore",
+          "C": "Otherwise",
+          "D": "Meanwhile"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Trạng từ liên kết chỉ hệ quả ('Therefore' = Do đó)",
+            "signal": "Chỉ còn 1 thang máy A hoạt động cho mọi đơn hàng → DO ĐÓ khách có lô hàng lớn cần đặt khung giờ trước 24 tiếng → 'Therefore'."
+          },
+          "translation": {
+            "questionVi": "Chọn trạng từ liên kết hợp logic nhất đầu câu [140].",
+            "optionsVi": {
+              "A": "Tuy nhiên (đối lập)",
+              "B": "Do đó / Vì vậy (hệ quả — chuẩn)",
+              "C": "Nếu không thì (điều kiện ngược)",
+              "D": "Trong khi đó (song song)"
+            }
+          },
+          "proof": {
+            "explanation": "Vì Thang B đóng và mọi hoạt động giao nhận đều dồn sang Thang A, hệ quả tất yếu là khách nhận hàng lớn phải đặt lịch bến bốc dỡ trước 24 giờ để tránh ùn tắc → 'Therefore'.",
+            "evidenceQuote": "[140] _______, tenants expecting large shipments over the weekend are asked to reserve a loading dock slot",
+            "evidenceSentenceId": "p6-s3-03-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không có sự đối lập giữa việc dồn sang Thang A và việc cần đặt lịch trước.",
+            "B": "ĐÚNG — 'Therefore' nối quan hệ nguyên nhân → hướng dẫn hành động hợp lý nhất.",
+            "C": "Loại — 'Otherwise' không khớp vì câu trước không phải lời khuyên hay điều kiện.",
+            "D": "Loại — 'Meanwhile' chỉ hai hành động xảy ra đồng thời không nhấn hệ quả."
+          },
+          "keyTakeaways": {
+            "formula": "[Tình huống hạn chế tài nguyên]. Therefore / Consequently, [yêu cầu đặt lịch/chuẩn bị trước].",
+            "commonTrap": "Nhầm chọn 'However' vì thấy câu trước có 'remain operational' tưởng hai vế trái nghĩa.",
+            "paraphrases": [
+              {
+                "textInPassage": "Therefore, tenants ... are asked to reserve",
+                "textInAnswer": "As a result, advance dock booking is requested",
+                "meaningVi": "Do đó khách thuê được đề nghị đặt lịch trước"
+              }
+            ]
+          },
+          "applyRule": "Khi câu trước nêu giới hạn công suất (chỉ còn 1 thang/lối đi) và câu sau đưa hướng dẫn đăng ký trước → chọn ngay 'Therefore / Consequently'.",
+          "contextBridge": {
+            "beforeCue": "Freight Elevator A will remain operational for all deliveries...",
+            "afterCue": "tenants expecting large shipments ... are asked to reserve a loading dock slot",
+            "connectorOrRef": "Chỗ trống [140] • Therefore (hệ quả)",
+            "logicVi": "Do toàn bộ lượt giao hàng dồn vào 1 thang máy nên cần đặt chỗ bến bốc dỡ trước."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-03-q141",
+        "blankNumber": 141,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Unscheduled commercial trucks arriving without a confirmed time slot may experience delays of up to one hour.",
+          "B": "The building's underground parking rates will remain unchanged next quarter.",
+          "C": "A new coffee kiosk is scheduled to open beside the main lobby entrance.",
+          "D": "Tenants should recycle cardboard boxes in the blue bins on the basement level."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Nêu hậu quả nếu không đặt lịch bến bốc dỡ)",
+            "signal": "Câu trước hướng dẫn cách đặt lịch ('Reservations can be submitted...') → [141] nhấn mạnh nếu xe tải thương mại đến mà KHÔNG đặt lịch trước thì có thể phải chờ tới 1 giờ."
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối mạch logic nhất tại [141].",
+            "optionsVi": {
+              "A": "Các xe tải thương mại không đặt lịch trước đến mà chưa có khung giờ xác nhận có thể gặp chậm trễ lên tới một giờ.",
+              "B": "Giá đỗ xe hầm của tòa nhà sẽ giữ nguyên trong quý tới.",
+              "C": "Một quầy cà phê mới dự kiến khai trương bên cạnh lối vào sảnh chính.",
+              "D": "Khách thuê nên tái chế thùng bìa cứng vào thùng màu xanh ở tầng hầm."
+            }
+          },
+          "proof": {
+            "explanation": "Mạch đoạn 2 tập trung hoàn toàn vào việc đặt lịch bến bốc dỡ ('reserve a loading dock slot', 'Reservations can be submitted'). Đáp án (A) quy chiếu trực tiếp 'Unscheduled commercial trucks arriving without a confirmed time slot', củng cố lý do cần đặt trước.",
+            "evidenceQuote": "Reservations can be submitted through the tenant portal or by calling the security desk. [141] _______.",
+            "evidenceSentenceId": "p6-s3-03-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Nêu hệ quả trực tiếp đối với xe không đặt lịch ('without a confirmed time slot').",
+            "B": "Loại — Giá gửi xe không liên quan đến bảo trì thang hàng.",
+            "C": "Loại — Quầy cà phê ở sảnh lạc đề.",
+            "D": "Loại — Tái chế bìa các-tông lạc đề."
+          },
+          "keyTakeaways": {
+            "formula": "Hướng dẫn đặt lịch (Reservations) → Cảnh báo hệ quả nếu không đặt (Unscheduled ... without a confirmed slot)",
+            "commonTrap": "Không có bẫy từ vựng khó, chỉ cần bám đúng chủ đề 'loading dock reservations'.",
+            "paraphrases": [
+              {
+                "textInPassage": "without a confirmed time slot",
+                "textInAnswer": "without an advance reservation",
+                "meaningVi": "không có khung giờ đặt trước"
+              }
+            ]
+          },
+          "applyRule": "Trong thông báo tòa nhà, câu sau phần hướng dẫn đăng ký thường nêu lưu ý/hậu quả cho trường hợp chưa đăng ký.",
+          "contextBridge": {
+            "beforeCue": "Reservations can be submitted through the tenant portal or by calling the security desk.",
+            "afterCue": "We sincerely appreciate your patience...",
+            "connectorOrRef": "Chỗ trống [141] • Hệ quả khi không đặt lịch",
+            "logicVi": "Cảnh báo chậm trễ nếu xe tải không đặt lịch trước, khép lại phần hướng dẫn trước lời cảm ơn cuối thông báo."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-03-q142",
+        "blankNumber": 142,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "cooperate",
+          "B": "cooperative",
+          "C": "cooperation",
+          "D": "cooperatively"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Cấu trúc song song danh từ ('patience and cooperation')",
+            "signal": "Liên từ 'and' nối hai danh từ cùng sở hữu của 'your': 'your patience (N) and ___ (N)' → chọn danh từ 'cooperation'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng từ loại song song với 'patience' tại [142].",
+            "optionsVi": {
+              "A": "hợp tác (động từ)",
+              "B": "có tinh thần hợp tác (tính từ)",
+              "C": "sự hợp tác (danh từ — chuẩn)",
+              "D": "một cách hợp tác (trạng từ)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm câu kết kinh điển của mọi thông báo bảo trì TOEIC: 'We appreciate your patience and cooperation' (cả hai đều là danh từ đứng sau tính từ sở hữu 'your').",
+            "evidenceQuote": "We sincerely appreciate your patience and [142] _______ as we complete these essential safety upgrades.",
+            "evidenceSentenceId": "p6-s3-03-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Động từ không song song với danh từ 'patience'.",
+            "B": "Loại — Tính từ không đứng một mình song song với danh từ sau 'your'.",
+            "C": "ĐÚNG — 'your patience and cooperation' là collocation kinh điển cuối thông báo.",
+            "D": "Loại — Trạng từ sai vị trí danh từ."
+          },
+          "keyTakeaways": {
+            "formula": "appreciate your patience / understanding and cooperation (N + and + N)",
+            "commonTrap": "Đọc nhanh dễ nhầm 'cooperative' nhưng 'your patience and [N]' đòi hỏi danh từ.",
+            "paraphrases": [
+              {
+                "textInPassage": "appreciate your patience and cooperation",
+                "textInAnswer": "thank you for bearing with us",
+                "meaningVi": "cảm ơn sự kiên nhẫn và hợp tác"
+              }
+            ]
+          },
+          "applyRule": "Cứ thấy cấu trúc 'your + [N] + and + ___' → 100% chọn DANH TỪ để đảm bảo cấu trúc song song.",
+          "contextBridge": {
+            "beforeCue": "We sincerely appreciate your patience and...",
+            "afterCue": "as we complete these essential safety upgrades.",
+            "connectorOrRef": "Chỗ trống [142] • Song song danh từ",
+            "logicVi": "Kết thư chuẩn mực cảm ơn sự kiên nhẫn và hợp tác của khách thuê."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-04",
+    "title": "Bài 28 (Advertisement): Quảng cáo Dịch vụ In ấn Nhanh & Bao bì Xanh GreenPrint Studio",
+    "genre": "Advertisement",
+    "headerMeta": {
+      "from": "GreenPrint Commercial Studio",
+      "to": "Local Retailers & Event Organizers",
+      "date": "April 18",
+      "subject": "Eco-Friendly Packaging & Same-Day Commercial Printing"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-04-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-04-s1",
+            "en": "Looking for crisp promotional materials that reflect your brand's commitment [143] _______ sustainability?",
+            "vi": "Bạn đang tìm kiếm ấn phẩm quảng bá sắc nét thể hiện cam kết của thương hiệu [143] _______ sự phát triển bền vững?"
+          },
+          {
+            "id": "p6-s3-04-s2",
+            "en": "GreenPrint Studio uses 100% recycled paper stocks and soy-based inks to produce brochures, banners, and custom retail boxes with vivid color accuracy.",
+            "vi": "GreenPrint Studio sử dụng 100% giấy tái chế và mực gốc đậu nành để sản xuất tờ rơi, biểu ngữ và hộp bán lẻ theo yêu cầu với độ chuẩn màu sống động."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-04-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-04-s3",
+            "en": "Whether you need 500 trade-show flyers or 50,000 product cartons, our automated presses deliver consistent quality with turnaround times as [144] _______ as 24 hours.",
+            "vi": "Dù bạn cần 500 tờ rơi hội chợ hay 50.000 hộp sản phẩm, hệ thống máy in tự động của chúng tôi vẫn mang lại chất lượng đồng đều với thời gian hoàn thành [144] _______ chỉ 24 giờ."
+          },
+          {
+            "id": "p6-s3-04-s4",
+            "en": "[145] _______.",
+            "vi": "[145] _______."
+          },
+          {
+            "id": "p6-s3-04-s5",
+            "en": "Place your first online order before May 31 using promo code GREEN20 to [146] _______ a 20 percent discount on design setup and printing.",
+            "vi": "Hãy đặt đơn hàng trực tuyến đầu tiên trước ngày 31 tháng Năm kèm mã khuyến mãi GREEN20 để [146] _______ mức giảm 20 phần trăm cho phí thiết kế khuôn và in ấn."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-04-q143",
+        "blankNumber": 143,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "to",
+          "B": "for",
+          "C": "with",
+          "D": "at"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Giới từ đi với danh từ ('commitment to + N/V-ing')",
+            "signal": "Danh từ 'commitment' (sự cam kết với) luôn đi cố định với giới từ 'to' → 'commitment to sustainability'."
+          },
+          "translation": {
+            "questionVi": "Chọn giới từ đi chuẩn với 'commitment' tại [143].",
+            "optionsVi": {
+              "A": "đối với — 'commitment to sth' (chuẩn)",
+              "B": "cho (không đi cố định với 'commitment' như 'to')",
+              "C": "với (sai collocation)",
+              "D": "tại (sai hoàn toàn)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm giới từ cố định cực hay ra trong TOEIC: 'commitment to + N / V-ing' (tương tự 'dedication to', 'devotion to').",
+            "evidenceQuote": "reflect your brand's commitment [143] _______ sustainability?",
+            "evidenceSentenceId": "p6-s3-04-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'commitment to sustainability' = cam kết hướng tới tính bền vững.",
+            "B": "Loại — Không dùng 'commitment for'.",
+            "C": "Loại — Không dùng 'commitment with'.",
+            "D": "Loại — Sai nghĩa hoàn toàn."
+          },
+          "keyTakeaways": {
+            "formula": "commitment / dedication / devotion + to + N / V-ing",
+            "commonTrap": "Dịch 'cam kết cho sự bền vững' rồi chọn nhầm 'for'.",
+            "paraphrases": [
+              {
+                "textInPassage": "commitment to sustainability",
+                "textInAnswer": "dedication to eco-friendly practices",
+                "meaningVi": "cam kết với sự bền vững"
+              }
+            ]
+          },
+          "applyRule": "Thấy danh từ 'commitment / dedication / contribution / access' → giới từ đi kèm chuẩn ETS luôn là 'to'.",
+          "contextBridge": {
+            "beforeCue": "Looking for crisp promotional materials...",
+            "afterCue": "GreenPrint Studio uses 100% recycled paper stocks...",
+            "connectorOrRef": "Chỗ trống [143] • commitment to",
+            "logicVi": "Mở đầu quảng cáo nhấn mạnh cam kết phát triển bền vững của thương hiệu."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-04-q144",
+        "blankNumber": 144,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "short",
+          "B": "shorter",
+          "C": "shortest",
+          "D": "shortly"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — So sánh bằng 'as + adj nguyên thể + as' ('as short as 24 hours')",
+            "signal": "Kẹp giữa cặp 'as ___ as' + bổ nghĩa cho danh từ 'turnaround times' → dùng tính từ nguyên thể 'short'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng tính từ đúng trong cấu trúc 'as ___ as' tại [144].",
+            "optionsVi": {
+              "A": "ngắn (tính từ nguyên thể — chuẩn 'as short as')",
+              "B": "ngắn hơn (so sánh hơn — sai giữa 'as ... as')",
+              "C": "ngắn nhất (so sánh nhất — sai)",
+              "D": "chẳng bao lâu nữa (trạng từ thời gian — sai nghĩa và từ loại)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm 'turnaround times as short as 24 hours' (thời gian hoàn tất ngắn chỉ 24 giờ) dùng cấu trúc 'as + Adj (nguyên thể) + as' để nhấn mạnh tốc độ cực nhanh.",
+            "evidenceQuote": "turnaround times as [144] _______ as 24 hours",
+            "evidenceSentenceId": "p6-s3-04-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'as short as 24 hours' (ngắn chỉ 24 giờ) chuẩn cấu trúc 'as + adj + as'.",
+            "B": "Loại — Không dùng dạng so sánh hơn giữa 'as ... as'.",
+            "C": "Loại — Không dùng dạng so sánh nhất giữa 'as ... as'.",
+            "D": "Loại — 'shortly' nghĩa 'sắp tới / chẳng mấy chốc', sai cả nghĩa lẫn từ loại."
+          },
+          "keyTakeaways": {
+            "formula": "turnaround times / delivery times + as short as / as fast as + [thời gian]",
+            "commonTrap": "Chọn nhầm trạng từ 'shortly' vì nghĩ nó là trạng từ của 'short'.",
+            "paraphrases": [
+              {
+                "textInPassage": "turnaround times as short as 24 hours",
+                "textInAnswer": "completion within a single day",
+                "meaningVi": "thời gian hoàn thành chỉ 24 giờ"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'as ___ as' trong câu quảng cáo dịch vụ → luôn chọn tính từ/trạng từ nguyên thể (short, low, fast, quick).",
+          "contextBridge": {
+            "beforeCue": "our automated presses deliver consistent quality...",
+            "afterCue": "Place your first online order before May 31...",
+            "connectorOrRef": "Chỗ trống [144] • as short as 24 hours",
+            "logicVi": "Nhấn mạnh tốc độ giao hàng siêu nhanh chỉ trong 24 giờ."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-04-q145",
+        "blankNumber": 145,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Our in-house graphic designers also provide complimentary file checks to catch formatting errors before printing begins.",
+          "B": "Paper mills across northern Europe experienced mild rain this spring.",
+          "C": "Please remember to turn off office printers before leaving for the weekend.",
+          "D": "Our accounting office is closed on national holidays."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Bổ sung giá trị dịch vụ thiết kế nối sang 'design setup and printing')",
+            "signal": "Câu sau [145] nhắc ưu đãi 'discount on design setup and printing' → [145] giới thiệu đội ngũ thiết kế đồ họa nội bộ kiểm tra file miễn phí trước khi in!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối hợp lý nhất giữa tốc độ in và ưu đãi thiết kế/in ấn tại [145].",
+            "optionsVi": {
+              "A": "Các nhà thiết kế đồ họa nội bộ của chúng tôi còn hỗ trợ kiểm tra tệp miễn phí để phát hiện lỗi định dạng trước khi bắt đầu in.",
+              "B": "Các nhà máy giấy ở Bắc Âu có mưa nhẹ vào mùa xuân này.",
+              "C": "Vui lòng nhớ tắt máy in văn phòng trước khi nghỉ cuối tuần.",
+              "D": "Phòng kế toán của chúng tôi đóng cửa vào các ngày lễ quốc gia."
+            }
+          },
+          "proof": {
+            "explanation": "Câu trước quảng bá năng lực máy in ('automated presses'), câu sau tung mã giảm giá cho cả 'design setup and printing'. Đáp án (A) giới thiệu dịch vụ 'in-house graphic designers' dùng từ nối 'also', tạo cầu nối cực mượt sang câu khuyến mãi cuối bài.",
+            "evidenceQuote": "turnaround times as short as 24 hours. [145] _______.",
+            "evidenceSentenceId": "p6-s3-04-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Bổ sung dịch vụ thiết kế kiểm tra file miễn phí, ăn khớp hoàn hảo với 'design setup' ở câu sau.",
+            "B": "Loại — Thời tiết ở Bắc Âu lạc đề.",
+            "C": "Loại — Tắt máy in văn phòng lạc đề.",
+            "D": "Loại — Giờ nghỉ phòng kế toán không hợp bài quảng cáo."
+          },
+          "keyTakeaways": {
+            "formula": "Quảng cáo: Nêu ưu điểm sản xuất (presses) → Bổ sung dịch vụ hỗ trợ (designers also provide...) → Kêu gọi đặt hàng khuyến mãi (promo code)",
+            "commonTrap": "Bỏ qua manh mối 'design setup' ở câu kế tiếp khiến mất điểm kết nối chủ đề.",
+            "paraphrases": [
+              {
+                "textInPassage": "provide complimentary file checks",
+                "textInAnswer": "review artwork free of charge",
+                "meaningVi": "kiểm tra tệp thiết kế miễn phí"
+              }
+            ]
+          },
+          "applyRule": "Đọc cả câu TRƯỚC lẫn câu SAU chỗ trống điền câu để bắt các từ khóa móc nối (ở đây là 'graphic designers' → 'design setup').",
+          "contextBridge": {
+            "beforeCue": "turnaround times as short as 24 hours.",
+            "afterCue": "discount on design setup and printing.",
+            "connectorOrRef": "Chỗ trống [145] • Cầu nối 'designers → design setup'",
+            "logicVi": "Giới thiệu đội thiết kế nội bộ trước khi đưa ra ưu đãi giảm 20% phí thiết kế & in."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-04-q146",
+        "blankNumber": 146,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "receive",
+          "B": "remove",
+          "C": "resolve",
+          "D": "restore"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Collocation khuyến mãi ('receive a 20 percent discount')",
+            "signal": "Động từ đi với tân ngữ 'a 20 percent discount' (nhận mức giảm giá 20%) → chọn 'receive'."
+          },
+          "translation": {
+            "questionVi": "Chọn động từ đúng kết hợp với 'a 20 percent discount' tại [146].",
+            "optionsVi": {
+              "A": "nhận được (receive a discount — chuẩn)",
+              "B": "gỡ bỏ (remove)",
+              "C": "giải quyết (resolve an issue)",
+              "D": "khôi phục (restore)"
+            }
+          },
+          "proof": {
+            "explanation": "Khi khách hàng nhập mã giảm giá ('using promo code GREEN20'), khách hàng sẽ 'nhận được mức giảm giá 20%' → 'receive a 20 percent discount'.",
+            "evidenceQuote": "using promo code GREEN20 to [146] _______ a 20 percent discount",
+            "evidenceSentenceId": "p6-s3-04-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'receive a discount' (nhận chiết khấu/giảm giá) là collocation chuẩn mực.",
+            "B": "Loại — 'remove a discount' (bỏ giảm giá) ngược nghĩa quảng cáo.",
+            "C": "Loại — 'resolve' đi với problem/dispute.",
+            "D": "Loại — 'restore' nghĩa khôi phục."
+          },
+          "keyTakeaways": {
+            "formula": "receive / enjoy / qualify for + a [X]% discount",
+            "commonTrap": "Bốn động từ đều bắt đầu bằng 're-' dễ nhìn nhầm nếu làm quá nhanh.",
+            "paraphrases": [
+              {
+                "textInPassage": "receive a 20 percent discount",
+                "textInAnswer": "save twenty percent",
+                "meaningVi": "nhận mức giảm giá 20%"
+              }
+            ]
+          },
+          "applyRule": "Thấy 'using promo code ... to ___ a discount' → chọn ngay 'receive' hoặc 'claim / unlock'.",
+          "contextBridge": {
+            "beforeCue": "Place your first online order before May 31 using promo code GREEN20...",
+            "afterCue": "on design setup and printing.",
+            "connectorOrRef": "Chỗ trống [146] • receive a discount",
+            "logicVi": "Lời kêu gọi hành động cuối bài quảng cáo: nhập mã để nhận giảm giá 20%."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-05",
+    "title": "Bài 29 (Article): Hãng Đường sắt Khu vực Mở rộng Tuyến Tàu Điện Cao tốc Liên tỉnh",
+    "genre": "Article",
+    "headerMeta": {
+      "from": "Metro Transit Review",
+      "to": "Regional Infrastructure Section",
+      "date": "July 9",
+      "subject": "SilverLine Rail Unveils High-Speed Electric Corridor"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-05-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-05-s1",
+            "en": "DENVER — SilverLine Rail officially opened its new 140-kilometer electric rail corridor on Tuesday, cutting travel time between Denver and Boulder [147] _______ nearly half.",
+            "vi": "DENVER — Hãng đường sắt SilverLine hôm thứ Ba đã chính thức khai trương tuyến hành lang tàu điện mới dài 140 km, giúp rút ngắn thời gian di chuyển giữa Denver và Boulder [147] _______ gần một nửa."
+          },
+          {
+            "id": "p6-s3-05-s2",
+            "en": "Powered entirely by wind and solar energy, the sleek six-car trains can carry up to 480 passengers at speeds reaching 180 kilometers per hour.",
+            "vi": "Vận hành hoàn toàn bằng năng lượng gió và mặt trời, các đoàn tàu sáu toa hiện đại có thể chở tới 480 hành khách ở tốc độ đạt 180 km/giờ."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-05-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-05-s3",
+            "en": "According to Transit Commissioner Elena Vance, ticket bookings during the opening week far surpassed [148] _______ projections.",
+            "vi": "Theo Ủy viên Giao thông Elena Vance, lượng đặt vé trong tuần khai trương đã vượt xa các dự báo [148] _______."
+          },
+          {
+            "id": "p6-s3-05-s4",
+            "en": "[149] _______.",
+            "vi": "[149] _______."
+          },
+          {
+            "id": "p6-s3-05-s5",
+            "en": "City planners expect the faster rail link to ease highway congestion and attract new corporate offices to neighborhoods [150] _______ the seven newly built stations.",
+            "vi": "Các nhà quy hoạch thành phố kỳ vọng tuyến đường sắt nhanh hơn này sẽ giảm ùn tắc cao tốc và thu hút các văn phòng doanh nghiệp mới tới các khu dân cư [150] _______ bảy nhà ga mới xây."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-05-q147",
+        "blankNumber": 147,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "by",
+          "B": "at",
+          "C": "for",
+          "D": "from"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Giới từ chỉ biên độ tăng/giảm ('cut / reduce / increase + by + [mức chênh lệch]')",
+            "signal": "Động từ 'cutting travel time ___ nearly half' (cắt giảm THÊM / ĐI gần một nửa) → giới từ chỉ mức độ thay đổi là 'by'."
+          },
+          "translation": {
+            "questionVi": "Chọn giới từ chỉ mức độ cắt giảm thời gian tại [147].",
+            "optionsVi": {
+              "A": "đi / thêm [mức độ] — 'cut/reduce by half / 50%' (chuẩn)",
+              "B": "tại (mốc/vị trí)",
+              "C": "cho / trong khoảng",
+              "D": "từ (điểm xuất phát)"
+            }
+          },
+          "proof": {
+            "explanation": "Trong tiếng Anh kinh tế và báo chí, các động từ tăng/giảm (cut, reduce, increase, rise, fall) luôn đi với giới từ 'by' để nêu biên độ thay đổi ('cut travel time by nearly half').",
+            "evidenceQuote": "cutting travel time between Denver and Boulder [147] _______ nearly half",
+            "evidenceSentenceId": "p6-s3-05-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'cut [sth] by half / by 40%' là giới từ chuẩn chỉ biên độ giảm.",
+            "B": "Loại — 'at' không chỉ mức độ thay đổi.",
+            "C": "Loại — 'for' không dùng sau 'cut time'.",
+            "D": "Loại — 'from' chỉ điểm bắt đầu (cut from 60 minutes to 30 minutes)."
+          },
+          "keyTakeaways": {
+            "formula": "cut / reduce / decrease / increase / grow + [N] + by + [%, half, số chênh lệch]",
+            "commonTrap": "Dịch tiếng Việt 'giảm xuống gần một nửa' rồi hay phân vân, nhưng khi không có 'to' và chỉ mức giảm thì dùng 'by'.",
+            "paraphrases": [
+              {
+                "textInPassage": "cutting travel time by nearly half",
+                "textInAnswer": "reducing commute duration by almost 50 percent",
+                "meaningVi": "rút ngắn thời gian đi lại gần một nửa"
+              }
+            ]
+          },
+          "applyRule": "Thấy động từ tăng/giảm (cut, reduce, rise, drop) + khoảng trống + phần trăm/tỷ lệ ('nearly half', '20%') → chốt ngay 'by'.",
+          "contextBridge": {
+            "beforeCue": "officially opened its new 140-kilometer electric rail corridor",
+            "afterCue": "the sleek six-car trains can carry up to 480 passengers",
+            "connectorOrRef": "Chỗ trống [147] • cut ... by nearly half",
+            "logicVi": "Tuyến tàu điện mới giúp giảm gần một nửa thời gian đi lại giữa hai thành phố."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-05-q148",
+        "blankNumber": 148,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "initial",
+          "B": "identical",
+          "C": "idle",
+          "D": "invisible"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Collocation báo chí/kinh tế ('surpass initial projections' = vượt xa dự báo ban đầu)",
+            "signal": "Lượng đặt vé tuần khai trương vượt xa các dự báo 'ban đầu' → chọn tính từ 'initial'."
+          },
+          "translation": {
+            "questionVi": "Chọn tính từ bổ nghĩa cho 'projections' tại [148].",
+            "optionsVi": {
+              "A": "ban đầu (initial projections / estimates — chuẩn)",
+              "B": "giống hệt nhau (identical)",
+              "C": "nhàn rỗi / không hoạt động (idle)",
+              "D": "vô hình (invisible)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm 'surpass / exceed initial projections' (vượt xa dự báo ban đầu) là cách diễn đạt siêu quen thuộc trong các bài báo kinh doanh TOEIC.",
+            "evidenceQuote": "ticket bookings during the opening week far surpassed [148] _______ projections",
+            "evidenceSentenceId": "p6-s3-05-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'initial projections' = các dự báo ban đầu.",
+            "B": "Loại — 'identical projections' (dự báo giống hệt) vô nghĩa ở đây.",
+            "C": "Loại — 'idle' không đi với projections.",
+            "D": "Loại — 'invisible' sai nghĩa hoàn toàn."
+          },
+          "keyTakeaways": {
+            "formula": "surpass / exceed + initial / original + projections / forecasts / expectations",
+            "commonTrap": "Bốn tính từ đều bắt đầu bằng chữ 'i' nhưng chỉ 'initial' ghép chuẩn với 'projections'.",
+            "paraphrases": [
+              {
+                "textInPassage": "far surpassed initial projections",
+                "textInAnswer": "greatly exceeded early ridership forecasts",
+                "meaningVi": "vượt xa dự báo ban đầu"
+              }
+            ]
+          },
+          "applyRule": "Gặp động từ 'exceed / surpass' + '___ projections / estimates / expectations' → chọn ngay 'initial / original'.",
+          "contextBridge": {
+            "beforeCue": "ticket bookings during the opening week",
+            "afterCue": "City planners expect the faster rail link...",
+            "connectorOrRef": "Chỗ trống [148] • initial projections",
+            "logicVi": "Nhu cầu đặt vé tuần đầu cao vượt dự tính ban đầu."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-05-q149",
+        "blankNumber": 149,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "In response to that strong demand, SilverLine plans to add two extra morning departures starting next month.",
+          "B": "Ticket kiosks at older bus depots do not accept foreign currency.",
+          "C": "Construction of the downtown art museum was delayed by winter weather.",
+          "D": "Several airlines operate direct flights from Denver to coastal cities."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Quy chiếu 'that strong demand' → 'ticket bookings ... far surpassed initial projections')",
+            "signal": "Câu trước nói lượng đặt vé vượt xa dự báo → [149] dùng cụm quy chiếu 'In response to that strong demand' nêu kế hoạch tăng thêm 2 chuyến tàu sáng!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối hoàn hảo mạch thông tin tại [149].",
+            "optionsVi": {
+              "A": "Để đáp ứng nhu cầu mạnh mẽ đó, SilverLine dự kiến bổ sung thêm hai chuyến khởi hành buổi sáng bắt đầu từ tháng tới.",
+              "B": "Các ki-ốt bán vé tại bến xe buýt cũ không chấp nhận ngoại tệ.",
+              "C": "Việc xây dựng bảo tàng nghệ thuật trung tâm bị trì hoãn do thời tiết mùa đông.",
+              "D": "Một số hãng hàng không khai thác chuyến bay thẳng từ Denver đến các thành phố ven biển."
+            }
+          },
+          "proof": {
+            "explanation": "Cụm 'that strong demand' trong (A) quy chiếu trực tiếp về việc lượng đặt vé tuần đầu vượt xa dự báo ở câu ngay trước, cho thấy phản ứng mở rộng chuyến của chính SilverLine.",
+            "evidenceQuote": "ticket bookings during the opening week far surpassed initial projections. [149] _______.",
+            "evidenceSentenceId": "p6-s3-05-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Móc nối hoàn hảo qua cụm quy chiếu 'that strong demand' và tên hãng 'SilverLine'.",
+            "B": "Loại — Nói về bến xe buýt cũ lạc đề.",
+            "C": "Loại — Bảo tàng nghệ thuật lạc đề.",
+            "D": "Loại — Chuyến bay hàng không không liên quan trực tiếp đến nhu cầu vé tàu SilverLine."
+          },
+          "keyTakeaways": {
+            "formula": "Câu trước báo nhu cầu vượt dự kiến → Câu điền bắt đầu bằng 'In response to that strong demand,...'",
+            "commonTrap": "Thấy chữ 'Denver' ở (D) tưởng liên quan nhưng lệch hẳn chủ đề đường sắt.",
+            "paraphrases": [
+              {
+                "textInPassage": "In response to that strong demand",
+                "textInAnswer": "to accommodate the surge in riders",
+                "meaningVi": "để đáp ứng nhu cầu tăng mạnh đó"
+              }
+            ]
+          },
+          "applyRule": "Luôn săn các cụm quy chiếu đại từ chỉ định ('that strong demand', 'this trend', 'these results') ở câu điền!",
+          "contextBridge": {
+            "beforeCue": "ticket bookings during the opening week far surpassed initial projections.",
+            "afterCue": "City planners expect the faster rail link to ease highway congestion...",
+            "connectorOrRef": "Chỗ trống [149] • In response to that strong demand",
+            "logicVi": "Nhu cầu vé tăng vọt kéo theo quyết định bổ sung thêm 2 chuyến tàu buổi sáng của SilverLine."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-05-q150",
+        "blankNumber": 150,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "surrounding",
+          "B": "surrounded",
+          "C": "surround",
+          "D": "surroundings"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Rút gọn mệnh đề quan hệ chủ động ('neighborhoods surrounding the stations')",
+            "signal": "Sau danh từ 'neighborhoods' có tân ngữ trực tiếp 'the seven newly built stations' (các khu dân cư BAO QUANH 7 nhà ga) → rút gọn chủ động 'surrounding'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng phân từ đúng tại [150].",
+            "optionsVi": {
+              "A": "bao quanh (V-ing chủ động + tân ngữ 'the seven stations' — chuẩn)",
+              "B": "bị bao quanh (V3/ed bị động — phải đi với 'by')",
+              "C": "bao quanh (V0 — tạo 2 động từ chính)",
+              "D": "môi trường xung quanh (danh từ — không đứng trước 'the seven stations')"
+            }
+          },
+          "proof": {
+            "explanation": "Khu dân cư nằm bao quanh 7 nhà ga ('neighborhoods that surround the seven newly built stations'). Vì có tân ngữ trực tiếp 'the seven newly built stations' ngay sau chỗ trống, ta rút gọn chủ động thành 'surrounding'.",
+            "evidenceQuote": "attract new corporate offices to neighborhoods [150] _______ the seven newly built stations",
+            "evidenceSentenceId": "p6-s3-05-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'neighborhoods surrounding the stations' = các khu vực xung quanh các nhà ga.",
+            "B": "Loại — 'surrounded' là bị động, cần giới từ 'by' ('surrounded by stations').",
+            "C": "Loại — Không dùng V0 sau danh từ trong câu đã có động từ chính 'expect'.",
+            "D": "Loại — 'surroundings' là danh từ, sai ngữ pháp."
+          },
+          "keyTakeaways": {
+            "formula": "N1 + surrounding + N2 (bao quanh N2) ≠ N1 + surrounded by + N2 (được bao quanh bởi N2)",
+            "commonTrap": "Hay nhầm giữa 'surrounding' (+ O trực tiếp) và 'surrounded' (+ by O).",
+            "paraphrases": [
+              {
+                "textInPassage": "neighborhoods surrounding the stations",
+                "textInAnswer": "areas adjacent to the new rail stops",
+                "meaningVi": "các khu dân cư xung quanh nhà ga"
+              }
+            ]
+          },
+          "applyRule": "Cứ thấy sau chỗ trống có TÂN NGỮ TRỰC TIẾP (không có 'by') → chọn V-ing chủ động ('surrounding').",
+          "contextBridge": {
+            "beforeCue": "attract new corporate offices to neighborhoods...",
+            "afterCue": "the seven newly built stations.",
+            "connectorOrRef": "Chỗ trống [150] • neighborhoods surrounding...",
+            "logicVi": "Tuyến tàu thu hút doanh nghiệp mở văn phòng ở khu vực quanh 7 nhà ga mới."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-06",
+    "title": "Bài 30 (Email): Phản hồi Khách hàng về Việc Chậm Giao Bàn Họp Đặt Riêng",
+    "genre": "Email",
+    "headerMeta": {
+      "from": "Clara Mendez <cmendez@nordiccraftfurniture.com>",
+      "to": "Jason Park <jpark@kestrelmedia.com>",
+      "date": "August 19",
+      "subject": "Update on Your Custom Conference Table Order #NC-884"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-06-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-06-s1",
+            "en": "Dear Mr. Park, Thank you for contacting NordicCraft regarding Order #NC-884 for your custom walnut conference table.",
+            "vi": "Kính gửi ông Park, Cảm ơn ông đã liên hệ NordicCraft về Đơn hàng #NC-884 cho chiếc bàn họp gỗ óc chó đặt đóng riêng của ông."
+          },
+          {
+            "id": "p6-s3-06-s2",
+            "en": "I am writing to inform you that our finishing workshop encountered an unexpected delay while [131] _______ the protective matte coating.",
+            "vi": "Tôi viết thư này để thông báo rằng xưởng hoàn thiện của chúng tôi gặp một sự chậm trễ ngoài dự kiến trong lúc [131] _______ lớp phủ mờ bảo vệ."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-06-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-06-s3",
+            "en": "Because humidity levels were unusually high this week, the sealant required an extra 48 hours to cure properly. [132] _______.",
+            "vi": "Vì độ ẩm tuần này cao bất thường, lớp sơn phủ cần thêm 48 giờ để khô hoàn toàn đúng chuẩn. [132] _______."
+          },
+          {
+            "id": "p6-s3-06-s4",
+            "en": "Your table is now scheduled to arrive at Kestrel Media's downtown office on Thursday, August 27, [133] _______ 9:00 A.M. and 11:00 A.M.",
+            "vi": "Chiếc bàn của ông hiện được lên lịch giao tới văn phòng trung tâm của Kestrel Media vào thứ Năm ngày 27 tháng Tám, [133] _______ 9:00 sáng và 11:00 sáng."
+          },
+          {
+            "id": "p6-s3-06-s5",
+            "en": "As a gesture of apology for the inconvenience, we have waived the $175 white-glove delivery and [134] _______ fee from your final invoice.",
+            "vi": "Như một lời xin lỗi cho sự bất tiện này, chúng tôi đã miễn khoản phí giao hàng cao cấp và [134] _______ trị giá 175 đô la trên hóa đơn cuối cùng của ông."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-06-q131",
+        "blankNumber": 131,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "apply",
+          "B": "applying",
+          "C": "applied",
+          "D": "application"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Rút gọn mệnh đề với 'while + V-ing' (chủ động có tân ngữ)",
+            "signal": "Sau liên từ 'while' có tân ngữ trực tiếp 'the protective matte coating' (phủ lớp sơn bảo vệ) → chọn V-ing chủ động 'applying'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng động từ đúng sau 'while' tại [131].",
+            "optionsVi": {
+              "A": "phủ / áp dụng (V0 — sai sau 'while')",
+              "B": "đang phủ / sơn (V-ing chủ động + tân ngữ — chuẩn)",
+              "C": "được phủ (V3 bị động — sai vì có tân ngữ phía sau)",
+              "D": "đơn xin / sự ứng dụng (danh từ — không nhận tân ngữ trực tiếp)"
+            }
+          },
+          "proof": {
+            "explanation": "Mệnh đề đầy đủ là 'while our finishing workshop was applying the protective matte coating'. Rút gọn cùng chủ ngữ ở thể chủ động (có tân ngữ đi sau) → 'while applying'.",
+            "evidenceQuote": "encountered an unexpected delay while [131] _______ the protective matte coating",
+            "evidenceSentenceId": "p6-s3-06-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không dùng V0 sau 'while'.",
+            "B": "ĐÚNG — 'while applying + [tân ngữ]' chuẩn rút gọn chủ động.",
+            "C": "Loại — Không dùng bị động khi ngay sau có tân ngữ trực tiếp.",
+            "D": "Loại — Danh từ 'application' không nhận tân ngữ trực tiếp không có 'of'."
+          },
+          "keyTakeaways": {
+            "formula": "while / when / before / after + V-ing + [O] (rút gọn mệnh đề chủ động)",
+            "commonTrap": "Chọn nhầm 'applied' vì thấy 'encountered' ở quá khứ.",
+            "paraphrases": [
+              {
+                "textInPassage": "while applying the protective coating",
+                "textInAnswer": "during the sealing stage",
+                "meaningVi": "trong lúc phủ lớp sơn bảo vệ"
+              }
+            ]
+          },
+          "applyRule": "Thấy 'while + ___ + [Tân ngữ]' → chọn ngay V-ing chủ động.",
+          "contextBridge": {
+            "beforeCue": "our finishing workshop encountered an unexpected delay...",
+            "afterCue": "the protective matte coating.",
+            "connectorOrRef": "Chỗ trống [131] • while applying",
+            "logicVi": "Xưởng gặp chậm trễ trong công đoạn quét lớp sơn phủ bảo vệ cho mặt bàn."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-06-q132",
+        "blankNumber": 132,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Rather than rushing the process and risking surface blemishes, we chose to wait until the finish met our quality standards.",
+          "B": "Walnut trees grow abundantly across several midwestern states.",
+          "C": "Our showroom will host a holiday lighting sale in late November.",
+          "D": "Please return any unused chairs in their original cardboard boxes."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Giải thích quyết định chờ đủ giờ khô để giữ chất lượng)",
+            "signal": "Câu trước nêu lớp phủ cần thêm 48 giờ để khô chuẩn → [132] giải thích lý do chấp nhận chờ thay vì làm ẩu ('Rather than rushing the process... we chose to wait'), rồi sang câu sau chốt lịch giao mới!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối hợp lý nhất giải thích việc chậm giao tại [132].",
+            "optionsVi": {
+              "A": "Thay vì vội vã đốt cháy quy trình và đối mặt nguy cơ trầy xước bề mặt, chúng tôi đã chọn chờ cho đến khi lớp phủ đạt chuẩn chất lượng.",
+              "B": "Cây óc chó mọc rất nhiều trên khắp một số bang miền Trung Tây.",
+              "C": "Phòng trưng bày của chúng tôi sẽ tổ chức đợt giảm giá đèn dịp lễ vào cuối tháng Mười Một.",
+              "D": "Vui lòng trả lại bất kỳ chiếc ghế nào chưa sử dụng trong thùng bìa gốc."
+            }
+          },
+          "proof": {
+            "explanation": "Câu trước nêu nguyên nhân kỹ thuật ('required an extra 48 hours to cure properly'). Câu (A) giải thích thái độ coi trọng chất lượng ('the process', 'the finish') của xưởng, tạo cảm giác chuyên nghiệp trước khi thông báo ngày giao mới 27/8.",
+            "evidenceQuote": "the sealant required an extra 48 hours to cure properly. [132] _______.",
+            "evidenceSentenceId": "p6-s3-06-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Móc nối chặt bằng 'rushing the process' và 'the finish' quay về lớp sơn phủ ở câu trước.",
+            "B": "Loại — Kiến thức thực vật học về cây óc chó lạc đề.",
+            "C": "Loại — Đợt bán đèn tháng 11 không liên quan.",
+            "D": "Loại — Trả ghế không khớp đơn đặt bàn họp."
+          },
+          "keyTakeaways": {
+            "formula": "Email xin lỗi chậm giao: Lý do kỹ thuật → Cam kết giữ chất lượng không làm ẩu → Chốt ngày giao mới + miễn phí đền bù",
+            "commonTrap": "Nhìn thấy chữ 'Walnut' ở (B) tưởng khớp bài nhưng sai hẳn mục đích email dịch vụ khách hàng.",
+            "paraphrases": [
+              {
+                "textInPassage": "risking surface blemishes",
+                "textInAnswer": "compromising the table's appearance",
+                "meaningVi": "nguy cơ lỗi bề mặt"
+              }
+            ]
+          },
+          "applyRule": "Trong email báo trễ giao hàng, câu nối giữa 'nguyên nhân kỹ thuật' và 'lịch giao mới' thường nhấn mạnh cam kết không đánh đổi chất lượng.",
+          "contextBridge": {
+            "beforeCue": "the sealant required an extra 48 hours to cure properly.",
+            "afterCue": "Your table is now scheduled to arrive ... on Thursday, August 27...",
+            "connectorOrRef": "Chỗ trống [132] • Cam kết chất lượng bề mặt",
+            "logicVi": "Giải thích xưởng kiên nhẫn chờ sơn khô hoàn hảo rồi mới hẹn ngày giao 27/8."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-06-q133",
+        "blankNumber": 133,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "between",
+          "B": "from",
+          "C": "during",
+          "D": "within"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Cặp giới từ cố định ('between A and B')",
+            "signal": "Phía sau có cặp mốc thời gian nối bằng 'AND' ('9:00 A.M. and 11:00 A.M.') → bắt buộc chọn 'between' (không chọn 'from' vì 'from' đi với 'to')."
+          },
+          "translation": {
+            "questionVi": "Chọn giới từ ghép cặp đúng với 'and' tại [133].",
+            "optionsVi": {
+              "A": "giữa — cặp chuẩn 'between A and B'",
+              "B": "từ — phải đi cặp 'from A to B'",
+              "C": "trong suốt (không đi cặp '... and ...')",
+              "D": "trong vòng (đi với khoảng thời gian)"
+            }
+          },
+          "proof": {
+            "explanation": "Cặp giới từ song song chuẩn mực: 'between 9:00 A.M. and 11:00 A.M.'. Nếu là 'to' thì mới dùng 'from'.",
+            "evidenceQuote": "on Thursday, August 27, [133] _______ 9:00 A.M. and 11:00 A.M.",
+            "evidenceSentenceId": "p6-s3-06-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'between 9:00 A.M. and 11:00 A.M.' chuẩn cặp tương quan.",
+            "B": "Loại — 'from' phải đi với 'to', không đi với 'and'.",
+            "C": "Loại — 'during' không dùng cho hai mốc giờ nối bằng 'and'.",
+            "D": "Loại — 'within' đi với khoảng thời gian (within two hours)."
+          },
+          "keyTakeaways": {
+            "formula": "between A and B ≠ from A to B",
+            "commonTrap": "Đọc nhanh thấy 2 mốc giờ chọn ngay 'from' mà quên nhìn chữ 'and' ở giữa!",
+            "paraphrases": [
+              {
+                "textInPassage": "between 9:00 A.M. and 11:00 A.M.",
+                "textInAnswer": "during the two-hour morning window",
+                "meaningVi": "từ 9:00 đến 11:00 sáng"
+              }
+            ]
+          },
+          "applyRule": "Thấy hai mốc thời gian nối bằng 'AND' → chọn ngay 'between'; nối bằng 'TO' → chọn ngay 'from'.",
+          "contextBridge": {
+            "beforeCue": "scheduled to arrive at Kestrel Media's downtown office",
+            "afterCue": "9:00 A.M. and 11:00 A.M.",
+            "connectorOrRef": "Chỗ trống [133] • between ... and ...",
+            "logicVi": "Xác định khung giờ giao hàng buổi sáng từ 9h đến 11h."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-06-q134",
+        "blankNumber": 134,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "assembly",
+          "B": "attendance",
+          "C": "admission",
+          "D": "allowance"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ vựng nội thất ('delivery and assembly fee' = phí giao hàng và lắp ráp)",
+            "signal": "Giao bàn họp gỗ đặt đóng kèm dịch vụ cao cấp ('white-glove delivery and ___ fee') → phí lắp ráp 'assembly'."
+          },
+          "translation": {
+            "questionVi": "Chọn danh từ phù hợp dịch vụ giao bàn nội thất tại [134].",
+            "optionsVi": {
+              "A": "lắp ráp — 'delivery and assembly fee' (chuẩn)",
+              "B": "sự tham dự (attendance)",
+              "C": "vé vào cửa / sự tiếp nhận (admission)",
+              "D": "tiền phụ cấp / hạn mức (allowance)"
+            }
+          },
+          "proof": {
+            "explanation": "Dịch vụ 'white-glove delivery' trong ngành nội thất bao gồm vận chuyển vào tận phòng và lắp ráp hoàn chỉnh → 'delivery and assembly fee'.",
+            "evidenceQuote": "waived the $175 white-glove delivery and [134] _______ fee from your final invoice",
+            "evidenceSentenceId": "p6-s3-06-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'delivery and assembly fee' = phí giao hàng và lắp ráp.",
+            "B": "Loại — 'attendance' (điểm danh/tham dự) sai ngữ cảnh.",
+            "C": "Loại — 'admission' (vé vào cổng) sai ngữ cảnh.",
+            "D": "Loại — 'allowance' (trợ cấp) sai ngữ cảnh."
+          },
+          "keyTakeaways": {
+            "formula": "delivery and assembly / installation fee = phí giao hàng và lắp ráp/lắp đặt",
+            "commonTrap": "Cả 4 từ đều bắt đầu bằng chữ 'a', cần nắm bối cảnh đồ nội thất để chọn 'assembly'.",
+            "paraphrases": [
+              {
+                "textInPassage": "waived the delivery and assembly fee",
+                "textInAnswer": "removed the $175 shipping and setup charge",
+                "meaningVi": "miễn phí giao hàng và lắp ráp"
+              }
+            ]
+          },
+          "applyRule": "Gặp ngữ cảnh bàn ghế / tủ / thiết bị nội thất → nhớ ngay bộ từ 'delivery, assembly, installation'.",
+          "contextBridge": {
+            "beforeCue": "As a gesture of apology for the inconvenience",
+            "afterCue": "from your final invoice.",
+            "connectorOrRef": "Chỗ trống [134] • assembly fee",
+            "logicVi": "Công ty miễn phí giao hàng và lắp ráp $175 như lời xin lỗi vì giao trễ."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-07",
+    "title": "Bài 31 (Memo): Chính sách Tài trợ Khóa học Chứng chỉ Chuyên môn Năm Mới",
+    "genre": "Memo",
+    "headerMeta": {
+      "from": "Human Resources & Talent Development",
+      "to": "All Full-Time Employees",
+      "date": "January 12",
+      "subject": "Expanded Tuition Reimbursement Program"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-07-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-07-s1",
+            "en": "We are pleased to announce that effective February 1, Solara Tech will increase its annual professional development allowance from $1,500 to $2,500 per [135] _______ employee.",
+            "vi": "Chúng tôi vui mừng thông báo rằng có hiệu lực từ ngày 1 tháng Hai, Solara Tech sẽ tăng mức hỗ trợ phát triển chuyên môn hằng năm từ 1.500 đô la lên 2.500 đô la cho mỗi nhân viên [135] _______."
+          },
+          {
+            "id": "p6-s3-07-s2",
+            "en": "Funds may be applied toward university courses, industry certifications, or accredited technical workshops directly related to an employee's current role or career track.",
+            "vi": "Khoản tài trợ có thể được sử dụng cho các khóa học đại học, chứng chỉ ngành nghề hoặc hội thảo kỹ thuật được công nhận có liên quan trực tiếp đến vị trí hiện tại hoặc lộ trình nghề nghiệp của nhân viên."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-07-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-07-s3",
+            "en": "To qualify for reimbursement, staff members must have completed at least six months of continuous employment and obtain manager approval [136] _______ enrolling.",
+            "vi": "Để đủ điều kiện nhận hoàn phí, nhân viên phải hoàn thành ít nhất sáu tháng làm việc liên tục và xin phê duyệt của quản lý [136] _______ khi ghi danh."
+          },
+          {
+            "id": "p6-s3-07-s4",
+            "en": "[137] _______.",
+            "vi": "[137] _______."
+          },
+          {
+            "id": "p6-s3-07-s5",
+            "en": "Once the course concludes, participants should upload both their payment receipt and proof of successful [138] _______ through the HR benefits portal within 30 days.",
+            "vi": "Sau khi khóa học kết thúc, người tham gia cần tải lên cả hóa đơn thanh toán lẫn bằng chứng [138] _______ thành công qua cổng phúc lợi Nhân sự trong vòng 30 ngày."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-07-q135",
+        "blankNumber": 135,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "eligible",
+          "B": "edible",
+          "C": "legible",
+          "D": "flexible"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ vựng Nhân sự/Phúc lợi ('eligible employee' = nhân viên đủ điều kiện)",
+            "signal": "Chương trình phúc lợi có điều kiện đi kèm ở đoạn 2 ('To qualify for reimbursement...') → nhân viên 'đủ điều kiện' là 'eligible'."
+          },
+          "translation": {
+            "questionVi": "Chọn tính từ đúng nghĩa bổ nghĩa cho 'employee' tại [135].",
+            "optionsVi": {
+              "A": "đủ điều kiện / hợp lệ (eligible employee — chuẩn)",
+              "B": "ăn được (edible)",
+              "C": "dễ đọc chữ viết (legible)",
+              "D": "linh hoạt (flexible)"
+            }
+          },
+          "proof": {
+            "explanation": "'eligible' (đủ điều kiện hưởng quyền lợi/chương trình) là từ vựng Nhân sự xuất hiện cực dày trong TOEIC, khớp hoàn toàn với 'To qualify for reimbursement' ngay đoạn sau.",
+            "evidenceQuote": "from $1,500 to $2,500 per [135] _______ employee",
+            "evidenceSentenceId": "p6-s3-07-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'per eligible employee' = cho mỗi nhân viên đủ điều kiện.",
+            "B": "Loại — 'edible' (ăn được) sai nghĩa hoàn toàn.",
+            "C": "Loại — 'legible' (chữ viết rõ dễ đọc) sai nghĩa.",
+            "D": "Loại — 'flexible' (linh hoạt) không hợp ngữ cảnh tiêu chuẩn phúc lợi."
+          },
+          "keyTakeaways": {
+            "formula": "eligible + employee / candidate / member / customer (đủ điều kiện)",
+            "commonTrap": "Nhầm mặt chữ giữa 'eligible' (đủ điều kiện) và 'legible' (dễ đọc).",
+            "paraphrases": [
+              {
+                "textInPassage": "per eligible employee",
+                "textInAnswer": "for each qualifying staff member",
+                "meaningVi": "cho mỗi nhân viên đủ điều kiện"
+              }
+            ]
+          },
+          "applyRule": "Trong memo HR về phúc lợi/học bổng/thưởng, thấy '___ employee / applicant' + đoạn sau nói điều kiện → chốt ngay 'eligible'.",
+          "contextBridge": {
+            "beforeCue": "Subject: Expanded Tuition Reimbursement Program",
+            "afterCue": "To qualify for reimbursement, staff members must have completed at least six months...",
+            "connectorOrRef": "Chỗ trống [135] • eligible employee",
+            "logicVi": "Chỉ những nhân viên đáp ứng tiêu chí ở đoạn 2 mới đủ điều kiện nhận gói $2,500."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-07-q136",
+        "blankNumber": 136,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "prior to",
+          "B": "in spite of",
+          "C": "as well as",
+          "D": "owing to"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Cụm giới từ thời gian ('prior to + V-ing' = trước khi)",
+            "signal": "Sau chỗ trống là V-ing 'enrolling' + logic hành chính: phải xin quản lý phê duyệt TRƯỚC KHI đăng ký học → 'prior to'."
+          },
+          "translation": {
+            "questionVi": "Chọn cụm giới từ thời gian chuẩn tại [136].",
+            "optionsVi": {
+              "A": "trước khi (+ N / V-ing — chuẩn)",
+              "B": "mặc dù (+ N / V-ing)",
+              "C": "cũng như (+ N / V-ing)",
+              "D": "do / bởi vì (+ N / V-ing)"
+            }
+          },
+          "proof": {
+            "explanation": "Cả 4 đáp án đều là cụm giới từ đi được với V-ing, nhưng về quy trình công ty, nhân viên phải được quản lý duyệt TRƯỚC KHI ghi danh khóa học → 'prior to enrolling' (= before enrolling).",
+            "evidenceQuote": "obtain manager approval [136] _______ enrolling",
+            "evidenceSentenceId": "p6-s3-07-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'prior to enrolling' = trước khi đăng ký học.",
+            "B": "Loại — 'in spite of' (mặc dù) sai logic.",
+            "C": "Loại — 'as well as' (cũng như) sai trình tự bắt buộc.",
+            "D": "Loại — 'owing to' (do) sai nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "obtain approval / authorization + prior to + V-ing / N (= before)",
+            "commonTrap": "Không nhớ 'prior to' đi trực tiếp được với V-ing ('prior to enrolling').",
+            "paraphrases": [
+              {
+                "textInPassage": "obtain manager approval prior to enrolling",
+                "textInAnswer": "get supervisory sign-off before registering",
+                "meaningVi": "xin quản lý duyệt trước khi ghi danh"
+              }
+            ]
+          },
+          "applyRule": "Trong quy định công ty, cứ thấy 'obtain approval / confirm / notify ___ + V-ing' → ưu tiên số 1 là 'prior to'.",
+          "contextBridge": {
+            "beforeCue": "staff members must have completed at least six months",
+            "afterCue": "Once the course concludes, participants should upload...",
+            "connectorOrRef": "Chỗ trống [136] • prior to enrolling",
+            "logicVi": "Bước bắt buộc trước khi ghi danh là xin quản lý phê duyệt."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-07-q137",
+        "blankNumber": 137,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Requests submitted after a course has already started will not be eligible for company funding.",
+          "B": "The cafeteria will begin serving hot breakfast items at 7:30 A.M.",
+          "C": "Employees who drive hybrid vehicles receive discounted garage passes.",
+          "D": "Annual performance reviews are typically scheduled in early December."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Củng cố quy định phải duyệt trước khi học)",
+            "signal": "Câu trước bắt buộc 'obtain manager approval prior to enrolling' → [137] nhấn mạnh mặt trái: hồ sơ nộp SAU khi khóa học đã bắt đầu sẽ không được tài trợ!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối chặt nhất với yêu cầu xin duyệt trước tại [137].",
+            "optionsVi": {
+              "A": "Các yêu cầu nộp sau khi khóa học đã bắt đầu sẽ không đủ điều kiện nhận tài trợ từ công ty.",
+              "B": "Nhà ăn sẽ bắt đầu phục vụ bữa sáng nóng lúc 7:30 sáng.",
+              "C": "Nhân viên lái xe hybrid được nhận thẻ gửi xe giảm giá.",
+              "D": "Các buổi đánh giá hiệu suất thường niên thường được xếp vào đầu tháng Mười Hai."
+            }
+          },
+          "proof": {
+            "explanation": "Câu (A) đóng vai trò nhấn mạnh tính bắt buộc của câu ngay trước ('prior to enrolling'): nộp trễ sau khi khóa đã khai giảng ('after a course has already started') sẽ bị từ chối tài trợ.",
+            "evidenceQuote": "obtain manager approval prior to enrolling. [137] _______.",
+            "evidenceSentenceId": "p6-s3-07-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Làm rõ hệ quả nếu vi phạm quy định 'prior to enrolling' ở câu trước.",
+            "B": "Loại — Chuyện nhà ăn lạc đề.",
+            "C": "Loại — Phúc lợi bãi đỗ xe lạc đề.",
+            "D": "Loại — Đánh giá hiệu suất cuối năm không khớp mạch quy trình hoàn học phí."
+          },
+          "keyTakeaways": {
+            "formula": "Quy định bắt buộc trước mốc X → Câu tiếp theo cảnh báo trường hợp nộp sau mốc X sẽ không được duyệt",
+            "commonTrap": "Bám đúng cặp đối chiếu thời gian 'prior to enrolling' ↔ 'after a course has already started'.",
+            "paraphrases": [
+              {
+                "textInPassage": "after a course has already started",
+                "textInAnswer": "retroactive applications once classes begin",
+                "meaningVi": "sau khi khóa học đã bắt đầu"
+              }
+            ]
+          },
+          "applyRule": "Trong văn bản chính sách HR, câu sau một yêu cầu 'prior to...' thường là câu chặn ngoại lệ 'Requests submitted after... will not be...'.",
+          "contextBridge": {
+            "beforeCue": "obtain manager approval prior to enrolling.",
+            "afterCue": "Once the course concludes, participants should upload...",
+            "connectorOrRef": "Chỗ trống [137] • Chặn nộp hồ sơ sau khai giảng",
+            "logicVi": "Nhấn mạnh không giải quyết hồ sơ nộp muộn, sau đó hướng dẫn bước nộp chứng từ khi học xong."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-07-q138",
+        "blankNumber": 138,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "complete",
+          "B": "completed",
+          "C": "completion",
+          "D": "completely"
+        },
+        "correctAnswer": "C",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ loại sau 'of + Adj + ___' (proof of successful completion)",
+            "signal": "Cụm giới từ 'proof of successful ___' → sau tính từ 'successful' cần DANH TỪ → 'completion'."
+          },
+          "translation": {
+            "questionVi": "Chọn danh từ hoàn thiện cụm 'proof of successful ___' tại [138].",
+            "optionsVi": {
+              "A": "hoàn thành (động từ / tính từ)",
+              "B": "đã hoàn thành (V2/V3)",
+              "C": "sự hoàn thành (danh từ — chuẩn)",
+              "D": "một cách hoàn toàn (trạng từ)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm hành chính chuẩn mực: 'proof of successful completion' (bằng chứng hoàn thành khóa học đạt yêu cầu), đứng sau giới từ 'of' và tính từ 'successful'.",
+            "evidenceQuote": "upload both their payment receipt and proof of successful [138] _______ through the HR benefits portal",
+            "evidenceSentenceId": "p6-s3-07-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không dùng tính từ/động từ sau 'successful'.",
+            "B": "Loại — Không dùng V3/ed ở vị trí danh từ chính.",
+            "C": "ĐÚNG — 'proof of successful completion' = chứng nhận hoàn thành thành công.",
+            "D": "Loại — Trạng từ sai vị trí danh từ."
+          },
+          "keyTakeaways": {
+            "formula": "proof / certificate + of + (successful) + completion",
+            "commonTrap": "Nhìn 'successful' không chú ý rằng sau nó thiếu danh từ chính của cụm 'of ...'.",
+            "paraphrases": [
+              {
+                "textInPassage": "proof of successful completion",
+                "textInAnswer": "a passing grade or course certificate",
+                "meaningVi": "bằng chứng hoàn thành khóa học"
+              }
+            ]
+          },
+          "applyRule": "Thấy 'of + [Adj] + ___ + [giới từ/cuối câu]' → 100% chọn DANH TỪ.",
+          "contextBridge": {
+            "beforeCue": "Once the course concludes, participants should upload...",
+            "afterCue": "through the HR benefits portal within 30 days.",
+            "connectorOrRef": "Chỗ trống [138] • proof of completion",
+            "logicVi": "Học viên cần nộp hóa đơn và chứng nhận hoàn thành khóa học trong 30 ngày."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-08",
+    "title": "Bài 32 (Notice): Thông báo Đổi Giờ Mở cửa Mùa hè tại Thư viện Công cộng Maplewood",
+    "genre": "Notice",
+    "headerMeta": {
+      "from": "Maplewood Public Library Board",
+      "to": "Library Patrons and Community Members",
+      "date": "May 20",
+      "subject": "Extended Summer Evening Hours & Study Room Upgrades"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-08-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-08-s1",
+            "en": "Starting June 1, the Maplewood Public Library will extend its weekday operating hours until 9:00 P.M. in response to [139] _______ from local students and working professionals.",
+            "vi": "Bắt đầu từ ngày 1 tháng Sáu, Thư viện Công cộng Maplewood sẽ kéo dài giờ mở cửa ngày thường đến 9:00 tối nhằm đáp ứng [139] _______ từ sinh viên địa phương và người đi làm."
+          },
+          {
+            "id": "p6-s3-08-s2",
+            "en": "Weekend hours will remain unchanged, with doors open from 10:00 A.M. to 5:00 P.M. on both Saturdays and Sundays.",
+            "vi": "Giờ mở cửa cuối tuần vẫn giữ nguyên, mở cửa từ 10:00 sáng đến 5:00 chiều vào cả thứ Bảy và Chủ Nhật."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-08-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-08-s3",
+            "en": "In addition to the extended schedule, six newly renovated group study rooms on the second floor are now [140] _______ with high-speed power outlets and interactive monitors.",
+            "vi": "Bên cạnh lịch mở cửa kéo dài, sáu phòng học nhóm mới cải tạo trên tầng hai hiện đã được [140] _______ ổ cắm điện tốc độ cao và màn hình tương tác."
+          },
+          {
+            "id": "p6-s3-08-s4",
+            "en": "Patrons holding a valid library card can reserve a study room for up to two hours per day online. [141] _______.",
+            "vi": "Bạn đọc có thẻ thư viện hợp lệ có thể đặt phòng học nhóm tối đa hai giờ mỗi ngày trực tuyến. [141] _______."
+          },
+          {
+            "id": "p6-s3-08-s5",
+            "en": "For questions about memberships or upcoming summer reading workshops, please stop by the main reference desk or visit our Web site at your [142] _______.",
+            "vi": "Nếu có thắc mắc về thẻ thành viên hoặc các buổi hội thảo đọc sách mùa hè sắp tới, vui lòng ghé quầy tra cứu chính hoặc truy cập trang web của chúng tôi lúc [142] _______."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-08-q139",
+        "blankNumber": 139,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "feedback",
+          "B": "freight",
+          "C": "forecast",
+          "D": "fraction"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Collocation dịch vụ công ('in response to feedback from...' = đáp ứng phản hồi từ)",
+            "signal": "Thư viện kéo dài giờ mở cửa tối để đáp ứng 'ý kiến phản hồi' từ sinh viên và người đi làm → chọn 'feedback'."
+          },
+          "translation": {
+            "questionVi": "Chọn danh từ đúng nghĩa sau 'in response to' tại [139].",
+            "optionsVi": {
+              "A": "ý kiến phản hồi (in response to feedback — chuẩn)",
+              "B": "hàng hóa vận tải (freight)",
+              "C": "dự báo (forecast)",
+              "D": "phần nhỏ / phân số (fraction)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm cố định rất phổ biến trong thông báo cải tiến dịch vụ: 'in response to feedback / requests from [customers / patrons / students]'.",
+            "evidenceQuote": "extend its weekday operating hours until 9:00 P.M. in response to [139] _______ from local students",
+            "evidenceSentenceId": "p6-s3-08-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'in response to feedback from...' = đáp lại phản hồi từ cộng đồng.",
+            "B": "Loại — 'freight' (hàng vận tải) sai hoàn toàn.",
+            "C": "Loại — 'forecast' (dự báo) không dùng với 'from students'.",
+            "D": "Loại — 'fraction' (một phần nhỏ) sai nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "in response to + feedback / requests / suggestions / demand + from [nhóm người]",
+            "commonTrap": "Bốn từ bắt đầu bằng chữ 'f', chỉ cần dịch nhanh bối cảnh thư viện là chọn ngay 'feedback'.",
+            "paraphrases": [
+              {
+                "textInPassage": "in response to feedback from",
+                "textInAnswer": "following suggestions submitted by",
+                "meaningVi": "nhằm đáp ứng phản hồi từ"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'in response to ___ from customers/users/students' → ưu tiên chọn 'feedback / requests'.",
+          "contextBridge": {
+            "beforeCue": "extend its weekday operating hours until 9:00 P.M.",
+            "afterCue": "from local students and working professionals.",
+            "connectorOrRef": "Chỗ trống [139] • in response to feedback",
+            "logicVi": "Thư viện mở muộn hơn đến 9h tối theo phản hồi từ bạn đọc."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-08-q140",
+        "blankNumber": 140,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "equipped",
+          "B": "enrolled",
+          "C": "entitled",
+          "D": "employed"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Cấu trúc cố định ('be equipped with' = được trang bị)",
+            "signal": "Phòng học nhóm mới cải tạo 'được trang bị' ổ cắm điện và màn hình tương tác ('are now ___ with') → 'equipped'."
+          },
+          "translation": {
+            "questionVi": "Chọn phân từ ghép đúng với giới từ 'with' tại [140].",
+            "optionsVi": {
+              "A": "được trang bị — 'be equipped with' (chuẩn)",
+              "B": "được ghi danh — 'be enrolled in'",
+              "C": "được hưởng quyền — 'be entitled to'",
+              "D": "được tuyển dụng — dùng cho người"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm cố định kinh điển cho cơ sở vật chất/phòng ốc: 'rooms / vehicles / facilities + be equipped with + [thiết bị]'.",
+            "evidenceQuote": "six newly renovated group study rooms on the second floor are now [140] _______ with high-speed power outlets",
+            "evidenceSentenceId": "p6-s3-08-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'be equipped with' = được trang bị ổ cắm và màn hình tương tác.",
+            "B": "Loại — 'enrolled' đi với 'in' và dùng cho học viên.",
+            "C": "Loại — 'entitled' đi với 'to' (có quyền hưởng).",
+            "D": "Loại — 'employed' dùng cho nhân sự."
+          },
+          "keyTakeaways": {
+            "formula": "be equipped with + [thiết bị / tiện nghi] (= feature / come with)",
+            "commonTrap": "Không nhớ cặp giới từ đi kèm: equipped WITH ≠ enrolled IN ≠ entitled TO.",
+            "paraphrases": [
+              {
+                "textInPassage": "are now equipped with",
+                "textInAnswer": "now feature",
+                "meaningVi": "hiện đã được trang bị"
+              }
+            ]
+          },
+          "applyRule": "Thấy chủ ngữ là phòng/tòa nhà/xe + 'be ___ with + [thiết bị]' → chốt ngay 'equipped'.",
+          "contextBridge": {
+            "beforeCue": "six newly renovated group study rooms on the second floor",
+            "afterCue": "with high-speed power outlets and interactive monitors.",
+            "connectorOrRef": "Chỗ trống [140] • be equipped with",
+            "logicVi": "Giới thiệu trang thiết bị mới trong 6 phòng học nhóm tầng hai."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-08-q141",
+        "blankNumber": 141,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Walk-in access is also permitted whenever a room is not booked in advance.",
+          "B": "Overdue books incur a fine of twenty-five cents per day.",
+          "C": "The children's storytelling corner is located near the east garden.",
+          "D": "All donated magazines must be published within the last two years."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Bổ sung cách sử dụng phòng học nhóm cho khách vãng lai)",
+            "signal": "Câu trước nói về việc đặt phòng trực tuyến ('reserve a study room ... online') → [141] bổ sung thêm quyền sử dụng trực tiếp ('Walk-in access is also permitted') khi phòng chưa có người đặt trước!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối tiếp tự nhiên nhất về quy định phòng học nhóm tại [141].",
+            "optionsVi": {
+              "A": "Việc vào sử dụng trực tiếp không cần hẹn trước cũng được phép bất cứ khi nào phòng chưa có người đặt trước.",
+              "B": "Sách trả quá hạn chịu mức phạt hai mươi lăm xu mỗi ngày.",
+              "C": "Góc kể chuyện thiếu nhi nằm gần khu vườn phía đông.",
+              "D": "Tất cả tạp chí quyên góp phải được xuất bản trong vòng hai năm gần đây."
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 2 chỉ tập trung giới thiệu và hướng dẫn sử dụng 6 phòng học nhóm mới. Câu (A) dùng 'also' và 'whenever a room is not booked in advance' bổ sung song hành hoàn hảo cho việc đặt phòng online ở câu ngay trước.",
+            "evidenceQuote": "Patrons holding a valid library card can reserve a study room for up to two hours per day online. [141] _______.",
+            "evidenceSentenceId": "p6-s3-08-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Bổ sung thông tin trực tiếp về việc dùng phòng học nhóm khi không đặt trước.",
+            "B": "Loại — Phí phạt trả sách muộn lạc chủ đề phòng học.",
+            "C": "Loại — Góc thiếu nhi không ăn nhập.",
+            "D": "Loại — Quy định tặng tạp chí lạc đề."
+          },
+          "keyTakeaways": {
+            "formula": "Câu trước nói đặt trước (reserve online) → Câu sau mở rộng cho khách đến trực tiếp (Walk-in access is also permitted)",
+            "commonTrap": "Ba đáp án nhiễu đều nói chuyện thư viện nhưng không có câu nào nhắc tới 'study room' hay 'booking'.",
+            "paraphrases": [
+              {
+                "textInPassage": "Walk-in access is also permitted",
+                "textInAnswer": "unreserved rooms may be used on the spot",
+                "meaningVi": "khách đến trực tiếp cũng có thể vào dùng"
+              }
+            ]
+          },
+          "applyRule": "Khi mọi đáp án đều thuộc cùng địa điểm (thư viện), hãy lọc theo CHỦ ĐỀ HẸP của riêng đoạn văn đó (ở đây là phòng học nhóm).",
+          "contextBridge": {
+            "beforeCue": "reserve a study room for up to two hours per day online.",
+            "afterCue": "For questions about memberships or upcoming summer reading workshops...",
+            "connectorOrRef": "Chỗ trống [141] • Walk-in access cho phòng trống",
+            "logicVi": "Nối tiếp quy định dùng phòng học nhóm trước khi khép lại bằng thông tin liên hệ."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-08-q142",
+        "blankNumber": 142,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "convenience",
+          "B": "conference",
+          "C": "confidence",
+          "D": "consequence"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Cụm cố định trang trọng ('at your convenience' = lúc bạn thuận tiện)",
+            "signal": "Cụm kết thư/thông báo siêu kinh điển của TOEIC: 'at your convenience' (vào lúc thuận tiện nhất cho bạn)."
+          },
+          "translation": {
+            "questionVi": "Chọn danh từ hoàn thiện cụm cố định 'at your ___' tại [142].",
+            "optionsVi": {
+              "A": "sự thuận tiện — 'at your convenience' (chuẩn)",
+              "B": "hội nghị (conference)",
+              "C": "sự tự tin (confidence)",
+              "D": "hệ quả (consequence)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm thành ngữ thương mại cố định 'at your (earliest) convenience' mang nghĩa 'khi nào bạn thuận tiện', đứng rất tự nhiên ở cuối câu mời ghé quầy hoặc truy cập website.",
+            "evidenceQuote": "visit our Web site at your [142] _______.",
+            "evidenceSentenceId": "p6-s3-08-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'at your convenience' là cụm cố định kinh điển cuối thông báo/email.",
+            "B": "Loại — 'at your conference' sai nghĩa.",
+            "C": "Loại — 'at your confidence' không tồn tại.",
+            "D": "Loại — 'at your consequence' sai ngữ pháp và nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "at your (earliest) convenience = vào lúc bạn thuận tiện (sớm nhất)",
+            "commonTrap": "Nhầm mặt chữ nhóm từ 'con-...-ence'.",
+            "paraphrases": [
+              {
+                "textInPassage": "at your convenience",
+                "textInAnswer": "whenever it suits your schedule",
+                "meaningVi": "vào lúc bạn thuận tiện"
+              }
+            ]
+          },
+          "applyRule": "Thấy 'at your (earliest) ___' ở cuối câu → chốt ngay 'convenience' trong 1 giây.",
+          "contextBridge": {
+            "beforeCue": "please stop by the main reference desk or visit our Web site",
+            "afterCue": "at your convenience.",
+            "connectorOrRef": "Chỗ trống [142] • at your convenience",
+            "logicVi": "Lời mời bạn đọc tra cứu thêm thông tin bất cứ lúc nào thuận tiện."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-09",
+    "title": "Bài 33 (Advertisement): Giới thiệu Gói Văn phòng Ảo & Không gian Làm việc Chung Vertex Suites",
+    "genre": "Advertisement",
+    "headerMeta": {
+      "from": "Vertex Executive Suites",
+      "to": "Startups, Consultants & Remote Teams",
+      "date": "September 3",
+      "subject": "Flexible Workspace Plans in the Financial District"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-09-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-09-s1",
+            "en": "Need a prestigious downtown business address without committing to a multi-year commercial lease? Vertex Executive Suites offers flexible workspace plans [143] _______ specifically for growing teams and independent consultants.",
+            "vi": "Bạn cần một địa chỉ kinh doanh uy tín tại khu trung tâm mà không phải ràng buộc hợp đồng thuê thương mại nhiều năm? Vertex Executive Suites cung cấp các gói không gian làm việc linh hoạt được [143] _______ riêng cho các đội nhóm đang tăng trưởng và chuyên gia tư vấn độc lập."
+          },
+          {
+            "id": "p6-s3-09-s2",
+            "en": "Members enjoy access to ergonomic hot desks, high-speed fiber Internet, and private boardrooms equipped for hybrid client presentations.",
+            "vi": "Thành viên được sử dụng bàn làm việc công thái học linh hoạt, Internet cáp quang tốc độ cao và các phòng họp riêng trang bị cho buổi thuyết trình kết hợp trực tuyến."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-09-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-09-s3",
+            "en": "All monthly memberships include receptionist mail handling, complimentary specialty coffee, and 24/7 keycard entry. [144] _______.",
+            "vi": "Mọi gói thành viên theo tháng đều bao gồm lễ tân nhận thư từ, cà phê đặc sản miễn phí và ra vào bằng thẻ từ 24/7. [144] _______."
+          },
+          {
+            "id": "p6-s3-09-s4",
+            "en": "Moreover, you can upgrade or downsize your desk allocation on a month-to-month basis with zero cancellation [145] _______.",
+            "vi": "Hơn nữa, bạn có thể nâng cấp hoặc thu hẹp số chỗ ngồi theo từng tháng mà không chịu bất kỳ [145] _______ hủy gói nào."
+          },
+          {
+            "id": "p6-s3-09-s5",
+            "en": "Schedule a guided tour this week to claim one full week of complimentary coworking access and see [146] _______ more than 300 local businesses call Vertex home.",
+            "vi": "Hãy đặt lịch tham quan có hướng dẫn ngay tuần này để nhận trọn một tuần làm việc chung miễn phí và tự mình thấy [146] _______ hơn 300 doanh nghiệp địa phương chọn Vertex làm mái nhà chung."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-09-q143",
+        "blankNumber": 143,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "tailoring",
+          "B": "tailored",
+          "C": "tailor",
+          "D": "tailors"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Rút gọn mệnh đề quan hệ bị động ('plans tailored specifically for...')",
+            "signal": "Câu đã có động từ chính 'offers'; các gói văn phòng 'ĐƯỢC thiết kế riêng cho...' ('which are tailored specifically for...') → rút gọn bị động 'tailored'."
+          },
+          "translation": {
+            "questionVi": "Chọn phân từ rút gọn bị động đúng tại [143].",
+            "optionsVi": {
+              "A": "đang thiết kế riêng (V-ing chủ động)",
+              "B": "được thiết kế riêng (V3/ed bị động — chuẩn: tailored for)",
+              "C": "thiết kế riêng (V0 — sai)",
+              "D": "những thợ may / chia số ít (sai)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm rất chuẩn trong quảng cáo B2B: 'solutions / plans / programs tailored (specifically) for / to [target audience]' = các gói giải pháp được may đo riêng cho đối tượng khách hàng.",
+            "evidenceQuote": "offers flexible workspace plans [143] _______ specifically for growing teams",
+            "evidenceSentenceId": "p6-s3-09-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Các gói dịch vụ không tự thiết kế chính mình.",
+            "B": "ĐÚNG — 'plans tailored specifically for...' (rút gọn của 'which are tailored').",
+            "C": "Loại — Câu đã có động từ chính 'offers'.",
+            "D": "Loại — Sai cấu trúc."
+          },
+          "keyTakeaways": {
+            "formula": "N (plans / programs / services) + tailored / designed + specifically for + [đối tượng]",
+            "commonTrap": "Thấy 'specifically' không nhận ra dạng bị động rút gọn của 'tailored for'.",
+            "paraphrases": [
+              {
+                "textInPassage": "plans tailored specifically for",
+                "textInAnswer": "packages customized to suit",
+                "meaningVi": "các gói được thiết kế riêng cho"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'plans / solutions / courses + ___ + (specifically) for' → chốt ngay V3/ed bị động ('tailored' / 'designed').",
+          "contextBridge": {
+            "beforeCue": "Vertex Executive Suites offers flexible workspace plans",
+            "afterCue": "specifically for growing teams and independent consultants.",
+            "connectorOrRef": "Chỗ trống [143] • plans tailored for",
+            "logicVi": "Nhấn mạnh tính linh hoạt được thiết kế riêng cho startup và chuyên gia độc lập."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-09-q144",
+        "blankNumber": 144,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Dedicated phone booths and on-site printing stations are also available on every floor.",
+          "B": "Downtown traffic is usually heaviest between five and six in the evening.",
+          "C": "Commercial real estate taxes are collected twice a year by the county.",
+          "D": "Our maintenance staff replaces lobby plants every second Thursday."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Bổ sung tiện ích văn phòng đi kèm trong gói thành viên)",
+            "signal": "Câu trước liệt kê các tiện ích bao gồm (lễ tân nhận thư, cà phê, thẻ 24/7) → [144] dùng 'also' bổ sung thêm buồng điện thoại riêng và trạm in ấn tại mọi tầng!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối mạch tiện ích tốt nhất tại [144].",
+            "optionsVi": {
+              "A": "Các buồng điện thoại riêng và trạm in ấn tại chỗ cũng có sẵn trên mọi tầng.",
+              "B": "Giao thông khu trung tâm thường đông đúc nhất từ năm đến sáu giờ tối.",
+              "C": "Thuế bất động sản thương mại được quận thu hai lần một năm.",
+              "D": "Nhân viên bảo trì của chúng tôi thay cây cảnh sảnh vào mỗi thứ Năm cách tuần."
+            }
+          },
+          "proof": {
+            "explanation": "Đoạn 2 đang liệt kê hàng loạt đặc quyền của gói thành viên ('include receptionist mail handling, complimentary coffee, and 24/7 entry') trước khi chuyển sang tính linh hoạt hợp đồng với 'Moreover'. Câu (A) bổ sung tiếp tiện ích làm việc thiết yếu.",
+            "evidenceQuote": "All monthly memberships include receptionist mail handling, complimentary specialty coffee, and 24/7 keycard entry. [144] _______.",
+            "evidenceSentenceId": "p6-s3-09-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Tiếp nối tự nhiên danh sách tiện ích của không gian coworking với từ 'also'.",
+            "B": "Loại — Kẹt xe giờ tan tầm mang ý tiêu cực, lạc đề quảng cáo.",
+            "C": "Loại — Thuế bất động sản không liên quan.",
+            "D": "Loại — Chi tiết thay cây cảnh nhỏ nhặt không phải điểm bán hàng."
+          },
+          "keyTakeaways": {
+            "formula": "Liệt kê tiện ích A, B, C → Câu điền dùng 'also available' bổ sung tiện ích D, E → 'Moreover' chuyển sang ưu điểm hợp đồng",
+            "commonTrap": "Đừng chọn câu mang sắc thái tiêu cực (B) trong một bài quảng cáo!",
+            "paraphrases": [
+              {
+                "textInPassage": "on-site printing stations are also available",
+                "textInAnswer": "members also have access to printers on every floor",
+                "meaningVi": "trạm in ấn tại chỗ cũng có sẵn"
+              }
+            ]
+          },
+          "applyRule": "Trong bài Advertisement, câu điền luôn duy trì giọng điệu quảng bá tích cực và khớp trực tiếp nội dung đoạn.",
+          "contextBridge": {
+            "beforeCue": "include receptionist mail handling, complimentary specialty coffee, and 24/7 keycard entry.",
+            "afterCue": "Moreover, you can upgrade or downsize your desk allocation...",
+            "connectorOrRef": "Chỗ trống [144] • Bổ sung tiện ích phòng làm việc",
+            "logicVi": "Hoàn thiện bức tranh tiện ích trước khi nhấn mạnh tính linh hoạt tháng-qua-tháng."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-09-q145",
+        "blankNumber": 145,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "penalties",
+          "B": "priorities",
+          "C": "properties",
+          "D": "proposals"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Collocation hợp đồng ('zero cancellation penalties' = không phạt hủy hợp đồng)",
+            "signal": "Cụm 'with zero cancellation ___' (không chịu bất kỳ khoản PHÍ PHẠT hủy nào) → chọn 'penalties'."
+          },
+          "translation": {
+            "questionVi": "Chọn danh từ ghép chuẩn với 'cancellation' tại [145].",
+            "optionsVi": {
+              "A": "khoản phí phạt — 'cancellation penalties' (chuẩn)",
+              "B": "sự ưu tiên (priorities)",
+              "C": "tài sản / bất động sản (properties)",
+              "D": "đề xuất (proposals)"
+            }
+          },
+          "proof": {
+            "explanation": "Ưu điểm của hợp đồng linh hoạt theo tháng là khách hàng có thể thay đổi hoặc hủy gói mà không phải trả phí phạt hủy ('zero cancellation penalties / fees').",
+            "evidenceQuote": "on a month-to-month basis with zero cancellation [145] _______.",
+            "evidenceSentenceId": "p6-s3-09-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'cancellation penalties' = phí phạt hủy hợp đồng.",
+            "B": "Loại — 'priorities' sai nghĩa.",
+            "C": "Loại — 'properties' sai nghĩa.",
+            "D": "Loại — 'proposals' sai nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "cancellation / early-termination + penalties / fees",
+            "commonTrap": "Cả 4 từ bắt đầu bằng chữ 'p' và đuôi số nhiều, cần nhớ cụm 'cancellation penalties'.",
+            "paraphrases": [
+              {
+                "textInPassage": "zero cancellation penalties",
+                "textInAnswer": "no fees for ending a plan early",
+                "meaningVi": "không mất phí phạt hủy"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'zero / no + cancellation / late + ___' → chọn ngay 'penalties' hoặc 'fees'.",
+          "contextBridge": {
+            "beforeCue": "upgrade or downsize your desk allocation on a month-to-month basis",
+            "afterCue": "Schedule a guided tour this week...",
+            "connectorOrRef": "Chỗ trống [145] • cancellation penalties",
+            "logicVi": "Cam kết linh hoạt không phí phạt hủy giúp doanh nghiệp yên tâm đăng ký."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-09-q146",
+        "blankNumber": 146,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "why",
+          "B": "which",
+          "C": "whom",
+          "D": "whose"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Mệnh đề danh từ sau động từ ('see why + S + V')",
+            "signal": "Sau động từ 'see' là mệnh đề hoàn chỉnh 'more than 300 local businesses call Vertex home' → cần từ nối nêu lý do 'why' (tự thấy TẠI SAO hơn 300 doanh nghiệp chọn Vertex)."
+          },
+          "translation": {
+            "questionVi": "Chọn từ nối mệnh đề danh từ đúng tại [146].",
+            "optionsVi": {
+              "A": "tại sao — 'see why + S + V' (chuẩn)",
+              "B": "cái nào / cái mà (thiếu S hoặc O mới dùng)",
+              "C": "người mà (sai)",
+              "D": "của ai (phải đứng trước N không mạo từ)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm kết bài quảng cáo cực quen thuộc: 'see why [hundreds of businesses] choose / trust / call [Company] home' (xem vì sao hàng trăm doanh nghiệp tin chọn).",
+            "evidenceQuote": "see [146] _______ more than 300 local businesses call Vertex home.",
+            "evidenceSentenceId": "p6-s3-09-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'see why...' + mệnh đề đầy đủ chuẩn cấu trúc câu quảng cáo.",
+            "B": "Loại — Mệnh đề sau đã đầy đủ S–V–O–OC ('businesses call Vertex home'), không thiếu tân ngữ cho 'which'.",
+            "C": "Loại — Chỉ người, sai ngữ pháp.",
+            "D": "Loại — Không đứng trước lượng từ 'more than 300'."
+          },
+          "keyTakeaways": {
+            "formula": "see / discover / find out + why + S + V + O (mệnh đề đầy đủ)",
+            "commonTrap": "Thấy 'see' chọn vội 'which' mà quên kiểm tra mệnh đề sau đã đủ thành phần.",
+            "paraphrases": [
+              {
+                "textInPassage": "see why more than 300 businesses call Vertex home",
+                "textInAnswer": "discover the reason hundreds of firms choose us",
+                "meaningVi": "thấy vì sao hơn 300 doanh nghiệp chọn Vertex"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'see / discover / learn + ___ + [Mệnh đề đầy đủ S-V-O]' cuối bài quảng cáo → 95% chọn 'why'.",
+          "contextBridge": {
+            "beforeCue": "claim one full week of complimentary coworking access",
+            "afterCue": "more than 300 local businesses call Vertex home.",
+            "connectorOrRef": "Chỗ trống [146] • see why...",
+            "logicVi": "Khép lại bài quảng cáo bằng lời mời trải nghiệm để tự thấy lý do hơn 300 công ty tin chọn."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-10",
+    "title": "Bài 34 (Article): Công ty Thực phẩm Mở Nhà máy Đóng gói Tự động Không Rác thải",
+    "genre": "Article",
+    "headerMeta": {
+      "from": "Global Food Industry Journal",
+      "to": "Sustainability & Manufacturing Desk",
+      "date": "November 5",
+      "subject": "Verdant Harvest Opens Zero-Waste Packaging Facility"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-10-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-10-s1",
+            "en": "PORTLAND — Organic snack producer Verdant Harvest celebrated the grand opening of its $18 million zero-waste packaging plant in Portland on Wednesday, a move expected to double the firm's regional output [147] _______ cutting plastic usage by 85 percent.",
+            "vi": "PORTLAND — Hãng đồ ăn nhẹ hữu cơ Verdant Harvest hôm thứ Tư đã khánh thành nhà máy đóng gói không rác thải trị giá 18 triệu đô la tại Portland, một bước đi dự kiến sẽ tăng gấp đôi sản lượng khu vực của công ty [147] _______ cắt giảm 85 phần trăm lượng nhựa sử dụng."
+          },
+          {
+            "id": "p6-s3-10-s2",
+            "en": "The facility relies on plant-based compostable wrappers sourced from agricultural byproducts rather than petroleum-based films.",
+            "vi": "Cơ sở này sử dụng bao bì có thể phân hủy sinh học gốc thực vật lấy từ phụ phẩm nông nghiệp thay vì màng nhựa gốc dầu mỏ."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-10-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-10-s3",
+            "en": "Chief Operations Officer Martin Kováč noted that developing moisture-resistant biodegradable packaging took nearly three years of laboratory testing. [148] _______.",
+            "vi": "Giám đốc Vận hành Martin Kováč cho biết việc phát triển bao bì phân hủy sinh học chống ẩm đã tốn gần ba năm thử nghiệm trong phòng thí nghiệm. [148] _______."
+          },
+          {
+            "id": "p6-s3-10-s4",
+            "en": "Now that the proprietary film keeps dried fruit and roasted nuts fresh for up to twelve months, the company plans to license the technology to [149] _______ food manufacturers.",
+            "vi": "Giờ đây khi màng bọc độc quyền này giữ trái cây sấy và hạt rang tươi ngon lên tới mười hai tháng, công ty dự định cấp phép công nghệ cho [149] _______ nhà sản xuất thực phẩm."
+          },
+          {
+            "id": "p6-s3-10-s5",
+            "en": "Analysts say the breakthrough could position Verdant Harvest as a [150] _______ supplier in the rapidly expanding green-packaging sector.",
+            "vi": "Các nhà phân tích nhận định bước đột phá này có thể đưa Verdant Harvest trở thành nhà cung cấp [150] _______ trong lĩnh vực bao bì xanh đang mở rộng nhanh chóng."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-10-q147",
+        "blankNumber": 147,
+        "questionType": "Liên từ & Ngữ cảnh",
+        "options": {
+          "A": "while",
+          "B": "during",
+          "C": "despite",
+          "D": "unless"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Liên từ rút gọn 'while + V-ing' (đồng thời làm hai việc)",
+            "signal": "Sau chỗ trống là V-ing 'cutting plastic usage by 85 percent' diễn tả hai lợi ích diễn ra ĐỒNG THỜI (tăng gấp đôi sản lượng ĐỒNG THỜI giảm 85% nhựa) → chọn 'while'."
+          },
+          "translation": {
+            "questionVi": "Chọn từ nối chuẩn trước 'cutting plastic usage' tại [147].",
+            "optionsVi": {
+              "A": "đồng thời / trong khi (+ V-ing — chuẩn)",
+              "B": "trong suốt (giới từ + N, không đi với V-ing chỉ hành động song song như 'while')",
+              "C": "mặc dù (sai nghĩa — giảm nhựa là lợi ích cộng thêm, không phải đối lập)",
+              "D": "trừ khi (sai nghĩa và không dùng 'unless + V-ing' ở đây)"
+            }
+          },
+          "proof": {
+            "explanation": "Cấu trúc báo chí kinh doanh siêu chuẩn: '[Action A] while + V-ing [Action B]' (tăng gấp đôi sản lượng đồng thời cắt giảm 85% nhựa).",
+            "evidenceQuote": "double the firm's regional output [147] _______ cutting plastic usage by 85 percent",
+            "evidenceSentenceId": "p6-s3-10-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'while cutting...' diễn tả hai kết quả tích cực đạt được song song.",
+            "B": "Loại — 'during' không đi trực tiếp với V-ing ('during cutting' sai).",
+            "C": "Loại — 'despite' mang nghĩa tương phản, sai logic.",
+            "D": "Loại — 'unless' mang nghĩa điều kiện phủ định, sai."
+          },
+          "keyTakeaways": {
+            "formula": "V1 + [kết quả A] + while + V-ing [kết quả B song song]",
+            "commonTrap": "Nhầm chọn 'during' khi thấy nghĩa 'trong lúc'.",
+            "paraphrases": [
+              {
+                "textInPassage": "while cutting plastic usage",
+                "textInAnswer": "at the same time reducing plastic waste",
+                "meaningVi": "đồng thời cắt giảm lượng nhựa"
+              }
+            ]
+          },
+          "applyRule": "Thấy hai lợi ích song hành + '___ + V-ing' → chốt ngay 'while'.",
+          "contextBridge": {
+            "beforeCue": "double the firm's regional output",
+            "afterCue": "cutting plastic usage by 85 percent.",
+            "connectorOrRef": "Chỗ trống [147] • while + V-ing",
+            "logicVi": "Nhà máy mới vừa tăng đôi công suất vừa giảm mạnh 85% nhựa."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-10-q148",
+        "blankNumber": 148,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "Early prototypes broke down too quickly in humid warehouses, forcing engineers to refine the starch formula repeatedly.",
+          "B": "Portland's municipal airport recently expanded its international cargo terminal.",
+          "C": "Retail grocery prices for imported spices increased slightly last autumn.",
+          "D": "Verdant Harvest also sponsors a weekend marathon for local high schoolers."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Giải thích vì sao tốn 3 năm thử nghiệm và móc nối sang 'Now that...')",
+            "signal": "Câu trước nói tốn 3 năm thử nghiệm phát triển bao bì chống ẩm ('moisture-resistant'), câu sau nói 'Now that the proprietary film keeps ... fresh for 12 months' → [148] nêu khó khăn ban đầu ở kho ẩm ('Early prototypes broke down too quickly in humid warehouses')!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu giải thích quá trình R&D tại [148].",
+            "optionsVi": {
+              "A": "Các mẫu thử ban đầu bị phân hủy quá nhanh trong các nhà kho ẩm ướt, buộc các kỹ sư phải tinh chỉnh công thức tinh bột nhiều lần.",
+              "B": "Sân bay thành phố Portland gần đây đã mở rộng nhà ga hàng hóa quốc tế.",
+              "C": "Giá bán lẻ gia vị nhập khẩu tăng nhẹ vào mùa thu năm ngoái.",
+              "D": "Verdant Harvest còn tài trợ một giải chạy cuối tuần cho học sinh trung học địa phương."
+            }
+          },
+          "proof": {
+            "explanation": "Câu (A) nối hoàn hảo giữa thách thức chống ẩm ('moisture-resistant' → 'humid warehouses', 'Early prototypes') ở câu trước và thành quả hiện tại ('Now that the proprietary film keeps ... fresh') ở câu sau.",
+            "evidenceQuote": "developing moisture-resistant biodegradable packaging took nearly three years of laboratory testing. [148] _______.",
+            "evidenceSentenceId": "p6-s3-10-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Kết nối chặt mạch R&D: 3 năm thử nghiệm → mẫu đầu hỏng vì ẩm → nay đã giữ tươi 12 tháng.",
+            "B": "Loại — Sân bay Portland lạc chủ đề kỹ thuật bao bì.",
+            "C": "Loại — Giá gia vị lạc đề.",
+            "D": "Loại — Giải chạy marathon không ăn nhập câu chuyện nghiên cứu màng bọc."
+          },
+          "keyTakeaways": {
+            "formula": "Quá khứ khó khăn (took 3 years → Early prototypes...) → Bước ngoặt hiện tại (Now that...)",
+            "commonTrap": "Thấy chữ 'Verdant Harvest' (D) hoặc 'Portland' (B) tưởng khớp bài nhưng không dính tới bao bì chống ẩm.",
+            "paraphrases": [
+              {
+                "textInPassage": "Early prototypes broke down too quickly",
+                "textInAnswer": "initial test versions degraded prematurely",
+                "meaningVi": "các mẫu thử đầu phân hủy quá nhanh"
+              }
+            ]
+          },
+          "applyRule": "Khi câu sau bắt đầu bằng 'Now that...' (giờ đây khi đã thành công), câu điền ngay trước thường kể khó khăn lúc thử nghiệm ban đầu.",
+          "contextBridge": {
+            "beforeCue": "took nearly three years of laboratory testing.",
+            "afterCue": "Now that the proprietary film keeps dried fruit and roasted nuts fresh...",
+            "connectorOrRef": "Chỗ trống [148] • Khó khăn mẫu thử đầu",
+            "logicVi": "Giải thích cụ thể vì sao mất 3 năm tinh chỉnh trước khi đạt bước đột phá hiện nay."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-10-q149",
+        "blankNumber": 149,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "other",
+          "B": "another",
+          "C": "others",
+          "D": "each"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ hạn định trước danh từ số nhiều ('other food manufacturers')",
+            "signal": "Sau chỗ trống là danh từ đếm được SỐ NHIỀU 'food manufacturers' → chỉ có 'other' đi được trực tiếp trước danh từ số nhiều!"
+          },
+          "translation": {
+            "questionVi": "Chọn từ hạn định đúng trước 'food manufacturers' tại [149].",
+            "optionsVi": {
+              "A": "khác (+ danh từ số nhiều — chuẩn)",
+              "B": "một cái khác (+ danh từ số ít — sai)",
+              "C": "những cái khác (đại từ — không có N đứng sau)",
+              "D": "mỗi (+ danh từ số ít — sai)"
+            }
+          },
+          "proof": {
+            "explanation": "Danh từ 'food manufacturers' ở dạng số nhiều. 'another' và 'each' chỉ đi với danh từ số ít, còn 'others' là đại từ không đi kèm danh từ phía sau → duy nhất 'other' đúng.",
+            "evidenceQuote": "plans to license the technology to [149] _______ food manufacturers",
+            "evidenceSentenceId": "p6-s3-10-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'other + N số nhiều' ('other food manufacturers' = các nhà sản xuất thực phẩm khác).",
+            "B": "Loại — 'another' chỉ đi với danh từ số ít.",
+            "C": "Loại — 'others' không bao giờ đứng trước danh từ.",
+            "D": "Loại — 'each' chỉ đi với danh từ số ít."
+          },
+          "keyTakeaways": {
+            "formula": "other + N (số nhiều) | another / each + N (số ít) | others (không N)",
+            "commonTrap": "Nhầm giữa 'other' và 'others' khi không để ý danh từ 'manufacturers' ngay phía sau.",
+            "paraphrases": [
+              {
+                "textInPassage": "license the technology to other manufacturers",
+                "textInAnswer": "allow competing producers to use the innovation",
+                "meaningVi": "cấp phép công nghệ cho các hãng khác"
+              }
+            ]
+          },
+          "applyRule": "Nhìn sau chỗ trống có danh từ số nhiều → chọn ngay 'other' (loại 'another', 'others', 'each').",
+          "contextBridge": {
+            "beforeCue": "the company plans to license the technology to...",
+            "afterCue": "food manufacturers.",
+            "connectorOrRef": "Chỗ trống [149] • other + N số nhiều",
+            "logicVi": "Công ty định cấp phép màng sinh học cho các nhà sản xuất thực phẩm khác."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-10-q150",
+        "blankNumber": 150,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "leading",
+          "B": "leaning",
+          "C": "lending",
+          "D": "lasting"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Collocation kinh doanh ('a leading supplier' = nhà cung cấp hàng đầu)",
+            "signal": "Cụm danh từ khen ngợi vị thế dẫn đầu thị trường: 'a ___ supplier' → tính từ 'leading' (hàng đầu)."
+          },
+          "translation": {
+            "questionVi": "Chọn tính từ bổ nghĩa cho 'supplier' tại [150].",
+            "optionsVi": {
+              "A": "hàng đầu / dẫn đầu — 'a leading supplier' (chuẩn)",
+              "B": "nghiêng / dựa vào (leaning)",
+              "C": "cho vay (lending — dùng trong ngân hàng)",
+              "D": "lâu dài (lasting — dùng cho impression/impact)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm cố định cực quen trong báo chí kinh doanh: 'position [Company] as a leading supplier / provider / innovator in [sector]'.",
+            "evidenceQuote": "position Verdant Harvest as a [150] _______ supplier in the rapidly expanding green-packaging sector",
+            "evidenceSentenceId": "p6-s3-10-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'a leading supplier' = nhà cung cấp hàng đầu.",
+            "B": "Loại — 'leaning' sai nghĩa.",
+            "C": "Loại — 'lending' chỉ dùng cho tổ chức tín dụng.",
+            "D": "Loại — 'lasting' không đi với 'supplier'."
+          },
+          "keyTakeaways": {
+            "formula": "a leading + supplier / provider / manufacturer / authority + in [lĩnh vực]",
+            "commonTrap": "Bốn từ hình thức rất giống nhau (l-...-ing), cần nhớ collocation 'leading supplier'.",
+            "paraphrases": [
+              {
+                "textInPassage": "a leading supplier",
+                "textInAnswer": "a top market provider",
+                "meaningVi": "nhà cung cấp hàng đầu"
+              }
+            ]
+          },
+          "applyRule": "Thấy 'position [Company] as a ___ supplier/provider/manufacturer' → chốt ngay 'leading'.",
+          "contextBridge": {
+            "beforeCue": "Analysts say the breakthrough could position Verdant Harvest...",
+            "afterCue": "in the rapidly expanding green-packaging sector.",
+            "connectorOrRef": "Chỗ trống [150] • a leading supplier",
+            "logicVi": "Đánh giá của giới phân tích về tiềm năng dẫn đầu ngành bao bì xanh."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-11",
+    "title": "Bài 35 (Email): Thư Mời Diễn giả Tham dự Hội nghị Thượng đỉnh Tài chính Châu Á",
+    "genre": "Email",
+    "headerMeta": {
+      "from": "Mei-Ling Tan <mtan@asfinancesummit.org>",
+      "to": "Dr. Kenji Sato <ksato@pacificcapital.jp>",
+      "date": "October 6",
+      "subject": "Invitation to Speak — Asia FinTech Leaders Summit"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-11-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-11-s1",
+            "en": "Dear Dr. Sato, On behalf of the organizing committee, I am honored to invite you to serve as a keynote panelist at the Asia FinTech Leaders Summit in Singapore on December 4.",
+            "vi": "Kính gửi Tiến sĩ Sato, Thay mặt ban tổ chức, tôi rất vinh dự được mời ông tham gia với tư cách diễn giả tọa đàm chính tại Hội nghị Thượng đỉnh Lãnh đạo FinTech Châu Á ở Singapore vào ngày 4 tháng Mười Hai."
+          },
+          {
+            "id": "p6-s3-11-s2",
+            "en": "Your recent monograph on cross-border digital payments attracted wide acclaim across the banking industry, and our audience would benefit [131] _______ from your insights.",
+            "vi": "Chuyên khảo gần đây của ông về thanh toán kỹ thuật số xuyên biên giới đã nhận được nhiều lời khen ngợi trên toàn ngành ngân hàng, và khán giả của chúng tôi sẽ hưởng lợi [131] _______ từ những góc nhìn sâu sắc của ông."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-11-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-11-s3",
+            "en": "The panel discussion will last 45 minutes, followed by a brief question-and-answer period. [132] _______.",
+            "vi": "Phiên thảo luận sẽ kéo dài 45 phút, tiếp nối bằng một phần hỏi đáp ngắn. [132] _______."
+          },
+          {
+            "id": "p6-s3-11-s4",
+            "en": "Please let us know by October 20 [133] _______ your schedule allows you to join us, so that we may include your biography in the printed event program.",
+            "vi": "Vui lòng cho chúng tôi biết trước ngày 20 tháng Mười [133] _______ lịch trình của ông có cho phép tham dự cùng chúng tôi hay không, để chúng tôi có thể đưa tiểu sử của ông vào cuốn chương trình sự kiện bản in."
+          },
+          {
+            "id": "p6-s3-11-s5",
+            "en": "Should you require any additional information about the session topics or fellow panelists, please do not [134] _______ to reach out directly.",
+            "vi": "Nếu ông cần thêm bất kỳ thông tin nào về các chủ đề phiên thảo luận hoặc các diễn giả đồng hành, xin đừng [134] _______ liên hệ trực tiếp với tôi."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-11-q131",
+        "blankNumber": 131,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "immense",
+          "B": "immensely",
+          "C": "immensity",
+          "D": "immenseness"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Trạng từ bổ nghĩa cho nội động từ ('benefit immensely from')",
+            "signal": "Động từ 'benefit' + chỗ trống + giới từ 'from' → cần TRẠNG TỪ bổ nghĩa mức độ hưởng lợi → 'immensely'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng từ loại đúng sau 'would benefit' tại [131].",
+            "optionsVi": {
+              "A": "to lớn (tính từ)",
+              "B": "vô cùng / rất nhiều (trạng từ — chuẩn: benefit immensely from)",
+              "C": "sự rộng lớn (danh từ)",
+              "D": "sự bao la (danh từ)"
+            }
+          },
+          "proof": {
+            "explanation": "Cụm động từ 'benefit from sth' là nội động từ nên đứng giữa 'benefit' và 'from' phải là trạng từ chỉ mức độ ('benefit greatly / immensely / significantly from').",
+            "evidenceQuote": "our audience would benefit [131] _______ from your insights",
+            "evidenceSentenceId": "p6-s3-11-s2"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Tính từ không bổ nghĩa cho động từ 'benefit'.",
+            "B": "ĐÚNG — 'benefit immensely from' = hưởng lợi vô cùng lớn từ.",
+            "C": "Loại — Danh từ sai chức năng.",
+            "D": "Loại — Danh từ sai chức năng."
+          },
+          "keyTakeaways": {
+            "formula": "benefit + greatly / immensely / significantly + from + N",
+            "commonTrap": "Quên mất 'benefit' ở đây là động từ chứ không phải danh từ nên dễ chọn tính từ.",
+            "paraphrases": [
+              {
+                "textInPassage": "would benefit immensely from",
+                "textInAnswer": "would gain tremendous value from",
+                "meaningVi": "sẽ hưởng lợi vô cùng lớn từ"
+              }
+            ]
+          },
+          "applyRule": "Thấy 'would benefit + ___ + from' → chốt ngay TRẠNG TỪ (-ly).",
+          "contextBridge": {
+            "beforeCue": "Your recent monograph ... attracted wide acclaim",
+            "afterCue": "from your insights.",
+            "connectorOrRef": "Chỗ trống [131] • benefit immensely from",
+            "logicVi": "Khẳng định khán giả hội nghị sẽ hưởng lợi rất lớn từ chia sẻ của diễn giả."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-11-q132",
+        "blankNumber": 132,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "All round-trip airfare and two nights of hotel accommodation at the Marina Grand will be fully covered by the committee.",
+          "B": "The summit's exhibition booths sold out three weeks ahead of schedule.",
+          "C": "Singapore's financial district is easily accessible by subway from the airport.",
+          "D": "Previous recordings of last year's banquet are archived on our video channel."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Nêu chế độ đài thọ đi lại & khách sạn cho diễn giả khách mời)",
+            "signal": "Thư mời diễn giả ở Nhật Bản ('pacificcapital.jp') sang Singapore → sau khi nêu thời lượng phiên thảo luận, [132] thông báo ban tổ chức đài thọ toàn bộ vé máy bay khứ hồi và khách sạn trước khi hỏi xác nhận lịch trình!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối hợp lý nhất trong thư mời diễn giả quốc tế tại [132].",
+            "optionsVi": {
+              "A": "Toàn bộ vé máy bay khứ hồi và hai đêm lưu trú khách sạn tại Marina Grand sẽ do ban tổ chức chi trả hoàn toàn.",
+              "B": "Các gian hàng triển lãm của hội nghị đã bán hết trước kế hoạch ba tuần.",
+              "C": "Khu tài chính Singapore dễ dàng đi tới bằng tàu điện ngầm từ sân bay.",
+              "D": "Các bản ghi hình tiệc tối năm ngoái được lưu trữ trên kênh video của chúng tôi."
+            }
+          },
+          "proof": {
+            "explanation": "Ông Sato ở Nhật Bản được mời sang Singapore phát biểu. Trong chuẩn thư mời diễn giả TOEIC, sau khi mô tả định dạng phiên nói (45 phút + Q&A), ban tổ chức luôn nêu rõ chính sách chi trả chi phí đi lại/khách sạn (A) rồi mới đề nghị xác nhận tham dự trước 20/10.",
+            "evidenceQuote": "The panel discussion will last 45 minutes, followed by a brief question-and-answer period. [132] _______.",
+            "evidenceSentenceId": "p6-s3-11-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Thông tin đài thọ vé máy bay & khách sạn thiết yếu cho diễn giả quốc tế.",
+            "B": "Loại — Gian hàng triển lãm không liên quan đến quyền lợi diễn giả.",
+            "C": "Loại — Chi tiết đi tàu điện ngầm thừa và kém trang trọng so với mời keynote speaker.",
+            "D": "Loại — Video tiệc năm ngoái lạc đề."
+          },
+          "keyTakeaways": {
+            "formula": "Thư mời diễn giả quốc tế: Lời mời → Thời lượng phiên → Đài thọ chi phí (airfare & hotel) → Hạn xác nhận",
+            "commonTrap": "Thấy chữ 'Singapore' ở (C) dễ bị nhiễu nếu không nghĩ đến vai trò khách mời VIP.",
+            "paraphrases": [
+              {
+                "textInPassage": "fully covered by the committee",
+                "textInAnswer": "paid entirely by the event organizers",
+                "meaningVi": "do ban tổ chức chi trả toàn bộ"
+              }
+            ]
+          },
+          "applyRule": "Trong email mời diễn giả từ nước ngoài, hãy ưu tiên câu nói về chi phí đi lại/lưu trú hoặc thù lao cho diễn giả.",
+          "contextBridge": {
+            "beforeCue": "The panel discussion will last 45 minutes...",
+            "afterCue": "Please let us know by October 20 whether your schedule allows you to join us...",
+            "connectorOrRef": "Chỗ trống [132] • Đài thọ vé máy bay & khách sạn",
+            "logicVi": "Thông báo đài thọ toàn phần giúp diễn giả thuận tiện cân nhắc và xác nhận trước 20/10."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-11-q133",
+        "blankNumber": 133,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "whether",
+          "B": "that",
+          "C": "what",
+          "D": "which"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Liên từ mệnh đề danh từ chỉ lựa chọn có/không ('let us know whether...')",
+            "signal": "Người viết chưa biết ông Sato có tham dự được hay không → dùng 'whether' (= if: liệu có... hay không) sau 'let us know'."
+          },
+          "translation": {
+            "questionVi": "Chọn liên từ đúng cho mệnh đề hỏi xác nhận tại [133].",
+            "optionsVi": {
+              "A": "liệu rằng ... hay không (whether — chuẩn cho điều chưa chắc chắn)",
+              "B": "rằng (that — chỉ dùng cho sự việc đã biết chắc)",
+              "C": "cái gì (what — sai vì mệnh đề sau đã đủ thành phần)",
+              "D": "cái nào (which — sai)"
+            }
+          },
+          "proof": {
+            "explanation": "Sau 'let us know' khi cần xác nhận khả năng có/không ('liệu lịch trình của ông có cho phép tham dự không'), tiếng Anh chuẩn trang trọng luôn dùng 'whether'.",
+            "evidenceQuote": "Please let us know by October 20 [133] _______ your schedule allows you to join us",
+            "evidenceSentenceId": "p6-s3-11-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'let us know whether...' = cho chúng tôi biết liệu... hay không.",
+            "B": "Loại — 'that' dùng để báo sự thật chắc chắn, không dùng khi đang hỏi xác nhận.",
+            "C": "Loại — Mệnh đề sau đã đầy đủ S–V–O.",
+            "D": "Loại — Không dùng 'which' trước mệnh đề đầy đủ ở đây."
+          },
+          "keyTakeaways": {
+            "formula": "let us know / inform us / confirm + whether + S + V (có hay không)",
+            "commonTrap": "Hay chọn nhầm 'that' vì quen cụm 'inform you that...'.",
+            "paraphrases": [
+              {
+                "textInPassage": "let us know whether your schedule allows",
+                "textInAnswer": "confirm if you are available to attend",
+                "meaningVi": "cho biết liệu lịch trình có cho phép không"
+              }
+            ]
+          },
+          "applyRule": "Phân biệt nhanh: báo tin chắc chắn → 'inform you THAT'; hỏi xác nhận có/không → 'let us know WHETHER'.",
+          "contextBridge": {
+            "beforeCue": "Please let us know by October 20",
+            "afterCue": "your schedule allows you to join us",
+            "connectorOrRef": "Chỗ trống [133] • let us know whether",
+            "logicVi": "Đề nghị diễn giả xác nhận có tham dự được hay không trước 20/10 để in chương trình."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-11-q134",
+        "blankNumber": 134,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "hesitate",
+          "B": "halt",
+          "C": "hinder",
+          "D": "handle"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Cụm kết thư trang trọng kinh điển ('please do not hesitate to V')",
+            "signal": "Khung kết email siêu quen: 'please do not ___ to reach out' → chọn ngay 'hesitate' (đừng ngần ngại)."
+          },
+          "translation": {
+            "questionVi": "Chọn động từ hoàn thiện câu kết email lịch sự tại [134].",
+            "optionsVi": {
+              "A": "ngần ngại — 'do not hesitate to V' (chuẩn)",
+              "B": "dừng hẳn (halt)",
+              "C": "cản trở (hinder)",
+              "D": "xử lý (handle)"
+            }
+          },
+          "proof": {
+            "explanation": "'Please do not hesitate to contact / reach out to me' là câu kết email chuyên nghiệp chuẩn mực bậc nhất trong tiếng Anh thương mại.",
+            "evidenceQuote": "please do not [134] _______ to reach out directly.",
+            "evidenceSentenceId": "p6-s3-11-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'do not hesitate to reach out' = xin đừng ngần ngại liên hệ.",
+            "B": "Loại — 'halt' không đi với 'to V'.",
+            "C": "Loại — 'hinder' (cản trở) cần tân ngữ.",
+            "D": "Loại — 'handle' không đi với 'to V'."
+          },
+          "keyTakeaways": {
+            "formula": "Please do not hesitate to + contact / call / e-mail / reach out",
+            "commonTrap": "Câu ăn điểm nhanh, chỉ cần đọc đúng khung 'do not ___ to V'.",
+            "paraphrases": [
+              {
+                "textInPassage": "do not hesitate to reach out",
+                "textInAnswer": "feel free to contact me anytime",
+                "meaningVi": "xin đừng ngần ngại liên hệ"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'please do not ___ to contact/reach out/ask' → chốt ngay 'hesitate' trong 1 giây.",
+          "contextBridge": {
+            "beforeCue": "Should you require any additional information...",
+            "afterCue": "to reach out directly.",
+            "connectorOrRef": "Chỗ trống [134] • do not hesitate to",
+            "logicVi": "Kết thư mời lịch sự, cởi mở hỗ trợ thông tin về các diễn giả và chủ đề."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "p6-s3-12",
+    "title": "Bài 36 (Memo): Cập nhật Quy trình Kiểm kê Kho cuối Quý bằng Máy Quét Mã vạch Mới",
+    "genre": "Memo",
+    "headerMeta": {
+      "from": "Supply Chain Operations",
+      "to": "All Warehouse Supervisors and Inventory Clerks",
+      "date": "September 22",
+      "subject": "Third-Quarter Physical Inventory Audit Procedures"
+    },
+    "paragraphs": [
+      {
+        "id": "p6-s3-12-p1",
+        "sentences": [
+          {
+            "id": "p6-s3-12-s1",
+            "en": "Our quarterly physical inventory count will take place on Wednesday, September 30, from 6:00 A.M. to 4:00 P.M. To ensure accurate figures, outbound parcel shipping will be temporarily [135] _______ during the audit.",
+            "vi": "Đợt kiểm kê hàng tồn kho thực tế hàng quý của chúng ta sẽ diễn ra vào thứ Tư ngày 30 tháng Chín, từ 6:00 sáng đến 4:00 chiều. Để đảm bảo số liệu chính xác, hoạt động xuất kiện hàng đi sẽ tạm thời bị [135] _______ trong suốt buổi kiểm kê."
+          },
+          {
+            "id": "p6-s3-12-s2",
+            "en": "All rush orders received by 3:00 P.M. on Tuesday must therefore be packed and dispatched prior to the close of business that day.",
+            "vi": "Do đó, mọi đơn hàng gấp nhận trước 3:00 chiều thứ Ba phải được đóng gói và xuất đi trước giờ hết ca ngày hôm đó."
+          }
+        ]
+      },
+      {
+        "id": "p6-s3-12-p2",
+        "sentences": [
+          {
+            "id": "p6-s3-12-s3",
+            "en": "For the first time, inventory clerks will use the newly acquired handheld barcode scanners instead of paper tally sheets. [136] _______.",
+            "vi": "Lần đầu tiên, nhân viên kiểm kê sẽ sử dụng các máy quét mã vạch cầm tay mới mua thay vì bảng ghi chép bằng giấy. [136] _______."
+          },
+          {
+            "id": "p6-s3-12-s4",
+            "en": "Supervisors are responsible for [137] _______ that every scanner is fully charged at the charging station before the morning shift begins.",
+            "vi": "Các giám sát viên chịu trách nhiệm [137] _______ rằng mọi máy quét đều được sạc đầy tại trạm sạc trước khi ca sáng bắt đầu."
+          },
+          {
+            "id": "p6-s3-12-s5",
+            "en": "Any discrepancies between scanned counts and database totals should be flagged immediately so that they can be investigated [138] _______ the warehouse reopens on Thursday morning.",
+            "vi": "Mọi chênh lệch giữa số lượng quét và tổng số trên cơ sở dữ liệu cần được đánh dấu ngay lập tức để có thể kiểm tra làm rõ [138] _______ kho mở cửa trở lại vào sáng thứ Năm."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "p6-s3-12-q135",
+        "blankNumber": 135,
+        "questionType": "Từ vựng",
+        "options": {
+          "A": "suspended",
+          "B": "submitted",
+          "C": "sustained",
+          "D": "surrounded"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Từ vựng vận hành ('be temporarily suspended' = bị tạm dừng)",
+            "signal": "Trong lúc kiểm kê kho để số liệu chính xác, hoạt động xuất hàng sẽ 'tạm thời bị đình chỉ/tạm ngưng' → 'suspended'."
+          },
+          "translation": {
+            "questionVi": "Chọn phân từ bị động đúng nghĩa tại [135].",
+            "optionsVi": {
+              "A": "bị tạm ngưng / đình chỉ (temporarily suspended — chuẩn)",
+              "B": "được nộp (submitted)",
+              "C": "được duy trì / gánh chịu (sustained)",
+              "D": "bị bao quanh (surrounded)"
+            }
+          },
+          "proof": {
+            "explanation": "Collocation siêu chuẩn của vận hành/logistics: 'temporarily suspend shipping / operations / service' → bị động 'will be temporarily suspended'.",
+            "evidenceQuote": "outbound parcel shipping will be temporarily [135] _______ during the audit",
+            "evidenceSentenceId": "p6-s3-12-s1"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'temporarily suspended' = tạm ngưng trong thời gian kiểm kê.",
+            "B": "Loại — 'submitted' (nộp hồ sơ) sai nghĩa.",
+            "C": "Loại — 'sustained' (duy trì liên tục) ngược nghĩa với yêu cầu xuất gấp từ hôm trước.",
+            "D": "Loại — 'surrounded' sai nghĩa."
+          },
+          "keyTakeaways": {
+            "formula": "be temporarily suspended / halted / paused + during [sự kiện bảo trì/kiểm kê]",
+            "commonTrap": "Đọc nhanh thấy chữ 'sustained' gần giống 'suspended' nhưng nghĩa hoàn toàn trái ngược.",
+            "paraphrases": [
+              {
+                "textInPassage": "will be temporarily suspended",
+                "textInAnswer": "will be put on hold briefly",
+                "meaningVi": "sẽ tạm thời bị ngưng"
+              }
+            ]
+          },
+          "applyRule": "Gặp 'temporarily ___ during maintenance / audit / renovation' → chốt ngay 'suspended' hoặc 'closed'.",
+          "contextBridge": {
+            "beforeCue": "To ensure accurate figures, outbound parcel shipping...",
+            "afterCue": "All rush orders received by 3:00 P.M. on Tuesday must therefore be packed...",
+            "connectorOrRef": "Chỗ trống [135] • temporarily suspended",
+            "logicVi": "Do việc xuất hàng bị tạm ngưng vào thứ Tư để kiểm kê nên mọi đơn gấp phải gửi xong từ thứ Ba."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-12-q136",
+        "blankNumber": 136,
+        "questionType": "Điền câu (Sentence Insertion)",
+        "options": {
+          "A": "These wireless devices sync scanned quantities directly to our central database in real time, sharply reducing data-entry errors.",
+          "B": "Employees may park in the overflow lot behind Building C during winter storms.",
+          "C": "Paper recycling bins are emptied every Friday afternoon by the janitorial crew.",
+          "D": "Several freight carriers have announced minor fuel surcharges for overseas routes."
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Điền câu (Giải thích ưu điểm của 'These wireless devices' = máy quét mã vạch cầm tay)",
+            "signal": "Câu trước giới thiệu máy quét cầm tay mới ('handheld barcode scanners') → [136] quy chiếu bằng 'These wireless devices' giải thích cách đồng bộ dữ liệu thời gian thực và nối sang chữ 'database totals' ở câu cuối!"
+          },
+          "translation": {
+            "questionVi": "Chọn câu nối hợp lý nhất mô tả thiết bị mới tại [136].",
+            "optionsVi": {
+              "A": "Những thiết bị không dây này đồng bộ số lượng quét trực tiếp lên cơ sở dữ liệu trung tâm theo thời gian thực, giúp giảm mạnh lỗi nhập liệu.",
+              "B": "Nhân viên có thể đỗ xe ở bãi phụ phía sau Tòa C trong các cơn bão mùa đông.",
+              "C": "Các thùng tái chế giấy được đội vệ sinh dọn sạch vào mỗi chiều thứ Sáu.",
+              "D": "Một số hãng vận tải đã thông báo phụ phí nhiên liệu nhỏ cho các tuyến quốc tế."
+            }
+          },
+          "proof": {
+            "explanation": "Hai móc nối hoàn hảo: (1) 'These wireless devices' quy chiếu ngược về 'handheld barcode scanners'; (2) 'sync scanned quantities directly to our central database' móc nối xuôi tới 'scanned counts and database totals' ở câu cuối đoạn.",
+            "evidenceQuote": "inventory clerks will use the newly acquired handheld barcode scanners instead of paper tally sheets. [136] _______.",
+            "evidenceSentenceId": "p6-s3-12-s3"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — Quy chiếu chuẩn xác 'These wireless devices' → 'handheld barcode scanners' và mở đầu khái niệm 'database'.",
+            "B": "Loại — Bãi đỗ xe mùa đông lạc đề.",
+            "C": "Loại — Thùng tái chế giấy (bẫy từ 'paper') không liên quan quy trình kiểm kê.",
+            "D": "Loại — Phụ phí nhiên liệu vận tải quốc tế lạc đề."
+          },
+          "keyTakeaways": {
+            "formula": "Giới thiệu thiết bị mới (handheld scanners) → Câu điền dùng 'These devices' giải thích cơ chế & lợi ích",
+            "commonTrap": "Bẫy từ khóa (C): thấy chữ 'paper' lặp lại từ 'paper tally sheets' nhưng nội dung hoàn toàn lệch.",
+            "paraphrases": [
+              {
+                "textInPassage": "sync scanned quantities directly to our database",
+                "textInAnswer": "upload counts automatically without manual typing",
+                "meaningVi": "đồng bộ số liệu quét thẳng lên hệ thống"
+              }
+            ]
+          },
+          "applyRule": "Đừng chọn câu chỉ vì lặp 1 từ phụ ('paper'); hãy chọn câu tiếp nối CHỦ ĐỀ CHÍNH ('barcode scanners' → 'These wireless devices').",
+          "contextBridge": {
+            "beforeCue": "use the newly acquired handheld barcode scanners instead of paper tally sheets.",
+            "afterCue": "Supervisors are responsible for ... every scanner is fully charged...",
+            "connectorOrRef": "Chỗ trống [136] • These wireless devices",
+            "logicVi": "Giải thích lợi ích đồng bộ dữ liệu của máy quét trước khi giao việc sạc pin cho giám sát viên."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-12-q137",
+        "blankNumber": 137,
+        "questionType": "Ngữ pháp",
+        "options": {
+          "A": "ensure",
+          "B": "ensuring",
+          "C": "ensured",
+          "D": "ensures"
+        },
+        "correctAnswer": "B",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Giới từ + Danh động từ ('be responsible for + V-ing')",
+            "signal": "Ngay trước chỗ trống là giới từ 'for' ('responsible for ___') → sau giới từ bắt buộc dùng V-ing → 'ensuring'."
+          },
+          "translation": {
+            "questionVi": "Chọn dạng động từ đúng sau 'responsible for' tại [137].",
+            "optionsVi": {
+              "A": "đảm bảo (V0 — sai sau giới từ)",
+              "B": "việc đảm bảo (V-ing — chuẩn sau giới từ 'for')",
+              "C": "đã đảm bảo (V2/V3 — sai)",
+              "D": "đảm bảo (V-s — sai)"
+            }
+          },
+          "proof": {
+            "explanation": "Mọi giới từ trong tiếng Anh (for, in, on, of, by, without...) khi đi kèm động từ đều bắt buộc chia dạng V-ing → 'be responsible for ensuring that...'.",
+            "evidenceQuote": "Supervisors are responsible for [137] _______ that every scanner is fully charged",
+            "evidenceSentenceId": "p6-s3-12-s4"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "Loại — Không dùng V0 sau giới từ 'for'.",
+            "B": "ĐÚNG — 'responsible for ensuring that...' chuẩn cấu trúc giới từ + V-ing.",
+            "C": "Loại — Không dùng V2/V3 sau 'for'.",
+            "D": "Loại — Không dùng động từ chia thì sau 'for'."
+          },
+          "keyTakeaways": {
+            "formula": "be responsible for / be in charge of / be capable of + V-ing",
+            "commonTrap": "Câu ăn điểm ngữ pháp chuẩn, cẩn thận đừng nhìn lướt 'Supervisors' mà chọn 'ensure'.",
+            "paraphrases": [
+              {
+                "textInPassage": "responsible for ensuring",
+                "textInAnswer": "in charge of making sure",
+                "meaningVi": "chịu trách nhiệm đảm bảo"
+              }
+            ]
+          },
+          "applyRule": "Cứ thấy giới từ (for, of, in, by, before, after) ngay trước chỗ trống + phía sau có tân ngữ/mệnh đề 'that' → chọn ngay V-ing!",
+          "contextBridge": {
+            "beforeCue": "Supervisors are responsible for...",
+            "afterCue": "that every scanner is fully charged before the morning shift begins.",
+            "connectorOrRef": "Chỗ trống [137] • responsible for ensuring",
+            "logicVi": "Giao rõ trách nhiệm kiểm tra sạc pin máy quét cho các giám sát viên."
+          }
+        }
+      },
+      {
+        "id": "p6-s3-12-q138",
+        "blankNumber": 138,
+        "questionType": "Liên từ & Ngữ cảnh",
+        "options": {
+          "A": "before",
+          "B": "since",
+          "C": "unless",
+          "D": "whereas"
+        },
+        "correctAnswer": "A",
+        "explanation": {
+          "classification": {
+            "category": "Part 6 — Liên từ thời gian ('before + S + V' = trước khi)",
+            "signal": "Kiểm kê diễn ra thứ Tư; sai lệch cần được kiểm tra làm rõ TRƯỚC KHI kho mở cửa trở lại sáng thứ Năm → 'before'."
+          },
+          "translation": {
+            "questionVi": "Chọn liên từ chỉ thời gian hợp logic nhất tại [138].",
+            "optionsVi": {
+              "A": "trước khi (before — chuẩn mốc thứ Tư → sáng thứ Năm)",
+              "B": "kể từ khi / bởi vì (sai logic)",
+              "C": "trừ khi (sai logic)",
+              "D": "trong khi / trái lại (đối lập — sai)"
+            }
+          },
+          "proof": {
+            "explanation": "Cuộc kiểm kê kết thúc vào thứ Tư (September 30) và kho mở lại hoạt động bình thường vào sáng thứ Năm. Mọi sai lệch số liệu phải được điều tra xử lý xong TRƯỚC KHI kho mở lại ('before the warehouse reopens on Thursday morning').",
+            "evidenceQuote": "so that they can be investigated [138] _______ the warehouse reopens on Thursday morning.",
+            "evidenceSentenceId": "p6-s3-12-s5"
+          },
+          "wrongOptionsAnalysis": {
+            "A": "ĐÚNG — 'before the warehouse reopens' khớp hoàn hảo trình tự thứ Tư (kiểm kê) → sáng thứ Năm (mở lại).",
+            "B": "Loại — 'since' sai cả nghĩa thời gian lẫn nguyên nhân.",
+            "C": "Loại — 'unless' (trừ khi kho mở lại) vô nghĩa.",
+            "D": "Loại — 'whereas' dùng đối lập, sai ngữ cảnh."
+          },
+          "keyTakeaways": {
+            "formula": "investigated / resolved / finalized + before + S + reopens / resumes",
+            "commonTrap": "Không đối chiếu ngày trong bài (Wednesday → Thursday) dễ mất bối cảnh thời gian.",
+            "paraphrases": [
+              {
+                "textInPassage": "investigated before the warehouse reopens",
+                "textInAnswer": "resolved prior to Thursday's resumption of operations",
+                "meaningVi": "kiểm tra làm rõ trước khi kho mở lại"
+              }
+            ]
+          },
+          "applyRule": "Trong bài kiểm kê/bảo trì có mốc đóng và mở lại, mọi bước xử lý lỗi luôn diễn ra 'before' thời điểm hoạt động trở lại.",
+          "contextBridge": {
+            "beforeCue": "take place on Wednesday, September 30...",
+            "afterCue": "the warehouse reopens on Thursday morning.",
+            "connectorOrRef": "Chỗ trống [138] • before the warehouse reopens",
+            "logicVi": "Đảm bảo sai lệch tồn kho được giải quyết gọn trước khi kho hoạt động bình thường sáng thứ Năm."
+          }
+        }
+      }
+    ]
+  }
+]

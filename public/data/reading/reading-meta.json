@@ -1,96 +1,100 @@
 {
-  "updatedAt": "2026-11-26T13:00:00.000000+00:00",
+  "updatedAt": "2026-11-30",
   "part5": {
-    "totalQuestions": 130,
-    "topics": [
-      "Từ loại (Word Form)",
-      "Thì & Hòa hợp chủ vị",
-      "Thể bị động (Passive Voice)",
-      "Mệnh đề quan hệ & Rút gọn",
-      "Liên từ & Giới từ",
-      "Phân từ / V-ing / To-V",
-      "Câu điều kiện & So sánh",
-      "Đại từ, Từ hạn định & Lượng từ",
-      "Từ vựng & Collocations công sở"
-    ],
+    "totalQuestions": 200,
     "batches": [
       {
-        "id": "part5_core",
-        "label": "Bộ cốt lõi (Core 30 câu)",
+        "id": "p5-core",
+        "label": "Part 5 Core (30 câu nền tảng)",
         "file": "part5_core.json",
         "count": 30
       },
       {
-        "id": "part5_batch1",
-        "label": "Bộ mở rộng 1 — Ngữ pháp cốt lõi & Mệnh đề (50 câu)",
+        "id": "p5-batch1",
+        "label": "Part 5 Batch 1 (50 câu ETS chuẩn)",
         "file": "part5_batch1.json",
         "count": 50
       },
       {
-        "id": "part5_batch2",
-        "label": "Bộ mở rộng 2 — Liên từ, Câu phức & Từ vựng (50 câu)",
+        "id": "p5-batch2",
+        "label": "Part 5 Batch 2 (50 câu ETS 700–900+)",
         "file": "part5_batch2.json",
         "count": 50
+      },
+      {
+        "id": "p5-batch3",
+        "label": "Part 5 Batch 3 (70 câu mở rộng đủ 9 chuyên đề)",
+        "file": "part5_batch3.json",
+        "count": 70
       }
     ]
   },
   "part6": {
-    "totalPassages": 24,
-    "totalQuestions": 96,
+    "totalPassages": 36,
+    "totalQuestions": 144,
     "batches": [
       {
-        "id": "part6_core",
-        "label": "Bộ cốt lõi (Core — 4 đoạn / 16 câu)",
+        "id": "p6-core",
+        "label": "Part 6 Core (4 đoạn nền tảng)",
         "file": "part6_core.json",
-        "passageCount": 4,
+        "count": 4,
         "questionCount": 16
       },
       {
-        "id": "part6_set1",
-        "label": "Bộ mở rộng 1 — Email & Memo (10 đoạn / 40 câu)",
+        "id": "p6-set1",
+        "label": "Part 6 Set 1 (10 đoạn ETS chuẩn)",
         "file": "part6_set1.json",
-        "passageCount": 10,
+        "count": 10,
         "questionCount": 40
       },
       {
-        "id": "part6_set2",
-        "label": "Bộ mở rộng 2 — Notice, Quảng cáo & Bản tin (10 đoạn / 40 câu)",
+        "id": "p6-set2",
+        "label": "Part 6 Set 2 (10 đoạn ETS 700–900+)",
         "file": "part6_set2.json",
-        "passageCount": 10,
+        "count": 10,
         "questionCount": 40
+      },
+      {
+        "id": "p6-set3",
+        "label": "Part 6 Set 3 (12 đoạn mở rộng đa thể loại)",
+        "file": "part6_set3.json",
+        "count": 12,
+        "questionCount": 48
       }
     ]
   },
   "part7": {
-    "totalSets": 25,
-    "totalQuestions": 111,
-    "singleCount": 12,
-    "doubleCount": 8,
-    "tripleCount": 5,
+    "totalSets": 36,
+    "totalQuestions": 162,
+    "countsByType": {
+      "single": 16,
+      "double": 11,
+      "triple": 9
+    },
     "batches": [
       {
-        "id": "part7_single",
-        "label": "Đoạn đơn (Single Passage — 12 bài)",
-        "passageCountType": "single",
+        "id": "p7-single",
+        "label": "Part 7 Single Passages (16 bộ • 62 câu)",
         "file": "part7_single.json",
-        "setCount": 12,
-        "questionCount": 46
+        "passageCountType": "single",
+        "count": 16,
+        "questionCount": 62
       },
       {
-        "id": "part7_double",
-        "label": "Đoạn kép (Double Passage — 8 bài)",
-        "passageCountType": "double",
+        "id": "p7-double",
+        "label": "Part 7 Double Passages (11 bộ • 55 câu)",
         "file": "part7_double.json",
-        "setCount": 8,
-        "questionCount": 40
+        "passageCountType": "double",
+        "count": 11,
+        "questionCount": 55
       },
       {
-        "id": "part7_triple",
-        "label": "Đoạn ba (Triple Passage — 5 bài)",
-        "passageCountType": "triple",
+        "id": "p7-triple",
+        "label": "Part 7 Triple Passages (9 bộ • 45 câu)",
         "file": "part7_triple.json",
-        "setCount": 5,
-        "questionCount": 25
+        "passageCountType": "triple",
+        "count": 9,
+        "questionCount": 45
       }
     ]
   }

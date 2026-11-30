@@ -227,7 +227,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
   const [cardState, setCardState] = useState<'typing' | 'correct' | 'revealed'>('typing');
   const [hintCount, setHintCount] = useState(0);
   const [hintPopKey, setHintPopKey] = useState(0);
-  const [wrongShakeKey, setWrongShakeKey] = useState(0);
+  const [isShaking, setIsShaking] = useState(false);
   const [wrongFeedback, setWrongFeedback] = useState<string | null>(null);
   const [showNoteBox, setShowNoteBox] = useState(false);
   const [requeueToast, setRequeueToast] = useState<string | null>(null);
@@ -239,6 +239,38 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const speechDelayTimerRef = useRef<number | null>(null);
+  const shakeTimerRef = useRef<number | null>(null);
+
+  const refocusInput = useCallback(() => {
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        const el = inputRef.current;
+        if (!el) return;
+        el.focus({ preventScroll: true });
+        try {
+          const len = el.value.length;
+          el.setSelectionRange(len, len);
+        } catch {
+          // Ignore selection errors
+        }
+      }, 0);
+    });
+  }, []);
+
+  const triggerWrongShake = useCallback(() => {
+    if (shakeTimerRef.current) {
+      window.clearTimeout(shakeTimerRef.current);
+      shakeTimerRef.current = null;
+    }
+    setIsShaking(false);
+    window.requestAnimationFrame(() => {
+      setIsShaking(true);
+      shakeTimerRef.current = window.setTimeout(() => {
+        shakeTimerRef.current = null;
+        setIsShaking(false);
+      }, 450);
+    });
+  }, []);
 
   const schedulePronounce = useCallback(
     (word: VocabWord, delayMs: number, accent: 'en-US' | 'en-GB' = 'en-US') => {
@@ -262,6 +294,9 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
       if (speechDelayTimerRef.current) {
         window.clearTimeout(speechDelayTimerRef.current);
       }
+      if (shakeTimerRef.current) {
+        window.clearTimeout(shakeTimerRef.current);
+      }
     };
   }, []);
 
@@ -274,7 +309,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
     setCardState('typing');
     setHintCount(0);
     setHintPopKey(0);
-    setWrongShakeKey(0);
+    setIsShaking(false);
     setWrongFeedback(null);
     setShowNoteBox(false);
     setRequeueToast(null);
@@ -347,7 +382,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
     setCardState('typing');
     setHintCount(0);
     setHintPopKey(0);
-    setWrongShakeKey(0);
+    setIsShaking(false);
     setWrongFeedback(null);
     setShowNoteBox(false);
     setCardHadMistake(false);
@@ -399,17 +434,85 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
     setInputVal('');
     setHintCount(0);
     setHintPopKey(0);
-    setWrongShakeKey(0);
+    setIsShaking(false);
     setWrongFeedback(null);
     setCardTurnKey((k) => k + 1);
   }, []);
 
-  // Keyboard shortcuts on Back Answer Card: 1/2/3/4 for 4 SRS levels; Enter advances when typed correct
+  const handleHintOrAudioClick = useCallback(() => {
+    if (!current || cardState !== 'typing') return;
+    if (audioHintUnlocked) {
+      // Final stage unlocked: pronounce target word without revealing remaining letters
+      handlePronounce(current, 'en-US');
+      refocusInput();
+      return;
+    }
+    const nextCount = Math.min(maxHintSteps, hintCount + 1);
+    setHintCount(nextCount);
+    setHintPopKey((k) => k + 1);
+    playFlip();
+    refocusInput();
+  }, [current, cardState, audioHintUnlocked, handlePronounce, maxHintSteps, hintCount, refocusInput]);
+
+  const handleDontKnow = useCallback(() => {
+    if (!current || cardState !== 'typing') return;
+    playFlip();
+    setCardState('revealed');
+    setWrongFeedback(null);
+    setRequeueToast(null);
+    if (!cardScoredInSession) {
+      setSessionWrongCount((c) => c + 1);
+      setCardScoredInSession(true);
+    }
+    schedulePronounce(current, 160, 'en-US');
+  }, [current, cardState, cardScoredInSession, schedulePronounce]);
+
+  // Smart Keyboard Shortcuts (Front Typing Card & Back Answer Card)
   useEffect(() => {
-    if (cardState === 'typing' || !current) return;
+    if (!current) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      // Don't hijack shortcuts if a modal/dialog is open on top
+      if (document.querySelector('[role="dialog"]')) return;
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) return;
+      const isInNoteOrOtherInput =
+        target &&
+        (target.tagName === 'TEXTAREA' ||
+          (target.tagName === 'INPUT' && target !== inputRef.current) ||
+          target.isContentEditable);
+      if (isInNoteOrOtherInput) return;
+
+      // Audio shortcut works on BOTH front & back sides: Alt+S or Ctrl+. (and 'S' on back side)
+      if (
+        (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 's') ||
+        ((e.ctrlKey || e.metaKey) && !e.altKey && e.key === '.')
+      ) {
+        e.preventDefault();
+        handlePronounce(current, 'en-US');
+        if (cardState === 'typing') refocusInput();
+        return;
+      }
+
+      if (cardState === 'typing') {
+        // Tab (prevent focus jump) or Alt+H -> Hint / Audio
+        if (
+          (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) ||
+          (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'h')
+        ) {
+          e.preventDefault();
+          handleHintOrAudioClick();
+          return;
+        }
+        // Alt+K -> "Không biết"
+        if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          handleDontKnow();
+          return;
+        }
+        return;
+      }
+
+      // Back side shortcuts (only when not focused in any input/textarea)
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
       if (e.key === '1') {
         e.preventDefault();
         handleRateSrs('again');
@@ -425,26 +528,22 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
       } else if (e.key === 'Enter' && cardState === 'correct') {
         e.preventDefault();
         handleRateSrs('good');
+      } else if (!e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        handlePronounce(current, 'en-US');
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [cardState, current, handleRateSrs]);
-
-  const handleHintOrAudioClick = () => {
-    if (!current || cardState !== 'typing') return;
-    if (audioHintUnlocked) {
-      // Final stage unlocked: pronounce target word without revealing remaining letters
-      handlePronounce(current, 'en-US');
-      inputRef.current?.focus();
-      return;
-    }
-    const nextCount = Math.min(maxHintSteps, hintCount + 1);
-    setHintCount(nextCount);
-    setHintPopKey((k) => k + 1);
-    playFlip();
-    inputRef.current?.focus();
-  };
+  }, [
+    cardState,
+    current,
+    handleRateSrs,
+    handleHintOrAudioClick,
+    handleDontKnow,
+    handlePronounce,
+    refocusInput,
+  ]);
 
   const handleCheckAnswer = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -455,9 +554,9 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
 
     if (!cleanedUser) {
       playWrong();
-      setWrongShakeKey((k) => k + 1);
+      triggerWrongShake();
       setWrongFeedback('Hãy nhập đáp án hoặc bấm "Gợi ý" / "KHÔNG BIẾT".');
-      inputRef.current?.focus();
+      refocusInput();
       return;
     }
 
@@ -484,7 +583,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
       ) {
         matchPrefix += 1;
       }
-      setWrongShakeKey((k) => k + 1);
+      triggerWrongShake();
       if (matchPrefix >= 2) {
         setWrongFeedback(
           `Gần đúng rồi! Bạn đã khớp ${matchPrefix} ký tự đầu ("${current.word.slice(0, matchPrefix)}...") — hãy kiểm tra lại các chữ cái phía sau.`
@@ -494,21 +593,8 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
           `Chưa chính xác (từ này có ${totalLetters} chữ cái). Hãy thử sửa lại hoặc bấm "Gợi ý"!`
         );
       }
-      inputRef.current?.focus();
+      refocusInput();
     }
-  };
-
-  const handleDontKnow = () => {
-    if (!current || cardState !== 'typing') return;
-    playFlip();
-    setCardState('revealed');
-    setWrongFeedback(null);
-    setRequeueToast(null);
-    if (!cardScoredInSession) {
-      setSessionWrongCount((c) => c + 1);
-      setCardScoredInSession(true);
-    }
-    schedulePronounce(current, 160, 'en-US');
   };
 
   const totalSessionWords = topic.words.length;
@@ -931,7 +1017,8 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
             <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-rose-300 font-mono">1</kbd> Học lại ·{' '}
             <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300 font-mono">2</kbd> Khó ·{' '}
             <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-emerald-300 font-mono">3</kbd> Tốt ·{' '}
-            <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-sky-300 font-mono">4</kbd> Dễ
+            <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-sky-300 font-mono">4</kbd> Dễ ·{' '}
+            <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300 font-mono">S</kbd> Phát âm
             {cardState === 'correct' && (
               <>
                 {' '}
@@ -1138,28 +1225,37 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
           {audioHintUnlocked ? (
             <button
               type="button"
+              onMouseDown={(e) => e.preventDefault()}
               onClick={handleHintOrAudioClick}
               className="animate-fade-up inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-400 bg-[#1A1A14] hover:bg-amber-500/20 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.22)] transition active:scale-95"
-              title="Nghe phát âm từ mục tiêu mà không làm lộ hết chữ cái"
+              title="Nghe phát âm từ mục tiêu (Phím tắt: Tab / Alt+H / Alt+S)"
             >
               <Volume2 className="h-4 w-4 text-amber-400" />
-              Phát âm
+              <span>Phát âm</span>
+              <kbd className="hidden md:inline-block ml-0.5 rounded bg-amber-400/20 border border-amber-400/40 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-200">
+                Tab
+              </kbd>
             </button>
           ) : (
             <button
               type="button"
+              onMouseDown={(e) => e.preventDefault()}
               onClick={handleHintOrAudioClick}
               className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/60 bg-amber-500/10 hover:bg-amber-500/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-300 transition active:scale-95"
+              title="Mở gợi ý ký tự (Phím tắt: Tab hoặc Alt+H)"
             >
               <Lightbulb className="h-4 w-4 text-amber-400" />
-              Gợi ý ({hintCount}/{maxHintSteps})
+              <span>Gợi ý ({hintCount}/{maxHintSteps})</span>
+              <kbd className="hidden md:inline-block ml-0.5 rounded bg-amber-500/20 border border-amber-400/40 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-200">
+                Tab
+              </kbd>
             </button>
           )}
         </div>
 
-        {/* 5. Input & Action Buttons */}
+        {/* 5. Input & Action Buttons (NO key remount on shake so input NEVER loses focus!) */}
         <form onSubmit={handleCheckAnswer} className="w-full max-w-xl space-y-3.5">
-          <div key={wrongShakeKey} className={wrongShakeKey > 0 ? 'animate-shake' : ''}>
+          <div className={isShaking ? 'animate-shake' : ''}>
             <input
               ref={inputRef}
               type="text"
@@ -1193,18 +1289,27 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
             <button
               type="button"
               onClick={handleDontKnow}
+              title="Hiện đáp án chi tiết (Phím tắt: Alt+K)"
               className="min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-rose-600/90 hover:bg-rose-500 px-3 sm:px-4 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white shadow-sm transition active:scale-[0.98]"
             >
               <Ban className="h-4 w-4 shrink-0" />
-              KHÔNG BIẾT
+              <span>KHÔNG BIẾT</span>
+              <kbd className="hidden md:inline-block rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] font-bold normal-case text-rose-100/90">
+                Alt+K
+              </kbd>
             </button>
 
             <button
               type="submit"
+              onMouseDown={(e) => e.preventDefault()}
+              title="Kiểm tra đáp án (Phím tắt: Enter)"
               className="min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-3 sm:px-4 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white shadow-sm transition active:scale-[0.98]"
             >
               <Check className="h-4 w-4 shrink-0 stroke-[3]" />
-              KIỂM TRA ĐÁP ÁN
+              <span>KIỂM TRA ĐÁP ÁN</span>
+              <kbd className="hidden md:inline-block rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] font-bold normal-case text-emerald-100/90">
+                Enter
+              </kbd>
             </button>
           </div>
         </form>
@@ -1217,7 +1322,10 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
           <b className="text-slate-200">{totalDeckWords} thẻ</b> trong bộ thẻ
         </span>
         <span className="hidden md:inline text-[11px] font-medium text-slate-600 dark:text-slate-400">
-          Mẹo: Nhấn <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300 font-mono">Enter</kbd> để kiểm tra • Bấm <b className="text-amber-700 dark:text-amber-300">Gợi ý</b> đến bước cuối sẽ mở IPA &amp; phát âm
+          Phím tắt: <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-200 font-mono">Enter</kbd> kiểm tra ·{' '}
+          <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300 font-mono">Tab</kbd>/<kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300 font-mono">Alt+H</kbd> gợi ý ·{' '}
+          <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-rose-300 font-mono">Alt+K</kbd> không biết ·{' '}
+          <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300 font-mono">Alt+S</kbd>/<kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300 font-mono">Ctrl+.</kbd> phát âm
         </span>
       </div>
       </div>

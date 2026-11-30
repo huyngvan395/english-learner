@@ -8,9 +8,11 @@ import {
   Eye,
   EyeOff,
   FileEdit,
+  GraduationCap,
   History,
   Languages,
   Lightbulb,
+  ListOrdered,
   Loader2,
   Mail,
   MessageSquareQuote,
@@ -103,6 +105,7 @@ function parseWritingModeParam(raw?: string): WritingMode | null {
   if (raw === 'translation') return 'translation';
   if (raw === 'email' || raw === 'toeic-email') return 'toeic-email';
   if (raw === 'opinion') return 'opinion';
+  if (raw === 'ielts') return 'ielts';
   if (raw === 'custom') return 'custom';
   return null;
 }
@@ -125,6 +128,8 @@ export const WritingHub: React.FC = () => {
   };
 
   const [difficultyFilter, setDifficultyFilter] = useState<'Tất cả' | WritingDifficulty>('Tất cả');
+  const [ieltsTaskFilter, setIeltsTaskFilter] = useState<'all' | 'task1' | 'task2'>('all');
+  const [showOutline, setShowOutline] = useState(false);
   const [meta, setMeta] = useState<WritingMeta | null>(null);
   const [prompts, setPrompts] = useState<WritingPromptItem[]>([]);
   const [loadingPrompts, setLoadingPrompts] = useState(true);
@@ -248,9 +253,16 @@ export const WritingHub: React.FC = () => {
   }, [mode, meta]);
 
   const filteredPrompts = useMemo(() => {
-    if (mode !== 'translation' || difficultyFilter === 'Tất cả') return prompts;
-    return prompts.filter((p) => p.difficulty === difficultyFilter);
-  }, [prompts, mode, difficultyFilter]);
+    if (mode === 'translation') {
+      if (difficultyFilter === 'Tất cả') return prompts;
+      return prompts.filter((p) => p.difficulty === difficultyFilter);
+    }
+    if (mode === 'ielts') {
+      if (ieltsTaskFilter === 'all') return prompts;
+      return prompts.filter((p) => p.ieltsTask === ieltsTaskFilter);
+    }
+    return prompts;
+  }, [prompts, mode, difficultyFilter, ieltsTaskFilter]);
 
   const currentPrompt: WritingPromptItem | null = useMemo(() => {
     if (mode === 'custom') return null;
@@ -269,6 +281,7 @@ export const WritingHub: React.FC = () => {
     setTimerRunning(false);
     setGradeError(null);
     setShowHints(false);
+    setShowOutline(false);
 
     // Load latest submission on this prompt if available
     const samePromptHistory = writingHistory.filter((h) => h.promptId === activePromptKey);
@@ -366,6 +379,12 @@ export const WritingHub: React.FC = () => {
         mode === 'custom'
           ? customPrompt.title.trim() || 'Đề tự tạo (Custom Passage)'
           : currentPrompt!.title;
+      const tableText =
+        mode !== 'custom' && currentPrompt?.dataTable
+          ? `\n\n[DATA TABLE: ${currentPrompt.dataTable.title}]\n${currentPrompt.dataTable.headers.join(' | ')}\n${currentPrompt.dataTable.rows
+              .map((r) => r.join(' | '))
+              .join('\n')}`
+          : '';
       const sourcePassage =
         mode === 'custom'
           ? customPrompt.passage.trim()
@@ -373,7 +392,7 @@ export const WritingHub: React.FC = () => {
           ? `From: ${currentPrompt!.emailMeta.from}\nTo: ${currentPrompt!.emailMeta.to}\nSubject: ${
               currentPrompt!.emailMeta.subject
             }\n\n${currentPrompt!.passage}`
-          : currentPrompt!.passage;
+          : `${currentPrompt!.passage}${tableText}`;
       const sourceLanguage = mode === 'custom' ? customPrompt.sourceLanguage : currentPrompt!.sourceLanguage;
       const instructions =
         mode === 'custom'
@@ -392,6 +411,8 @@ export const WritingHub: React.FC = () => {
         apiKey: effective.key,
         model: geminiModel,
         mode,
+        ieltsTask: mode === 'ielts' ? currentPrompt?.ieltsTask : undefined,
+        ieltsSubtype: mode === 'ielts' ? currentPrompt?.ieltsSubtype : undefined,
         promptTitle,
         sourcePassage,
         sourceLanguage,
@@ -449,9 +470,9 @@ export const WritingHub: React.FC = () => {
     {
       id: 'translation',
       label: 'Dịch & Viết đoạn văn (Việt → Anh)',
-      shortDesc: '30 đoạn 3 cấp độ',
+      shortDesc: `${meta?.countsByMode.translation ?? 50} đoạn 3 cấp độ`,
       icon: Languages,
-      badge: meta?.countsByMode.translation ?? 30,
+      badge: meta?.countsByMode.translation ?? 50,
     },
     {
       id: 'toeic-email',
@@ -466,6 +487,13 @@ export const WritingHub: React.FC = () => {
       shortDesc: 'Lập luận & Tóm tắt',
       icon: MessageSquareQuote,
       badge: meta?.countsByMode.opinion ?? 6,
+    },
+    {
+      id: 'ielts',
+      label: 'IELTS Writing (Task 1 & Task 2)',
+      shortDesc: 'Chấm Band 0.0–9.0',
+      icon: GraduationCap,
+      badge: meta?.countsByMode.ielts ?? 16,
     },
     {
       id: 'custom',
@@ -532,8 +560,8 @@ export const WritingHub: React.FC = () => {
           </div>
         </div>
 
-        {/* 4 Mode Tabs */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+        {/* 5 Mode Tabs */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
           {modeTabs.map((tab) => {
             const Icon = tab.icon;
             const active = mode === tab.id;
@@ -630,7 +658,9 @@ export const WritingHub: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-xs font-bold text-white">{h.promptTitle}</span>
                     <span className="shrink-0 rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-extrabold text-emerald-300">
-                      {h.evaluation.overallScore.toFixed(1)}/10
+                      {h.mode === 'ielts' || h.evaluation.scoringScale === 'ielts-9'
+                        ? `Band ${h.evaluation.overallScore.toFixed(1)}`
+                        : `${h.evaluation.overallScore.toFixed(1)}/10`}
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-400">
@@ -652,6 +682,37 @@ export const WritingHub: React.FC = () => {
               <BookOpen className="h-4 w-4 text-indigo-400" />
               <span>Chọn bài tập luyện viết ({filteredPrompts.length} đề):</span>
             </div>
+
+            {mode === 'ielts' && (
+              <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                {(
+                  [
+                    { id: 'all', label: 'Tất cả' },
+                    { id: 'task1', label: 'Task 1 (Academic/General)' },
+                    { id: 'task2', label: 'Task 2 (Essay)' },
+                  ] as const
+                ).map((item) => {
+                  const cnt =
+                    item.id === 'all'
+                      ? prompts.length
+                      : prompts.filter((p) => p.ieltsTask === item.id).length;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setIeltsTaskFilter(item.id)}
+                      className={`shrink-0 rounded-lg px-2.5 py-1.5 sm:py-1 text-xs font-bold transition ${
+                        ieltsTaskFilter === item.id
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {item.label} ({cnt})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {mode === 'translation' && (
               <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
@@ -718,11 +779,11 @@ export const WritingHub: React.FC = () => {
                         isSelected ? 'bg-black/25 text-white' : diffColor
                       }`}
                     >
-                      {p.difficulty}
+                      {p.ieltsTask ? (p.ieltsTask === 'task1' ? 'Task 1' : 'Task 2') : p.difficulty}
                     </span>
                     {best !== undefined && (
                       <span className="rounded-md bg-emerald-500/25 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-200">
-                        ★ {best.toFixed(1)}
+                        {p.mode === 'ielts' ? `Band ${best.toFixed(1)}` : `★ ${best.toFixed(1)}`}
                       </span>
                     )}
                   </button>
@@ -852,6 +913,11 @@ export const WritingHub: React.FC = () => {
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-700/70 pb-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
+                    {currentPrompt.ieltsSubtype && (
+                      <span className="rounded-md bg-violet-500/20 border border-violet-400/35 px-2 py-0.5 text-[11px] font-extrabold text-violet-200">
+                        {currentPrompt.ieltsSubtype}
+                      </span>
+                    )}
                     <span className="rounded-md bg-indigo-500/20 border border-indigo-400/30 px-2 py-0.5 text-[11px] font-bold text-indigo-200">
                       {currentPrompt.category}
                     </span>
@@ -905,6 +971,44 @@ export const WritingHub: React.FC = () => {
                 {currentPrompt.passage}
               </div>
 
+              {/* IELTS Academic Data Table (Charts / Tables / Process / Maps) */}
+              {currentPrompt.dataTable && (
+                <div className="rounded-2xl border border-indigo-500/30 bg-slate-950/80 overflow-hidden">
+                  <div className="border-b border-slate-800 bg-indigo-950/35 px-4 py-2.5 text-xs font-extrabold text-indigo-200">
+                    📊 {currentPrompt.dataTable.title}
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-800 bg-slate-900/90 text-slate-300">
+                          {currentPrompt.dataTable.headers.map((h, i) => (
+                            <th key={i} className="px-3 py-2 font-extrabold whitespace-nowrap">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/80 text-slate-200">
+                        {currentPrompt.dataTable.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="hover:bg-slate-900/50">
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-3 py-2 align-top ${
+                                  cIdx === 0 ? 'font-bold text-white whitespace-nowrap' : ''
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
               {/* Task Instructions & Checklist */}
               <div className="rounded-2xl border border-cyan-500/25 bg-cyan-950/20 p-4 space-y-2.5">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
@@ -922,6 +1026,49 @@ export const WritingHub: React.FC = () => {
                   ))}
                 </ul>
               </div>
+
+              {/* Collapsible IELTS Band 7.0+ Outline Hints */}
+              {currentPrompt.outlineHints && currentPrompt.outlineHints.length > 0 && (
+                <div className="rounded-2xl border border-violet-500/30 bg-violet-950/15 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowOutline((v) => !v)}
+                    className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-extrabold text-violet-200 hover:bg-violet-500/10 transition"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <ListOrdered className="h-4 w-4 text-violet-400" />
+                      Gợi ý dàn ý 4 đoạn chuẩn IELTS Band 7.0+ ({currentPrompt.outlineHints.length} bước)
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-300">
+                      {showOutline ? (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" /> Ẩn dàn ý
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5" /> Xem dàn ý
+                        </>
+                      )}
+                    </span>
+                  </button>
+
+                  {showOutline && (
+                    <ol className="border-t border-violet-500/20 p-3.5 space-y-2">
+                      {currentPrompt.outlineHints.map((step, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-slate-950/75 px-3 py-2 text-xs text-slate-200 leading-relaxed"
+                        >
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-violet-500/25 text-[10px] font-black text-violet-200 mt-0.5">
+                            {idx + 1}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </div>
+              )}
 
               {/* Collapsible Vocab & Structure Hints */}
               {currentPrompt.vocabHints.length > 0 && (

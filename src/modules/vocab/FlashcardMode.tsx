@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -104,6 +104,118 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
 
   const current = queue[index] || queue[0];
 
+  const handlePlay = useCallback(
+    (text: string, overrideAccent?: AccentType) => {
+      if (!current) return;
+      const targetAccent = overrideAccent || accent;
+      if (text === current.word) {
+        const audioUrl =
+          targetAccent === 'en-GB'
+            ? current.audioUrlUK || current.audioUrlUS
+            : current.audioUrlUS || current.audioUrlUK;
+        playWordAudio(text, { accent: targetAccent, rate: speed, audioUrl });
+        return;
+      }
+      speakText(text, { accent: targetAccent, rate: speed });
+    },
+    [current, accent, speed]
+  );
+
+  const handleRate = useCallback(
+    (status: MasteryStatus) => {
+      if (!current) return;
+      const isLastCard = index + 1 >= queue.length && status === 'mastered';
+      if (isLastCard) {
+        playSuccess();
+      } else if (status === 'mastered') {
+        playCorrect();
+      } else if (status === 'forgotten') {
+        playWrong();
+      } else {
+        playFlip();
+      }
+
+      markWordStatus(current.id, status);
+      setFlipped(false);
+
+      // Spaced repetition inside current session: re-insert forgotten/vague cards 2-4 positions ahead (capped to prevent infinite queue bloat)
+      if (status === 'forgotten' || status === 'vague') {
+        const offset = status === 'forgotten' ? 2 : 4;
+        setQueue((prev) => {
+          const upcoming = prev.slice(index + 1);
+          if (upcoming.some((w) => w.id === current.id)) return prev;
+          const next = [...prev];
+          const insertAt = Math.min(next.length, index + 1 + offset);
+          next.splice(insertAt, 0, current);
+          return next;
+        });
+        setRequeueToast(
+          status === 'forgotten'
+            ? `SRS: "${current.word}" sẽ lặp lại sau 2 thẻ để củng cố trí nhớ!`
+            : `SRS: "${current.word}" sẽ lặp lại sớm trong phiên ôn này.`
+        );
+        if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = window.setTimeout(() => {
+          toastTimerRef.current = null;
+          setRequeueToast(null);
+        }, 2600);
+      }
+
+      if (index + 1 < queue.length) {
+        setIndex((i) => i + 1);
+      } else {
+        setIndex(0);
+      }
+    },
+    [current, index, queue.length, markWordStatus]
+  );
+
+  // Keyboard shortcuts for Flashcard 3D: Space (flip), ←/→ (prev/next), 1/2/3/4 (SRS rating), S (pronounce)
+  useEffect(() => {
+    if (!current) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        playFlip();
+        setFlipped((f) => !f);
+      } else if (e.key === 'ArrowLeft' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setFlipped(false);
+        setIndex((i) => (i > 0 ? i - 1 : queue.length - 1));
+      } else if (e.key === 'ArrowRight' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setFlipped(false);
+        setIndex((i) => (i + 1) % queue.length);
+      } else if (e.key === '1' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        handleRate('forgotten');
+      } else if (e.key === '2' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        handleRate('vague');
+      } else if ((e.key === '3' || e.key === '4') && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        handleRate('mastered');
+      } else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        handlePlay(current.word);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [current, queue.length, handleRate, handlePlay]);
+
   if (!current) {
     return (
       <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-8 text-center text-slate-400">
@@ -114,61 +226,6 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
 
   const saved = isWordSaved(current.id);
   const currentStatus = vocabProgress[current.id]?.status || 'new';
-
-  const handlePlay = (text: string, overrideAccent?: AccentType) => {
-    const targetAccent = overrideAccent || accent;
-    if (text === current.word) {
-      const audioUrl = targetAccent === 'en-GB' ? current.audioUrlUK || current.audioUrlUS : current.audioUrlUS || current.audioUrlUK;
-      playWordAudio(text, { accent: targetAccent, rate: speed, audioUrl });
-      return;
-    }
-    speakText(text, { accent: targetAccent, rate: speed });
-  };
-
-  const handleRate = (status: MasteryStatus) => {
-    const isLastCard = index + 1 >= queue.length && status === 'mastered';
-    if (isLastCard) {
-      playSuccess();
-    } else if (status === 'mastered') {
-      playCorrect();
-    } else if (status === 'forgotten') {
-      playWrong();
-    } else {
-      playFlip();
-    }
-
-    markWordStatus(current.id, status);
-    setFlipped(false);
-
-    // Spaced repetition inside current session: re-insert forgotten/vague cards 2-4 positions ahead (capped to prevent infinite queue bloat)
-    if (status === 'forgotten' || status === 'vague') {
-      const offset = status === 'forgotten' ? 2 : 4;
-      setQueue((prev) => {
-        const upcoming = prev.slice(index + 1);
-        if (upcoming.some((w) => w.id === current.id)) return prev;
-        const next = [...prev];
-        const insertAt = Math.min(next.length, index + 1 + offset);
-        next.splice(insertAt, 0, current);
-        return next;
-      });
-      setRequeueToast(
-        status === 'forgotten'
-          ? `SRS: "${current.word}" sẽ lặp lại sau 2 thẻ để củng cố trí nhớ!`
-          : `SRS: "${current.word}" sẽ lặp lại sớm trong phiên ôn này.`
-      );
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-      toastTimerRef.current = window.setTimeout(() => {
-        toastTimerRef.current = null;
-        setRequeueToast(null);
-      }, 2600);
-    }
-
-    if (index + 1 < queue.length) {
-      setIndex((i) => i + 1);
-    } else {
-      setIndex(0);
-    }
-  };
 
   const statusBadge = {
     new: { label: 'Từ mới', cls: 'bg-slate-700/80 text-slate-300' },
@@ -315,8 +372,14 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
               </div>
             </div>
 
-            <div className="text-center text-xs font-medium text-slate-400">
-              Nhấn vào thẻ để lật xem nghĩa tiếng Việt, ví dụ, Word Family, Paraphrase & Collocations
+            <div className="text-center text-xs font-medium text-slate-400 space-y-1">
+              <p>Nhấn vào thẻ để lật xem nghĩa tiếng Việt, ví dụ, Word Family, Paraphrase &amp; Collocations</p>
+              <p className="hidden md:block text-[11px] text-slate-500">
+                Phím tắt: <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">Space</kbd> lật thẻ ·{' '}
+                <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-cyan-300">S</kbd> nghe phát âm ·{' '}
+                <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">←</kbd>{' '}
+                <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">→</kbd> chuyển thẻ
+              </p>
             </div>
           </div>
 
@@ -408,38 +471,54 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
             setFlipped(false);
             setIndex((i) => (i > 0 ? i - 1 : queue.length - 1));
           }}
+          title="Thẻ trước (Phím tắt: ←)"
           className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"
         >
           <ChevronLeft className="h-4 w-4" />
-          Thẻ trước
+          <span>Thẻ trước</span>
+          <kbd className="hidden md:inline-block rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            ←
+          </kbd>
         </button>
 
         <div className="grid grid-cols-3 gap-2 sm:gap-2.5 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => handleRate('forgotten')}
+            title="Chưa nhớ (Phím tắt: 1)"
             className="min-h-[46px] inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/15 hover:bg-rose-500/25 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-rose-300 transition active:scale-95"
           >
             <XCircle className="h-4 w-4 shrink-0" />
             <span>Chưa nhớ</span>
+            <kbd className="hidden md:inline-block rounded bg-rose-500/20 border border-rose-400/40 px-1.5 py-0.5 font-mono text-[10px] text-rose-200">
+              1
+            </kbd>
           </button>
 
           <button
             type="button"
             onClick={() => handleRate('vague')}
+            title="Mơ hồ (Phím tắt: 2)"
             className="min-h-[46px] inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-amber-300 transition active:scale-95"
           >
             <HelpCircle className="h-4 w-4 shrink-0" />
             <span>Mơ hồ</span>
+            <kbd className="hidden md:inline-block rounded bg-amber-500/20 border border-amber-400/40 px-1.5 py-0.5 font-mono text-[10px] text-amber-200">
+              2
+            </kbd>
           </button>
 
           <button
             type="button"
             onClick={() => handleRate('mastered')}
+            title="Đã thuộc (Phím tắt: 3 hoặc 4)"
             className="min-h-[46px] inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-emerald-300 transition active:scale-95"
           >
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>Đã thuộc</span>
+            <kbd className="hidden md:inline-block rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 font-mono text-[10px] text-emerald-200">
+              3
+            </kbd>
           </button>
         </div>
 
@@ -475,9 +554,13 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
             setFlipped(false);
             setIndex((i) => (i + 1) % queue.length);
           }}
+          title="Thẻ sau (Phím tắt: →)"
           className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"
         >
-          Thẻ sau
+          <kbd className="hidden md:inline-block rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+            →
+          </kbd>
+          <span>Thẻ sau</span>
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>

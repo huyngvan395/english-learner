@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -62,6 +62,7 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
   const [elapsedSec, setElapsedSec] = useState(0);
   const [matchingMistakes, setMatchingMistakes] = useState(0);
   const wrongPairTimerRef = useRef<number | null>(null);
+  const clozeInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     return () => {
@@ -125,19 +126,22 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
   };
 
   // --- Mode 1 & 2 Option Selection ---
-  const handleSelectOption = (opt: VocabWord) => {
-    if (selectedOptionId || !currentWord) return;
-    setSelectedOptionId(opt.id);
-    const isCorrect = opt.id === currentWord.id;
-    if (isCorrect) {
-      playCorrect();
-      setCorrectCount((c) => c + 1);
-      markWordStatus(currentWord.id, 'mastered');
-    } else {
-      playWrong();
-      markWordStatus(currentWord.id, 'forgotten');
-    }
-  };
+  const handleSelectOption = useCallback(
+    (opt: VocabWord) => {
+      if (selectedOptionId || !currentWord) return;
+      setSelectedOptionId(opt.id);
+      const isCorrect = opt.id === currentWord.id;
+      if (isCorrect) {
+        playCorrect();
+        setCorrectCount((c) => c + 1);
+        markWordStatus(currentWord.id, 'mastered');
+      } else {
+        playWrong();
+        markWordStatus(currentWord.id, 'forgotten');
+      }
+    },
+    [selectedOptionId, currentWord, markWordStatus]
+  );
 
   // --- Mode 3 Cloze Check ---
   const clozeSentence = useMemo(() => {
@@ -173,7 +177,7 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
     }
   };
 
-  const handleNextQuestion = () => {
+  const handleNextQuestion = useCallback(() => {
     if (qIdx + 1 >= quizItems.length) {
       playSuccess();
       setFinished(true);
@@ -191,7 +195,73 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
       setClozeResult(null);
       setShowHint(false);
     }
-  };
+  }, [qIdx, quizItems.length, recordAttempt, deckTitle, correctCount]);
+
+  // Auto-focus cloze input on each new question
+  useEffect(() => {
+    if (mode === 'cloze' && !finished && clozeResult === null) {
+      const t = window.setTimeout(() => clozeInputRef.current?.focus(), 40);
+      return () => window.clearTimeout(t);
+    }
+  }, [mode, qIdx, finished, clozeResult]);
+
+  // Keyboard shortcuts for Quiz modes: 1-4 choose A/B/C/D, Enter for next question, S to pronounce, Tab/Alt+H for cloze hint
+  useEffect(() => {
+    if (finished || mode === 'matching' || !currentWord) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      const target = e.target as HTMLElement | null;
+      const isTypingField =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if (mode === 'cloze') {
+        if (
+          clozeResult === null &&
+          ((e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) ||
+            (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'h'))
+        ) {
+          e.preventDefault();
+          setShowHint((h) => {
+            if (!h) playFlip();
+            return !h;
+          });
+          clozeInputRef.current?.focus();
+          return;
+        }
+        if (clozeResult !== null && e.key === 'Enter' && !isTypingField) {
+          e.preventDefault();
+          handleNextQuestion();
+        }
+        return;
+      }
+
+      // Multiple-choice modes ('meaning' | 'listening')
+      if (isTypingField) return;
+      if (selectedOptionId === null && ['1', '2', '3', '4'].includes(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        const opt = options[Number(e.key) - 1];
+        if (opt) {
+          e.preventDefault();
+          handleSelectOption(opt);
+        }
+      } else if (selectedOptionId !== null && e.key === 'Enter') {
+        e.preventDefault();
+        handleNextQuestion();
+      } else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        playWordAudio(currentWord.word, {
+          accent: 'en-US',
+          rate: 0.98,
+          audioUrl: currentWord.audioUrlUS || currentWord.audioUrlUK,
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [finished, mode, currentWord, options, selectedOptionId, clozeResult, handleSelectOption, handleNextQuestion]);
 
   // --- Mode 4 Matching Logic ---
   const attemptMatch = (leftId: string | null, rightId: string | null) => {
@@ -504,14 +574,19 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
               </span>
               <button
                 type="button"
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   if (!showHint) playFlip();
                   setShowHint((h) => !h);
                 }}
+                title="Bật/tắt gợi ý (Phím tắt: Tab hoặc Alt+H)"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:underline"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
-                {showHint ? 'Ẩn gợi ý' : 'Xem gợi ý'}
+                <span>{showHint ? 'Ẩn gợi ý' : 'Xem gợi ý'}</span>
+                <kbd className="hidden md:inline-block rounded bg-amber-500/15 border border-amber-400/35 px-1.5 py-0.5 font-mono text-[10px] text-amber-200">
+                  Tab
+                </kbd>
               </button>
             </div>
             <p className="text-lg sm:text-xl font-semibold text-white leading-relaxed">
@@ -530,6 +605,7 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
 
           <form onSubmit={handleCheckCloze} className="flex flex-col sm:flex-row gap-3">
             <input
+              ref={clozeInputRef}
               type="text"
               value={clozeInput}
               disabled={clozeResult !== null}
@@ -540,9 +616,12 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
             {clozeResult === null && (
               <button
                 type="submit"
-                className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-glow hover:from-blue-500 hover:to-indigo-500 transition"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-glow hover:from-blue-500 hover:to-indigo-500 transition"
               >
-                Kiểm tra
+                <span>Kiểm tra</span>
+                <kbd className="hidden md:inline-block rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-indigo-100">
+                  Enter
+                </kbd>
               </button>
             )}
           </form>
@@ -603,12 +682,13 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
                 type="button"
                 disabled={revealed}
                 onClick={() => handleSelectOption(opt)}
-                className={`rounded-2xl border p-4 text-left transition flex items-start gap-3 ${cardCls}`}
+                title={`Chọn đáp án ${letter} (Phím tắt: ${idx + 1})`}
+                className={`relative rounded-2xl border p-4 text-left transition flex items-start gap-3 ${cardCls}`}
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-slate-300">
                   {letter}
                 </span>
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 pr-5 md:pr-7">
                   <p className="font-semibold text-sm sm:text-base">
                     {mode === 'listening'
                       ? opt.word
@@ -622,25 +702,46 @@ export const VocabQuizModes: React.FC<VocabQuizModesProps> = ({ words, mode, dec
                     </p>
                   )}
                 </div>
+                <kbd className="hidden md:inline-block absolute top-2.5 right-2.5 rounded bg-slate-800/90 border border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-400">
+                  {idx + 1}
+                </kbd>
               </button>
             );
           })}
         </div>
       )}
 
-      {/* Next Question button */}
-      {(selectedOptionId !== null || clozeResult !== null) && (
-        <div className="flex justify-end">
+      {/* Next Question button + Desktop Shortcut Hint */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span className="hidden md:inline text-[11px] text-slate-400">
+          {mode === 'cloze' ? (
+            <>
+              Phím tắt: <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-200">Enter</kbd> kiểm tra / câu tiếp ·{' '}
+              <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-amber-300">Tab</kbd> gợi ý
+            </>
+          ) : (
+            <>
+              Phím tắt: <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-200">1</kbd>–<kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-200">4</kbd> chọn A–D ·{' '}
+              <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-200">Enter</kbd> câu tiếp ·{' '}
+              <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-cyan-300">S</kbd> nghe phát âm
+            </>
+          )}
+        </span>
+
+        {(selectedOptionId !== null || clozeResult !== null) && (
           <button
             type="button"
             onClick={handleNextQuestion}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-2.5 text-sm font-bold text-white shadow-glow hover:from-blue-500 hover:to-violet-500 transition"
+            className="ml-auto inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-2.5 text-sm font-bold text-white shadow-glow hover:from-blue-500 hover:to-violet-500 transition active:scale-95"
           >
-            {qIdx + 1 >= quizItems.length ? 'Xem kết quả' : 'Câu tiếp theo'}
+            <span>{qIdx + 1 >= quizItems.length ? 'Xem kết quả' : 'Câu tiếp theo'}</span>
+            <kbd className="hidden md:inline-block rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-indigo-100">
+              Enter
+            </kbd>
             <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };

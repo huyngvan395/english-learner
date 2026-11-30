@@ -1,49 +1,57 @@
 {
-  "updatedAt": "2026-11-26T15:10:00.000000+00:00",
-  "totalPrompts": 44,
+  "updatedAt": "2026-11-30",
+  "totalPrompts": 80,
   "countsByMode": {
-    "translation": 30,
+    "translation": 50,
     "toeic-email": 8,
-    "opinion": 6
+    "opinion": 6,
+    "ielts": 16
   },
   "batches": [
     {
-      "id": "translation_basic",
+      "id": "tr-basic",
       "mode": "translation",
       "difficulty": "Cơ bản",
-      "label": "Dịch & Viết Việt → Anh (Cơ bản — 10 đoạn)",
+      "label": "Dịch đoạn văn — Cơ bản (17 đoạn)",
       "file": "translation_basic.json",
-      "count": 10
+      "count": 17
     },
     {
-      "id": "translation_intermediate",
+      "id": "tr-intermediate",
       "mode": "translation",
       "difficulty": "Trung bình",
-      "label": "Dịch & Viết Việt → Anh (Trung bình — 10 đoạn)",
+      "label": "Dịch đoạn văn — Trung bình (17 đoạn)",
       "file": "translation_intermediate.json",
-      "count": 10
+      "count": 17
     },
     {
-      "id": "translation_advanced",
+      "id": "tr-advanced",
       "mode": "translation",
       "difficulty": "Nâng cao",
-      "label": "Dịch & Viết Việt → Anh (Nâng cao — 10 đoạn)",
+      "label": "Dịch đoạn văn — Nâng cao (16 đoạn)",
       "file": "translation_advanced.json",
-      "count": 10
+      "count": 16
     },
     {
-      "id": "toeic_emails",
+      "id": "toeic-emails",
       "mode": "toeic-email",
-      "label": "TOEIC Writing — Phản hồi Email Q6–7 (8 đề)",
+      "label": "TOEIC Writing Q6–7: Phản hồi Email (8 đề)",
       "file": "toeic_emails.json",
       "count": 8
     },
     {
-      "id": "opinion_summary",
+      "id": "opinion-summary",
       "mode": "opinion",
-      "label": "Quan điểm & Tóm tắt — Q8 & Paraphrase (6 đề)",
+      "label": "Quan điểm & Tóm tắt (6 đề)",
       "file": "opinion_summary.json",
       "count": 6
+    },
+    {
+      "id": "ielts-writing",
+      "mode": "ielts",
+      "label": "IELTS Writing Task 1 & Task 2 (16 đề)",
+      "file": "ielts_writing.json",
+      "count": 16
     }
   ]
 }

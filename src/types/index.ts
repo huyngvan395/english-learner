@@ -644,7 +644,7 @@ export interface ToeicExamHistoryItem {
 }
 
 // ================= AI WRITING STUDIO TYPES =================
-export type WritingMode = 'translation' | 'toeic-email' | 'opinion' | 'custom';
+export type WritingMode = 'translation' | 'toeic-email' | 'opinion' | 'ielts' | 'custom';
 export type WritingDifficulty = 'Cơ bản' | 'Trung bình' | 'Nâng cao';
 export type GeminiModelId = 'gemini-2.5-flash' | 'gemini-2.0-flash';
 
@@ -655,14 +655,24 @@ export interface WritingVocabHint {
   meaningVi: string;
 }
 
+export interface WritingDataTable {
+  title: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface WritingPromptItem {
   id: string;
   mode: Exclude<WritingMode, 'custom'>;
+  ieltsTask?: 'task1' | 'task2';
+  ieltsSubtype?: string;
   difficulty: WritingDifficulty;
   title: string;
   category: string;
   sourceLanguage: 'vi' | 'en';
   passage: string;
+  dataTable?: WritingDataTable;
+  outlineHints?: string[];
   emailMeta?: {
     from: string;
     to: string;
@@ -695,6 +705,7 @@ export interface WritingMeta {
     translation: number;
     'toeic-email': number;
     opinion: number;
+    ielts?: number;
   };
   batches: WritingBatchMeta[];
 }
@@ -723,6 +734,8 @@ export interface WritingVocabTakeaway {
 
 export interface WritingEvaluationResult {
   overallScore: number;
+  scoringScale?: 'toeic-10' | 'ielts-9';
+  ieltsTaskType?: 'task1' | 'task2';
   cefrLevel: 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
   toeicWritingEstimate: number;
   verdictLabel: 'Chưa đạt' | 'Khá ổn' | 'Tốt' | 'Xuất sắc';
