@@ -173,9 +173,9 @@ export const AuthModal: React.FC = () => {
           <div className="flex items-center gap-3">
             <BrandLogo className="h-11 w-11 shadow-glow rounded-[13px]" />
             <div>
-              <h3 className="text-lg font-extrabold text-white">TOEIC Mastery Hub</h3>
+              <h3 className="text-lg font-extrabold text-white">English Mastery Hub</h3>
               <p className="text-xs text-slate-400">
-                Đồng bộ tiến độ SRS, Video, điểm thi ETS &amp; lịch sử viết trên mọi thiết bị
+                Đồng bộ tiến độ SRS, Video, điểm thi TOEIC/IELTS &amp; lịch sử viết trên mọi thiết bị
               </p>
             </div>
           </div>

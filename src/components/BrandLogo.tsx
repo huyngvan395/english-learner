@@ -6,14 +6,14 @@ interface BrandLogoProps {
 }
 
 /**
- * Exclusive vector brand emblem for TOEIC Mastery Hub:
+ * Exclusive vector brand emblem for English Mastery Hub:
  * Rounded gradient squircle (Blue -> Indigo -> Violet) combining a sculpted
- * open mastery book / "TM" monogram with an upward target breakthrough spark.
+ * open mastery book monogram with an upward target breakthrough spark.
  * Crisp at 24px, 32px, 40px, and large sizes across both Light and Dark Mode.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = 'h-9 w-9',
-  title = 'TOEIC Mastery Hub',
+  title = 'English Mastery Hub',
 }) => {
   const uid = useId().replace(/:/g, '');
   const bgId = `tmh-bg-${uid}`;

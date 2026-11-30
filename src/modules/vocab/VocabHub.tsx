@@ -145,10 +145,10 @@ export const VocabHub: React.FC = () => {
               Mở khóa miễn phí 100% • Tải siêu tốc Lazy Loading
             </div>
             <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Kho Từ Vựng Đa Chiều Chuẩn Parroto &amp; TOEIC 990
+              Kho Từ Vựng Đa Chiều TOEIC, IELTS &amp; Oxford A1–C1
             </h2>
             <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              16 bộ thẻ phân tách đầy đủ Oxford A1–C1 &amp; TOEIC chuyên sâu. Gõ từ chủ động Active Recall,
+              16 bộ thẻ phân tách đầy đủ Oxford A1–C1, TOEIC &amp; IELTS chuyên sâu. Gõ từ chủ động Active Recall,
               gợi ý từng chữ cái, lặp lại ngắt quãng SRS và phát âm US/UK mượt mà.
             </p>
           </div>

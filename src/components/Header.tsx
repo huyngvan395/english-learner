@@ -216,7 +216,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <div className="flex md:hidden items-center gap-2 min-w-0">
               <BrandLogo className="h-8 w-8 shadow-sm rounded-[9px]" />
               <span className="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
-                TOEIC Hub
+                English Mastery
               </span>
             </div>
 

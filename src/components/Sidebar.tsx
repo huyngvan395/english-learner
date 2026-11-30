@@ -385,10 +385,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {!isCollapsed && (
               <div className="min-w-0">
                 <h1 className="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  TOEIC Mastery Hub
+                  English Mastery Hub
                 </h1>
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  Target 990 • Free All
+                  TOEIC • IELTS • SRS
                 </p>
               </div>
             )}

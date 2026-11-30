@@ -1,5 +1,5 @@
 /**
- * Parroto / Duolingo-inspired, zero-latency audio effects engine for TOEIC Mastery Hub.
+ * Parroto / Duolingo-inspired, zero-latency audio effects engine for English Mastery Hub.
  *
  * Strict Playback Priority for `/audio/sfx/*.mp3`:
  * 1. Eagerly preloads raw MP3 bytes on app boot (`?v=2` cache-buster, `cache: 'no-cache'`)

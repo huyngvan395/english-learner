@@ -8,18 +8,19 @@ dist-ssr/
 .env
 .env.*
 my-private
+cookies*.txt
 
-# Python
+# Internal scripts, caches, reports & local media
+scripts/
+*.pdf
+crawl_report.json
+*_crawl_report.json
+.cache/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
-
-# Crawler cache, raw dumps, local PDFs & heavy audio (NEVER commit!)
-scripts/cache/
-scripts/input_pdfs/
-*.pdf
 public/data/ielts/audio/
 *.mp3
 *.wav
