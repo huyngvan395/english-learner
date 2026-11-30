@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 18,
   "exerciseCount": 12,
-  "tags": ["Part 5", "Part 6", "Thì động từ", "Phối hợp thì"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Thì động từ",
+    "Phối hợp thì"
+  ],
   "summaryVi": "Trong TOEIC Part 5 & 6, câu hỏi về Thì động từ (Verb Tenses) kiểm tra khả năng đọc nhanh trạng từ thời gian và mối quan hệ trước–sau giữa hai hành động. Khoảng 80% câu hỏi rơi vào 6 thì trọng tâm: Hiện tại đơn, Quá khứ đơn, Hiện tại hoàn thành, Tương lai đơn, Quá khứ hoàn thành và Tương lai hoàn thành.",
   "keyTakeaways": [
     "Quét ngay dấu hiệu thời gian ở đầu hoặc cuối câu trước khi đọc nghĩa chi tiết.",
@@ -19,26 +24,91 @@
   "formulaTables": [
     {
       "title": "Bảng 8 thì trọng tâm xuất hiện nhiều nhất trong đề thi ETS TOEIC",
-      "headers": ["Thì động từ", "Công thức chủ động", "Dấu hiệu nhận biết 3 giây", "Ngữ cảnh TOEIC điển hình"],
+      "headers": [
+        "Thì động từ",
+        "Công thức chủ động",
+        "Dấu hiệu nhận biết 3 giây",
+        "Ngữ cảnh TOEIC điển hình"
+      ],
       "rows": [
-        ["Hiện tại đơn", "V(s/es)", "every, annually, regularly, usually, policy/schedule", "Lịch trình cố định, chính sách công ty, sự thật"],
-        ["Hiện tại tiếp diễn", "am/is/are + V-ing", "currently, at the moment, presently, right now", "Dự án đang triển khai tạm thời hoặc kế hoạch chắc chắn"],
-        ["Quá khứ đơn", "V2 / V-ed", "yesterday, last week/year, ago, in 2022, previously", "Sự kiện đã chấm dứt hoàn toàn tại mốc quá khứ"],
-        ["Hiện tại hoàn thành", "have/has + V3", "since, for + khoảng TG, recently, over the past/last..., already, yet", "Kéo dài từ quá khứ tới hiện tại hoặc kết quả còn liên quan"],
-        ["Tương lai đơn", "will + V-inf", "tomorrow, next quarter, soon, shortly, upcoming", "Kế hoạch, thông báo, dự đoán sắp tới"],
-        ["Quá khứ tiếp diễn", "was/were + V-ing", "at 9 a.m. yesterday, while + QKTD, when + QKĐ", "Hành động đang diễn ra thì hành động khác xen vào"],
-        ["Quá khứ hoàn thành", "had + V3", "by the time + QKĐ, before + QKĐ, prior to + mốc QK", "Hành động xảy ra TRƯỚC một mốc/hành động quá khứ khác"],
-        ["Tương lai hoàn thành", "will have + V3", "by + mốc tương lai (by Friday/by next year), by the time + HTĐ", "Hành động sẽ hoàn tất TRƯỚC một thời điểm trong tương lai"]
+        [
+          "Hiện tại đơn",
+          "V(s/es)",
+          "every, annually, regularly, usually, policy/schedule",
+          "Lịch trình cố định, chính sách công ty, sự thật"
+        ],
+        [
+          "Hiện tại tiếp diễn",
+          "am/is/are + V-ing",
+          "currently, at the moment, presently, right now",
+          "Dự án đang triển khai tạm thời hoặc kế hoạch chắc chắn"
+        ],
+        [
+          "Quá khứ đơn",
+          "V2 / V-ed",
+          "yesterday, last week/year, ago, in 2022, previously",
+          "Sự kiện đã chấm dứt hoàn toàn tại mốc quá khứ"
+        ],
+        [
+          "Hiện tại hoàn thành",
+          "have/has + V3",
+          "since, for + khoảng TG, recently, over the past/last..., already, yet",
+          "Kéo dài từ quá khứ tới hiện tại hoặc kết quả còn liên quan"
+        ],
+        [
+          "Tương lai đơn",
+          "will + V-inf",
+          "tomorrow, next quarter, soon, shortly, upcoming",
+          "Kế hoạch, thông báo, dự đoán sắp tới"
+        ],
+        [
+          "Quá khứ tiếp diễn",
+          "was/were + V-ing",
+          "at 9 a.m. yesterday, while + QKTD, when + QKĐ",
+          "Hành động đang diễn ra thì hành động khác xen vào"
+        ],
+        [
+          "Quá khứ hoàn thành",
+          "had + V3",
+          "by the time + QKĐ, before + QKĐ, prior to + mốc QK",
+          "Hành động xảy ra TRƯỚC một mốc/hành động quá khứ khác"
+        ],
+        [
+          "Tương lai hoàn thành",
+          "will have + V3",
+          "by + mốc tương lai (by Friday/by next year), by the time + HTĐ",
+          "Hành động sẽ hoàn tất TRƯỚC một thời điểm trong tương lai"
+        ]
       ]
     },
     {
       "title": "Bảng quy tắc phối hợp thì kinh điển (Sequence of Tenses)",
-      "headers": ["Liên từ thời gian", "Mệnh đề phụ (Time Clause)", "Mệnh đề chính (Main Clause)"],
+      "headers": [
+        "Liên từ thời gian",
+        "Mệnh đề phụ (Time Clause)",
+        "Mệnh đề chính (Main Clause)"
+      ],
       "rows": [
-        ["Since", "S + V2/ed (Quá khứ đơn)", "S + have/has + V3 (Hiện tại hoàn thành)"],
-        ["When / Once / As soon as", "S + V(hiện tại đơn / HTHT)", "S + will + V-inf (Tương lai đơn)"],
-        ["By the time (tương lai)", "S + V(hiện tại đơn)", "S + will have + V3 (Tương lai hoàn thành)"],
-        ["By the time (quá khứ)", "S + V2/ed (Quá khứ đơn)", "S + had + V3 (Quá khứ hoàn thành)"]
+        [
+          "Since",
+          "S + V2/ed (Quá khứ đơn)",
+          "S + have/has + V3 (Hiện tại hoàn thành)"
+        ],
+        [
+          "When / Once / As soon as",
+          "S + V(hiện tại đơn / HTHT)",
+          "S + will + V-inf (Tương lai đơn)"
+        ],
+        [
+          "By the time (tương lai)",
+          "S + V(hiện tại đơn)",
+          "S + will have + V3 (Tương lai hoàn thành)"
+        ],
+        [
+          "By the time (quá khứ)",
+          "S + V2/ed (Quá khứ đơn)",
+          "S + had + V3 (Quá khứ hoàn thành)"
+        ]
       ]
     }
   ],
@@ -112,10 +182,22 @@
       "type": "mcq",
       "prompt": "Over the past five years, Apex Logistics ____ its fleet of electric delivery vans significantly.",
       "options": [
-        { "key": "A", "text": "expands" },
-        { "key": "B", "text": "has expanded" },
-        { "key": "C", "text": "will expand" },
-        { "key": "D", "text": "expanding" }
+        {
+          "key": "A",
+          "text": "expands"
+        },
+        {
+          "key": "B",
+          "text": "has expanded"
+        },
+        {
+          "key": "C",
+          "text": "will expand"
+        },
+        {
+          "key": "D",
+          "text": "expanding"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -129,10 +211,22 @@
       "type": "mcq",
       "prompt": "By the time the trade show opens next Friday, the design team ____ all promotional banners.",
       "options": [
-        { "key": "A", "text": "will have printed" },
-        { "key": "B", "text": "had printed" },
-        { "key": "C", "text": "printed" },
-        { "key": "D", "text": "prints" }
+        {
+          "key": "A",
+          "text": "will have printed"
+        },
+        {
+          "key": "B",
+          "text": "had printed"
+        },
+        {
+          "key": "C",
+          "text": "printed"
+        },
+        {
+          "key": "D",
+          "text": "prints"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -146,10 +240,22 @@
       "type": "mcq",
       "prompt": "Please notify the receptionist as soon as the visiting delegates ____ at the lobby.",
       "options": [
-        { "key": "A", "text": "will arrive" },
-        { "key": "B", "text": "arrived" },
-        { "key": "C", "text": "arrive" },
-        { "key": "D", "text": "had arrived" }
+        {
+          "key": "A",
+          "text": "will arrive"
+        },
+        {
+          "key": "B",
+          "text": "arrived"
+        },
+        {
+          "key": "C",
+          "text": "arrive"
+        },
+        {
+          "key": "D",
+          "text": "had arrived"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -163,10 +269,22 @@
       "type": "mcq",
       "prompt": "The construction crew ____ the new parking structure ahead of schedule last month.",
       "options": [
-        { "key": "A", "text": "completes" },
-        { "key": "B", "text": "completed" },
-        { "key": "C", "text": "has completed" },
-        { "key": "D", "text": "will complete" }
+        {
+          "key": "A",
+          "text": "completes"
+        },
+        {
+          "key": "B",
+          "text": "completed"
+        },
+        {
+          "key": "C",
+          "text": "has completed"
+        },
+        {
+          "key": "D",
+          "text": "will complete"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -180,10 +298,22 @@
       "type": "mcq",
       "prompt": "Our engineering division ____ a next-generation battery that charges twice as fast.",
       "options": [
-        { "key": "A", "text": "is currently developing" },
-        { "key": "B", "text": "was currently developing" },
-        { "key": "C", "text": "developed currently" },
-        { "key": "D", "text": "will currently developed" }
+        {
+          "key": "A",
+          "text": "is currently developing"
+        },
+        {
+          "key": "B",
+          "text": "was currently developing"
+        },
+        {
+          "key": "C",
+          "text": "developed currently"
+        },
+        {
+          "key": "D",
+          "text": "will currently developed"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -197,10 +327,22 @@
       "type": "mcq",
       "prompt": "Before the merger took effect in June, both companies ____ independent legal counsel.",
       "options": [
-        { "key": "A", "text": "consult" },
-        { "key": "B", "text": "will consult" },
-        { "key": "C", "text": "had consulted" },
-        { "key": "D", "text": "have consulted" }
+        {
+          "key": "A",
+          "text": "consult"
+        },
+        {
+          "key": "B",
+          "text": "will consult"
+        },
+        {
+          "key": "C",
+          "text": "had consulted"
+        },
+        {
+          "key": "D",
+          "text": "have consulted"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -214,10 +356,22 @@
       "type": "mcq",
       "prompt": "Since the branch relocated to the business district, foot traffic ____ by nearly forty percent.",
       "options": [
-        { "key": "A", "text": "increased" },
-        { "key": "B", "text": "has increased" },
-        { "key": "C", "text": "increases" },
-        { "key": "D", "text": "will have increased" }
+        {
+          "key": "A",
+          "text": "increased"
+        },
+        {
+          "key": "B",
+          "text": "has increased"
+        },
+        {
+          "key": "C",
+          "text": "increases"
+        },
+        {
+          "key": "D",
+          "text": "will have increased"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -231,10 +385,22 @@
       "type": "mcq",
       "prompt": "The finance department ____ quarterly expense audits on the first Monday of every quarter.",
       "options": [
-        { "key": "A", "text": "conducts" },
-        { "key": "B", "text": "conducted" },
-        { "key": "C", "text": "is conducting" },
-        { "key": "D", "text": "has been conducting" }
+        {
+          "key": "A",
+          "text": "conducts"
+        },
+        {
+          "key": "B",
+          "text": "conducted"
+        },
+        {
+          "key": "C",
+          "text": "is conducting"
+        },
+        {
+          "key": "D",
+          "text": "has been conducting"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -249,7 +415,10 @@
       "prompt": "Mr. Takahashi ____ as the chief operations officer since the company went public in 2019.",
       "baseWord": "serve",
       "correctAnswer": "has served",
-      "acceptedAnswers": ["has served", "has been serving"],
+      "acceptedAnswers": [
+        "has served",
+        "has been serving"
+      ],
       "explanation": {
         "signalVi": "Dấu hiệu 'since + mệnh đề quá khứ (went public in 2019)'.",
         "formulaAndEliminationVi": "Chủ ngữ số ít 'Mr. Takahashi' + hành động kéo dài từ 2019 đến hiện tại → chia Hiện tại hoàn thành 'has served' (hoặc Hiện tại hoàn thành tiếp diễn 'has been serving').",
@@ -262,7 +431,9 @@
       "prompt": "By next December, our retail chain ____ fifteen additional outlets across the region.",
       "baseWord": "open",
       "correctAnswer": "will have opened",
-      "acceptedAnswers": ["will have opened"],
+      "acceptedAnswers": [
+        "will have opened"
+      ],
       "explanation": {
         "signalVi": "Dấu hiệu 'By next December' (trước một mốc thời gian trong tương lai).",
         "formulaAndEliminationVi": "Công thức Tương lai hoàn thành: will have + V3/ed → 'will have opened'.",
@@ -274,10 +445,22 @@
       "type": "error-correction",
       "prompt": "We [A] will finalize the shipping schedule [B] once the supplier [C] will confirm the [D] inventory count.",
       "options": [
-        { "key": "A", "text": "will finalize" },
-        { "key": "B", "text": "once the supplier" },
-        { "key": "C", "text": "will confirm" },
-        { "key": "D", "text": "inventory count" }
+        {
+          "key": "A",
+          "text": "will finalize"
+        },
+        {
+          "key": "B",
+          "text": "once the supplier"
+        },
+        {
+          "key": "C",
+          "text": "will confirm"
+        },
+        {
+          "key": "D",
+          "text": "inventory count"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "confirms",
@@ -292,10 +475,22 @@
       "type": "error-correction",
       "prompt": "Last Friday, the marketing director [A] has announced [B] a partnership [C] with two local [D] hospitality brands.",
       "options": [
-        { "key": "A", "text": "has announced" },
-        { "key": "B", "text": "a partnership" },
-        { "key": "C", "text": "with two local" },
-        { "key": "D", "text": "hospitality brands" }
+        {
+          "key": "A",
+          "text": "has announced"
+        },
+        {
+          "key": "B",
+          "text": "a partnership"
+        },
+        {
+          "key": "C",
+          "text": "with two local"
+        },
+        {
+          "key": "D",
+          "text": "hospitality brands"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "announced",
@@ -305,5 +500,12 @@
         "translationVi": "Thứ Sáu tuần trước, giám đốc marketing đã công bố quan hệ đối tác với hai thương hiệu khách sạn địa phương."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Nền tảng cốt lõi"
 }

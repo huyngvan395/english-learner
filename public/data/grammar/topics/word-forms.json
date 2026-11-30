@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 15,
   "exerciseCount": 12,
-  "tags": ["Part 5", "Part 6", "Từ loại", "Hậu tố"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Từ loại",
+    "Hậu tố"
+  ],
   "summaryVi": "Từ loại (Word Forms) là chuyên đề chiếm tỷ trọng lớn nhất trong TOEIC Part 5 (trung bình 6–8 câu/đề). Chỉ cần nhìn 2 từ đứng ngay trước và ngay sau chỗ trống, bạn có thể xác định chính xác cần Danh từ (N), Động từ (V), Tính từ (Adj) hay Trạng từ (Adv) trong vòng 3–5 giây mà không cần dịch hết cả câu.",
   "keyTakeaways": [
     "Bốn đáp án có chung gốc từ (VD: approve / approval / approved / approvingly) → 100% là câu hỏi Từ loại.",
@@ -19,7 +24,12 @@
   "formulaTables": [
     {
       "title": "Bảng vị trí đứng & Hậu tố nhận diện 4 từ loại cốt lõi",
-      "headers": ["Từ loại", "Vị trí kinh điển trong đề ETS", "Hậu tố nhận diện nhanh", "Ví dụ công sở"],
+      "headers": [
+        "Từ loại",
+        "Vị trí kinh điển trong đề ETS",
+        "Hậu tố nhận diện nhanh",
+        "Ví dụ công sở"
+      ],
       "rows": [
         [
           "Danh từ (N)",
@@ -49,12 +59,32 @@
     },
     {
       "title": "Công thức chuỗi cụm danh từ hay gặp nhất (Noun Phrase Chain)",
-      "headers": ["Mẫu cấu trúc", "Vị trí cần điền", "Ví dụ chuẩn ETS"],
+      "headers": [
+        "Mẫu cấu trúc",
+        "Vị trí cần điền",
+        "Ví dụ chuẩn ETS"
+      ],
       "rows": [
-        ["Hạn định từ + [____] + Giới từ / Động từ", "Danh từ (N)", "the [expansion] of our regional branch"],
-        ["Hạn định từ + [____] + Danh từ", "Tính từ (Adj) hoặc Danh từ ghép", "a [comprehensive] report / a [safety] inspection"],
-        ["Hạn định từ + [____] + Tính từ + Danh từ", "Trạng từ (Adv)", "an [exceptionally] talented designer"],
-        ["be / remain / become + [____] + Adj/V3", "Trạng từ (Adv)", "was [thoroughly] reviewed by the board"]
+        [
+          "Hạn định từ + [____] + Giới từ / Động từ",
+          "Danh từ (N)",
+          "the [expansion] of our regional branch"
+        ],
+        [
+          "Hạn định từ + [____] + Danh từ",
+          "Tính từ (Adj) hoặc Danh từ ghép",
+          "a [comprehensive] report / a [safety] inspection"
+        ],
+        [
+          "Hạn định từ + [____] + Tính từ + Danh từ",
+          "Trạng từ (Adv)",
+          "an [exceptionally] talented designer"
+        ],
+        [
+          "be / remain / become + [____] + Adj/V3",
+          "Trạng từ (Adv)",
+          "was [thoroughly] reviewed by the board"
+        ]
       ]
     }
   ],
@@ -134,10 +164,22 @@
       "type": "mcq",
       "prompt": "The regional director gave her final ____ for the renovation budget yesterday afternoon.",
       "options": [
-        { "key": "A", "text": "approve" },
-        { "key": "B", "text": "approval" },
-        { "key": "C", "text": "approved" },
-        { "key": "D", "text": "approvingly" }
+        {
+          "key": "A",
+          "text": "approve"
+        },
+        {
+          "key": "B",
+          "text": "approval"
+        },
+        {
+          "key": "C",
+          "text": "approved"
+        },
+        {
+          "key": "D",
+          "text": "approvingly"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -151,10 +193,22 @@
       "type": "mcq",
       "prompt": "All customer billing records are ____ encrypted to protect sensitive financial data.",
       "options": [
-        { "key": "A", "text": "secure" },
-        { "key": "B", "text": "security" },
-        { "key": "C", "text": "securely" },
-        { "key": "D", "text": "securing" }
+        {
+          "key": "A",
+          "text": "secure"
+        },
+        {
+          "key": "B",
+          "text": "security"
+        },
+        {
+          "key": "C",
+          "text": "securely"
+        },
+        {
+          "key": "D",
+          "text": "securing"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -168,10 +222,22 @@
       "type": "mcq",
       "prompt": "The new cloud platform makes cross-departmental collaboration much more ____.",
       "options": [
-        { "key": "A", "text": "efficiency" },
-        { "key": "B", "text": "efficient" },
-        { "key": "C", "text": "efficiently" },
-        { "key": "D", "text": "efficiencies" }
+        {
+          "key": "A",
+          "text": "efficiency"
+        },
+        {
+          "key": "B",
+          "text": "efficient"
+        },
+        {
+          "key": "C",
+          "text": "efficiently"
+        },
+        {
+          "key": "D",
+          "text": "efficiencies"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -185,10 +251,22 @@
       "type": "mcq",
       "prompt": "Thank you for resolving our technical inquiry in such a ____ manner.",
       "options": [
-        { "key": "A", "text": "time" },
-        { "key": "B", "text": "timely" },
-        { "key": "C", "text": "timeliness" },
-        { "key": "D", "text": "timed" }
+        {
+          "key": "A",
+          "text": "time"
+        },
+        {
+          "key": "B",
+          "text": "timely"
+        },
+        {
+          "key": "C",
+          "text": "timeliness"
+        },
+        {
+          "key": "D",
+          "text": "timed"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -202,10 +280,22 @@
       "type": "mcq",
       "prompt": "The human resources department will interview every qualified ____ next Monday.",
       "options": [
-        { "key": "A", "text": "apply" },
-        { "key": "B", "text": "application" },
-        { "key": "C", "text": "applicant" },
-        { "key": "D", "text": "applicable" }
+        {
+          "key": "A",
+          "text": "apply"
+        },
+        {
+          "key": "B",
+          "text": "application"
+        },
+        {
+          "key": "C",
+          "text": "applicant"
+        },
+        {
+          "key": "D",
+          "text": "applicable"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -219,10 +309,22 @@
       "type": "mcq",
       "prompt": "Before operating the new conveyor belt, technicians must complete a mandatory ____ inspection.",
       "options": [
-        { "key": "A", "text": "safe" },
-        { "key": "B", "text": "safely" },
-        { "key": "C", "text": "safety" },
-        { "key": "D", "text": "safest" }
+        {
+          "key": "A",
+          "text": "safe"
+        },
+        {
+          "key": "B",
+          "text": "safely"
+        },
+        {
+          "key": "C",
+          "text": "safety"
+        },
+        {
+          "key": "D",
+          "text": "safest"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -236,10 +338,22 @@
       "type": "mcq",
       "prompt": "Several board members expressed ____ with the declining quarterly sales in Europe.",
       "options": [
-        { "key": "A", "text": "dissatisfy" },
-        { "key": "B", "text": "dissatisfied" },
-        { "key": "C", "text": "dissatisfying" },
-        { "key": "D", "text": "dissatisfaction" }
+        {
+          "key": "A",
+          "text": "dissatisfy"
+        },
+        {
+          "key": "B",
+          "text": "dissatisfied"
+        },
+        {
+          "key": "C",
+          "text": "dissatisfying"
+        },
+        {
+          "key": "D",
+          "text": "dissatisfaction"
+        }
       ],
       "correctAnswer": "D",
       "explanation": {
@@ -253,10 +367,22 @@
       "type": "mcq",
       "prompt": "The keynote speaker delivered an ____ detailed analysis of emerging renewable markets.",
       "options": [
-        { "key": "A", "text": "impress" },
-        { "key": "B", "text": "impressive" },
-        { "key": "C", "text": "impression" },
-        { "key": "D", "text": "impressively" }
+        {
+          "key": "A",
+          "text": "impress"
+        },
+        {
+          "key": "B",
+          "text": "impressive"
+        },
+        {
+          "key": "C",
+          "text": "impression"
+        },
+        {
+          "key": "D",
+          "text": "impressively"
+        }
       ],
       "correctAnswer": "D",
       "explanation": {
@@ -271,7 +397,9 @@
       "prompt": "The updated policy aims to ____ the reimbursement process for overseas business trips.",
       "baseWord": "simple",
       "correctAnswer": "simplify",
-      "acceptedAnswers": ["simplify"],
+      "acceptedAnswers": [
+        "simplify"
+      ],
       "explanation": {
         "signalVi": "Cấu trúc 'aims to ____ + tân ngữ (the reimbursement process)'.",
         "formulaAndEliminationVi": "Sau 'aim to' bắt buộc là Động từ nguyên mẫu (V-inf). Chuyển tính từ 'simple' sang động từ bằng hậu tố -ify → 'simplify' (đơn giản hóa).",
@@ -284,7 +412,9 @@
       "prompt": "Our investors were deeply ____ with the transparent financial audit conducted last month.",
       "baseWord": "satisfy",
       "correctAnswer": "satisfied",
-      "acceptedAnswers": ["satisfied"],
+      "acceptedAnswers": [
+        "satisfied"
+      ],
       "explanation": {
         "signalVi": "Chủ ngữ chỉ người ('Our investors') + 'were deeply ____ with'.",
         "formulaAndEliminationVi": "Diễn tả cảm xúc của người (hài lòng với...) dùng tính từ đuôi -ed: 'be satisfied with'. Không dùng 'satisfying' (chỉ tính chất của sự vật).",
@@ -296,10 +426,22 @@
       "type": "error-correction",
       "prompt": "The [A] newly appointed director [B] quick reorganized the sales team [C] to improve [D] overall productivity.",
       "options": [
-        { "key": "A", "text": "newly appointed" },
-        { "key": "B", "text": "quick reorganized" },
-        { "key": "C", "text": "to improve" },
-        { "key": "D", "text": "overall productivity" }
+        {
+          "key": "A",
+          "text": "newly appointed"
+        },
+        {
+          "key": "B",
+          "text": "quick reorganized"
+        },
+        {
+          "key": "C",
+          "text": "to improve"
+        },
+        {
+          "key": "D",
+          "text": "overall productivity"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "quickly reorganized",
@@ -314,10 +456,22 @@
       "type": "error-correction",
       "prompt": "Because the software license is quite [A] expensively, [B] the finance committee requested [C] a detailed cost [D] comparison.",
       "options": [
-        { "key": "A", "text": "expensively" },
-        { "key": "B", "text": "the finance committee" },
-        { "key": "C", "text": "a detailed cost" },
-        { "key": "D", "text": "comparison" }
+        {
+          "key": "A",
+          "text": "expensively"
+        },
+        {
+          "key": "B",
+          "text": "the finance committee"
+        },
+        {
+          "key": "C",
+          "text": "a detailed cost"
+        },
+        {
+          "key": "D",
+          "text": "comparison"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "expensive",
@@ -327,5 +481,12 @@
         "translationVi": "Vì giấy phép phần mềm khá đắt đỏ, ủy ban tài chính đã yêu cầu một bảng so sánh chi phí chi tiết."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Nền tảng cốt lõi"
 }

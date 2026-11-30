@@ -8,7 +8,12 @@
   "etsFrequency": "Cao",
   "estimatedMinutes": 18,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Đảo ngữ", "Câu chẻ", "So / Such"],
+  "tags": [
+    "Part 5",
+    "Đảo ngữ",
+    "Câu chẻ",
+    "So / Such"
+  ],
   "summaryVi": "Đảo ngữ nâng cao (Inversion) và Cấu trúc nhấn mạnh (So/Such... that, Câu chẻ It is/was... that) là những câu hỏi 'chốt hạ' mốc 850–990 trong TOEIC Part 5. Nguyên tắc cốt lõi rất dễ nhớ: hễ thấy Trạng từ phủ định / giới hạn (`Not only`, `Seldom`, `Never`, `Rarely`, `Little`, `Only after/when/by`) đứng ĐẦU CÂU, phải đảo Trợ động từ lên TRƯỚC Chủ ngữ giống như câu hỏi (`Aux + S + V`).",
   "keyTakeaways": [
     "Đảo ngữ phủ định đầu câu: `Never / Seldom / Rarely / Little / Not only / Under no circumstances + [do/does/did/have/has/had/will/can/is/was] + S + V`.",
@@ -19,21 +24,57 @@
   "formulaTables": [
     {
       "title": "Bảng 4 nhóm Đảo ngữ nâng cao thường gặp trong TOEIC 800+",
-      "headers": ["Nhóm từ đứng đầu câu", "Công thức đảo ngữ chuẩn", "Ví dụ công sở chuẩn ETS"],
+      "headers": [
+        "Nhóm từ đứng đầu câu",
+        "Công thức đảo ngữ chuẩn",
+        "Ví dụ công sở chuẩn ETS"
+      ],
       "rows": [
-        ["Trạng từ phủ định trực tiếp\n(Never, Seldom, Rarely, Little, Hardly, Scarcely)", "[Trạng từ] + Aux + S + V", "**Rarely have** our quarterly exports **grown** so rapidly.\n**Little did** the team **expect** such high turnout."],
-        ["Not only... but also...", "**Not only + Aux + S + V**, but S also + V", "**Not only did** the app **cut** costs, but it also sped up billing."],
-        ["Cụm 'Only' / 'Not until' đầu câu\n(Only after / Only when / Only by / Not until)", "Only after/when + [cụm/mệnh đề thường], **Aux + S + V**", "**Only after** the audit ended **did** management **release** the report."],
-        ["No sooner... than / Hardly... when", "**No sooner + had + S + V3 + than** + S + V2\n**Hardly + had + S + V3 + when** + S + V2", "**No sooner had** the sale begun **than** the site crashed."]
+        [
+          "Trạng từ phủ định trực tiếp\n(Never, Seldom, Rarely, Little, Hardly, Scarcely)",
+          "[Trạng từ] + Aux + S + V",
+          "**Rarely have** our quarterly exports **grown** so rapidly.\n**Little did** the team **expect** such high turnout."
+        ],
+        [
+          "Not only... but also...",
+          "**Not only + Aux + S + V**, but S also + V",
+          "**Not only did** the app **cut** costs, but it also sped up billing."
+        ],
+        [
+          "Cụm 'Only' / 'Not until' đầu câu\n(Only after / Only when / Only by / Not until)",
+          "Only after/when + [cụm/mệnh đề thường], **Aux + S + V**",
+          "**Only after** the audit ended **did** management **release** the report."
+        ],
+        [
+          "No sooner... than / Hardly... when",
+          "**No sooner + had + S + V3 + than** + S + V2\n**Hardly + had + S + V3 + when** + S + V2",
+          "**No sooner had** the sale begun **than** the site crashed."
+        ]
       ]
     },
     {
       "title": "Cấu trúc Nhấn mạnh (So/Such... that & Câu chẻ It is/was... that)",
-      "headers": ["Cấu trúc nhấn mạnh", "Công thức", "Ví dụ chuẩn ETS"],
+      "headers": [
+        "Cấu trúc nhấn mạnh",
+        "Công thức",
+        "Ví dụ chuẩn ETS"
+      ],
       "rows": [
-        ["So... that (Quá... đến nỗi)", "S + V + **so + Adj/Adv + that** + S + V\n(Đảo ngữ: **So + Adj + be + S + that**...)", "Demand was **so strong that** we doubled production."],
-        ["Such... that (Quá... đến nỗi)", "S + V + **such + (a/an) + Adj + N + that** + S + V", "It was **such a compelling offer that** the client signed immediately."],
-        ["Câu chẻ (Cleft Sentence)", "**It is / was + [S / O / Adv] + that (who)** + ...", "**It was** Ms. Lin **who** negotiated the Tokyo distribution deal."]
+        [
+          "So... that (Quá... đến nỗi)",
+          "S + V + **so + Adj/Adv + that** + S + V\n(Đảo ngữ: **So + Adj + be + S + that**...)",
+          "Demand was **so strong that** we doubled production."
+        ],
+        [
+          "Such... that (Quá... đến nỗi)",
+          "S + V + **such + (a/an) + Adj + N + that** + S + V",
+          "It was **such a compelling offer that** the client signed immediately."
+        ],
+        [
+          "Câu chẻ (Cleft Sentence)",
+          "**It is / was + [S / O / Adv] + that (who)** + ...",
+          "**It was** Ms. Lin **who** negotiated the Tokyo distribution deal."
+        ]
       ]
     }
   ],
@@ -107,10 +148,22 @@
       "type": "mcq",
       "prompt": "Not only ____ the quarterly revenue target, but the sales division also acquired twelve enterprise accounts.",
       "options": [
-        { "key": "A", "text": "the sales division surpassed" },
-        { "key": "B", "text": "did the sales division surpass" },
-        { "key": "C", "text": "surpassed the sales division" },
-        { "key": "D", "text": "was the sales division surpass" }
+        {
+          "key": "A",
+          "text": "the sales division surpassed"
+        },
+        {
+          "key": "B",
+          "text": "did the sales division surpass"
+        },
+        {
+          "key": "C",
+          "text": "surpassed the sales division"
+        },
+        {
+          "key": "D",
+          "text": "was the sales division surpass"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -124,10 +177,22 @@
       "type": "mcq",
       "prompt": "Seldom ____ such rapid growth in renewable energy investment across Southeast Asia.",
       "options": [
-        { "key": "A", "text": "economists have witnessed" },
-        { "key": "B", "text": "have economists witnessed" },
-        { "key": "C", "text": "witnessed economists" },
-        { "key": "D", "text": "economists witnessed" }
+        {
+          "key": "A",
+          "text": "economists have witnessed"
+        },
+        {
+          "key": "B",
+          "text": "have economists witnessed"
+        },
+        {
+          "key": "C",
+          "text": "witnessed economists"
+        },
+        {
+          "key": "D",
+          "text": "economists witnessed"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -141,10 +206,22 @@
       "type": "mcq",
       "prompt": "Only after the security audit is completely finalized ____ access to the production database.",
       "options": [
-        { "key": "A", "text": "contractors will receive" },
-        { "key": "B", "text": "will contractors receive" },
-        { "key": "C", "text": "receive contractors" },
-        { "key": "D", "text": "do contractors received" }
+        {
+          "key": "A",
+          "text": "contractors will receive"
+        },
+        {
+          "key": "B",
+          "text": "will contractors receive"
+        },
+        {
+          "key": "C",
+          "text": "receive contractors"
+        },
+        {
+          "key": "D",
+          "text": "do contractors received"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -158,10 +235,22 @@
       "type": "mcq",
       "prompt": "The updated scheduling app was ____ intuitive that employees mastered every feature within an hour.",
       "options": [
-        { "key": "A", "text": "such" },
-        { "key": "B", "text": "so" },
-        { "key": "C", "text": "very" },
-        { "key": "D", "text": "too" }
+        {
+          "key": "A",
+          "text": "such"
+        },
+        {
+          "key": "B",
+          "text": "so"
+        },
+        {
+          "key": "C",
+          "text": "very"
+        },
+        {
+          "key": "D",
+          "text": "too"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -175,10 +264,22 @@
       "type": "mcq",
       "prompt": "The annual trade expo was ____ a remarkable success that organizers immediately reserved a larger venue for next year.",
       "options": [
-        { "key": "A", "text": "so" },
-        { "key": "B", "text": "such" },
-        { "key": "C", "text": "very" },
-        { "key": "D", "text": "quite" }
+        {
+          "key": "A",
+          "text": "so"
+        },
+        {
+          "key": "B",
+          "text": "such"
+        },
+        {
+          "key": "C",
+          "text": "very"
+        },
+        {
+          "key": "D",
+          "text": "quite"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -192,10 +293,22 @@
       "type": "mcq",
       "prompt": "No sooner had the promotional flash sale launched ____ the server traffic tripled.",
       "options": [
-        { "key": "A", "text": "when" },
-        { "key": "B", "text": "than" },
-        { "key": "C", "text": "then" },
-        { "key": "D", "text": "that" }
+        {
+          "key": "A",
+          "text": "when"
+        },
+        {
+          "key": "B",
+          "text": "than"
+        },
+        {
+          "key": "C",
+          "text": "then"
+        },
+        {
+          "key": "D",
+          "text": "that"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -209,10 +322,22 @@
       "type": "mcq",
       "prompt": "Under no circumstances ____ proprietary blueprints to unauthorized external contractors.",
       "options": [
-        { "key": "A", "text": "employees should forward" },
-        { "key": "B", "text": "should employees forward" },
-        { "key": "C", "text": "employees forward" },
-        { "key": "D", "text": "forwarding employees" }
+        {
+          "key": "A",
+          "text": "employees should forward"
+        },
+        {
+          "key": "B",
+          "text": "should employees forward"
+        },
+        {
+          "key": "C",
+          "text": "employees forward"
+        },
+        {
+          "key": "D",
+          "text": "forwarding employees"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -226,10 +351,22 @@
       "type": "mcq",
       "prompt": "It was the newly appointed logistics director ____ streamlined our cross-border customs clearance.",
       "options": [
-        { "key": "A", "text": "which" },
-        { "key": "B", "text": "whom" },
-        { "key": "C", "text": "who" },
-        { "key": "D", "text": "what" }
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "whom"
+        },
+        {
+          "key": "C",
+          "text": "who"
+        },
+        {
+          "key": "D",
+          "text": "what"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -243,10 +380,22 @@
       "type": "mcq",
       "prompt": "Not until all quarterly invoices have been reconciled ____ the annual financial summary.",
       "options": [
-        { "key": "A", "text": "the accounting team will publish" },
-        { "key": "B", "text": "will the accounting team publish" },
-        { "key": "C", "text": "the accounting team publishes" },
-        { "key": "D", "text": "publishing the accounting team" }
+        {
+          "key": "A",
+          "text": "the accounting team will publish"
+        },
+        {
+          "key": "B",
+          "text": "will the accounting team publish"
+        },
+        {
+          "key": "C",
+          "text": "the accounting team publishes"
+        },
+        {
+          "key": "D",
+          "text": "publishing the accounting team"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -261,7 +410,9 @@
       "prompt": "Little ____ the startup founders realize how quickly their mobile app would attract international investors.",
       "baseWord": "do",
       "correctAnswer": "did",
-      "acceptedAnswers": ["did"],
+      "acceptedAnswers": [
+        "did"
+      ],
       "explanation": {
         "signalVi": "'Little' (hầu như không) đứng đầu câu + vế sau ở quá khứ ('would attract') + động từ nguyên mẫu 'realize'.",
         "formulaAndEliminationVi": "Đảo ngữ quá khứ đơn sau 'Little': Little + did + S + V0 → điền 'did'.",
@@ -274,7 +425,10 @@
       "prompt": "Hardly had the keynote speaker finished her closing remarks ____ dozens of journalists approached the stage.",
       "baseWord": "when / than",
       "correctAnswer": "when",
-      "acceptedAnswers": ["when", "before"],
+      "acceptedAnswers": [
+        "when",
+        "before"
+      ],
       "explanation": {
         "signalVi": "Đầu câu là đảo ngữ 'Hardly had + S + V3'.",
         "formulaAndEliminationVi": "Cặp liên từ chuẩn: 'Hardly / Scarcely had + S + V3 + when (hoặc before) + S + V2' → điền 'when'.",
@@ -286,10 +440,22 @@
       "type": "error-correction",
       "prompt": "[A] Never before [B] the hotel chain has [C] achieved such high [D] occupancy rates in winter.",
       "options": [
-        { "key": "A", "text": "Never before" },
-        { "key": "B", "text": "the hotel chain has" },
-        { "key": "C", "text": "achieved such high" },
-        { "key": "D", "text": "occupancy rates in winter" }
+        {
+          "key": "A",
+          "text": "Never before"
+        },
+        {
+          "key": "B",
+          "text": "the hotel chain has"
+        },
+        {
+          "key": "C",
+          "text": "achieved such high"
+        },
+        {
+          "key": "D",
+          "text": "occupancy rates in winter"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "has the hotel chain",
@@ -304,10 +470,22 @@
       "type": "error-correction",
       "prompt": "The new warehouse [A] automation system [B] generated [C] so impressive savings [D] that it paid for itself within a year.",
       "options": [
-        { "key": "A", "text": "automation system" },
-        { "key": "B", "text": "generated" },
-        { "key": "C", "text": "so impressive savings" },
-        { "key": "D", "text": "that it paid for itself" }
+        {
+          "key": "A",
+          "text": "automation system"
+        },
+        {
+          "key": "B",
+          "text": "generated"
+        },
+        {
+          "key": "C",
+          "text": "so impressive savings"
+        },
+        {
+          "key": "D",
+          "text": "that it paid for itself"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "such impressive savings",
@@ -317,5 +495,11 @@
         "translationVi": "Hệ thống tự động hóa nhà kho mới tạo ra khoản tiết kiệm ấn tượng đến nỗi nó đã hoàn vốn chỉ trong vòng một năm."
       }
     }
-  ]
+  ],
+  "track": "toeic",
+  "examTags": [
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "ETS 850+ & Band 7.5+"
 }

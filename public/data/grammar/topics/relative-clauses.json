@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 18,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Part 6", "Mệnh đề quan hệ", "Whose"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Mệnh đề quan hệ",
+    "Whose"
+  ],
   "summaryVi": "Mệnh đề quan hệ (Relative Clauses) giúp bổ nghĩa cho danh từ đứng ngay phía trước. Khi làm câu hỏi này trong TOEIC, chỉ cần xác định 3 yếu tố: (1) Danh từ phía trước là NGƯỜI hay VẬT/NƠI CHỐN, (2) Phía sau chỗ trống thiếu Chủ ngữ/Tân ngữ hay đã ĐỦ thành phần (S + V + O), và (3) Có dấu phẩy hoặc giới từ đứng ngay trước chỗ trống hay không.",
   "keyTakeaways": [
     "WHO (chỉ người, làm S/O) | WHOM (chỉ người, làm O, đặc biệt sau Giới từ: to whom / with whom) | WHICH (chỉ vật/cả mệnh đề trước dấu phẩy).",
@@ -19,23 +24,75 @@
   "formulaTables": [
     {
       "title": "Bảng 7 Đại từ & Trạng từ quan hệ cốt lõi trong TOEIC",
-      "headers": ["Từ quan hệ", "Thay cho", "Thành phần ngay sau chỗ trống", "Ví dụ chuẩn ETS"],
+      "headers": [
+        "Từ quan hệ",
+        "Thay cho",
+        "Thành phần ngay sau chỗ trống",
+        "Ví dụ chuẩn ETS"
+      ],
       "rows": [
-        ["who", "Người", "V (làm S) hoặc S + V (làm O)", "The candidate **who** impressed the panel was hired."],
-        ["whom", "Người (Tân ngữ)", "S + V (bắt buộc sau Giới từ: to/with/for whom)", "The client **with whom** we signed the deal visited today."],
-        ["which", "Vật / Sự việc", "V hoặc S + V (thiếu O); đứng được sau `,` và giới từ", "The report, **which** was audited yesterday, is accurate."],
-        ["whose", "Sở hữu (Người & Vật)", "**Danh từ trần** (không a/an/the) + V / S+V", "A startup **whose** revenue doubled won the grant."],
-        ["that", "Người / Vật (xác định)", "V hoặc S + V (KHÔNG sau `,` và KHÔNG sau giới từ)", "The policy **that** takes effect Monday applies to all staff."],
-        ["where (= in/at which)", "Nơi chốn", "Mệnh đề ĐẦY ĐỦ (S + V + O / S + V bị động)", "The factory **where** electric buses are assembled is in Busan."],
-        ["when (= on/in which)", "Thời gian", "Mệnh đề ĐẦY ĐỦ (S + V + O)", "May is the month **when** annual bonuses are paid."]
+        [
+          "who",
+          "Người",
+          "V (làm S) hoặc S + V (làm O)",
+          "The candidate **who** impressed the panel was hired."
+        ],
+        [
+          "whom",
+          "Người (Tân ngữ)",
+          "S + V (bắt buộc sau Giới từ: to/with/for whom)",
+          "The client **with whom** we signed the deal visited today."
+        ],
+        [
+          "which",
+          "Vật / Sự việc",
+          "V hoặc S + V (thiếu O); đứng được sau `,` và giới từ",
+          "The report, **which** was audited yesterday, is accurate."
+        ],
+        [
+          "whose",
+          "Sở hữu (Người & Vật)",
+          "**Danh từ trần** (không a/an/the) + V / S+V",
+          "A startup **whose** revenue doubled won the grant."
+        ],
+        [
+          "that",
+          "Người / Vật (xác định)",
+          "V hoặc S + V (KHÔNG sau `,` và KHÔNG sau giới từ)",
+          "The policy **that** takes effect Monday applies to all staff."
+        ],
+        [
+          "where (= in/at which)",
+          "Nơi chốn",
+          "Mệnh đề ĐẦY ĐỦ (S + V + O / S + V bị động)",
+          "The factory **where** electric buses are assembled is in Busan."
+        ],
+        [
+          "when (= on/in which)",
+          "Thời gian",
+          "Mệnh đề ĐẦY ĐỦ (S + V + O)",
+          "May is the month **when** annual bonuses are paid."
+        ]
       ]
     },
     {
       "title": "Cấu trúc 'Số lượng + of + whom / which' (Chuyên trị câu 750+)",
-      "headers": ["Mẫu cấu trúc (sau dấu phẩy)", "Dùng cho", "Ví dụ chuẩn Part 5"],
+      "headers": [
+        "Mẫu cấu trúc (sau dấu phẩy)",
+        "Dùng cho",
+        "Ví dụ chuẩn Part 5"
+      ],
       "rows": [
-        ["..., most / many / all / several / two + of whom + V", "Người (thay thế cho 'of them')", "We interviewed 12 applicants, **most of whom** speak fluent Japanese."],
-        ["..., half / none / each / some + of which + V", "Vật (thay thế cho 'of them')", "The firm owns six warehouses, **two of which** are automated."]
+        [
+          "..., most / many / all / several / two + of whom + V",
+          "Người (thay thế cho 'of them')",
+          "We interviewed 12 applicants, **most of whom** speak fluent Japanese."
+        ],
+        [
+          "..., half / none / each / some + of which + V",
+          "Vật (thay thế cho 'of them')",
+          "The firm owns six warehouses, **two of which** are automated."
+        ]
       ]
     }
   ],
@@ -109,10 +166,22 @@
       "type": "mcq",
       "prompt": "Applicants ____ resumes demonstrate bilingual fluency will be invited for an interview first.",
       "options": [
-        { "key": "A", "text": "who" },
-        { "key": "B", "text": "whom" },
-        { "key": "C", "text": "whose" },
-        { "key": "D", "text": "which" }
+        {
+          "key": "A",
+          "text": "who"
+        },
+        {
+          "key": "B",
+          "text": "whom"
+        },
+        {
+          "key": "C",
+          "text": "whose"
+        },
+        {
+          "key": "D",
+          "text": "which"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -126,10 +195,22 @@
       "type": "mcq",
       "prompt": "The Meridian Hotel, ____ recently underwent a $12 million renovation, will host our annual summit.",
       "options": [
-        { "key": "A", "text": "that" },
-        { "key": "B", "text": "which" },
-        { "key": "C", "text": "where" },
-        { "key": "D", "text": "what" }
+        {
+          "key": "A",
+          "text": "that"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "where"
+        },
+        {
+          "key": "D",
+          "text": "what"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -143,10 +224,22 @@
       "type": "mcq",
       "prompt": "We visited the assembly plant in Nagoya ____ our flagship hybrid engines are manufactured.",
       "options": [
-        { "key": "A", "text": "which" },
-        { "key": "B", "text": "that" },
-        { "key": "C", "text": "where" },
-        { "key": "D", "text": "whose" }
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "that"
+        },
+        {
+          "key": "C",
+          "text": "where"
+        },
+        {
+          "key": "D",
+          "text": "whose"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -160,10 +253,22 @@
       "type": "mcq",
       "prompt": "The regional director reviewed fourteen store proposals, only four of ____ met the budget threshold.",
       "options": [
-        { "key": "A", "text": "them" },
-        { "key": "B", "text": "whom" },
-        { "key": "C", "text": "which" },
-        { "key": "D", "text": "that" }
+        {
+          "key": "A",
+          "text": "them"
+        },
+        {
+          "key": "B",
+          "text": "whom"
+        },
+        {
+          "key": "C",
+          "text": "which"
+        },
+        {
+          "key": "D",
+          "text": "that"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -177,10 +282,22 @@
       "type": "mcq",
       "prompt": "The legal advisor with ____ we negotiated the licensing agreement has relocated to Geneva.",
       "options": [
-        { "key": "A", "text": "who" },
-        { "key": "B", "text": "whom" },
-        { "key": "C", "text": "that" },
-        { "key": "D", "text": "whose" }
+        {
+          "key": "A",
+          "text": "who"
+        },
+        {
+          "key": "B",
+          "text": "whom"
+        },
+        {
+          "key": "C",
+          "text": "that"
+        },
+        {
+          "key": "D",
+          "text": "whose"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -194,10 +311,22 @@
       "type": "mcq",
       "prompt": "BrightPath Consulting is a boutique agency ____ specializes in retail supply-chain optimization.",
       "options": [
-        { "key": "A", "text": "where" },
-        { "key": "B", "text": "who" },
-        { "key": "C", "text": "that" },
-        { "key": "D", "text": "what" }
+        {
+          "key": "A",
+          "text": "where"
+        },
+        {
+          "key": "B",
+          "text": "who"
+        },
+        {
+          "key": "C",
+          "text": "that"
+        },
+        {
+          "key": "D",
+          "text": "what"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -211,10 +340,22 @@
       "type": "mcq",
       "prompt": "The firm introduced a flexible remote-work policy, ____ significantly boosted employee retention.",
       "options": [
-        { "key": "A", "text": "that" },
-        { "key": "B", "text": "which" },
-        { "key": "C", "text": "what" },
-        { "key": "D", "text": "it" }
+        {
+          "key": "A",
+          "text": "that"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "what"
+        },
+        {
+          "key": "D",
+          "text": "it"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -228,10 +369,22 @@
       "type": "mcq",
       "prompt": "October is the busiest month ____ our logistics centers hire temporary seasonal staff.",
       "options": [
-        { "key": "A", "text": "which" },
-        { "key": "B", "text": "when" },
-        { "key": "C", "text": "where" },
-        { "key": "D", "text": "whose" }
+        {
+          "key": "A",
+          "text": "which"
+        },
+        {
+          "key": "B",
+          "text": "when"
+        },
+        {
+          "key": "C",
+          "text": "where"
+        },
+        {
+          "key": "D",
+          "text": "whose"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -245,10 +398,22 @@
       "type": "mcq",
       "prompt": "Anyone ____ wishes to reserve a booth at the autumn expo must submit a deposit by Friday.",
       "options": [
-        { "key": "A", "text": "whom" },
-        { "key": "B", "text": "whose" },
-        { "key": "C", "text": "who" },
-        { "key": "D", "text": "which" }
+        {
+          "key": "A",
+          "text": "whom"
+        },
+        {
+          "key": "B",
+          "text": "whose"
+        },
+        {
+          "key": "C",
+          "text": "who"
+        },
+        {
+          "key": "D",
+          "text": "which"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -263,7 +428,9 @@
       "prompt": "Customers ____ warranty coverage has expired can still purchase affordable repair packages.",
       "baseWord": "who / whose",
       "correctAnswer": "whose",
-      "acceptedAnswers": ["whose"],
+      "acceptedAnswers": [
+        "whose"
+      ],
       "explanation": {
         "signalVi": "Danh từ 'Customers' + danh từ không mạo từ 'warranty coverage' (bảo hành của khách hàng).",
         "formulaAndEliminationVi": "Diễn tả quan hệ sở hữu trước cụm danh từ → điền 'whose'.",
@@ -276,7 +443,9 @@
       "prompt": "The conference room in ____ the board meeting will take place has been equipped with dual monitors.",
       "baseWord": "which / that",
       "correctAnswer": "which",
-      "acceptedAnswers": ["which"],
+      "acceptedAnswers": [
+        "which"
+      ],
       "explanation": {
         "signalVi": "Giới từ 'in' đứng ngay trước chỗ trống, bổ nghĩa cho vật 'The conference room'.",
         "formulaAndEliminationVi": "Sau giới từ chỉ vật bắt buộc dùng 'which' (tuyệt đối không dùng 'that').",
@@ -288,10 +457,22 @@
       "type": "error-correction",
       "prompt": "The waterfront exhibition [A] hall [B] where will host the [C] international design fair [D] opens next Monday.",
       "options": [
-        { "key": "A", "text": "hall" },
-        { "key": "B", "text": "where will host" },
-        { "key": "C", "text": "international design fair" },
-        { "key": "D", "text": "opens next Monday" }
+        {
+          "key": "A",
+          "text": "hall"
+        },
+        {
+          "key": "B",
+          "text": "where will host"
+        },
+        {
+          "key": "C",
+          "text": "international design fair"
+        },
+        {
+          "key": "D",
+          "text": "opens next Monday"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "which will host (hoặc that will host)",
@@ -306,10 +487,22 @@
       "type": "error-correction",
       "prompt": "We surveyed [A] forty enterprise clients, [B] most of them reported [C] faster turnaround times [D] after upgrading.",
       "options": [
-        { "key": "A", "text": "forty enterprise clients" },
-        { "key": "B", "text": "most of them" },
-        { "key": "C", "text": "faster turnaround times" },
-        { "key": "D", "text": "after upgrading" }
+        {
+          "key": "A",
+          "text": "forty enterprise clients"
+        },
+        {
+          "key": "B",
+          "text": "most of them"
+        },
+        {
+          "key": "C",
+          "text": "faster turnaround times"
+        },
+        {
+          "key": "D",
+          "text": "after upgrading"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "most of whom",
@@ -319,5 +512,12 @@
         "translationVi": "Chúng tôi đã khảo sát bốn mươi khách hàng doanh nghiệp, phần lớn trong số họ báo cáo thời gian xử lý nhanh hơn sau khi nâng cấp."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Cốt lõi • Câu phức"
 }

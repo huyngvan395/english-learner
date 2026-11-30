@@ -8,7 +8,11 @@
   "etsFrequency": "Cao",
   "estimatedMinutes": 15,
   "exerciseCount": 12,
-  "tags": ["Part 5", "So sánh", "Nhấn mạnh"],
+  "tags": [
+    "Part 5",
+    "So sánh",
+    "Nhấn mạnh"
+  ],
   "summaryVi": "Cấu trúc So sánh trong TOEIC Part 5 không chỉ hỏi dạng cơ bản (more... than / the most...) mà còn thường xuyên đánh vào 3 điểm nâng cấp: (1) Trạng từ nhấn mạnh trước so sánh hơn (much / far / even / significantly — tuyệt đối KHÔNG dùng 'very'), (2) So sánh giữa ĐÚNG 2 đối tượng (the + so sánh hơn + of the two), và (3) So sánh kép 'The + so sánh hơn..., the + so sánh hơn...'.",
   "keyTakeaways": [
     "Thấy 'than' → dùng So sánh hơn (-er / more / less). Thấy 'in + phạm vi' / 'of all' / 'ever + V3' → dùng So sánh nhất (the -est / the most).",
@@ -19,22 +23,67 @@
   "formulaTables": [
     {
       "title": "Bảng 4 cấu trúc So sánh cốt lõi & Dấu hiệu nhận biết 3 giây",
-      "headers": ["Loại so sánh", "Công thức chuẩn", "Dấu hiệu nhận biết", "Ví dụ chuẩn TOEIC"],
+      "headers": [
+        "Loại so sánh",
+        "Công thức chuẩn",
+        "Dấu hiệu nhận biết",
+        "Ví dụ chuẩn TOEIC"
+      ],
       "rows": [
-        ["So sánh bằng", "as + Adj / Adv + as\n(phủ định: not as/so + Adj/Adv + as)", "Có 2 chữ 'as... as' hoặc cụm 'as soon/quickly as possible'", "The new printer operates **as quietly as** the older model."],
-        ["So sánh hơn", "Adj/Adv-er + than\nmore / less + Adj/Adv + than", "Có từ khóa 'than' hoặc ngữ cảnh đối chiếu 2 phương án", "Online advertising proved **more cost-effective than** print ads."],
-        ["So sánh nhất", "the + Adj/Adv-est\nthe most / the least + Adj/Adv", "of all, in the industry/region, ever + V3, one of the + so sánh nhất + N(nhiều)", "This is **the most reliable** supplier **in the region**."],
-        ["So sánh kép (Càng... càng...)", "The + so sánh hơn (S+V),\nthe + so sánh hơn (S+V)", "2 vế đều bắt đầu bằng 'The + -er / more'", "**The earlier** you book, **the lower** the airfare will be."]
+        [
+          "So sánh bằng",
+          "as + Adj / Adv + as\n(phủ định: not as/so + Adj/Adv + as)",
+          "Có 2 chữ 'as... as' hoặc cụm 'as soon/quickly as possible'",
+          "The new printer operates **as quietly as** the older model."
+        ],
+        [
+          "So sánh hơn",
+          "Adj/Adv-er + than\nmore / less + Adj/Adv + than",
+          "Có từ khóa 'than' hoặc ngữ cảnh đối chiếu 2 phương án",
+          "Online advertising proved **more cost-effective than** print ads."
+        ],
+        [
+          "So sánh nhất",
+          "the + Adj/Adv-est\nthe most / the least + Adj/Adv",
+          "of all, in the industry/region, ever + V3, one of the + so sánh nhất + N(nhiều)",
+          "This is **the most reliable** supplier **in the region**."
+        ],
+        [
+          "So sánh kép (Càng... càng...)",
+          "The + so sánh hơn (S+V),\nthe + so sánh hơn (S+V)",
+          "2 vế đều bắt đầu bằng 'The + -er / more'",
+          "**The earlier** you book, **the lower** the airfare will be."
+        ]
       ]
     },
     {
       "title": "Từ nhấn mạnh So sánh hơn & Các dạng bất quy tắc hay ra thi",
-      "headers": ["Nhóm kiến thức", "Chi tiết bắt buộc nhớ", "Ví dụ chuẩn ETS"],
+      "headers": [
+        "Nhóm kiến thức",
+        "Chi tiết bắt buộc nhớ",
+        "Ví dụ chuẩn ETS"
+      ],
       "rows": [
-        ["Trạng từ nhấn mạnh so sánh hơn", "much, far, even, still, a lot, significantly, substantially, considerably, slightly", "Sales were **significantly higher** than projected. (KHÔNG dùng 'very higher')"],
-        ["Trạng từ nhấn mạnh so sánh nhất", "by far, easily, much (+ the + so sánh nhất)", "Model X is **by far the fastest** laptop in our catalog."],
-        ["So sánh giữa ĐÚNG 2 đối tượng", "the + so sánh hơn + of the two", "Of the two proposals, the second is **the more feasible**."],
-        ["Bất quy tắc cốt lõi", "good/well → better → best | bad/badly → worse → worst | little → less → least | far → farther/further → farthest/furthest", "Please contact us for **further** information. (further = thêm nữa)"]
+        [
+          "Trạng từ nhấn mạnh so sánh hơn",
+          "much, far, even, still, a lot, significantly, substantially, considerably, slightly",
+          "Sales were **significantly higher** than projected. (KHÔNG dùng 'very higher')"
+        ],
+        [
+          "Trạng từ nhấn mạnh so sánh nhất",
+          "by far, easily, much (+ the + so sánh nhất)",
+          "Model X is **by far the fastest** laptop in our catalog."
+        ],
+        [
+          "So sánh giữa ĐÚNG 2 đối tượng",
+          "the + so sánh hơn + of the two",
+          "Of the two proposals, the second is **the more feasible**."
+        ],
+        [
+          "Bất quy tắc cốt lõi",
+          "good/well → better → best | bad/badly → worse → worst | little → less → least | far → farther/further → farthest/furthest",
+          "Please contact us for **further** information. (further = thêm nữa)"
+        ]
       ]
     }
   ],
@@ -108,10 +157,22 @@
       "type": "mcq",
       "prompt": "This year's recruitment drive attracted ____ more qualified candidates than the previous campaign.",
       "options": [
-        { "key": "A", "text": "very" },
-        { "key": "B", "text": "far" },
-        { "key": "C", "text": "so" },
-        { "key": "D", "text": "too" }
+        {
+          "key": "A",
+          "text": "very"
+        },
+        {
+          "key": "B",
+          "text": "far"
+        },
+        {
+          "key": "C",
+          "text": "so"
+        },
+        {
+          "key": "D",
+          "text": "too"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -125,10 +186,22 @@
       "type": "mcq",
       "prompt": "The new automated warehouse in Rotterdam is the ____ distribution facility our company has ever built.",
       "options": [
-        { "key": "A", "text": "large" },
-        { "key": "B", "text": "larger" },
-        { "key": "C", "text": "largest" },
-        { "key": "D", "text": "largely" }
+        {
+          "key": "A",
+          "text": "large"
+        },
+        {
+          "key": "B",
+          "text": "larger"
+        },
+        {
+          "key": "C",
+          "text": "largest"
+        },
+        {
+          "key": "D",
+          "text": "largely"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -142,10 +215,22 @@
       "type": "mcq",
       "prompt": "To prevent supply bottlenecks, please inspect incoming shipments as ____ as possible.",
       "options": [
-        { "key": "A", "text": "prompt" },
-        { "key": "B", "text": "promptly" },
-        { "key": "C", "text": "more promptly" },
-        { "key": "D", "text": "promptness" }
+        {
+          "key": "A",
+          "text": "prompt"
+        },
+        {
+          "key": "B",
+          "text": "promptly"
+        },
+        {
+          "key": "C",
+          "text": "more promptly"
+        },
+        {
+          "key": "D",
+          "text": "promptness"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -159,10 +244,22 @@
       "type": "mcq",
       "prompt": "The earlier the branch managers submit their quarterly budgets, the ____ the finance team can approve them.",
       "options": [
-        { "key": "A", "text": "fast" },
-        { "key": "B", "text": "faster" },
-        { "key": "C", "text": "fastest" },
-        { "key": "D", "text": "more fast" }
+        {
+          "key": "A",
+          "text": "fast"
+        },
+        {
+          "key": "B",
+          "text": "faster"
+        },
+        {
+          "key": "C",
+          "text": "fastest"
+        },
+        {
+          "key": "D",
+          "text": "more fast"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -176,10 +273,22 @@
       "type": "mcq",
       "prompt": "Of the two architectural proposals submitted yesterday, the glass atrium design is clearly the ____ option.",
       "options": [
-        { "key": "A", "text": "more practical" },
-        { "key": "B", "text": "most practical" },
-        { "key": "C", "text": "practical" },
-        { "key": "D", "text": "practically" }
+        {
+          "key": "A",
+          "text": "more practical"
+        },
+        {
+          "key": "B",
+          "text": "most practical"
+        },
+        {
+          "key": "C",
+          "text": "practical"
+        },
+        {
+          "key": "D",
+          "text": "practically"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -193,10 +302,22 @@
       "type": "mcq",
       "prompt": "Switching to LED lighting proved ____ less expensive to maintain than the previous halogen system.",
       "options": [
-        { "key": "A", "text": "significantly" },
-        { "key": "B", "text": "significant" },
-        { "key": "C", "text": "significance" },
-        { "key": "D", "text": "very" }
+        {
+          "key": "A",
+          "text": "significantly"
+        },
+        {
+          "key": "B",
+          "text": "significant"
+        },
+        {
+          "key": "C",
+          "text": "significance"
+        },
+        {
+          "key": "D",
+          "text": "very"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -210,10 +331,22 @@
       "type": "mcq",
       "prompt": "Should you require ____ assistance with your online order, please contact our support hotline.",
       "options": [
-        { "key": "A", "text": "far" },
-        { "key": "B", "text": "further" },
-        { "key": "C", "text": "farthest" },
-        { "key": "D", "text": "farthermost" }
+        {
+          "key": "A",
+          "text": "far"
+        },
+        {
+          "key": "B",
+          "text": "further"
+        },
+        {
+          "key": "C",
+          "text": "farthest"
+        },
+        {
+          "key": "D",
+          "text": "farthermost"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -227,10 +360,22 @@
       "type": "mcq",
       "prompt": "With over fifty years in logistics, TransGlobal is by far ____ established freight carrier in the region.",
       "options": [
-        { "key": "A", "text": "more" },
-        { "key": "B", "text": "most" },
-        { "key": "C", "text": "the most" },
-        { "key": "D", "text": "as much" }
+        {
+          "key": "A",
+          "text": "more"
+        },
+        {
+          "key": "B",
+          "text": "most"
+        },
+        {
+          "key": "C",
+          "text": "the most"
+        },
+        {
+          "key": "D",
+          "text": "as much"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -245,7 +390,9 @@
       "prompt": "This quarter's customer satisfaction score is much ____ than the score recorded in the first quarter.",
       "baseWord": "good",
       "correctAnswer": "better",
-      "acceptedAnswers": ["better"],
+      "acceptedAnswers": [
+        "better"
+      ],
       "explanation": {
         "signalVi": "Có 'much ____ than' (so sánh hơn của tính từ bất quy tắc 'good').",
         "formulaAndEliminationVi": "Dạng so sánh hơn bất quy tắc của 'good' là 'better' (không viết 'more good' hay 'gooder').",
@@ -258,7 +405,9 @@
       "prompt": "The updated commuter train schedule is not as ____ as the previous timetable for suburban residents.",
       "baseWord": "convenience",
       "correctAnswer": "convenient",
-      "acceptedAnswers": ["convenient"],
+      "acceptedAnswers": [
+        "convenient"
+      ],
       "explanation": {
         "signalVi": "Sau động từ to-be 'is not' + cấu trúc so sánh bằng 'as ____ as'.",
         "formulaAndEliminationVi": "Giữa 'as... as' sau to-be cần Tính từ nguyên thể chuyển từ danh từ 'convenience' → 'convenient'.",
@@ -270,10 +419,22 @@
       "type": "error-correction",
       "prompt": "Our revised marketing [A] strategy proved [B] very more effective [C] than the print campaign [D] launched in May.",
       "options": [
-        { "key": "A", "text": "strategy proved" },
-        { "key": "B", "text": "very more effective" },
-        { "key": "C", "text": "than the print campaign" },
-        { "key": "D", "text": "launched in May" }
+        {
+          "key": "A",
+          "text": "strategy proved"
+        },
+        {
+          "key": "B",
+          "text": "very more effective"
+        },
+        {
+          "key": "C",
+          "text": "than the print campaign"
+        },
+        {
+          "key": "D",
+          "text": "launched in May"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "much more effective (hoặc far more effective)",
@@ -288,10 +449,22 @@
       "type": "error-correction",
       "prompt": "Ms. Kapoor is [A] one of the [B] most experienced [C] financial analyst [D] at our Zurich headquarters.",
       "options": [
-        { "key": "A", "text": "one of the" },
-        { "key": "B", "text": "most experienced" },
-        { "key": "C", "text": "financial analyst" },
-        { "key": "D", "text": "at our Zurich headquarters" }
+        {
+          "key": "A",
+          "text": "one of the"
+        },
+        {
+          "key": "B",
+          "text": "most experienced"
+        },
+        {
+          "key": "C",
+          "text": "financial analyst"
+        },
+        {
+          "key": "D",
+          "text": "at our Zurich headquarters"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "financial analysts",
@@ -301,5 +474,12 @@
         "translationVi": "Bà Kapoor là một trong những chuyên viên phân tích tài chính dày dạn kinh nghiệm nhất tại trụ sở Zurich của chúng tôi."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Cốt lõi • Writing & Reading"
 }

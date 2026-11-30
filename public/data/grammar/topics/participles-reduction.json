@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 20,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Part 6", "Phân từ", "Rút gọn MĐQH"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Phân từ",
+    "Rút gọn MĐQH"
+  ],
   "summaryVi": "Rút gọn mệnh đề quan hệ và Mệnh đề phân từ là 'vũ khí phân loại 800–990' của ETS. Khi câu đã có sẵn 1 động từ chính chia thì, động từ còn lại bổ nghĩa cho danh từ hoặc đứng đầu câu rút gọn BẮT BUỘC phải chuyển về Phân từ: V-ing (chủ động), V-ed/V3 (bị động), Having + V3 (hoàn thành trước) hoặc to-V (sau the first/last/only).",
   "keyTakeaways": [
     "Bước 1 — Đếm số động từ chia thì trong câu: Nếu câu ĐÃ có động từ chính (và không có liên từ nối), chỗ trống KHÔNG ĐƯỢC chọn động từ chia thì — chọn ngay Phân từ (V-ing / V-ed).",
@@ -19,23 +24,67 @@
   "formulaTables": [
     {
       "title": "Bảng 4 dạng Rút gọn Mệnh đề quan hệ & Phân từ kinh điển",
-      "headers": ["Dạng rút gọn", "Khi nào dùng", "Cấu trúc đầy đủ → Rút gọn"],
+      "headers": [
+        "Dạng rút gọn",
+        "Khi nào dùng",
+        "Cấu trúc đầy đủ → Rút gọn"
+      ],
       "rows": [
-        ["V-ing (Chủ động)", "Danh từ TỰ thực hiện hành động (thường có Tân ngữ sau chỗ trống)", "Employees **who attend** the session → Employees **attending** the session"],
-        ["V-ed / V3 (Bị động)", "Danh từ BỊ tác động (thường theo sau bởi by/in/at/for/to)", "The invoice **that was sent** yesterday → The invoice **sent** yesterday"],
-        ["Having + V3 (Phân từ hoàn thành)", "Hành động đầu câu xảy ra & hoàn tất TRƯỚC mệnh đề chính", "After she finished the audit → **Having finished** the audit, Ms. Lin submitted her report."],
-        ["To-V (Mục đích / Thứ tự)", "Sau the first, the second, the last, the only, so sánh nhất", "The first firm **that launched** → The first firm **to launch** electric ferries"]
+        [
+          "V-ing (Chủ động)",
+          "Danh từ TỰ thực hiện hành động (thường có Tân ngữ sau chỗ trống)",
+          "Employees **who attend** the session → Employees **attending** the session"
+        ],
+        [
+          "V-ed / V3 (Bị động)",
+          "Danh từ BỊ tác động (thường theo sau bởi by/in/at/for/to)",
+          "The invoice **that was sent** yesterday → The invoice **sent** yesterday"
+        ],
+        [
+          "Having + V3 (Phân từ hoàn thành)",
+          "Hành động đầu câu xảy ra & hoàn tất TRƯỚC mệnh đề chính",
+          "After she finished the audit → **Having finished** the audit, Ms. Lin submitted her report."
+        ],
+        [
+          "To-V (Mục đích / Thứ tự)",
+          "Sau the first, the second, the last, the only, so sánh nhất",
+          "The first firm **that launched** → The first firm **to launch** electric ferries"
+        ]
       ]
     },
     {
       "title": "Top Cụm phân từ đầu câu & Cấu trúc 'with + O + Phân từ' cực hay gặp",
-      "headers": ["Cụm phân từ chuẩn ETS", "Phân tích chủ động / bị động", "Ví dụ thực chiến"],
+      "headers": [
+        "Cụm phân từ chuẩn ETS",
+        "Phân tích chủ động / bị động",
+        "Ví dụ thực chiến"
+      ],
       "rows": [
-        ["Located / Situated in + [nơi chốn], S...", "Bị động (Tòa nhà/chi nhánh tọa lạc tại...)", "**Located** near the central station, the hotel attracts commuters."],
-        ["Founded / Established in + [năm], S...", "Bị động (Công ty được thành lập năm...)", "**Founded** in 1998, NovaTech now employs 4,000 engineers."],
-        ["Designed / Intended to + V, S...", "Bị động (Sản phẩm được thiết kế để...)", "**Designed** for small teams, the app streamlines invoicing."],
-        ["Recognizing / Hoping / Seeking to..., S...", "Chủ động (Chủ ngữ nhận ra / tìm kiếm...)", "**Seeking** to cut costs, the board consolidated two offices."],
-        ["with + O + V-ing / V-ed", "O chủ động → V-ing; O bị động → V-ed", "**With** all contracts **signed**, construction began immediately."]
+        [
+          "Located / Situated in + [nơi chốn], S...",
+          "Bị động (Tòa nhà/chi nhánh tọa lạc tại...)",
+          "**Located** near the central station, the hotel attracts commuters."
+        ],
+        [
+          "Founded / Established in + [năm], S...",
+          "Bị động (Công ty được thành lập năm...)",
+          "**Founded** in 1998, NovaTech now employs 4,000 engineers."
+        ],
+        [
+          "Designed / Intended to + V, S...",
+          "Bị động (Sản phẩm được thiết kế để...)",
+          "**Designed** for small teams, the app streamlines invoicing."
+        ],
+        [
+          "Recognizing / Hoping / Seeking to..., S...",
+          "Chủ động (Chủ ngữ nhận ra / tìm kiếm...)",
+          "**Seeking** to cut costs, the board consolidated two offices."
+        ],
+        [
+          "with + O + V-ing / V-ed",
+          "O chủ động → V-ing; O bị động → V-ed",
+          "**With** all contracts **signed**, construction began immediately."
+        ]
       ]
     }
   ],
@@ -109,10 +158,22 @@
       "type": "mcq",
       "prompt": "The technical specifications ____ in the appendix apply to all export shipments.",
       "options": [
-        { "key": "A", "text": "outline" },
-        { "key": "B", "text": "outlining" },
-        { "key": "C", "text": "outlined" },
-        { "key": "D", "text": "are outlined" }
+        {
+          "key": "A",
+          "text": "outline"
+        },
+        {
+          "key": "B",
+          "text": "outlining"
+        },
+        {
+          "key": "C",
+          "text": "outlined"
+        },
+        {
+          "key": "D",
+          "text": "are outlined"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -126,10 +187,22 @@
       "type": "mcq",
       "prompt": "____ in 1984 as a family bakery, Hearthstone Foods now supplies over 600 supermarkets nationwide.",
       "options": [
-        { "key": "A", "text": "Founding" },
-        { "key": "B", "text": "Founded" },
-        { "key": "C", "text": "To found" },
-        { "key": "D", "text": "Having founded" }
+        {
+          "key": "A",
+          "text": "Founding"
+        },
+        {
+          "key": "B",
+          "text": "Founded"
+        },
+        {
+          "key": "C",
+          "text": "To found"
+        },
+        {
+          "key": "D",
+          "text": "Having founded"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -143,10 +216,22 @@
       "type": "mcq",
       "prompt": "Any visitors ____ to tour the automated warehouse must register at the reception desk.",
       "options": [
-        { "key": "A", "text": "wish" },
-        { "key": "B", "text": "wishing" },
-        { "key": "C", "text": "wished" },
-        { "key": "D", "text": "are wishing" }
+        {
+          "key": "A",
+          "text": "wish"
+        },
+        {
+          "key": "B",
+          "text": "wishing"
+        },
+        {
+          "key": "C",
+          "text": "wished"
+        },
+        {
+          "key": "D",
+          "text": "are wishing"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -160,10 +245,22 @@
       "type": "mcq",
       "prompt": "____ all mandatory safety modules, the new technicians were authorized to operate the cranes.",
       "options": [
-        { "key": "A", "text": "Having completed" },
-        { "key": "B", "text": "Completed" },
-        { "key": "C", "text": "Being completed" },
-        { "key": "D", "text": "Complete" }
+        {
+          "key": "A",
+          "text": "Having completed"
+        },
+        {
+          "key": "B",
+          "text": "Completed"
+        },
+        {
+          "key": "C",
+          "text": "Being completed"
+        },
+        {
+          "key": "D",
+          "text": "Complete"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -177,10 +274,22 @@
       "type": "mcq",
       "prompt": "With all regulatory permits finally ____, the developer scheduled the groundbreaking ceremony for May.",
       "options": [
-        { "key": "A", "text": "approving" },
-        { "key": "B", "text": "approved" },
-        { "key": "C", "text": "to approve" },
-        { "key": "D", "text": "approve" }
+        {
+          "key": "A",
+          "text": "approving"
+        },
+        {
+          "key": "B",
+          "text": "approved"
+        },
+        {
+          "key": "C",
+          "text": "to approve"
+        },
+        {
+          "key": "D",
+          "text": "approve"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -194,10 +303,22 @@
       "type": "mcq",
       "prompt": "Ms. Morales was the first regional manager ____ a 100-percent client renewal rate two years in a row.",
       "options": [
-        { "key": "A", "text": "achieving" },
-        { "key": "B", "text": "achieved" },
-        { "key": "C", "text": "to achieve" },
-        { "key": "D", "text": "achieves" }
+        {
+          "key": "A",
+          "text": "achieving"
+        },
+        {
+          "key": "B",
+          "text": "achieved"
+        },
+        {
+          "key": "C",
+          "text": "to achieve"
+        },
+        {
+          "key": "D",
+          "text": "achieves"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -211,10 +332,22 @@
       "type": "mcq",
       "prompt": "____ to expand its footprint in Europe, AeroLogistics acquired a freight carrier based in Munich.",
       "options": [
-        { "key": "A", "text": "Sought" },
-        { "key": "B", "text": "Seeking" },
-        { "key": "C", "text": "Seek" },
-        { "key": "D", "text": "Been seeking" }
+        {
+          "key": "A",
+          "text": "Sought"
+        },
+        {
+          "key": "B",
+          "text": "Seeking"
+        },
+        {
+          "key": "C",
+          "text": "Seek"
+        },
+        {
+          "key": "D",
+          "text": "Been seeking"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -228,10 +361,22 @@
       "type": "mcq",
       "prompt": "With online orders ____ rapidly ahead of the holiday rush, the warehouse hired forty temporary packers.",
       "options": [
-        { "key": "A", "text": "risen" },
-        { "key": "B", "text": "rising" },
-        { "key": "C", "text": "rose" },
-        { "key": "D", "text": "rise" }
+        {
+          "key": "A",
+          "text": "risen"
+        },
+        {
+          "key": "B",
+          "text": "rising"
+        },
+        {
+          "key": "C",
+          "text": "rose"
+        },
+        {
+          "key": "D",
+          "text": "rise"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -245,10 +390,22 @@
       "type": "mcq",
       "prompt": "Customers ____ defective merchandise within thirty days of purchase qualify for an instant refund.",
       "options": [
-        { "key": "A", "text": "return" },
-        { "key": "B", "text": "returned" },
-        { "key": "C", "text": "returning" },
-        { "key": "D", "text": "are returning" }
+        {
+          "key": "A",
+          "text": "return"
+        },
+        {
+          "key": "B",
+          "text": "returned"
+        },
+        {
+          "key": "C",
+          "text": "returning"
+        },
+        {
+          "key": "D",
+          "text": "are returning"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -263,7 +420,9 @@
       "prompt": "____ with noise-canceling microphones, the conference pods ensure crystal-clear video calls.",
       "baseWord": "equip",
       "correctAnswer": "Equipped",
-      "acceptedAnswers": ["equipped"],
+      "acceptedAnswers": [
+        "equipped"
+      ],
       "explanation": {
         "signalVi": "Đầu câu + giới từ 'with' + chủ ngữ 'the conference pods' (buồng họp ĐƯỢC trang bị).",
         "formulaAndEliminationVi": "Rút gọn mệnh đề bị động đầu câu ('Because they are equipped with...') → điền 'Equipped'.",
@@ -276,7 +435,9 @@
       "prompt": "The updated user manual ____ step-by-step diagrams can be downloaded from our support portal.",
       "baseWord": "contain",
       "correctAnswer": "containing",
-      "acceptedAnswers": ["containing"],
+      "acceptedAnswers": [
+        "containing"
+      ],
       "explanation": {
         "signalVi": "Câu đã có động từ chính 'can be downloaded'; ngay sau chỗ trống có tân ngữ 'step-by-step diagrams'.",
         "formulaAndEliminationVi": "Rút gọn MĐQH chủ động ('which contains step-by-step diagrams') → điền 'containing'.",
@@ -288,10 +449,22 @@
       "type": "error-correction",
       "prompt": "The quarterly sales [A] figures [B] were presented at [C] Tuesday's meeting [D] exceeded all projections.",
       "options": [
-        { "key": "A", "text": "figures" },
-        { "key": "B", "text": "were presented" },
-        { "key": "C", "text": "Tuesday's meeting" },
-        { "key": "D", "text": "exceeded all projections" }
+        {
+          "key": "A",
+          "text": "figures"
+        },
+        {
+          "key": "B",
+          "text": "were presented"
+        },
+        {
+          "key": "C",
+          "text": "Tuesday's meeting"
+        },
+        {
+          "key": "D",
+          "text": "exceeded all projections"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "presented (hoặc that were presented)",
@@ -306,10 +479,22 @@
       "type": "error-correction",
       "prompt": "[A] Locating conveniently beside [B] the central subway line, [C] the new business hotel [D] offers complimentary airport transfers.",
       "options": [
-        { "key": "A", "text": "Locating" },
-        { "key": "B", "text": "the central subway line" },
-        { "key": "C", "text": "the new business hotel" },
-        { "key": "D", "text": "offers complimentary" }
+        {
+          "key": "A",
+          "text": "Locating"
+        },
+        {
+          "key": "B",
+          "text": "the central subway line"
+        },
+        {
+          "key": "C",
+          "text": "the new business hotel"
+        },
+        {
+          "key": "D",
+          "text": "offers complimentary"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "Located",
@@ -319,5 +504,11 @@
         "translationVi": "Tọa lạc thuận tiện ngay cạnh tuyến tàu điện ngầm trung tâm, khách sạn doanh nhân mới cung cấp dịch vụ đưa đón sân bay miễn phí."
       }
     }
-  ]
+  ],
+  "track": "toeic",
+  "examTags": [
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "ETS 800+: Rất cao"
 }

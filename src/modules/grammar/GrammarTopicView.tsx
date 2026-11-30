@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -7,7 +8,11 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
+  Flame,
   Languages,
   Lightbulb,
   Loader2,
@@ -15,14 +20,19 @@ import {
   RotateCcw,
   Send,
   Sparkles,
+  X,
   XCircle,
   Zap,
 } from 'lucide-react';
-import { GrammarCatalogItem, GrammarExercise, GrammarTopicDetail } from '../../types';
+import { GrammarCatalogItem, GrammarExercise, GrammarTopicDetail, GrammarTrack } from '../../types';
 import { useApp } from '../../context/AppContext';
 import { loadGrammarTopic } from '../../utils/grammarLoader';
 import { playComplete, playCorrect, playWrong } from '../../lib/soundEffects';
-import { GRAMMAR_LEVEL_STYLES } from './GrammarHub';
+import {
+  getTopicLevelDisplay,
+  GRAMMAR_LEVEL_STYLES,
+  GRAMMAR_TRACK_META,
+} from './GrammarHub';
 
 interface GrammarTopicViewProps {
   topicId: string;
@@ -95,6 +105,13 @@ function isExerciseCorrect(ex: GrammarExercise, answer: string | undefined): boo
   return answer.trim().toUpperCase() === ex.correctAnswer.trim().toUpperCase();
 }
 
+function formatOptionDisplay(ex: GrammarExercise, value: string): string {
+  if (!value) return '—';
+  if (ex.type === 'fill-blank') return value;
+  const opt = ex.options?.find((o) => o.key.toUpperCase() === value.trim().toUpperCase());
+  return opt ? `${opt.key}. ${opt.text}` : value;
+}
+
 export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, catalog }) => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -125,6 +142,10 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [recordedCurrentRun, setRecordedCurrentRun] = useState(false);
 
+  // Explanation Popup & compact inline toggle state
+  const [modalExerciseIdx, setModalExerciseIdx] = useState<number | null>(null);
+  const [inlineOpenMap, setInlineOpenMap] = useState<Record<string, boolean>>({});
+
   useEffect(() => {
     let mounted = true;
     setLoading(true);
@@ -133,6 +154,8 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
     setCheckedMap({});
     setExamSubmitted(false);
     setRecordedCurrentRun(false);
+    setModalExerciseIdx(null);
+    setInlineOpenMap({});
 
     loadGrammarTopic(topicId)
       .then((data) => {
@@ -152,14 +175,34 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
     };
   }, [topicId]);
 
+  const exercises = topic?.exercises || [];
+
+  const isIdxRevealed = (idx: number): boolean => {
+    const ex = exercises[idx];
+    if (!ex) return false;
+    return gradingMode === 'exam' ? examSubmitted : Boolean(checkedMap[ex.id]);
+  };
+
+  // Close Explanation Popup cleanly on Esc key
+  useEffect(() => {
+    if (modalExerciseIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setModalExerciseIdx(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [modalExerciseIdx]);
+
   const nextTopic = useMemo(() => {
     if (!topic || catalog.length === 0) return null;
     const idx = catalog.findIndex((c) => c.id === topic.id);
     if (idx >= 0 && idx + 1 < catalog.length) return catalog[idx + 1];
     return null;
   }, [topic, catalog]);
-
-  const exercises = topic?.exercises || [];
 
   const scoreSummary = useMemo(() => {
     let correct = 0;
@@ -179,7 +222,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
     };
   }, [exercises, gradingMode, examSubmitted, checkedMap, answers]);
 
-  // Auto-record score & celebrate once all 12 questions are graded in instant mode
+  // Auto-record score & celebrate once all questions are graded in instant mode
   useEffect(() => {
     if (!topic || recordedCurrentRun || !scoreSummary.allGraded) return;
     setRecordedCurrentRun(true);
@@ -228,6 +271,8 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
     setCheckedMap({});
     setExamSubmitted(false);
     setRecordedCurrentRun(false);
+    setModalExerciseIdx(null);
+    setInlineOpenMap({});
   };
 
   if (loading) {
@@ -251,14 +296,229 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
           className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Quay lại Lộ trình Ngữ pháp
+          Quay lại Ngữ pháp Toàn diện
         </button>
       </div>
     );
   }
 
+  const track: GrammarTrack = topic.track || 'core';
+  const trackMeta = GRAMMAR_TRACK_META[track];
+  const importanceText =
+    topic.importanceLabel || (topic.etsFrequency ? `ETS: ${topic.etsFrequency}` : 'Trọng tâm');
+
+  const trackCopy =
+    track === 'ielts'
+      ? {
+          theoryTab: 'Lý thuyết & Chiến thuật IELTS',
+          signalsHeading: '2. Công thức & Dấu hiệu nhận diện nhanh (Band 7.0+)',
+          trapsHeading: 'Các lỗi ngữ pháp học thuật thường gặp trong IELTS',
+          examplesHeading: 'Ví dụ song ngữ học thuật (Writing & Reading)',
+          mcqLabel: 'Trắc nghiệm học thuật',
+        }
+      : track === 'core'
+      ? {
+          theoryTab: 'Lý thuyết & Mẹo nhận diện',
+          signalsHeading: '2. Dấu hiệu nhận biết nhanh 3 giây',
+          trapsHeading: 'Các bẫy ngữ pháp thường gặp trong bài thi',
+          examplesHeading: 'Ví dụ song ngữ ứng dụng',
+          mcqLabel: 'Trắc nghiệm ngữ pháp',
+        }
+      : {
+          theoryTab: 'Lý thuyết & Mẹo ETS',
+          signalsHeading: '2. Dấu hiệu nhận biết 3 giây (ETS Speed Scan)',
+          trapsHeading: 'Các bẫy kinh điển ETS hay ra thi',
+          examplesHeading: 'Ví dụ song ngữ chuẩn bối cảnh công sở',
+          mcqLabel: 'Trắc nghiệm Part 5',
+        };
+
   const prog = grammarProgress[topic.id];
   const answeredCount = exercises.filter((ex) => Boolean((answers[ex.id] || '').trim())).length;
+  const passCount = Math.ceil(Math.max(1, exercises.length) * 0.75);
+
+  // Navigation helpers inside Explanation Popup (jump across revealed exercises)
+  const revealedIndices = exercises
+    .map((_, i) => i)
+    .filter((i) => isIdxRevealed(i));
+  const activeModalEx = modalExerciseIdx !== null ? exercises[modalExerciseIdx] : null;
+  const activeModalPos =
+    modalExerciseIdx !== null ? revealedIndices.indexOf(modalExerciseIdx) : -1;
+  const prevRevealedIdx = activeModalPos > 0 ? revealedIndices[activeModalPos - 1] : null;
+  const nextRevealedIdx =
+    activeModalPos >= 0 && activeModalPos + 1 < revealedIndices.length
+      ? revealedIndices[activeModalPos + 1]
+      : null;
+
+  const explanationModalPortal =
+    activeModalEx && modalExerciseIdx !== null
+      ? createPortal(
+          (() => {
+            const uVal = answers[activeModalEx.id] || '';
+            const ok = isExerciseCorrect(activeModalEx, uVal);
+            return (
+              <div
+                className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-sm p-0 sm:p-4 animate-fade-up"
+                onClick={() => setModalExerciseIdx(null)}
+              >
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`Giải thích chi tiết — Câu ${modalExerciseIdx + 1}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full sm:max-w-2xl max-h-[88dvh] sm:max-h-[85vh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-indigo-500/35 bg-white dark:bg-[#0F172A] shadow-2xl overflow-hidden"
+                >
+                  {/* Mobile Drag Handle */}
+                  <div className="sm:hidden shrink-0 flex justify-center pt-2.5 pb-1 bg-slate-50 dark:bg-slate-900/95">
+                    <div className="h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600" />
+                  </div>
+
+                  {/* Modal Header */}
+                  <div className="shrink-0 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95 px-4 sm:px-5 py-3.5">
+                    <div className="flex items-center gap-2 flex-wrap min-w-0">
+                      <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-extrabold text-white">
+                        Câu {modalExerciseIdx + 1}/{exercises.length}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
+                          ok
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
+                            : 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300'
+                        }`}
+                      >
+                        {ok ? (
+                          <>
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            Chính xác
+                          </>
+                        ) : (
+                          <>
+                            <XCircle className="h-3.5 w-3.5" />
+                            Chưa đúng
+                          </>
+                        )}
+                      </span>
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">
+                        Giải thích chi tiết 3 lớp
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setModalExerciseIdx(null)}
+                      aria-label="Đóng giải thích chi tiết"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white transition"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {/* Modal Scrollable Body */}
+                  <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3.5 text-xs sm:text-sm">
+                    {/* Question & Answer Snapshot */}
+                    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 p-3.5 space-y-2.5">
+                      <p className="font-bold text-slate-900 dark:text-white leading-relaxed select-text">
+                        {renderPromptText(activeModalEx)}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span
+                          className={`rounded-lg border px-2.5 py-1 font-bold ${
+                            ok
+                              ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
+                              : 'border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200'
+                          }`}
+                        >
+                          Bạn chọn: {formatOptionDisplay(activeModalEx, uVal)}
+                        </span>
+                        {!ok && (
+                          <span className="rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1 font-extrabold text-emerald-800 dark:text-emerald-200">
+                            Đáp án đúng: {formatOptionDisplay(activeModalEx, activeModalEx.correctAnswer)}
+                          </span>
+                        )}
+                      </div>
+
+                      {activeModalEx.type === 'error-correction' && activeModalEx.correctionText && (
+                        <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 pt-0.5">
+                          ✓ Sửa lỗi sai [{activeModalEx.correctAnswer}] thành:{' '}
+                          <span className="rounded bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 font-mono">
+                            {activeModalEx.correctionText}
+                          </span>
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Layer 1: Signal */}
+                    <div className="rounded-2xl border border-amber-200/90 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/20 p-3.5 space-y-1">
+                      <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                        <Lightbulb className="h-4 w-4 shrink-0" />
+                        1. Dấu hiệu nhận biết
+                      </p>
+                      <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                        {renderFormattedText(activeModalEx.explanation.signalVi)}
+                      </p>
+                    </div>
+
+                    {/* Layer 2: Formula & Elimination */}
+                    <div className="rounded-2xl border border-emerald-200/90 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/20 p-3.5 space-y-1">
+                      <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                        <CheckCircle2 className="h-4 w-4 shrink-0" />
+                        2. Công thức &amp; Loại trừ đáp án
+                      </p>
+                      <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                        {renderFormattedText(activeModalEx.explanation.formulaAndEliminationVi)}
+                      </p>
+                    </div>
+
+                    {/* Layer 3: Vietnamese Translation */}
+                    <div className="rounded-2xl border border-cyan-200/90 dark:border-cyan-500/30 bg-cyan-50/60 dark:bg-cyan-950/20 p-3.5 space-y-1">
+                      <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-800 dark:text-cyan-300">
+                        <Languages className="h-4 w-4 shrink-0" />
+                        3. Dịch nghĩa câu hoàn chỉnh
+                      </p>
+                      <p className="text-slate-700 dark:text-slate-300 italic leading-relaxed">
+                        {activeModalEx.explanation.translationVi}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Modal Footer with Prev/Next */}
+                  <div className="shrink-0 flex items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95 px-4 sm:px-5 py-3 pb-safe">
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={prevRevealedIdx === null}
+                        onClick={() => prevRevealedIdx !== null && setModalExerciseIdx(prevRevealedIdx)}
+                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 disabled:opacity-40 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                        Câu trước
+                      </button>
+                      <button
+                        type="button"
+                        disabled={nextRevealedIdx === null}
+                        onClick={() => nextRevealedIdx !== null && setModalExerciseIdx(nextRevealedIdx)}
+                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 disabled:opacity-40 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+                      >
+                        Câu tiếp
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setModalExerciseIdx(null)}
+                      className="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-1.5 text-xs font-extrabold text-white transition"
+                    >
+                      Đóng
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })(),
+          document.body
+        )
+      : null;
 
   return (
     <div className="space-y-5">
@@ -269,11 +529,11 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => navigate('/grammar')}
+                onClick={() => navigate(`/grammar${track ? `?track=${track}` : ''}`)}
                 className="min-h-[36px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-indigo-400 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                Lộ trình Ngữ pháp
+                Ngữ pháp Toàn diện
               </button>
 
               <span className="rounded-lg bg-indigo-600 px-2 py-0.5 text-[11px] font-extrabold text-white">
@@ -281,11 +541,24 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
               </span>
 
               <span
+                className={`rounded-lg border px-2 py-0.5 text-[11px] font-extrabold ${trackMeta.badgeCls}`}
+              >
+                {trackMeta.shortLabel}
+              </span>
+
+              <span
                 className={`rounded-lg border px-2 py-0.5 text-[11px] font-extrabold ${
                   GRAMMAR_LEVEL_STYLES[topic.level]
                 }`}
               >
-                {topic.levelLabel}
+                {getTopicLevelDisplay(topic)}
+              </span>
+
+              <span
+                className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10.5px] font-bold ${trackMeta.importanceCls}`}
+              >
+                <Flame className="h-3 w-3" />
+                {importanceText}
               </span>
             </div>
 
@@ -319,7 +592,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
             }`}
           >
             <BookOpen className="h-4 w-4 shrink-0" />
-            <span className="truncate">Lý thuyết &amp; Mẹo ETS</span>
+            <span className="truncate">{trackCopy.theoryTab}</span>
           </button>
 
           <button
@@ -337,7 +610,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
         </div>
       </div>
 
-      {/* ================= TAB 1: LÝ THUYẾT TRỌNG TÂM & MẸO ETS ================= */}
+      {/* ================= TAB 1: LÝ THUYẾT TRỌNG TÂM ================= */}
       {activeTab === 'theory' && (
         <div className="space-y-5">
           {/* 1. Core Essence Summary */}
@@ -347,7 +620,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
               1. Tóm tắt bản chất cốt lõi
             </div>
             <p className="text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed">
-              {topic.summaryVi}
+              {renderFormattedText(topic.summaryVi)}
             </p>
             <ul className="space-y-2 pt-1">
               {topic.keyTakeaways.map((item, i) => (
@@ -358,17 +631,17 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-sky-600 text-[11px] font-extrabold text-white">
                     {i + 1}
                   </span>
-                  <span className="leading-relaxed">{item}</span>
+                  <span className="leading-relaxed">{renderFormattedText(item)}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          {/* 2. Quick 3-Second Signals */}
+          {/* 2. Quick Signals */}
           <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card space-y-3.5">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
               <Zap className="h-4 w-4" />
-              2. Dấu hiệu nhận biết 3 giây (ETS Speed Scan)
+              {trackCopy.signalsHeading}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {topic.quickSignals.map((sig, i) => (
@@ -383,63 +656,87 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                     {sig.rule}
                   </p>
                   <p className="text-xs italic text-slate-600 dark:text-slate-400 border-t border-emerald-200/60 dark:border-emerald-500/20 pt-1.5">
-                    VD: {sig.example}
+                    VD: {renderFormattedText(sig.example)}
                   </p>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* 3. Formula Tables */}
-          {topic.formulaTables.map((table, ti) => (
-            <section
-              key={ti}
-              className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card space-y-3"
-            >
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                <ClipboardCheck className="h-4 w-4 text-indigo-500 shrink-0" />
-                {table.title}
-              </h3>
+          {/* 3. Formula Tables & Band Upgrade Comparisons */}
+          {topic.formulaTables.map((table, ti) => {
+            const isBandCompare = /Band\s*5\.5/i.test(table.title);
+            return (
+              <section
+                key={ti}
+                className={`rounded-2xl sm:rounded-3xl border p-4 sm:p-6 shadow-card space-y-3 ${
+                  isBandCompare
+                    ? 'border-violet-300/80 dark:border-violet-500/35 bg-violet-50/50 dark:bg-[#141933]'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    {isBandCompare ? (
+                      <Sparkles className="h-4 w-4 text-violet-500 shrink-0" />
+                    ) : (
+                      <ClipboardCheck className="h-4 w-4 text-indigo-500 shrink-0" />
+                    )}
+                    {table.title}
+                  </h3>
+                  {isBandCompare && (
+                    <span className="rounded-full border border-violet-300 dark:border-violet-400/40 bg-violet-100 dark:bg-violet-500/20 px-2.5 py-0.5 text-[10.5px] font-extrabold text-violet-800 dark:text-violet-200">
+                      Nâng Band GRA
+                    </span>
+                  )}
+                </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-                <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
-                  <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 uppercase text-[11px]">
-                    <tr>
-                      {table.headers.map((h, hi) => (
-                        <th key={hi} className="px-3.5 py-2.5 font-extrabold">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-[#0F172A]/60">
-                    {table.rows.map((row, ri) => (
-                      <tr key={ri} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                        {row.map((cell, ci) => (
-                          <td
-                            key={ci}
-                            className={`px-3.5 py-2.5 align-top leading-relaxed whitespace-pre-line ${
-                              ci === 0
-                                ? 'font-bold text-indigo-700 dark:text-sky-300'
-                                : 'text-slate-700 dark:text-slate-200'
-                            }`}
-                          >
-                            {renderFormattedText(cell)}
-                          </td>
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                  <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
+                    <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 uppercase text-[11px]">
+                      <tr>
+                        {table.headers.map((h, hi) => (
+                          <th key={hi} className="px-3.5 py-2.5 font-extrabold">
+                            {h}
+                          </th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          ))}
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-[#0F172A]/60">
+                      {table.rows.map((row, ri) => (
+                        <tr key={ri} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                          {row.map((cell, ci) => (
+                            <td
+                              key={ci}
+                              className={`px-3.5 py-2.5 align-top leading-relaxed whitespace-pre-line ${
+                                isBandCompare
+                                  ? ci === 0
+                                    ? 'text-slate-500 dark:text-slate-400'
+                                    : ci === 1
+                                    ? 'font-semibold text-emerald-900 dark:text-emerald-200 bg-emerald-50/40 dark:bg-emerald-950/20'
+                                    : 'text-indigo-700 dark:text-sky-300 font-semibold text-xs'
+                                  : ci === 0
+                                  ? 'font-bold text-indigo-700 dark:text-sky-300'
+                                  : 'text-slate-700 dark:text-slate-200'
+                              }`}
+                            >
+                              {renderFormattedText(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            );
+          })}
 
-          {/* 4. Classic ETS Traps */}
+          {/* 4. Classic Traps */}
           <section className="rounded-2xl sm:rounded-3xl border border-amber-300/80 dark:border-amber-500/35 bg-amber-50/60 dark:bg-amber-950/15 p-4 sm:p-6 shadow-card space-y-3.5">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
               <AlertTriangle className="h-4 w-4" />
-              Các bẫy kinh điển ETS hay ra thi
+              {trackCopy.trapsHeading}
             </div>
 
             <div className="space-y-3">
@@ -462,22 +759,22 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                     </div>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {trap.explanationVi}
+                    {renderFormattedText(trap.explanationVi)}
                   </p>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* 5. Bilingual Office Examples (compatible with TextSelectionLookup) */}
+          {/* 5. Bilingual Examples (compatible with TextSelectionLookup) */}
           <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
                 <Languages className="h-4 w-4" />
-                Ví dụ song ngữ chuẩn bối cảnh công sở
+                {trackCopy.examplesHeading}
               </div>
               <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Bôi đen bất kỳ từ tiếng Anh nào để tra nghĩa &amp; lưu SRS
+                Bôi đen từ để tra nghĩa hoặc bôi đen cả câu để dịch nhanh
               </span>
             </div>
 
@@ -520,7 +817,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
         </div>
       )}
 
-      {/* ================= TAB 2: BÀI TẬP THỰC HÀNH (12 CÂU) ================= */}
+      {/* ================= TAB 2: BÀI TẬP THỰC HÀNH ================= */}
       {activeTab === 'practice' && (
         <div className="space-y-4">
           {/* Practice Control Bar */}
@@ -601,7 +898,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                 <p className="text-xs text-slate-600 dark:text-slate-300">
                   {scoreSummary.correct / Math.max(1, scoreSummary.total) >= 0.75
                     ? 'Xuất sắc! Chuyên đề đã được đánh dấu Hoàn thành và đồng bộ Cloud.'
-                    : 'Đạt từ 75% trở lên (9/12 câu) để đánh dấu Hoàn thành chuyên đề này.'}
+                    : `Đạt từ 75% trở lên (${passCount}/${exercises.length} câu) để đánh dấu Hoàn thành chuyên đề này.`}
                 </p>
               </div>
 
@@ -634,10 +931,11 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
               const userVal = answers[ex.id] || '';
               const isRevealed = gradingMode === 'exam' ? examSubmitted : Boolean(checkedMap[ex.id]);
               const correct = isRevealed && isExerciseCorrect(ex, userVal);
+              const inlineOpen = Boolean(inlineOpenMap[ex.id]);
 
               const typeBadge =
                 ex.type === 'mcq'
-                  ? { label: 'Trắc nghiệm Part 5', cls: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300' }
+                  ? { label: trackCopy.mcqLabel, cls: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300' }
                   : ex.type === 'fill-blank'
                   ? { label: 'Điền dạng đúng của từ', cls: 'bg-cyan-50 text-cyan-800 dark:bg-cyan-500/20 dark:text-cyan-300' }
                   : { label: 'Tìm & sửa lỗi sai', cls: 'bg-amber-50 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300' };
@@ -782,38 +1080,78 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                     </div>
                   )}
 
-                  {/* 3-Layer Explanation Box */}
+                  {/* Compact Explanation Trigger Bar + Optional Inline Expand */}
                   {isRevealed && (
-                    <div className="rounded-2xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/60 dark:bg-[#0B1120]/85 p-3.5 sm:p-4 space-y-2 text-xs sm:text-sm">
-                      {ex.type === 'error-correction' && ex.correctionText && (
-                        <p className="font-extrabold text-emerald-700 dark:text-emerald-300">
-                          ✓ Sửa lỗi sai [{ex.correctAnswer}] thành:{' '}
-                          <span className="rounded bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 font-mono">
-                            {ex.correctionText}
-                          </span>
-                        </p>
+                    <div className="space-y-2.5 pt-0.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-200/90 dark:border-indigo-500/30 bg-indigo-50/60 dark:bg-[#0B1120]/85 px-3.5 py-2.5">
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          {ex.type === 'error-correction' && ex.correctionText && (
+                            <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+                              ✓ Sửa [{ex.correctAnswer}] →{' '}
+                              <span className="rounded bg-emerald-100 dark:bg-emerald-500/20 px-1.5 py-0.5 font-mono">
+                                {ex.correctionText}
+                              </span>
+                            </p>
+                          )}
+                          <p className="truncate text-xs text-slate-700 dark:text-slate-300">
+                            <span className="font-bold text-indigo-700 dark:text-sky-300">Gợi ý nhanh: </span>
+                            {ex.explanation.signalVi}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setModalExerciseIdx(idx)}
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition active:scale-95"
+                          >
+                            <Sparkles className="h-3.5 w-3.5" />
+                            Xem giải thích chi tiết
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setInlineOpenMap((prev) => ({ ...prev, [ex.id]: !prev[ex.id] }))
+                            }
+                            aria-expanded={inlineOpen}
+                            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 transition"
+                          >
+                            <span>{inlineOpen ? 'Thu gọn' : 'Mở gọn'}</span>
+                            <ChevronDown
+                              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                                inlineOpen ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+                        </div>
+                      </div>
+
+                      {inlineOpen && (
+                        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0B1120]/70 p-3.5 sm:p-4 space-y-2 text-xs sm:text-sm animate-fade-up">
+                          <div className="flex items-start gap-2">
+                            <Lightbulb className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+                            <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                              <b className="text-indigo-800 dark:text-sky-300">1. Dấu hiệu nhận biết: </b>
+                              {renderFormattedText(ex.explanation.signalVi)}
+                            </p>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                            <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                              <b className="text-emerald-800 dark:text-emerald-300">2. Công thức &amp; Loại trừ: </b>
+                              {renderFormattedText(ex.explanation.formulaAndEliminationVi)}
+                            </p>
+                          </div>
+                          <div className="flex items-start gap-2 pt-1.5 border-t border-slate-200/80 dark:border-slate-800">
+                            <Languages className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
+                            <p className="text-slate-600 dark:text-slate-400 italic leading-relaxed">
+                              <b className="not-italic text-slate-700 dark:text-slate-300">3. Dịch nghĩa: </b>
+                              {ex.explanation.translationVi}
+                            </p>
+                          </div>
+                        </div>
                       )}
-                      <div className="flex items-start gap-2">
-                        <Lightbulb className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                        <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
-                          <b className="text-indigo-800 dark:text-sky-300">1. Dấu hiệu nhận biết: </b>
-                          {ex.explanation.signalVi}
-                        </p>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
-                          <b className="text-emerald-800 dark:text-emerald-300">2. Công thức &amp; Loại trừ: </b>
-                          {ex.explanation.formulaAndEliminationVi}
-                        </p>
-                      </div>
-                      <div className="flex items-start gap-2 pt-1 border-t border-indigo-200/70 dark:border-slate-800">
-                        <Languages className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
-                        <p className="text-slate-600 dark:text-slate-400 italic leading-relaxed">
-                          <b className="not-italic text-slate-700 dark:text-slate-300">3. Dịch nghĩa: </b>
-                          {ex.explanation.translationVi}
-                        </p>
-                      </div>
                     </div>
                   )}
                 </div>
@@ -837,6 +1175,8 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
           )}
         </div>
       )}
+
+      {explanationModalPortal}
     </div>
   );
 };

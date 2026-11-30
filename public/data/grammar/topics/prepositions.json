@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 18,
   "exerciseCount": 12,
-  "tags": ["Part 5", "Part 6", "Giới từ", "Collocations"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Giới từ",
+    "Collocations"
+  ],
   "summaryVi": "Giới từ là điểm phân hóa mạnh giữa mức 550 và 750+ trong TOEIC. Đề thi ETS đặc biệt thích kiểm tra cặp đối lập thời gian (by vs. until, for vs. during vs. within) và các cụm giới từ công sở cố định (prior to, regardless of, in charge of, in accordance with). Nhớ nguyên tắc vàng: sau Giới từ LUÔN là Cụm danh từ hoặc V-ing (không phải mệnh đề S+V).",
   "keyTakeaways": [
     "BY + mốc thời gian = hạn chót (xong trước/chậm nhất lúc đó: submit, complete, return). UNTIL + mốc thời gian = hành động kéo dài liên tục tới lúc đó (stay, remain, last, wait).",
@@ -19,29 +24,97 @@
   "formulaTables": [
     {
       "title": "Bảng phân biệt Giới từ thời gian & nơi chốn hay thi nhất",
-      "headers": ["Nhóm giới từ", "Cách dùng chuẩn ETS", "Ví dụ công sở"],
+      "headers": [
+        "Nhóm giới từ",
+        "Cách dùng chuẩn ETS",
+        "Ví dụ công sở"
+      ],
       "rows": [
-        ["at / on / in (Thời gian)", "at (giờ: at 9 a.m.) | on (thứ/ngày: on May 12) | in (tháng/quý/năm: in Q3, in 2026)", "The briefing starts at 10 a.m. on Tuesday in June."],
-        ["at / on / in (Nơi chốn)", "at (địa điểm cụ thể/số nhà) | on (tầng, đường, bề mặt) | in (thành phố, quốc gia, phòng)", "Our office is on the 5th floor at 240 Main Street in Seattle."],
-        ["by vs. until", "by = chậm nhất trước mốc (deadline) | until = kéo dài liên tục cho đến mốc", "Submit the invoice **by** Friday. / The discount lasts **until** Friday."],
-        ["for / during / within / throughout", "for + số lượng TG | during + sự kiện | within + trong vòng | throughout + xuyên suốt", "for two weeks / during the seminar / within 48 hours / throughout the year"],
-        ["between vs. among", "between = giữa 2 đối tượng (hoặc các bên rõ rệt) | among = trong số >= 3 đối tượng", "between the two branches / among all 40 applicants"]
+        [
+          "at / on / in (Thời gian)",
+          "at (giờ: at 9 a.m.) | on (thứ/ngày: on May 12) | in (tháng/quý/năm: in Q3, in 2026)",
+          "The briefing starts at 10 a.m. on Tuesday in June."
+        ],
+        [
+          "at / on / in (Nơi chốn)",
+          "at (địa điểm cụ thể/số nhà) | on (tầng, đường, bề mặt) | in (thành phố, quốc gia, phòng)",
+          "Our office is on the 5th floor at 240 Main Street in Seattle."
+        ],
+        [
+          "by vs. until",
+          "by = chậm nhất trước mốc (deadline) | until = kéo dài liên tục cho đến mốc",
+          "Submit the invoice **by** Friday. / The discount lasts **until** Friday."
+        ],
+        [
+          "for / during / within / throughout",
+          "for + số lượng TG | during + sự kiện | within + trong vòng | throughout + xuyên suốt",
+          "for two weeks / during the seminar / within 48 hours / throughout the year"
+        ],
+        [
+          "between vs. among",
+          "between = giữa 2 đối tượng (hoặc các bên rõ rệt) | among = trong số >= 3 đối tượng",
+          "between the two branches / among all 40 applicants"
+        ]
       ]
     },
     {
       "title": "Top 10 Cụm giới từ công sở 'tủ' của đề ETS",
-      "headers": ["Cụm giới từ (+ N / V-ing)", "Nghĩa tiếng Việt", "Ví dụ chuẩn Part 5"],
+      "headers": [
+        "Cụm giới từ (+ N / V-ing)",
+        "Nghĩa tiếng Việt",
+        "Ví dụ chuẩn Part 5"
+      ],
       "rows": [
-        ["prior to", "trước khi (= before)", "prior to the scheduled departure"],
-        ["in charge of / responsible for", "phụ trách, chịu trách nhiệm về", "in charge of vendor negotiations"],
-        ["regardless of", "bất kể, không phân biệt", "regardless of prior work experience"],
-        ["in accordance with / in compliance with", "tuân thủ theo, phù hợp với", "in accordance with safety regulations"],
-        ["due to / owing to / on account of", "do, bởi vì (+ N)", "delayed due to severe weather conditions"],
-        ["despite / in spite of", "mặc dù (+ N)", "despite the tight construction budget"],
-        ["in addition to / aside from", "ngoài... ra", "in addition to the base salary"],
-        ["on behalf of", "thay mặt cho", "accepting the award on behalf of the team"],
-        ["in response to", "để phản hồi lại", "in response to customer feedback"],
-        ["subject to", "tùy thuộc vào, phải chịu", "Prices are subject to change without notice."]
+        [
+          "prior to",
+          "trước khi (= before)",
+          "prior to the scheduled departure"
+        ],
+        [
+          "in charge of / responsible for",
+          "phụ trách, chịu trách nhiệm về",
+          "in charge of vendor negotiations"
+        ],
+        [
+          "regardless of",
+          "bất kể, không phân biệt",
+          "regardless of prior work experience"
+        ],
+        [
+          "in accordance with / in compliance with",
+          "tuân thủ theo, phù hợp với",
+          "in accordance with safety regulations"
+        ],
+        [
+          "due to / owing to / on account of",
+          "do, bởi vì (+ N)",
+          "delayed due to severe weather conditions"
+        ],
+        [
+          "despite / in spite of",
+          "mặc dù (+ N)",
+          "despite the tight construction budget"
+        ],
+        [
+          "in addition to / aside from",
+          "ngoài... ra",
+          "in addition to the base salary"
+        ],
+        [
+          "on behalf of",
+          "thay mặt cho",
+          "accepting the award on behalf of the team"
+        ],
+        [
+          "in response to",
+          "để phản hồi lại",
+          "in response to customer feedback"
+        ],
+        [
+          "subject to",
+          "tùy thuộc vào, phải chịu",
+          "Prices are subject to change without notice."
+        ]
       ]
     }
   ],
@@ -115,10 +188,22 @@
       "type": "mcq",
       "prompt": "Candidates wishing to be considered for the summer internship must submit their portfolios ____ April 15.",
       "options": [
-        { "key": "A", "text": "until" },
-        { "key": "B", "text": "by" },
-        { "key": "C", "text": "during" },
-        { "key": "D", "text": "for" }
+        {
+          "key": "A",
+          "text": "until"
+        },
+        {
+          "key": "B",
+          "text": "by"
+        },
+        {
+          "key": "C",
+          "text": "during"
+        },
+        {
+          "key": "D",
+          "text": "for"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -132,10 +217,22 @@
       "type": "mcq",
       "prompt": "The promotional 20-percent discount on annual software licenses will remain valid ____ the end of this week.",
       "options": [
-        { "key": "A", "text": "by" },
-        { "key": "B", "text": "within" },
-        { "key": "C", "text": "until" },
-        { "key": "D", "text": "at" }
+        {
+          "key": "A",
+          "text": "by"
+        },
+        {
+          "key": "B",
+          "text": "within"
+        },
+        {
+          "key": "C",
+          "text": "until"
+        },
+        {
+          "key": "D",
+          "text": "at"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -149,10 +246,22 @@
       "type": "mcq",
       "prompt": "Visitors are kindly requested to keep their mobile phones on silent mode ____ the keynote address.",
       "options": [
-        { "key": "A", "text": "while" },
-        { "key": "B", "text": "for" },
-        { "key": "C", "text": "during" },
-        { "key": "D", "text": "since" }
+        {
+          "key": "A",
+          "text": "while"
+        },
+        {
+          "key": "B",
+          "text": "for"
+        },
+        {
+          "key": "C",
+          "text": "during"
+        },
+        {
+          "key": "D",
+          "text": "since"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -166,10 +275,22 @@
       "type": "mcq",
       "prompt": "Ms. Ortiz is currently in ____ of overseeing all supplier contracts across Latin America.",
       "options": [
-        { "key": "A", "text": "charge" },
-        { "key": "B", "text": "response" },
-        { "key": "C", "text": "accordance" },
-        { "key": "D", "text": "behalf" }
+        {
+          "key": "A",
+          "text": "charge"
+        },
+        {
+          "key": "B",
+          "text": "response"
+        },
+        {
+          "key": "C",
+          "text": "accordance"
+        },
+        {
+          "key": "D",
+          "text": "behalf"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -183,10 +304,22 @@
       "type": "mcq",
       "prompt": "All construction work was carried out strictly in ____ with municipal building codes.",
       "options": [
-        { "key": "A", "text": "addition" },
-        { "key": "B", "text": "accordance" },
-        { "key": "C", "text": "spite" },
-        { "key": "D", "text": "favor" }
+        {
+          "key": "A",
+          "text": "addition"
+        },
+        {
+          "key": "B",
+          "text": "accordance"
+        },
+        {
+          "key": "C",
+          "text": "spite"
+        },
+        {
+          "key": "D",
+          "text": "favor"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -200,10 +333,22 @@
       "type": "mcq",
       "prompt": "Customers who return defective merchandise will receive a replacement ____ five business days.",
       "options": [
-        { "key": "A", "text": "within" },
-        { "key": "B", "text": "among" },
-        { "key": "C", "text": "across" },
-        { "key": "D", "text": "toward" }
+        {
+          "key": "A",
+          "text": "within"
+        },
+        {
+          "key": "B",
+          "text": "among"
+        },
+        {
+          "key": "C",
+          "text": "across"
+        },
+        {
+          "key": "D",
+          "text": "toward"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -217,10 +362,22 @@
       "type": "mcq",
       "prompt": "____ to launching the mobile banking app, the security team conducted three rounds of stress testing.",
       "options": [
-        { "key": "A", "text": "Before" },
-        { "key": "B", "text": "Prior" },
-        { "key": "C", "text": "Ahead" },
-        { "key": "D", "text": "Previous" }
+        {
+          "key": "A",
+          "text": "Before"
+        },
+        {
+          "key": "B",
+          "text": "Prior"
+        },
+        {
+          "key": "C",
+          "text": "Ahead"
+        },
+        {
+          "key": "D",
+          "text": "Previous"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -234,10 +391,22 @@
       "type": "mcq",
       "prompt": "The executive seminar will be held ____ the fourth floor of the Harbourview Convention Center.",
       "options": [
-        { "key": "A", "text": "at" },
-        { "key": "B", "text": "in" },
-        { "key": "C", "text": "on" },
-        { "key": "D", "text": "into" }
+        {
+          "key": "A",
+          "text": "at"
+        },
+        {
+          "key": "B",
+          "text": "in"
+        },
+        {
+          "key": "C",
+          "text": "on"
+        },
+        {
+          "key": "D",
+          "text": "into"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -252,7 +421,9 @@
       "prompt": "The training stipend is available to every full-time staff member, ____ of their job title.",
       "baseWord": "regard",
       "correctAnswer": "regardless",
-      "acceptedAnswers": ["regardless"],
+      "acceptedAnswers": [
+        "regardless"
+      ],
       "explanation": {
         "signalVi": "Cụm '____ of + their job title' (bất kể chức danh).",
         "formulaAndEliminationVi": "Cụm giới từ chuẩn TOEIC: 'regardless of + N' = bất kể, không phân biệt.",
@@ -265,7 +436,9 @@
       "prompt": "Please note that hotel room rates during the peak festival season are subject ____ change without prior notice.",
       "baseWord": "preposition",
       "correctAnswer": "to",
-      "acceptedAnswers": ["to"],
+      "acceptedAnswers": [
+        "to"
+      ],
       "explanation": {
         "signalVi": "Cụm cố định 'be subject ____ + change / approval / availability'.",
         "formulaAndEliminationVi": "Cấu trúc kinh điển TOEIC: 'be subject to + N' (tùy thuộc vào / có thể thay đổi theo).",
@@ -277,10 +450,22 @@
       "type": "error-correction",
       "prompt": "[A] Despite of the sudden [B] increase in fuel prices, the airline [C] maintained its affordable [D] domestic fares.",
       "options": [
-        { "key": "A", "text": "Despite of" },
-        { "key": "B", "text": "increase in" },
-        { "key": "C", "text": "maintained" },
-        { "key": "D", "text": "domestic fares" }
+        {
+          "key": "A",
+          "text": "Despite of"
+        },
+        {
+          "key": "B",
+          "text": "increase in"
+        },
+        {
+          "key": "C",
+          "text": "maintained"
+        },
+        {
+          "key": "D",
+          "text": "domestic fares"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "Despite (hoặc In spite of)",
@@ -295,10 +480,22 @@
       "type": "error-correction",
       "prompt": "The regional manager [A] spoke on [B] behalf for the entire [C] logistics team at the [D] awards banquet.",
       "options": [
-        { "key": "A", "text": "spoke on" },
-        { "key": "B", "text": "behalf for" },
-        { "key": "C", "text": "logistics team" },
-        { "key": "D", "text": "awards banquet" }
+        {
+          "key": "A",
+          "text": "spoke on"
+        },
+        {
+          "key": "B",
+          "text": "behalf for"
+        },
+        {
+          "key": "C",
+          "text": "logistics team"
+        },
+        {
+          "key": "D",
+          "text": "awards banquet"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "behalf of",
@@ -308,5 +505,12 @@
         "translationVi": "Giám đốc khu vực đã phát biểu thay mặt cho toàn thể đội ngũ hậu cần tại tiệc trao giải."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Cốt lõi • Đa kỳ thi"
 }

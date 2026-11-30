@@ -8,7 +8,12 @@
   "etsFrequency": "Cao",
   "estimatedMinutes": 18,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Điều kiện", "Đảo ngữ If", "Unless"],
+  "tags": [
+    "Part 5",
+    "Điều kiện",
+    "Đảo ngữ If",
+    "Unless"
+  ],
   "summaryVi": "Trong TOEIC điểm cao (750–990), câu điều kiện xuất hiện cực kỳ nhiều ở 2 dạng: (1) Đảo ngữ lược bỏ 'If' trong văn phong email công sở trang trọng (`Should you need...`, `Were the company to...`, `Had we known...`), và (2) Các liên từ điều kiện thay thế cho 'If' (`unless`, `provided that`, `as long as`, `in case`). Chỉ cần nhìn vế còn lại của câu là bạn khớp thì chính xác trong 3 giây.",
   "keyTakeaways": [
     "Khớp cặp thì chuẩn: Loại 1 (HTĐ ↔ will/can/may + V0 hoặc mệnh lệnh) | Loại 2 (QKĐ/were ↔ would/could + V0) | Loại 3 (had + V3 ↔ would/could have + V3).",
@@ -19,24 +24,78 @@
   "formulaTables": [
     {
       "title": "Bảng tổng hợp 5 loại Câu điều kiện & Dạng Đảo ngữ bỏ 'If'",
-      "headers": ["Loại điều kiện", "Mệnh đề If chuẩn", "Dạng Đảo ngữ (bỏ If)", "Mệnh đề chính (Main Clause)"],
+      "headers": [
+        "Loại điều kiện",
+        "Mệnh đề If chuẩn",
+        "Dạng Đảo ngữ (bỏ If)",
+        "Mệnh đề chính (Main Clause)"
+      ],
       "rows": [
-        ["Loại 0 (Chân lý / Quy định)", "If + S + V(HTĐ)", "—", "S + V(HTĐ)"],
-        ["Loại 1 (Có thể xảy ra ở HT/TL)", "If + S + V(HTĐ)", "**Should** + S + V0", "S + will/can/should + V0 (hoặc Mệnh lệnh)"],
-        ["Loại 2 (Trái sự thật hiện tại)", "If + S + V2/ed (be → were)", "**Were** + S + to-V / Adj / N", "S + would/could/might + V0"],
-        ["Loại 3 (Trái sự thật quá khứ)", "If + S + had + V3", "**Had** + S + V3", "S + would/could/might + have + V3"],
-        ["Hỗn hợp (Quá khứ → Hiện tại)", "If + S + had + V3", "**Had** + S + V3", "S + would/could + V0 (+ now / today)"]
+        [
+          "Loại 0 (Chân lý / Quy định)",
+          "If + S + V(HTĐ)",
+          "—",
+          "S + V(HTĐ)"
+        ],
+        [
+          "Loại 1 (Có thể xảy ra ở HT/TL)",
+          "If + S + V(HTĐ)",
+          "**Should** + S + V0",
+          "S + will/can/should + V0 (hoặc Mệnh lệnh)"
+        ],
+        [
+          "Loại 2 (Trái sự thật hiện tại)",
+          "If + S + V2/ed (be → were)",
+          "**Were** + S + to-V / Adj / N",
+          "S + would/could/might + V0"
+        ],
+        [
+          "Loại 3 (Trái sự thật quá khứ)",
+          "If + S + had + V3",
+          "**Had** + S + V3",
+          "S + would/could/might + have + V3"
+        ],
+        [
+          "Hỗn hợp (Quá khứ → Hiện tại)",
+          "If + S + had + V3",
+          "**Had** + S + V3",
+          "S + would/could + V0 (+ now / today)"
+        ]
       ]
     },
     {
       "title": "Các liên từ điều kiện thay thế 'If' hay thi nhất trong TOEIC",
-      "headers": ["Liên từ điều kiện", "Nghĩa tiếng Việt", "Ví dụ công sở chuẩn ETS"],
+      "headers": [
+        "Liên từ điều kiện",
+        "Nghĩa tiếng Việt",
+        "Ví dụ công sở chuẩn ETS"
+      ],
       "rows": [
-        ["Unless (= If... not)", "trừ khi, nếu không", "**Unless** payment is received by Friday, the order will be canceled."],
-        ["Provided (that) / Providing (that)", "miễn là, với điều kiện là", "We will waive the fee **provided that** you book before June."],
-        ["As long as / So long as", "miễn là, chừng nào mà", "Returns are accepted **as long as** the original tag remains intact."],
-        ["In case / In the event (that)", "phòng trường hợp, trong trường hợp", "**In the event that** flights are canceled, notify travel support."],
-        ["Without / But for + N", "nếu không có (+ Cụm danh từ)", "**Without** your timely support, we would have missed the deadline."]
+        [
+          "Unless (= If... not)",
+          "trừ khi, nếu không",
+          "**Unless** payment is received by Friday, the order will be canceled."
+        ],
+        [
+          "Provided (that) / Providing (that)",
+          "miễn là, với điều kiện là",
+          "We will waive the fee **provided that** you book before June."
+        ],
+        [
+          "As long as / So long as",
+          "miễn là, chừng nào mà",
+          "Returns are accepted **as long as** the original tag remains intact."
+        ],
+        [
+          "In case / In the event (that)",
+          "phòng trường hợp, trong trường hợp",
+          "**In the event that** flights are canceled, notify travel support."
+        ],
+        [
+          "Without / But for + N",
+          "nếu không có (+ Cụm danh từ)",
+          "**Without** your timely support, we would have missed the deadline."
+        ]
       ]
     }
   ],
@@ -110,10 +169,22 @@
       "type": "mcq",
       "prompt": "____ you experience any difficulty logging into the payroll portal, please contact IT support.",
       "options": [
-        { "key": "A", "text": "Should" },
-        { "key": "B", "text": "Were" },
-        { "key": "C", "text": "Had" },
-        { "key": "D", "text": "Unless" }
+        {
+          "key": "A",
+          "text": "Should"
+        },
+        {
+          "key": "B",
+          "text": "Were"
+        },
+        {
+          "key": "C",
+          "text": "Had"
+        },
+        {
+          "key": "D",
+          "text": "Unless"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -127,10 +198,22 @@
       "type": "mcq",
       "prompt": "____ the marketing team conducted focus groups earlier, the packaging redesign would have succeeded.",
       "options": [
-        { "key": "A", "text": "Should" },
-        { "key": "B", "text": "Were" },
-        { "key": "C", "text": "Had" },
-        { "key": "D", "text": "Did" }
+        {
+          "key": "A",
+          "text": "Should"
+        },
+        {
+          "key": "B",
+          "text": "Were"
+        },
+        {
+          "key": "C",
+          "text": "Had"
+        },
+        {
+          "key": "D",
+          "text": "Did"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -144,10 +227,22 @@
       "type": "mcq",
       "prompt": "____ our primary supplier to halt shipments unexpectedly, we would activate our backup vendor in Busan.",
       "options": [
-        { "key": "A", "text": "Had" },
-        { "key": "B", "text": "Should" },
-        { "key": "C", "text": "Were" },
-        { "key": "D", "text": "Would" }
+        {
+          "key": "A",
+          "text": "Had"
+        },
+        {
+          "key": "B",
+          "text": "Should"
+        },
+        {
+          "key": "C",
+          "text": "Were"
+        },
+        {
+          "key": "D",
+          "text": "Would"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -161,10 +256,22 @@
       "type": "mcq",
       "prompt": "All workshop fees will be refunded in full ____ cancellation requests are submitted at least 48 hours ahead.",
       "options": [
-        { "key": "A", "text": "unless" },
-        { "key": "B", "text": "provided that" },
-        { "key": "C", "text": "without" },
-        { "key": "D", "text": "otherwise" }
+        {
+          "key": "A",
+          "text": "unless"
+        },
+        {
+          "key": "B",
+          "text": "provided that"
+        },
+        {
+          "key": "C",
+          "text": "without"
+        },
+        {
+          "key": "D",
+          "text": "otherwise"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -178,10 +285,22 @@
       "type": "mcq",
       "prompt": "The construction permit will not be issued ____ the environmental impact report passes final inspection.",
       "options": [
-        { "key": "A", "text": "unless" },
-        { "key": "B", "text": "as long as" },
-        { "key": "C", "text": "in case of" },
-        { "key": "D", "text": "despite" }
+        {
+          "key": "A",
+          "text": "unless"
+        },
+        {
+          "key": "B",
+          "text": "as long as"
+        },
+        {
+          "key": "C",
+          "text": "in case of"
+        },
+        {
+          "key": "D",
+          "text": "despite"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -195,10 +314,22 @@
       "type": "mcq",
       "prompt": "If the software update had been thoroughly tested last Friday, our client portal ____ offline right now.",
       "options": [
-        { "key": "A", "text": "will not be" },
-        { "key": "B", "text": "would not be" },
-        { "key": "C", "text": "would not have been" },
-        { "key": "D", "text": "is not" }
+        {
+          "key": "A",
+          "text": "will not be"
+        },
+        {
+          "key": "B",
+          "text": "would not be"
+        },
+        {
+          "key": "C",
+          "text": "would not have been"
+        },
+        {
+          "key": "D",
+          "text": "is not"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -212,10 +343,22 @@
       "type": "mcq",
       "prompt": "Without the generous sponsorship from Apex Bank, the regional startup summit ____ possible last autumn.",
       "options": [
-        { "key": "A", "text": "will not be" },
-        { "key": "B", "text": "would not be" },
-        { "key": "C", "text": "would not have been" },
-        { "key": "D", "text": "had not been" }
+        {
+          "key": "A",
+          "text": "will not be"
+        },
+        {
+          "key": "B",
+          "text": "would not be"
+        },
+        {
+          "key": "C",
+          "text": "would not have been"
+        },
+        {
+          "key": "D",
+          "text": "had not been"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -229,10 +372,22 @@
       "type": "mcq",
       "prompt": "Employees may work from home two days a week ____ their core project deliverables remain on track.",
       "options": [
-        { "key": "A", "text": "as long as" },
-        { "key": "B", "text": "unless" },
-        { "key": "C", "text": "even if" },
-        { "key": "D", "text": "despite" }
+        {
+          "key": "A",
+          "text": "as long as"
+        },
+        {
+          "key": "B",
+          "text": "unless"
+        },
+        {
+          "key": "C",
+          "text": "even if"
+        },
+        {
+          "key": "D",
+          "text": "despite"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -246,10 +401,22 @@
       "type": "mcq",
       "prompt": "If the executive committee ____ our proposal tomorrow, we will begin recruiting immediately.",
       "options": [
-        { "key": "A", "text": "will approve" },
-        { "key": "B", "text": "approves" },
-        { "key": "C", "text": "approved" },
-        { "key": "D", "text": "had approved" }
+        {
+          "key": "A",
+          "text": "will approve"
+        },
+        {
+          "key": "B",
+          "text": "approves"
+        },
+        {
+          "key": "C",
+          "text": "approved"
+        },
+        {
+          "key": "D",
+          "text": "had approved"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -264,7 +431,9 @@
       "prompt": "Should the courier ____ after 6:00 p.m., please leave the parcel with the evening security officer.",
       "baseWord": "arrive",
       "correctAnswer": "arrive",
-      "acceptedAnswers": ["arrive"],
+      "acceptedAnswers": [
+        "arrive"
+      ],
       "explanation": {
         "signalVi": "Đảo ngữ Loại 1 bắt đầu bằng 'Should + the courier + ____'.",
         "formulaAndEliminationVi": "Sau 'Should' luôn dùng động từ nguyên mẫu không 's' → 'arrive'.",
@@ -277,7 +446,9 @@
       "prompt": "Had the accounting firm ____ the discrepancy sooner, the company would have saved thousands in penalties.",
       "baseWord": "detect",
       "correctAnswer": "detected",
-      "acceptedAnswers": ["detected"],
+      "acceptedAnswers": [
+        "detected"
+      ],
       "explanation": {
         "signalVi": "Đảo ngữ Loại 3: 'Had + S + ____, S + would have saved'.",
         "formulaAndEliminationVi": "Cấu trúc 'Had + S + V3/ed' → điền 'detected'.",
@@ -289,10 +460,22 @@
       "type": "error-correction",
       "prompt": "[A] Should the quarterly report [B] contains any inaccurate figures, [C] please alert the audit [D] team immediately.",
       "options": [
-        { "key": "A", "text": "Should the quarterly report" },
-        { "key": "B", "text": "contains" },
-        { "key": "C", "text": "please alert" },
-        { "key": "D", "text": "team immediately" }
+        {
+          "key": "A",
+          "text": "Should the quarterly report"
+        },
+        {
+          "key": "B",
+          "text": "contains"
+        },
+        {
+          "key": "C",
+          "text": "please alert"
+        },
+        {
+          "key": "D",
+          "text": "team immediately"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "contain",
@@ -307,10 +490,22 @@
       "type": "error-correction",
       "prompt": "Unless the supplier [A] does not guarantee [B] on-time delivery, [C] we will have to seek [D] an alternative partner.",
       "options": [
-        { "key": "A", "text": "does not guarantee" },
-        { "key": "B", "text": "on-time delivery" },
-        { "key": "C", "text": "we will have to seek" },
-        { "key": "D", "text": "an alternative partner" }
+        {
+          "key": "A",
+          "text": "does not guarantee"
+        },
+        {
+          "key": "B",
+          "text": "on-time delivery"
+        },
+        {
+          "key": "C",
+          "text": "we will have to seek"
+        },
+        {
+          "key": "D",
+          "text": "an alternative partner"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "guarantees",
@@ -320,5 +515,12 @@
         "translationVi": "Trừ khi nhà cung cấp đảm bảo giao hàng đúng hạn, chúng tôi sẽ phải tìm một đối tác thay thế."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Nâng cao • Đa kỳ thi"
 }

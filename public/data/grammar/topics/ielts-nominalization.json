@@ -1,0 +1,474 @@
+{
+  "id": "ielts-nominalization",
+  "order": 20,
+  "title": "Danh từ hóa (Nominalization) trong Writing & Reading",
+  "subtitle": "Biến động từ và tính từ thành cụm danh từ học thuật cô đọng — kỹ năng cốt lõi nâng Band Writing và giải mã Paraphrasing trong Reading",
+  "track": "ielts",
+  "examTags": [
+    "IELTS"
+  ],
+  "importanceLabel": "IELTS Writing & Reading",
+  "level": "intermediate",
+  "levelLabel": "Band 6.5–7.5",
+  "ieltsBandLabel": "Band 6.5–7.5",
+  "estimatedMinutes": 18,
+  "tags": [
+    "Nominalization",
+    "Paraphrasing",
+    "IELTS Writing",
+    "IELTS Reading"
+  ],
+  "summaryVi": "**Danh từ hóa (Nominalization)** là quá trình chuyển động từ (VD: *consume → consumption*) hoặc tính từ (VD: *scarce → scarcity*) thành cụm danh từ trung tâm. Trong IELTS Writing, kỹ thuật này giúp loại bỏ đại từ nhân xưng rườm rà ('people / we / they') và tạo câu súc tích mang sắc thái học thuật Band 7.5+. Trong IELTS Reading, 70% câu hỏi Paraphrase đổi mệnh đề động từ trong bài đọc thành cụm danh từ trong câu hỏi (và ngược lại).",
+  "keyTakeaways": [
+    "Công thức lõi: **The + [Danh từ hóa] + of + [Tân ngữ]** hoặc **[Tính từ] + [Danh từ hóa]** làm Chủ ngữ / Tân ngữ.",
+    "Hậu tố danh từ hóa học thuật phổ biến: **-tion/-sion** (adoption, expansion), **-ment** (implementation), **-ity/-ty** (scarcity, affordability), **-ance/-ence** (reliance, emergence).",
+    "Khi cụm danh từ hóa làm chủ ngữ dài (VD: *The introduction of stricter laws*), động từ chính luôn chia theo **DANH TỪ TRUNG TÂM đứng trước 'of'** (*The introduction → has*).",
+    "Kết hợp cụm danh từ hóa với động từ học thuật chỉ quan hệ nhân–quả (*trigger, accelerate, exacerbate, alleviate, stem from*) để nâng đồng thời GRA và Lexical Resource."
+  ],
+  "formulaTables": [
+    {
+      "title": "Bảng chuyển đổi Động từ / Tính từ → Cụm Danh từ hóa học thuật",
+      "headers": [
+        "Gốc Động từ / Tính từ",
+        "Danh từ hóa chuẩn",
+        "Cụm học thuật (Collocation)",
+        "Ứng dụng Reading / Writing"
+      ],
+      "rows": [
+        [
+          "fail (v) / poor (adj)",
+          "**failure / inadequacy**",
+          "**the failure** to regulate / **inadequate** funding",
+          "Nén mệnh đề 'because authorities failed to...'"
+        ],
+        [
+          "expand (v) / rapid (adj)",
+          "**expansion / proliferation**",
+          "**the rapid proliferation** of social media",
+          "Paraphrase 'social media grew very fast'"
+        ],
+        [
+          "rely on (v) / heavy (adj)",
+          "**reliance / dependence**",
+          "**heavy reliance on** fossil fuels",
+          "Chuyển 'countries rely heavily on oil' thành chủ ngữ"
+        ],
+        [
+          "scarce (adj) / afford (v)",
+          "**scarcity / affordability**",
+          "**water scarcity** / **housing affordability**",
+          "Cô đọng ý phức tạp trong 2–3 từ"
+        ]
+      ]
+    },
+    {
+      "title": "So sánh nâng cấp câu: Band 5.5 vs. Band 7.5+",
+      "headers": [
+        "Band 5.5 (Nhiều mệnh đề động từ rườm rà)",
+        "Band 7.5+ (Danh từ hóa học thuật cô đọng)",
+        "Kỹ thuật nâng cấp GRA"
+      ],
+      "rows": [
+        [
+          "People consume too much sugar, and this makes more people obese.",
+          "**Excessive sugar consumption** is a primary driver of rising obesity rates.",
+          "Đổi 'consume too much' → cụm danh từ chủ ngữ"
+        ],
+        [
+          "When cities grow too fast, housing becomes very expensive.",
+          "**Rapid urban expansion** frequently exacerbates **housing unaffordability**.",
+          "Nén 2 mệnh đề thành 1 câu học thuật giàu từ vựng"
+        ],
+        [
+          "Because the government invested poorly in rail, traffic got worse.",
+          "**Chronic underinvestment** in rail infrastructure resulted in **worsening congestion**.",
+          "Thay 'Because S+V' bằng Cụm Danh từ + 'resulted in'"
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "The + [N-tion / N-ment] + of + [N số nhiều] + V",
+      "rule": "Động từ chia theo danh từ ĐẦU CỤM (trước 'of'), KHÔNG chia theo danh từ số nhiều phía sau.",
+      "example": "**The adoption** of digital tools **has** transformed teaching."
+    },
+    {
+      "signal": "Despite + [Cụm danh từ hóa]",
+      "rule": "Biến 'Although S+V' thành 'Despite + Adj + N' để đa dạng cấu trúc.",
+      "example": "**Despite substantial investment**, rural clinics remain understaffed."
+    },
+    {
+      "signal": "S (Nominalized) + lead to / stem from + O (Nominalized)",
+      "rule": "Cấu trúc nhân–quả học thuật không cần lặp lại 'because / so'.",
+      "example": "**Prolonged unemployment** often **leads to** social alienation."
+    },
+    {
+      "signal": "Paraphrase trong IELTS Reading",
+      "rule": "Thấy động từ trong bài ('emitted more carbon') → tìm danh từ tương ứng ở câu hỏi ('higher carbon emissions').",
+      "example": "decided to relocate → the decision to relocate."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "Chia động từ sai theo danh từ đứng gần nhất trong cụm danh từ hóa dài",
+      "wrongExample": "The implementation of stricter traffic regulations have lowered accident rates.",
+      "correctExample": "The implementation of stricter traffic regulations has lowered accident rates.",
+      "explanationVi": "Danh từ trung tâm làm chủ ngữ là 'The implementation' (số ít), còn 'of stricter traffic regulations' chỉ là cụm giới từ bổ nghĩa → chia **has**."
+    },
+    {
+      "title": "Dùng động từ nguyên mẫu hoặc mệnh đề lửng ở vị trí danh từ hóa",
+      "wrongExample": "The rapidly grow of e-commerce has reshaped retail.",
+      "correctExample": "The rapid growth of e-commerce has reshaped retail.",
+      "explanationVi": "Sau 'The' và trước 'of' bắt buộc phải là **Tính từ + Danh từ** (rapid growth), không dùng 'trạng từ + động từ' (rapidly grow)."
+    },
+    {
+      "title": "Lạm dụng danh từ hóa khiến câu nặng nề, thiếu động từ chính",
+      "wrongExample": "The expansion of public transport and the reduction of private car usage in megacities.",
+      "correctExample": "The expansion of public transport encourages the reduction of private car usage in megacities.",
+      "explanationVi": "Cụm danh từ hóa dài dễ đánh lừa cảm giác đã đủ câu — luôn kiểm tra câu có ít nhất MỘT động từ chia thì chính (encourages)."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "**The widespread adoption** of remote working models has prompted **a fundamental reassessment** of commercial office space.",
+      "vi": "Việc áp dụng rộng rãi các mô hình làm việc từ xa đã thúc đẩy sự đánh giá lại căn bản đối với không gian văn phòng thương mại.",
+      "noteVi": "Hai cụm danh từ hóa liên kết bằng động từ mạnh 'has prompted' chuẩn Band 8.0."
+    },
+    {
+      "en": "**Over-reliance on** automated translation tools may hinder **the acquisition** of nuanced grammatical competence.",
+      "vi": "Sự phụ thuộc quá mức vào các công cụ dịch tự động có thể cản trở việc tiếp thu năng lực ngữ pháp tinh tế.",
+      "noteVi": "Paraphrase hoàn hảo cho ý 'If learners rely too much on translation apps, they cannot learn grammar well'."
+    },
+    {
+      "en": "**The gradual depletion** of freshwater reserves poses an acute threat to **agricultural productivity** in arid regions.",
+      "vi": "Sự cạn kiệt dần các nguồn dự trữ nước ngọt đặt ra mối đe dọa nghiêm trọng đối với năng suất nông nghiệp ở các vùng khô hạn.",
+      "noteVi": "Mẫu câu chuẩn học thuật dùng trong các đề IELTS về Môi trường & Tài nguyên."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ielts-nom-1",
+      "type": "mcq",
+      "prompt": "The rapid ____ of artificial intelligence in healthcare has improved diagnostic accuracy.",
+      "options": [
+        {
+          "key": "A",
+          "text": "integrate"
+        },
+        {
+          "key": "B",
+          "text": "integrated"
+        },
+        {
+          "key": "C",
+          "text": "integration"
+        },
+        {
+          "key": "D",
+          "text": "integrating"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc danh từ hóa 'The + Adj + ____ + of + N'.",
+        "formulaAndEliminationVi": "Sau tính từ 'rapid' và trước 'of' cần Danh từ trừu tượng → **C (integration)**.",
+        "translationVi": "Việc tích hợp nhanh chóng trí tuệ nhân tạo trong y tế đã cải thiện độ chính xác chẩn đoán."
+      }
+    },
+    {
+      "id": "ielts-nom-2",
+      "type": "mcq",
+      "prompt": "The introduction of congestion charges across major European capitals ____ significantly curtailed peak-hour emissions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "have"
+        },
+        {
+          "key": "B",
+          "text": "has"
+        },
+        {
+          "key": "C",
+          "text": "were"
+        },
+        {
+          "key": "D",
+          "text": "are"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Chủ ngữ là cụm danh từ hóa 'The introduction of congestion charges...'",
+        "formulaAndEliminationVi": "Danh từ trung tâm là **The introduction** (số ít) → chia **has** (+ curtailed).",
+        "translationVi": "Việc áp dụng phí tắc nghẽn tại các thủ đô lớn ở châu Âu đã cắt giảm đáng kể khí thải giờ cao điểm."
+      }
+    },
+    {
+      "id": "ielts-nom-3",
+      "type": "mcq",
+      "prompt": "Which option is the strongest Band 7.5+ nominalized paraphrase of: 'When people cut down too many forests, many species lose their homes.'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "People cutting down forests makes animals lose homes."
+        },
+        {
+          "key": "B",
+          "text": "Extensive deforestation directly accelerates habitat loss for numerous species."
+        },
+        {
+          "key": "C",
+          "text": "Because forests are cut down too much, so many species have no homes."
+        },
+        {
+          "key": "D",
+          "text": "The cut down of forests causes species to lose homes."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Chọn câu biến đổi hoàn chỉnh động từ thành cụm danh từ học thuật ('cut down forests' → 'deforestation'; 'lose homes' → 'habitat loss').",
+        "formulaAndEliminationVi": "**B** dùng 2 cụm danh từ hóa chuẩn xác kết hợp động từ học thuật 'accelerates'. A còn văn nói; C thừa 'so'; D sai từ loại 'cut down'.",
+        "translationVi": "Nạn phá rừng trên diện rộng trực tiếp đẩy nhanh tình trạng mất môi trường sống của nhiều loài."
+      }
+    },
+    {
+      "id": "ielts-nom-4",
+      "type": "mcq",
+      "prompt": "Chronic ____ in rural broadband networks continues to widen the digital divide between regions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "underinvest"
+        },
+        {
+          "key": "B",
+          "text": "underinvesting"
+        },
+        {
+          "key": "C",
+          "text": "underinvestment"
+        },
+        {
+          "key": "D",
+          "text": "underinvested"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Sau tính từ 'Chronic' làm chủ ngữ trước động từ số ít 'continues'.",
+        "formulaAndEliminationVi": "Cần danh từ hóa **underinvestment** (tình trạng đầu tư dưới mức cần thiết).",
+        "translationVi": "Tình trạng đầu tư thiếu hụt kéo dài vào mạng băng thông rộng nông thôn tiếp tục nới rộng khoảng cách số giữa các vùng."
+      }
+    },
+    {
+      "id": "ielts-nom-5",
+      "type": "mcq",
+      "prompt": "____ on single-crop agriculture leaves developing economies highly vulnerable to climate shocks.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Heavy reliance"
+        },
+        {
+          "key": "B",
+          "text": "Heavily rely"
+        },
+        {
+          "key": "C",
+          "text": "Rely heavily"
+        },
+        {
+          "key": "D",
+          "text": "Being relied heavily"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Trước giới từ 'on' và động từ số ít 'leaves' cần Cụm danh từ hóa.",
+        "formulaAndEliminationVi": "**Heavy reliance (on ...)** là cụm danh từ học thuật chuẩn xác và ngắn gọn nhất.",
+        "translationVi": "Sự phụ thuộc nặng nề vào nông nghiệp độc canh khiến các nền kinh tế đang phát triển rất dễ tổn thương trước cú sốc khí hậu."
+      }
+    },
+    {
+      "id": "ielts-nom-6",
+      "type": "mcq",
+      "prompt": "In IELTS Reading, the passage states: 'Researchers failed to replicate the original findings.' Which phrase best paraphrases this in a summary?",
+      "options": [
+        {
+          "key": "A",
+          "text": "the successful reproduction of initial data"
+        },
+        {
+          "key": "B",
+          "text": "the inability to reproduce the initial results"
+        },
+        {
+          "key": "C",
+          "text": "the researchers who found original copies"
+        },
+        {
+          "key": "D",
+          "text": "the failure of original researchers to study"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Kỹ năng giải mã Paraphrase danh từ hóa trong IELTS Reading: 'failed to replicate' ↔ 'inability to reproduce'.",
+        "formulaAndEliminationVi": "**B** chuyển chính xác động từ 'failed to replicate' thành danh từ hóa **inability to reproduce** và 'findings' → 'results'.",
+        "translationVi": "Sự không thể tái lập lại các kết quả ban đầu."
+      }
+    },
+    {
+      "id": "ielts-nom-7",
+      "type": "mcq",
+      "prompt": "Despite the ____ of flexible working policies, many firms still assess staff based on physical presence.",
+      "options": [
+        {
+          "key": "A",
+          "text": "emerge"
+        },
+        {
+          "key": "B",
+          "text": "emergent"
+        },
+        {
+          "key": "C",
+          "text": "emergence"
+        },
+        {
+          "key": "D",
+          "text": "emerging"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc 'Despite the ____ of + N'.",
+        "formulaAndEliminationVi": "Cần danh từ **emergence** (sự xuất hiện/trỗi dậy) sau mạo từ 'the'.",
+        "translationVi": "Bất chấp sự xuất hiện của các chính sách làm việc linh hoạt, nhiều công ty vẫn đánh giá nhân viên dựa trên sự có mặt tại văn phòng."
+      }
+    },
+    {
+      "id": "ielts-nom-8",
+      "type": "mcq",
+      "prompt": "Rising housing ____ has forced a large share of young professionals to commute from outer suburbs.",
+      "options": [
+        {
+          "key": "A",
+          "text": "unaffordable"
+        },
+        {
+          "key": "B",
+          "text": "unaffordability"
+        },
+        {
+          "key": "C",
+          "text": "affordably"
+        },
+        {
+          "key": "D",
+          "text": "afford"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Tính từ 'Rising' + danh từ ghép 'housing ____' làm chủ ngữ cho 'has forced'.",
+        "formulaAndEliminationVi": "Danh từ hóa tính từ 'unaffordable' thành **unaffordability** (tình trạng vượt quá khả năng chi trả).",
+        "translationVi": "Tình trạng nhà ở ngày càng vượt quá khả năng chi trả đã buộc phần lớn người đi làm trẻ phải di chuyển từ ngoại ô."
+      }
+    },
+    {
+      "id": "ielts-nom-9",
+      "type": "fill-blank",
+      "prompt": "The gradual ____ of traditional crafts stems largely from competition with mass-produced imports.",
+      "baseWord": "decline",
+      "correctAnswer": "decline",
+      "acceptedAnswers": [
+        "decline"
+      ],
+      "explanation": {
+        "signalVi": "Cấu trúc 'The + Adj + ____ + of + N'.",
+        "formulaAndEliminationVi": "Điền danh từ **decline** (sự suy tàn) để hòa hợp với động từ số ít 'stems'.",
+        "translationVi": "Sự suy tàn dần của các nghề thủ công truyền thống phần lớn bắt nguồn từ sự cạnh tranh với hàng nhập khẩu sản xuất hàng loạt."
+      }
+    },
+    {
+      "id": "ielts-nom-10",
+      "type": "fill-blank",
+      "prompt": "Effective ____ of coastal wetlands plays a pivotal role in buffering cities against storm surges.",
+      "baseWord": "preserve",
+      "correctAnswer": "preservation",
+      "acceptedAnswers": [
+        "preservation"
+      ],
+      "explanation": {
+        "signalVi": "Sau tính từ 'Effective' và trước 'of' cần Danh từ hóa của 'preserve'.",
+        "formulaAndEliminationVi": "Danh từ hóa 'preserve' → **preservation** (sự bảo tồn).",
+        "translationVi": "Việc bảo tồn hiệu quả các vùng đất ngập nước ven biển đóng vai trò then chốt trong việc che chắn đô thị trước triều cường."
+      }
+    },
+    {
+      "id": "ielts-nom-11",
+      "type": "error-correction",
+      "prompt": "[A] The rapid expand [B] of budget airlines [C] has transformed [D] short-haul travel across Europe.",
+      "options": [
+        {
+          "key": "A",
+          "text": "The rapid expand"
+        },
+        {
+          "key": "B",
+          "text": "of budget airlines"
+        },
+        {
+          "key": "C",
+          "text": "has transformed"
+        },
+        {
+          "key": "D",
+          "text": "short-haul travel"
+        }
+      ],
+      "correctAnswer": "A",
+      "correctionText": "The rapid expansion",
+      "explanation": {
+        "signalVi": "Sau 'The rapid' đang dùng động từ 'expand' thay vì danh từ hóa.",
+        "formulaAndEliminationVi": "Chuyển động từ thành danh từ hóa → sửa **[A]** thành **The rapid expansion**.",
+        "translationVi": "Sự mở rộng nhanh chóng của các hãng hàng không giá rẻ đã thay đổi hoàn toàn du lịch chặng ngắn khắp châu Âu."
+      }
+    },
+    {
+      "id": "ielts-nom-12",
+      "type": "error-correction",
+      "prompt": "The widespread [A] deployment of [B] renewable microgrids [C] have enhanced [D] energy resilience in remote villages.",
+      "options": [
+        {
+          "key": "A",
+          "text": "deployment of"
+        },
+        {
+          "key": "B",
+          "text": "renewable microgrids"
+        },
+        {
+          "key": "C",
+          "text": "have enhanced"
+        },
+        {
+          "key": "D",
+          "text": "energy resilience"
+        }
+      ],
+      "correctAnswer": "C",
+      "correctionText": "has enhanced",
+      "explanation": {
+        "signalVi": "Chủ ngữ chính của cụm danh từ hóa là 'The widespread deployment' (số ít), không phải 'microgrids'.",
+        "formulaAndEliminationVi": "Chia động từ theo danh từ trung tâm số ít → sửa **[C]** thành **has enhanced**.",
+        "translationVi": "Việc triển khai rộng rãi các lưới điện siêu nhỏ tái tạo đã nâng cao khả năng chống chịu năng lượng ở các ngôi làng hẻo lánh."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

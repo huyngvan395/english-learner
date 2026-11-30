@@ -1,0 +1,471 @@
+{
+  "id": "ielts-task1-trend-language",
+  "order": 22,
+  "title": "Ngôn ngữ mô tả xu hướng, số liệu & So sánh nâng cao (Task 1)",
+  "subtitle": "Chuyển đổi linh hoạt V+Adv ↔ Adj+N, chuẩn giới từ (to/by/of/at) và ghi điểm Band 7.5 với respectively, compared with, account for, twofold/threefold",
+  "track": "ielts",
+  "examTags": [
+    "IELTS"
+  ],
+  "importanceLabel": "IELTS Writing Task 1",
+  "level": "basic",
+  "levelLabel": "Band 6.0–7.5",
+  "ieltsBandLabel": "Band 6.0–7.5",
+  "estimatedMinutes": 18,
+  "tags": [
+    "IELTS Task 1",
+    "Respectively",
+    "So sánh bội số",
+    "Giới từ số liệu"
+  ],
+  "summaryVi": "Để đạt Band 7.0+ ở IELTS Writing Task 1, thí sinh cần kết hợp linh hoạt 3 nhóm cấu trúc: (1) biến hóa giữa **Động từ + Trạng từ** và **Danh từ hóa xu hướng**, (2) dùng chính xác tuyệt đối 4 giới từ số liệu (**to / by / of / at**), và (3) gộp so sánh đa đối tượng gọn gàng bằng **respectively**, **compared with**, **while/whereas** và **so sánh bội số (twofold / threefold / twice as high as)**.",
+  "keyTakeaways": [
+    "Giới từ **to** chỉ mốc đạt tới (*rose to 50%*), **by** chỉ mức chênh lệch sau động từ (*rose by 20%*), còn **of** chỉ mức chênh lệch sau danh từ (*a rise of 20%*).",
+    "Dùng **respectively** (tương ứng) ở cuối câu để báo cáo 2–3 con số song song gọn gàng, tránh viết thành nhiều câu đơn.",
+    "Cấu trúc **compared with / as opposed to + N** giúp đối chiếu 2 nhóm số liệu ngay trong một câu cực kỳ tự nhiên.",
+    "Các động từ xu hướng (*rise, fall, soar, plummet, fluctuate*) là NỘI ĐỘNG TỪ — tuyệt đối không chia bị động (KHÔNG viết *was increased* / *was risen*)."
+  ],
+  "formulaTables": [
+    {
+      "title": "Bảng công thức cốt lõi cho IELTS Writing Task 1",
+      "headers": [
+        "Kỹ thuật",
+        "Công thức chuẩn",
+        "Ví dụ Task 1"
+      ],
+      "rows": [
+        [
+          "V + Adv ↔ Adj + N",
+          "S + **V + Adv** ↔ Time/Place + **saw/witnessed** + a/an **Adj + N** + in S",
+          "Solar output **rose sharply** ↔ The decade **witnessed a sharp rise** in solar output."
+        ],
+        [
+          "Giới từ số liệu",
+          "rose **to** [đích] | rose **by** [chênh] | a rise **of** [chênh] | peaked **at** [đỉnh]",
+          "Sales rose **by** 10% **to** $5M, with a peak **of** $5.5M **at** year-end."
+        ],
+        [
+          "Gộp số liệu",
+          "A and B stood at **X and Y, respectively**.",
+          "Coal and gas **accounted for** 35% and 28% of power**, respectively**."
+        ],
+        [
+          "So sánh bội số & đối chiếu",
+          "**twofold / threefold** increase | **twice as high as** | **compared with** + N",
+          "Urban spending was **twice as high as** rural expenditure, **compared with** a narrow gap in 1990."
+        ]
+      ]
+    },
+    {
+      "title": "So sánh nâng cấp câu: Band 5.5 vs. Band 7.5+",
+      "headers": [
+        "Band 5.5 (Liệt kê rời rạc, lặp động từ)",
+        "Band 7.5+ (Gộp số liệu & So sánh tinh tế)",
+        "Kỹ thuật nâng cấp GRA"
+      ],
+      "rows": [
+        [
+          "France had 40% solar power. Germany had 25% solar power.",
+          "Solar power **accounted for** 40% and 25% of output in France and Germany**, respectively**.",
+          "Gộp 2 câu bằng 'accounted for' + 'respectively'"
+        ],
+        [
+          "Car sales went up from 100 to 300. Bike sales only went up a little.",
+          "Car sales experienced a **threefold increase** to 300, **whereas** bicycle figures edged up only marginally.",
+          "Dùng 'threefold increase' + đối lập 'whereas'"
+        ],
+        [
+          "Internet users in cities were 80%. In the countryside it was 40%.",
+          "Urban internet penetration stood at 80%, **twice as high as** the rural figure of 40%.",
+          "Dùng so sánh bội số 'twice as high as'"
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "V (fell/rose) + ___ + [mức chênh]",
+      "rule": "Dùng **by** sau động từ để nêu mức tăng/giảm thêm bao nhiêu.",
+      "example": "Emissions fell **by** 18%."
+    },
+    {
+      "signal": "a/an (fall/rise/drop) + ___ + [mức chênh]",
+      "rule": "Dùng **of** sau danh từ xu hướng để nêu mức chênh lệch.",
+      "example": "There was a drop **of** 18%."
+    },
+    {
+      "signal": "A and B ... X and Y, ___",
+      "rule": "Dùng **respectively** sau dấu phẩy khi ghép 2 cặp đối tượng–số liệu theo đúng thứ tự.",
+      "example": "Japan and Korea recorded 62% and 58%, **respectively**."
+    },
+    {
+      "signal": "twice / three times + as + Adj + as",
+      "rule": "Không dùng dạng so sánh hơn (-er / more) sau twice/three times.",
+      "example": "**twice as high as** (KHÔNG viết 'twice higher than')."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "Chia bị động cho nội động từ xu hướng (was risen / was increased)",
+      "wrongExample": "The proportion of female engineers was increased steadily between 2010 and 2020.",
+      "correctExample": "The proportion of female engineers increased steadily between 2010 and 2020.",
+      "explanationVi": "Các động từ mô tả biến động số liệu (rise, increase, fall, decline, soar) luôn chia ở thể chủ động trong Task 1."
+    },
+    {
+      "title": "Dùng nhầm 'by' sau danh từ xu hướng (a rise by 20%)",
+      "wrongExample": "The chart shows a twofold rise by 40% in online grocery orders.",
+      "correctExample": "The chart shows a rise of 40% in online grocery orders.",
+      "explanationVi": "Sau danh từ 'a rise / an increase / a decline', bắt buộc dùng giới từ **of** (KHÔNG dùng 'by'); đồng thời không ghép thừa 'twofold' (gấp đôi = +100%) với '40%'."
+    },
+    {
+      "title": "Dùng sai 'comparing with' thay vì 'compared with'",
+      "wrongExample": "Average tuition in the UK is high, comparing with Germany.",
+      "correctExample": "Average tuition in the UK is high compared with that in Germany.",
+      "explanationVi": "Cụm giới từ phân từ mang nghĩa bị động ('khi được so sánh với') phải là **compared with / compared to** (V-ed), và cần 'that' để so sánh cân xứng."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "In 2018, manufacturing and agriculture **accounted for** 34% and 19% of regional GDP**, respectively**, **compared with** 48% and 27% two decades earlier.",
+      "vi": "Năm 2018, sản xuất và nông nghiệp chiếm lần lượt 34% và 19% GDP khu vực, so với mức 48% và 27% hai thập kỷ trước đó.",
+      "noteVi": "Một câu duy nhất tổng hợp gọn 4 con số theo chuẩn Band 8.0 Task 1."
+    },
+    {
+      "en": "Between 2005 and 2015, household broadband access **underwent a threefold surge**, climbing from 25% **to** 75%.",
+      "vi": "Từ năm 2005 đến 2015, tỷ lệ hộ gia đình có băng thông rộng đã tăng gấp ba lần, leo từ 25% lên 75%.",
+      "noteVi": "Kết hợp 'underwent a threefold surge' và cụm phân từ ', climbing from... to...'."
+    },
+    {
+      "en": "While petrol consumption **peaked at** 12 million litres in 2014, diesel usage **remained relatively stable at** roughly half that level.",
+      "vi": "Trong khi lượng tiêu thụ xăng đạt đỉnh 12 triệu lít vào năm 2014, lượng dầu diesel duy trì tương đối ổn định ở khoảng một nửa mức đó.",
+      "noteVi": "Sử dụng chính xác giới từ 'at' với 'peaked at' và 'remained stable at'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ielts-t1-1",
+      "type": "mcq",
+      "prompt": "Between 2010 and 2018, annual tourist arrivals climbed from 1.2 million ____ 2.8 million.",
+      "options": [
+        {
+          "key": "A",
+          "text": "at"
+        },
+        {
+          "key": "B",
+          "text": "by"
+        },
+        {
+          "key": "C",
+          "text": "to"
+        },
+        {
+          "key": "D",
+          "text": "of"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc 'from X ____ Y' chỉ điểm đến.",
+        "formulaAndEliminationVi": "Dùng **to** để chỉ mốc số liệu đạt tới (lên tới 2,8 triệu).",
+        "translationVi": "Từ năm 2010 đến 2018, lượng khách du lịch hằng năm tăng từ 1,2 triệu lên 2,8 triệu."
+      }
+    },
+    {
+      "id": "ielts-t1-2",
+      "type": "mcq",
+      "prompt": "Over the five-year span, there was a sharp decline ____ 35% in printed newspaper circulation.",
+      "options": [
+        {
+          "key": "A",
+          "text": "by"
+        },
+        {
+          "key": "B",
+          "text": "of"
+        },
+        {
+          "key": "C",
+          "text": "at"
+        },
+        {
+          "key": "D",
+          "text": "to"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Sau cụm danh từ 'a sharp decline' + mức chênh lệch 35%.",
+        "formulaAndEliminationVi": "Sau danh từ xu hướng luôn dùng **of** (không dùng 'by').",
+        "translationVi": "Trong giai đoạn năm năm, lượng phát hành báo in giảm mạnh 35%."
+      }
+    },
+    {
+      "id": "ielts-t1-3",
+      "type": "mcq",
+      "prompt": "Solar and wind energy ____ 24% and 18% of national electricity output in 2022, respectively.",
+      "options": [
+        {
+          "key": "A",
+          "text": "accounted for"
+        },
+        {
+          "key": "B",
+          "text": "accounted of"
+        },
+        {
+          "key": "C",
+          "text": "consisted"
+        },
+        {
+          "key": "D",
+          "text": "were accounted"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Cần cụm động từ mang nghĩa 'chiếm tỷ trọng bao nhiêu phần trăm'.",
+        "formulaAndEliminationVi": "**account for + %** là cụm cố định chuẩn Task 1.",
+        "translationVi": "Năng lượng mặt trời và gió lần lượt chiếm 24% và 18% sản lượng điện quốc gia năm 2022."
+      }
+    },
+    {
+      "id": "ielts-t1-4",
+      "type": "mcq",
+      "prompt": "Car ownership in the capital peaked ____ 620 vehicles per 1,000 residents in 2019.",
+      "options": [
+        {
+          "key": "A",
+          "text": "to"
+        },
+        {
+          "key": "B",
+          "text": "on"
+        },
+        {
+          "key": "C",
+          "text": "at"
+        },
+        {
+          "key": "D",
+          "text": "by"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Động từ 'peaked' chỉ mốc cố định cao nhất.",
+        "formulaAndEliminationVi": "**peak at + số liệu** luôn đi với giới từ **at**.",
+        "translationVi": "Tỷ lệ sở hữu ô tô tại thủ đô đạt đỉnh ở mức 620 xe trên 1.000 cư dân vào năm 2019."
+      }
+    },
+    {
+      "id": "ielts-t1-5",
+      "type": "mcq",
+      "prompt": "Spending on housing and food stood at 32% and 18% of monthly income, ____.",
+      "options": [
+        {
+          "key": "A",
+          "text": "accordingly"
+        },
+        {
+          "key": "B",
+          "text": "respectively"
+        },
+        {
+          "key": "C",
+          "text": "consequently"
+        },
+        {
+          "key": "D",
+          "text": "separately"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Liệt kê 2 hạng mục (housing and food) tương ứng với 2 số liệu (32% and 18%) theo đúng thứ tự.",
+        "formulaAndEliminationVi": "Dùng trạng từ **respectively** (lần lượt / tương ứng) ở cuối câu.",
+        "translationVi": "Chi tiêu cho nhà ở và thực phẩm đứng ở mức lần lượt là 32% và 18% thu nhập hằng tháng."
+      }
+    },
+    {
+      "id": "ielts-t1-6",
+      "type": "mcq",
+      "prompt": "Water consumption in agriculture dropped ____ nearly a quarter after drip irrigation was adopted.",
+      "options": [
+        {
+          "key": "A",
+          "text": "of"
+        },
+        {
+          "key": "B",
+          "text": "at"
+        },
+        {
+          "key": "C",
+          "text": "by"
+        },
+        {
+          "key": "D",
+          "text": "for"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Động từ 'dropped' + khoảng chênh lệch 'nearly a quarter'.",
+        "formulaAndEliminationVi": "Sau ĐỘNG TỪ chỉ xu hướng dùng **by** để nêu mức giảm đi bao nhiêu.",
+        "translationVi": "Lượng nước tiêu thụ trong nông nghiệp giảm đi gần một phần tư sau khi tưới nhỏ giọt được áp dụng."
+      }
+    },
+    {
+      "id": "ielts-t1-7",
+      "type": "mcq",
+      "prompt": "____ with 2005 figures, the number of electric buses in service had undergone a threefold increase by 2020.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Comparing"
+        },
+        {
+          "key": "B",
+          "text": "Compared"
+        },
+        {
+          "key": "C",
+          "text": "Compare"
+        },
+        {
+          "key": "D",
+          "text": "Having compared"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Cụm phân từ mở đầu mang nghĩa bị động 'Khi được so sánh với số liệu năm 2005'.",
+        "formulaAndEliminationVi": "Dùng **Compared with** (V-ed). Loại A ('Comparing' sai chủ thể thực hiện).",
+        "translationVi": "So với số liệu năm 2005, số lượng xe buýt điện đang vận hành đã tăng gấp ba lần vào năm 2020."
+      }
+    },
+    {
+      "id": "ielts-t1-8",
+      "type": "mcq",
+      "prompt": "Which sentence best paraphrases: 'In 2020, Country A produced 60 tons of wheat, and Country B produced 20 tons.'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In 2020, wheat output in Country A was three times higher than Country B."
+        },
+        {
+          "key": "B",
+          "text": "In 2020, Country A’s wheat output stood at 60 tons, three times as high as that of Country B."
+        },
+        {
+          "key": "C",
+          "text": "In 2020, Country A was produced 60 tons, comparing with 20 tons in Country B."
+        },
+        {
+          "key": "D",
+          "text": "In 2020, Country A had a threefold fall of 20 tons compared with Country B."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Chọn câu dùng đúng cấu trúc so sánh bội số và đối chiếu cân xứng.",
+        "formulaAndEliminationVi": "**B** chuẩn ngữ pháp 100%: dùng 'stood at 60 tons' + 'three times as high as that of Country B'. A so sánh khập khiễng 'output' với 'Country B'; C sai bị động & 'comparing'; D sai nghĩa.",
+        "translationVi": "Năm 2020, sản lượng lúa mì của Quốc gia A đứng ở mức 60 tấn, cao gấp ba lần so với Quốc gia B."
+      }
+    },
+    {
+      "id": "ielts-t1-9",
+      "type": "fill-blank",
+      "prompt": "In 2000, the unemployment rate ____ at 4.5%, the lowest level recorded over the twenty-year period.",
+      "baseWord": "stand",
+      "correctAnswer": "stood",
+      "acceptedAnswers": [
+        "stood"
+      ],
+      "explanation": {
+        "signalVi": "Mốc thời gian quá khứ 'In 2000' + giới từ 'at 4.5%'.",
+        "formulaAndEliminationVi": "Động từ **stand at** chia Quá khứ đơn thành **stood**.",
+        "translationVi": "Năm 2000, tỷ lệ thất nghiệp đứng ở mức 4,5%, mức thấp nhất được ghi nhận trong giai đoạn hai mươi năm."
+      }
+    },
+    {
+      "id": "ielts-t1-10",
+      "type": "fill-blank",
+      "prompt": "Between 2010 and 2020, wind energy generation witnessed a ____ increase, rising from 10 to 20 gigawatts.",
+      "baseWord": "twofold",
+      "correctAnswer": "twofold",
+      "acceptedAnswers": [
+        "twofold",
+        "two-fold",
+        "double"
+      ],
+      "explanation": {
+        "signalVi": "Từ 10 lên 20 = tăng gấp đôi, đứng trước danh từ 'increase'.",
+        "formulaAndEliminationVi": "Điền tính từ học thuật **twofold** (hoặc **double**) trước 'increase'.",
+        "translationVi": "Từ năm 2010 đến 2020, sản lượng điện gió chứng kiến mức tăng gấp đôi, từ 10 lên 20 gigawatt."
+      }
+    },
+    {
+      "id": "ielts-t1-11",
+      "type": "error-correction",
+      "prompt": "The share of graduates [A] pursuing postgraduate study [B] was increased [C] steadily from 8% [D] to 14%.",
+      "options": [
+        {
+          "key": "A",
+          "text": "pursuing postgraduate study"
+        },
+        {
+          "key": "B",
+          "text": "was increased"
+        },
+        {
+          "key": "C",
+          "text": "steadily from 8%"
+        },
+        {
+          "key": "D",
+          "text": "to 14%"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "increased",
+      "explanation": {
+        "signalVi": "Nội động từ xu hướng 'increase' bị chia sai sang bị động.",
+        "formulaAndEliminationVi": "Bỏ 'was' tại **[B]** để chia chủ động **increased**.",
+        "translationVi": "Tỷ lệ sinh viên tốt nghiệp học lên sau đại học đã tăng đều từ 8% lên 14%."
+      }
+    },
+    {
+      "id": "ielts-t1-12",
+      "type": "error-correction",
+      "prompt": "Overall, [A] there was a [B] modest rise [C] by 6% in recycling rates [D] between 2012 and 2017.",
+      "options": [
+        {
+          "key": "A",
+          "text": "there was a"
+        },
+        {
+          "key": "B",
+          "text": "modest rise"
+        },
+        {
+          "key": "C",
+          "text": "by 6%"
+        },
+        {
+          "key": "D",
+          "text": "between 2012 and 2017"
+        }
+      ],
+      "correctAnswer": "C",
+      "correctionText": "of 6%",
+      "explanation": {
+        "signalVi": "Sau danh từ 'modest rise' đang dùng nhầm giới từ 'by'.",
+        "formulaAndEliminationVi": "Sửa **[C]** từ 'by 6%' thành **of 6%**.",
+        "translationVi": "Nhìn chung, tỷ lệ tái chế có mức tăng khiêm tốn 6% trong giai đoạn 2012–2017."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

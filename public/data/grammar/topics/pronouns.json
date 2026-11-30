@@ -8,7 +8,11 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 14,
   "exerciseCount": 12,
-  "tags": ["Part 5", "Đại từ", "Another / Other"],
+  "tags": [
+    "Part 5",
+    "Đại từ",
+    "Another / Other"
+  ],
   "summaryVi": "Câu hỏi Đại từ (Pronouns) là dạng 'ăn điểm chắc chắn' trong TOEIC Part 5 nếu bạn thuộc lòng bảng 5 cột đại từ và quy tắc phân biệt nhóm another / other / others. Chỉ cần xác định vị trí cần điền (chủ ngữ, tân ngữ, trước danh từ hay phản thân) và đối chiếu số ít/số nhiều với danh từ được thay thế.",
   "keyTakeaways": [
     "Trước Danh từ → chọn Tính từ sở hữu (my, your, his, her, its, our, their).",
@@ -19,25 +23,93 @@
   "formulaTables": [
     {
       "title": "Bảng 5 cột Đại từ cốt lõi trong TOEIC",
-      "headers": ["Chủ ngữ (S)", "Tân ngữ (O)", "Tính từ sở hữu (+ N)", "Đại từ sở hữu (độc lập)", "Đại từ phản thân"],
+      "headers": [
+        "Chủ ngữ (S)",
+        "Tân ngữ (O)",
+        "Tính từ sở hữu (+ N)",
+        "Đại từ sở hữu (độc lập)",
+        "Đại từ phản thân"
+      ],
       "rows": [
-        ["I", "me", "my", "mine", "myself"],
-        ["you", "you", "your", "yours", "yourself / yourselves"],
-        ["he", "him", "his", "his", "himself"],
-        ["she", "her", "her", "hers", "herself"],
-        ["it", "it", "its (KHÔNG dấu ')", "—", "itself"],
-        ["we", "us", "our", "ours", "ourselves"],
-        ["they", "them", "their", "theirs", "themselves"]
+        [
+          "I",
+          "me",
+          "my",
+          "mine",
+          "myself"
+        ],
+        [
+          "you",
+          "you",
+          "your",
+          "yours",
+          "yourself / yourselves"
+        ],
+        [
+          "he",
+          "him",
+          "his",
+          "his",
+          "himself"
+        ],
+        [
+          "she",
+          "her",
+          "her",
+          "hers",
+          "herself"
+        ],
+        [
+          "it",
+          "it",
+          "its (KHÔNG dấu ')",
+          "—",
+          "itself"
+        ],
+        [
+          "we",
+          "us",
+          "our",
+          "ours",
+          "ourselves"
+        ],
+        [
+          "they",
+          "them",
+          "their",
+          "theirs",
+          "themselves"
+        ]
       ]
     },
     {
       "title": "Phân biệt chuẩn 4 từ dễ nhầm: another / other / the other / others",
-      "headers": ["Từ vựng", "Cấu trúc đi kèm", "Ý nghĩa & Cách dùng ETS"],
+      "headers": [
+        "Từ vựng",
+        "Cấu trúc đi kèm",
+        "Ý nghĩa & Cách dùng ETS"
+      ],
       "rows": [
-        ["another", "+ N đếm được SỐ ÍT (hoặc đứng 1 mình)", "Một cái/người KHÁC nữa (trong nhiều cái, chưa xác định)"],
-        ["other", "+ N SỐ NHIỀU hoặc N KHÔNG ĐẾM ĐƯỢC", "Những cái/người khác (luôn cần Danh từ phía sau)"],
-        ["others", "ĐỨNG MỘT MÌNH (KHÔNG có N theo sau)", "= other + N(nhiều): những người/cái khác nói chung"],
-        ["the other(s)", "the other (+ N ít/nhiều) | the others (độc lập)", "Cái/những cái CÒN LẠI CUỐI CÙNG trong tập hợp xác định"]
+        [
+          "another",
+          "+ N đếm được SỐ ÍT (hoặc đứng 1 mình)",
+          "Một cái/người KHÁC nữa (trong nhiều cái, chưa xác định)"
+        ],
+        [
+          "other",
+          "+ N SỐ NHIỀU hoặc N KHÔNG ĐẾM ĐƯỢC",
+          "Những cái/người khác (luôn cần Danh từ phía sau)"
+        ],
+        [
+          "others",
+          "ĐỨNG MỘT MÌNH (KHÔNG có N theo sau)",
+          "= other + N(nhiều): những người/cái khác nói chung"
+        ],
+        [
+          "the other(s)",
+          "the other (+ N ít/nhiều) | the others (độc lập)",
+          "Cái/những cái CÒN LẠI CUỐI CÙNG trong tập hợp xác định"
+        ]
       ]
     }
   ],
@@ -111,10 +183,22 @@
       "type": "mcq",
       "prompt": "The software firm plans to relocate ____ regional headquarters to Austin next spring.",
       "options": [
-        { "key": "A", "text": "it" },
-        { "key": "B", "text": "its" },
-        { "key": "C", "text": "itself" },
-        { "key": "D", "text": "it's" }
+        {
+          "key": "A",
+          "text": "it"
+        },
+        {
+          "key": "B",
+          "text": "its"
+        },
+        {
+          "key": "C",
+          "text": "itself"
+        },
+        {
+          "key": "D",
+          "text": "it's"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -128,10 +212,22 @@
       "type": "mcq",
       "prompt": "Because the senior technician was on leave, Mr. Chen calibrated the machinery by ____.",
       "options": [
-        { "key": "A", "text": "he" },
-        { "key": "B", "text": "him" },
-        { "key": "C", "text": "his" },
-        { "key": "D", "text": "himself" }
+        {
+          "key": "A",
+          "text": "he"
+        },
+        {
+          "key": "B",
+          "text": "him"
+        },
+        {
+          "key": "C",
+          "text": "his"
+        },
+        {
+          "key": "D",
+          "text": "himself"
+        }
       ],
       "correctAnswer": "D",
       "explanation": {
@@ -145,10 +241,22 @@
       "type": "mcq",
       "prompt": "____ who wish to join the leadership mentoring program should submit an online form.",
       "options": [
-        { "key": "A", "text": "They" },
-        { "key": "B", "text": "Them" },
-        { "key": "C", "text": "Those" },
-        { "key": "D", "text": "Their" }
+        {
+          "key": "A",
+          "text": "They"
+        },
+        {
+          "key": "B",
+          "text": "Them"
+        },
+        {
+          "key": "C",
+          "text": "Those"
+        },
+        {
+          "key": "D",
+          "text": "Their"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -162,10 +270,22 @@
       "type": "mcq",
       "prompt": "Although our marketing proposal was concise, ____ included far more detailed market projections.",
       "options": [
-        { "key": "A", "text": "they" },
-        { "key": "B", "text": "their" },
-        { "key": "C", "text": "theirs" },
-        { "key": "D", "text": "themselves" }
+        {
+          "key": "A",
+          "text": "they"
+        },
+        {
+          "key": "B",
+          "text": "their"
+        },
+        {
+          "key": "C",
+          "text": "theirs"
+        },
+        {
+          "key": "D",
+          "text": "themselves"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -179,10 +299,22 @@
       "type": "mcq",
       "prompt": "If this delivery slot is inconvenient, we can easily arrange ____ date next week.",
       "options": [
-        { "key": "A", "text": "another" },
-        { "key": "B", "text": "other" },
-        { "key": "C", "text": "others" },
-        { "key": "D", "text": "the others" }
+        {
+          "key": "A",
+          "text": "another"
+        },
+        {
+          "key": "B",
+          "text": "other"
+        },
+        {
+          "key": "C",
+          "text": "others"
+        },
+        {
+          "key": "D",
+          "text": "the others"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -196,10 +328,22 @@
       "type": "mcq",
       "prompt": "The regional manager ____ personally welcomed every guest at the grand opening ceremony.",
       "options": [
-        { "key": "A", "text": "her" },
-        { "key": "B", "text": "hers" },
-        { "key": "C", "text": "herself" },
-        { "key": "D", "text": "she" }
+        {
+          "key": "A",
+          "text": "her"
+        },
+        {
+          "key": "B",
+          "text": "hers"
+        },
+        {
+          "key": "C",
+          "text": "herself"
+        },
+        {
+          "key": "D",
+          "text": "she"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -213,10 +357,22 @@
       "type": "mcq",
       "prompt": "Some attendees preferred the morning workshop, whereas ____ chose to attend the afternoon panel.",
       "options": [
-        { "key": "A", "text": "other" },
-        { "key": "B", "text": "another" },
-        { "key": "C", "text": "others" },
-        { "key": "D", "text": "each other" }
+        {
+          "key": "A",
+          "text": "other"
+        },
+        {
+          "key": "B",
+          "text": "another"
+        },
+        {
+          "key": "C",
+          "text": "others"
+        },
+        {
+          "key": "D",
+          "text": "each other"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -230,10 +386,22 @@
       "type": "mcq",
       "prompt": "Our customer service team will contact ____ directly once the replacement parts arrive.",
       "options": [
-        { "key": "A", "text": "you" },
-        { "key": "B", "text": "your" },
-        { "key": "C", "text": "yours" },
-        { "key": "D", "text": "yourself" }
+        {
+          "key": "A",
+          "text": "you"
+        },
+        {
+          "key": "B",
+          "text": "your"
+        },
+        {
+          "key": "C",
+          "text": "yours"
+        },
+        {
+          "key": "D",
+          "text": "yourself"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -248,7 +416,9 @@
       "prompt": "New staff members are encouraged to familiarize ____ with the company's expense guidelines.",
       "baseWord": "they",
       "correctAnswer": "themselves",
-      "acceptedAnswers": ["themselves"],
+      "acceptedAnswers": [
+        "themselves"
+      ],
       "explanation": {
         "signalVi": "Chủ ngữ 'New staff members' (số nhiều) + cụm động từ 'familiarize ____ with'.",
         "formulaAndEliminationVi": "Cấu trúc cố định 'familiarize oneself with sth' (tự làm quen với điều gì) với chủ ngữ số nhiều → dùng đại từ phản thân 'themselves'.",
@@ -261,7 +431,9 @@
       "prompt": "We have two delivery trucks available: one is already loaded, and ____ is undergoing routine maintenance.",
       "baseWord": "other",
       "correctAnswer": "the other",
-      "acceptedAnswers": ["the other"],
+      "acceptedAnswers": [
+        "the other"
+      ],
       "explanation": {
         "signalVi": "Có đúng 2 đối tượng xác định ('two delivery trucks: one..., and ____ is...').",
         "formulaAndEliminationVi": "Khi chỉ cái còn lại duy nhất trong 2 đối tượng xác định, dùng 'the other' (theo sau bởi động từ số ít 'is').",
@@ -273,10 +445,22 @@
       "type": "error-correction",
       "prompt": "Before finalizing the [A] merger, executives consulted [B] others legal [C] advisors to minimize [D] potential risks.",
       "options": [
-        { "key": "A", "text": "merger" },
-        { "key": "B", "text": "others legal" },
-        { "key": "C", "text": "advisors" },
-        { "key": "D", "text": "potential risks" }
+        {
+          "key": "A",
+          "text": "merger"
+        },
+        {
+          "key": "B",
+          "text": "others legal"
+        },
+        {
+          "key": "C",
+          "text": "advisors"
+        },
+        {
+          "key": "D",
+          "text": "potential risks"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "other legal",
@@ -291,10 +475,22 @@
       "type": "error-correction",
       "prompt": "The hotel [A] upgraded [B] it's conference facilities [C] to attract more [D] international business travelers.",
       "options": [
-        { "key": "A", "text": "upgraded" },
-        { "key": "B", "text": "it's conference facilities" },
-        { "key": "C", "text": "to attract" },
-        { "key": "D", "text": "international business travelers" }
+        {
+          "key": "A",
+          "text": "upgraded"
+        },
+        {
+          "key": "B",
+          "text": "it's conference facilities"
+        },
+        {
+          "key": "C",
+          "text": "to attract"
+        },
+        {
+          "key": "D",
+          "text": "international business travelers"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "its conference facilities",
@@ -304,5 +500,12 @@
         "translationVi": "Khách sạn đã nâng cấp cơ sở vật chất hội nghị của mình để thu hút thêm khách công tác quốc tế."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Nền tảng cốt lõi"
 }

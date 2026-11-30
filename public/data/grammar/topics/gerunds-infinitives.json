@@ -8,7 +8,11 @@
   "etsFrequency": "Cao",
   "estimatedMinutes": 16,
   "exerciseCount": 12,
-  "tags": ["Part 5", "V-ing", "to-V"],
+  "tags": [
+    "Part 5",
+    "V-ing",
+    "to-V"
+  ],
   "summaryVi": "Danh động từ (V-ing) và Động từ nguyên mẫu (to-V) thường xuất hiện trong TOEIC Part 5 ở 3 dạng: (1) Động từ đi sau một động từ chính khác (consider + V-ing vs. decide + to-V), (2) Sau giới từ luôn dùng V-ing (kể cả khi 'to' là giới từ như look forward to / be dedicated to), và (3) Chỉ mục đích ở đầu/giữa câu dùng to-V (in order to-V).",
   "keyTakeaways": [
     "Sau MỌI giới từ (by, for, without, in, of, before, after, despite) → bắt buộc dùng V-ing (nếu có tân ngữ phía sau) hoặc Danh từ.",
@@ -19,23 +23,67 @@
   "formulaTables": [
     {
       "title": "Bảng phân nhóm Động từ + V-ing vs. Động từ + to-V cốt lõi trong TOEIC",
-      "headers": ["Cấu trúc", "Các động từ / cụm từ ETS hay ra thi nhất", "Ví dụ công sở"],
+      "headers": [
+        "Cấu trúc",
+        "Các động từ / cụm từ ETS hay ra thi nhất",
+        "Ví dụ công sở"
+      ],
       "rows": [
-        ["V + V-ing", "consider, suggest, recommend, avoid, postpone, delay, finish, discontinue, appreciate, mind, keep, involve, include", "We are **considering opening** a branch in Osaka."],
-        ["V + to-V", "decide, plan, agree, promise, refuse, fail, hope, expect, offer, afford, manage, aim, strive, intend, wish", "The supplier **agreed to lower** the unit cost."],
-        ["V + O + to-V", "ask, advise, allow, encourage, enable, expect, invite, persuade, remind, require, urge, permit", "Management **encouraged staff to join** the training."],
-        ["Cụm có 'to' là GIỚI TỪ + V-ing", "look forward to, be dedicated to, be committed to, be devoted to, be accustomed/used to, object to, contribute to, in addition to, prior to", "We **look forward to receiving** your feedback."],
-        ["Cụm cố định + V-ing", "have difficulty/trouble (in) + V-ing, spend time/money + V-ing, be worth + V-ing, be busy + V-ing, cannot help + V-ing", "The team **spent** two weeks **testing** the software."]
+        [
+          "V + V-ing",
+          "consider, suggest, recommend, avoid, postpone, delay, finish, discontinue, appreciate, mind, keep, involve, include",
+          "We are **considering opening** a branch in Osaka."
+        ],
+        [
+          "V + to-V",
+          "decide, plan, agree, promise, refuse, fail, hope, expect, offer, afford, manage, aim, strive, intend, wish",
+          "The supplier **agreed to lower** the unit cost."
+        ],
+        [
+          "V + O + to-V",
+          "ask, advise, allow, encourage, enable, expect, invite, persuade, remind, require, urge, permit",
+          "Management **encouraged staff to join** the training."
+        ],
+        [
+          "Cụm có 'to' là GIỚI TỪ + V-ing",
+          "look forward to, be dedicated to, be committed to, be devoted to, be accustomed/used to, object to, contribute to, in addition to, prior to",
+          "We **look forward to receiving** your feedback."
+        ],
+        [
+          "Cụm cố định + V-ing",
+          "have difficulty/trouble (in) + V-ing, spend time/money + V-ing, be worth + V-ing, be busy + V-ing, cannot help + V-ing",
+          "The team **spent** two weeks **testing** the software."
+        ]
       ]
     },
     {
       "title": "Phân biệt 4 động từ thay đổi nghĩa giữa V-ing và to-V",
-      "headers": ["Động từ", "+ V-ing (đã xảy ra / thử)", "+ to-V (cần làm / mục đích)"],
+      "headers": [
+        "Động từ",
+        "+ V-ing (đã xảy ra / thử)",
+        "+ to-V (cần làm / mục đích)"
+      ],
       "rows": [
-        ["remember / forget", "nhớ/quên việc ĐÃ làm trong quá khứ", "nhớ/quên PHẢI làm việc sắp tới (Please remember to attach...)"],
-        ["regret", "hối tiếc vì ĐÃ làm gì", "rất tiếc phải thông báo (We regret to inform you that...)"],
-        ["stop", "dừng hẳn hành động đang làm", "dừng lại ĐỂ làm một việc khác"],
-        ["try", "thử nghiệm một giải pháp (try restarting)", "cố gắng nỗ lực làm gì (try to meet the deadline)"]
+        [
+          "remember / forget",
+          "nhớ/quên việc ĐÃ làm trong quá khứ",
+          "nhớ/quên PHẢI làm việc sắp tới (Please remember to attach...)"
+        ],
+        [
+          "regret",
+          "hối tiếc vì ĐÃ làm gì",
+          "rất tiếc phải thông báo (We regret to inform you that...)"
+        ],
+        [
+          "stop",
+          "dừng hẳn hành động đang làm",
+          "dừng lại ĐỂ làm một việc khác"
+        ],
+        [
+          "try",
+          "thử nghiệm một giải pháp (try restarting)",
+          "cố gắng nỗ lực làm gì (try to meet the deadline)"
+        ]
       ]
     }
   ],
@@ -109,10 +157,22 @@
       "type": "mcq",
       "prompt": "GreenGrid Energy is deeply committed to ____ carbon emissions across its manufacturing network.",
       "options": [
-        { "key": "A", "text": "reduce" },
-        { "key": "B", "text": "reducing" },
-        { "key": "C", "text": "reduced" },
-        { "key": "D", "text": "reduction" }
+        {
+          "key": "A",
+          "text": "reduce"
+        },
+        {
+          "key": "B",
+          "text": "reducing"
+        },
+        {
+          "key": "C",
+          "text": "reduced"
+        },
+        {
+          "key": "D",
+          "text": "reduction"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -126,10 +186,22 @@
       "type": "mcq",
       "prompt": "Management is seriously considering ____ the downtown flagship store before the holiday season.",
       "options": [
-        { "key": "A", "text": "renovate" },
-        { "key": "B", "text": "to renovate" },
-        { "key": "C", "text": "renovating" },
-        { "key": "D", "text": "renovated" }
+        {
+          "key": "A",
+          "text": "renovate"
+        },
+        {
+          "key": "B",
+          "text": "to renovate"
+        },
+        {
+          "key": "C",
+          "text": "renovating"
+        },
+        {
+          "key": "D",
+          "text": "renovated"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -143,10 +215,22 @@
       "type": "mcq",
       "prompt": "____ a smooth transition to the new billing software, all accountants will attend a hands-on workshop.",
       "options": [
-        { "key": "A", "text": "Ensure" },
-        { "key": "B", "text": "Ensured" },
-        { "key": "C", "text": "To ensure" },
-        { "key": "D", "text": "Ensuring that" }
+        {
+          "key": "A",
+          "text": "Ensure"
+        },
+        {
+          "key": "B",
+          "text": "Ensured"
+        },
+        {
+          "key": "C",
+          "text": "To ensure"
+        },
+        {
+          "key": "D",
+          "text": "Ensuring that"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -160,10 +244,22 @@
       "type": "mcq",
       "prompt": "Several key vendors agreed ____ delivery times without charging an expedited shipping fee.",
       "options": [
-        { "key": "A", "text": "shorten" },
-        { "key": "B", "text": "shortening" },
-        { "key": "C", "text": "to shorten" },
-        { "key": "D", "text": "shortened" }
+        {
+          "key": "A",
+          "text": "shorten"
+        },
+        {
+          "key": "B",
+          "text": "shortening"
+        },
+        {
+          "key": "C",
+          "text": "to shorten"
+        },
+        {
+          "key": "D",
+          "text": "shortened"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -177,10 +273,22 @@
       "type": "mcq",
       "prompt": "Our engineering team spent nearly three months ____ the battery under extreme weather conditions.",
       "options": [
-        { "key": "A", "text": "test" },
-        { "key": "B", "text": "to test" },
-        { "key": "C", "text": "testing" },
-        { "key": "D", "text": "tested" }
+        {
+          "key": "A",
+          "text": "test"
+        },
+        {
+          "key": "B",
+          "text": "to test"
+        },
+        {
+          "key": "C",
+          "text": "testing"
+        },
+        {
+          "key": "D",
+          "text": "tested"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -194,10 +302,22 @@
       "type": "mcq",
       "prompt": "The regional director encouraged every branch manager ____ cost-saving ideas at Friday's meeting.",
       "options": [
-        { "key": "A", "text": "propose" },
-        { "key": "B", "text": "proposing" },
-        { "key": "C", "text": "to propose" },
-        { "key": "D", "text": "proposal" }
+        {
+          "key": "A",
+          "text": "propose"
+        },
+        {
+          "key": "B",
+          "text": "proposing"
+        },
+        {
+          "key": "C",
+          "text": "to propose"
+        },
+        {
+          "key": "D",
+          "text": "proposal"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -211,10 +331,22 @@
       "type": "mcq",
       "prompt": "We regret ____ you that the 3:00 p.m. shuttle to the airport has been canceled due to heavy snow.",
       "options": [
-        { "key": "A", "text": "inform" },
-        { "key": "B", "text": "informing" },
-        { "key": "C", "text": "to inform" },
-        { "key": "D", "text": "informed" }
+        {
+          "key": "A",
+          "text": "inform"
+        },
+        {
+          "key": "B",
+          "text": "informing"
+        },
+        {
+          "key": "C",
+          "text": "to inform"
+        },
+        {
+          "key": "D",
+          "text": "informed"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -228,10 +360,22 @@
       "type": "mcq",
       "prompt": "By ____ customer feedback early in the design phase, the startup avoided costly product recalls.",
       "options": [
-        { "key": "A", "text": "incorporate" },
-        { "key": "B", "text": "incorporating" },
-        { "key": "C", "text": "incorporation" },
-        { "key": "D", "text": "incorporated" }
+        {
+          "key": "A",
+          "text": "incorporate"
+        },
+        {
+          "key": "B",
+          "text": "incorporating"
+        },
+        {
+          "key": "C",
+          "text": "incorporation"
+        },
+        {
+          "key": "D",
+          "text": "incorporated"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -246,7 +390,9 @@
       "prompt": "We look forward to ____ with your procurement team on the upcoming hospital expansion project.",
       "baseWord": "collaborate",
       "correctAnswer": "collaborating",
-      "acceptedAnswers": ["collaborating"],
+      "acceptedAnswers": [
+        "collaborating"
+      ],
       "explanation": {
         "signalVi": "Cụm tủ TOEIC 'look forward to ____'.",
         "formulaAndEliminationVi": "'to' trong 'look forward to' là giới từ → bắt buộc chia V-ing: 'collaborating'.",
@@ -259,7 +405,9 @@
       "prompt": "To avoid ____ late penalties, please ensure all tax documents are filed before midnight.",
       "baseWord": "incur",
       "correctAnswer": "incurring",
-      "acceptedAnswers": ["incurring"],
+      "acceptedAnswers": [
+        "incurring"
+      ],
       "explanation": {
         "signalVi": "Động từ 'avoid' (tránh làm gì) + tân ngữ 'late penalties'.",
         "formulaAndEliminationVi": "'avoid + V-ing' → 'incurring' (gấp đôi chữ 'r' trước -ing vì trọng âm rơi vào âm tiết cuối).",
@@ -271,10 +419,22 @@
       "type": "error-correction",
       "prompt": "The logistics consultant [A] suggested [B] to consolidate [C] regional deliveries [D] to lower fuel expenses.",
       "options": [
-        { "key": "A", "text": "suggested" },
-        { "key": "B", "text": "to consolidate" },
-        { "key": "C", "text": "regional deliveries" },
-        { "key": "D", "text": "to lower" }
+        {
+          "key": "A",
+          "text": "suggested"
+        },
+        {
+          "key": "B",
+          "text": "to consolidate"
+        },
+        {
+          "key": "C",
+          "text": "regional deliveries"
+        },
+        {
+          "key": "D",
+          "text": "to lower"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "consolidating",
@@ -289,10 +449,22 @@
       "type": "error-correction",
       "prompt": "Several new interns [A] had difficulty [B] to locate [C] the archived invoices [D] in the shared drive.",
       "options": [
-        { "key": "A", "text": "had difficulty" },
-        { "key": "B", "text": "to locate" },
-        { "key": "C", "text": "the archived invoices" },
-        { "key": "D", "text": "in the shared drive" }
+        {
+          "key": "A",
+          "text": "had difficulty"
+        },
+        {
+          "key": "B",
+          "text": "to locate"
+        },
+        {
+          "key": "C",
+          "text": "the archived invoices"
+        },
+        {
+          "key": "D",
+          "text": "in the shared drive"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "locating",
@@ -302,5 +474,12 @@
         "translationVi": "Một số thực tập sinh mới gặp khó khăn trong việc tìm các hóa đơn lưu trữ trên ổ đĩa dùng chung."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Cốt lõi • Đa kỳ thi"
 }

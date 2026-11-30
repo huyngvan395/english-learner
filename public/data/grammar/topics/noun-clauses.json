@@ -8,7 +8,11 @@
   "etsFrequency": "Cao",
   "estimatedMinutes": 16,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Mệnh đề danh ngữ", "That vs. What"],
+  "tags": [
+    "Part 5",
+    "Mệnh đề danh ngữ",
+    "That vs. What"
+  ],
   "summaryVi": "Mệnh đề danh ngữ (Noun Clause) là cả một mệnh đề (S + V) đóng vai trò như MỘT DANH TỪ (làm Chủ ngữ, Tân ngữ của động từ/giới từ, hoặc Bổ ngữ). Đây là mảng câu hỏi phân loại 800+ rất hay gặp trong TOEIC Part 5 với 3 bẫy vàng: phân biệt `that` vs. `what`, chọn `whether` thay vì `if`, và tuyệt đối giữ trật tự câu TRẦN THUẬT (S + V, không đảo trợ động từ).",
   "keyTakeaways": [
     "PHÂN BIỆT 3 GIÂY `THAT` vs. `WHAT`: Sau `THAT` là mệnh đề ĐẦY ĐỦ thành phần (S + V + O / S + V bị động); sau `WHAT` là mệnh đề THIẾU Chủ ngữ hoặc THIẾU Tân ngữ (what = the thing that).",
@@ -19,13 +23,43 @@
   "formulaTables": [
     {
       "title": "Bảng đối chiếu 4 nhóm từ dẫn Mệnh đề danh ngữ chuẩn ETS",
-      "headers": ["Từ dẫn mệnh đề", "Cấu trúc phía sau", "Vai trò & Lưu ý phòng thi", "Ví dụ thực chiến"],
+      "headers": [
+        "Từ dẫn mệnh đề",
+        "Cấu trúc phía sau",
+        "Vai trò & Lưu ý phòng thi",
+        "Ví dụ thực chiến"
+      ],
       "rows": [
-        ["that", "Mệnh đề ĐẦY ĐỦ (không thiếu S hay O)", "Làm S, O sau động từ (believe, confirm, announce, ensure) — không đứng sau giới từ", "We confirmed **that** the payment arrived safely."],
-        ["what (= the thing that)", "Mệnh đề THIẾU S hoặc THIẾU O", "Làm S, O của động từ/giới từ — KHÔNG đứng sau danh từ có sẵn!", "**What** impressed the client was our fast response."],
-        ["whether (hoặc if)", "Mệnh đề ĐẦY ĐỦ ('liệu có... hay không')", "Sau giới từ, đầu câu, trước 'or not' hoặc 'to-V' → CHỈ dùng **whether**", "We are discussing **whether** to lease a second warehouse."],
-        ["who / when / where / why / how / whichever", "Wh-word + **S + V** (KHÔNG đảo ngữ!)", "Làm S, O sau động từ/giới từ (know, explain, decide, depend on)", "Please let us know **when** the technician **will arrive**."],
-        ["whoever / whatever / whichever", "Làm S/O của cả 2 mệnh đề ('bất kỳ ai/cái gì')", "whoever + V (người) | whatever / whichever (+ N)", "**Whoever** submits the winning logo will receive $2,000."]
+        [
+          "that",
+          "Mệnh đề ĐẦY ĐỦ (không thiếu S hay O)",
+          "Làm S, O sau động từ (believe, confirm, announce, ensure) — không đứng sau giới từ",
+          "We confirmed **that** the payment arrived safely."
+        ],
+        [
+          "what (= the thing that)",
+          "Mệnh đề THIẾU S hoặc THIẾU O",
+          "Làm S, O của động từ/giới từ — KHÔNG đứng sau danh từ có sẵn!",
+          "**What** impressed the client was our fast response."
+        ],
+        [
+          "whether (hoặc if)",
+          "Mệnh đề ĐẦY ĐỦ ('liệu có... hay không')",
+          "Sau giới từ, đầu câu, trước 'or not' hoặc 'to-V' → CHỈ dùng **whether**",
+          "We are discussing **whether** to lease a second warehouse."
+        ],
+        [
+          "who / when / where / why / how / whichever",
+          "Wh-word + **S + V** (KHÔNG đảo ngữ!)",
+          "Làm S, O sau động từ/giới từ (know, explain, decide, depend on)",
+          "Please let us know **when** the technician **will arrive**."
+        ],
+        [
+          "whoever / whatever / whichever",
+          "Làm S/O của cả 2 mệnh đề ('bất kỳ ai/cái gì')",
+          "whoever + V (người) | whatever / whichever (+ N)",
+          "**Whoever** submits the winning logo will receive $2,000."
+        ]
       ]
     }
   ],
@@ -99,10 +133,22 @@
       "type": "mcq",
       "prompt": "The customer survey clearly revealed ____ buyers appreciate most about our delivery service.",
       "options": [
-        { "key": "A", "text": "that" },
-        { "key": "B", "text": "what" },
-        { "key": "C", "text": "which" },
-        { "key": "D", "text": "whether" }
+        {
+          "key": "A",
+          "text": "that"
+        },
+        {
+          "key": "B",
+          "text": "what"
+        },
+        {
+          "key": "C",
+          "text": "which"
+        },
+        {
+          "key": "D",
+          "text": "whether"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -116,10 +162,22 @@
       "type": "mcq",
       "prompt": "The operations director confirmed ____ the automated assembly line will resume full production on Monday.",
       "options": [
-        { "key": "A", "text": "what" },
-        { "key": "B", "text": "which" },
-        { "key": "C", "text": "that" },
-        { "key": "D", "text": "who" }
+        {
+          "key": "A",
+          "text": "what"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "that"
+        },
+        {
+          "key": "D",
+          "text": "who"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -133,10 +191,22 @@
       "type": "mcq",
       "prompt": "The executive committee has not yet decided ____ to relocate the customer support center to Manila.",
       "options": [
-        { "key": "A", "text": "if" },
-        { "key": "B", "text": "whether" },
-        { "key": "C", "text": "that" },
-        { "key": "D", "text": "what" }
+        {
+          "key": "A",
+          "text": "if"
+        },
+        {
+          "key": "B",
+          "text": "whether"
+        },
+        {
+          "key": "C",
+          "text": "that"
+        },
+        {
+          "key": "D",
+          "text": "what"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -150,10 +220,22 @@
       "type": "mcq",
       "prompt": "Could you please clarify ____ for the upcoming leadership retreat in Kyoto?",
       "options": [
-        { "key": "A", "text": "when does the flight depart" },
-        { "key": "B", "text": "when the flight departs" },
-        { "key": "C", "text": "when will the flight depart" },
-        { "key": "D", "text": "does the flight depart when" }
+        {
+          "key": "A",
+          "text": "when does the flight depart"
+        },
+        {
+          "key": "B",
+          "text": "when the flight departs"
+        },
+        {
+          "key": "C",
+          "text": "when will the flight depart"
+        },
+        {
+          "key": "D",
+          "text": "does the flight depart when"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -167,10 +249,22 @@
       "type": "mcq",
       "prompt": "____ the board decides during tomorrow's closed session will determine our hiring plan for the entire year.",
       "options": [
-        { "key": "A", "text": "That" },
-        { "key": "B", "text": "Whatever" },
-        { "key": "C", "text": "Whether" },
-        { "key": "D", "text": "Which" }
+        {
+          "key": "A",
+          "text": "That"
+        },
+        {
+          "key": "B",
+          "text": "Whatever"
+        },
+        {
+          "key": "C",
+          "text": "Whether"
+        },
+        {
+          "key": "D",
+          "text": "Which"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -184,10 +278,22 @@
       "type": "mcq",
       "prompt": "____ receives the highest client satisfaction rating this quarter will be awarded an extra week of paid leave.",
       "options": [
-        { "key": "A", "text": "Whoever" },
-        { "key": "B", "text": "Whomever" },
-        { "key": "C", "text": "Whatever" },
-        { "key": "D", "text": "Whose" }
+        {
+          "key": "A",
+          "text": "Whoever"
+        },
+        {
+          "key": "B",
+          "text": "Whomever"
+        },
+        {
+          "key": "C",
+          "text": "Whatever"
+        },
+        {
+          "key": "D",
+          "text": "Whose"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -201,10 +307,22 @@
       "type": "mcq",
       "prompt": "The success of the product rollout depends largely on ____ our regional distributors can meet peak demand.",
       "options": [
-        { "key": "A", "text": "if" },
-        { "key": "B", "text": "that" },
-        { "key": "C", "text": "whether" },
-        { "key": "D", "text": "what" }
+        {
+          "key": "A",
+          "text": "if"
+        },
+        {
+          "key": "B",
+          "text": "that"
+        },
+        {
+          "key": "C",
+          "text": "whether"
+        },
+        {
+          "key": "D",
+          "text": "what"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -218,10 +336,22 @@
       "type": "mcq",
       "prompt": "____ the newly renovated convention hall can accommodate 3,000 guests makes it ideal for international summits.",
       "options": [
-        { "key": "A", "text": "What" },
-        { "key": "B", "text": "That" },
-        { "key": "C", "text": "Which" },
-        { "key": "D", "text": "Because" }
+        {
+          "key": "A",
+          "text": "What"
+        },
+        {
+          "key": "B",
+          "text": "That"
+        },
+        {
+          "key": "C",
+          "text": "Which"
+        },
+        {
+          "key": "D",
+          "text": "Because"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -235,10 +365,22 @@
       "type": "mcq",
       "prompt": "Managers should ask ____ applicants have verified their work permits before scheduling final interviews.",
       "options": [
-        { "key": "A", "text": "what" },
-        { "key": "B", "text": "which" },
-        { "key": "C", "text": "whom" },
-        { "key": "D", "text": "how" }
+        {
+          "key": "A",
+          "text": "what"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "whom"
+        },
+        {
+          "key": "D",
+          "text": "how"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -253,7 +395,9 @@
       "prompt": "____ the finance director proposed at yesterday's meeting was unanimously approved by the board.",
       "baseWord": "that / what",
       "correctAnswer": "What",
-      "acceptedAnswers": ["what"],
+      "acceptedAnswers": [
+        "what"
+      ],
       "explanation": {
         "signalVi": "Sau 'proposed' bị THIẾU Tân ngữ ('proposed [cái gì] at yesterday's meeting') + động từ chính 'was approved'.",
         "formulaAndEliminationVi": "Mệnh đề danh ngữ đầu câu khuyết Tân ngữ → điền 'What' (= Điều mà giám đốc tài chính đề xuất).",
@@ -266,7 +410,9 @@
       "prompt": "____ the proposed merger will receive regulatory approval remains uncertain at this stage.",
       "baseWord": "if / whether",
       "correctAnswer": "Whether",
-      "acceptedAnswers": ["whether"],
+      "acceptedAnswers": [
+        "whether"
+      ],
       "explanation": {
         "signalVi": "Đầu câu làm Chủ ngữ cho 'remains uncertain' mang nghĩa 'Liệu vụ sáp nhập có được chấp thuận hay không'.",
         "formulaAndEliminationVi": "Ở vị trí đầu câu làm Chủ ngữ, CHỈ dùng 'Whether' (tuyệt đối không dùng 'If').",
@@ -278,10 +424,22 @@
       "type": "error-correction",
       "prompt": "Please notify the [A] logistics coordinator [B] when will the [C] replacement components [D] reach the port.",
       "options": [
-        { "key": "A", "text": "logistics coordinator" },
-        { "key": "B", "text": "when will the" },
-        { "key": "C", "text": "replacement components" },
-        { "key": "D", "text": "reach the port" }
+        {
+          "key": "A",
+          "text": "logistics coordinator"
+        },
+        {
+          "key": "B",
+          "text": "when will the"
+        },
+        {
+          "key": "C",
+          "text": "replacement components"
+        },
+        {
+          "key": "D",
+          "text": "reach the port"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "when the replacement components will",
@@ -296,10 +454,22 @@
       "type": "error-correction",
       "prompt": "Our legal team [A] verified [B] what all vendor [C] contracts contained clear [D] confidentiality clauses.",
       "options": [
-        { "key": "A", "text": "verified" },
-        { "key": "B", "text": "what" },
-        { "key": "C", "text": "contracts contained" },
-        { "key": "D", "text": "confidentiality clauses" }
+        {
+          "key": "A",
+          "text": "verified"
+        },
+        {
+          "key": "B",
+          "text": "what"
+        },
+        {
+          "key": "C",
+          "text": "contracts contained"
+        },
+        {
+          "key": "D",
+          "text": "confidentiality clauses"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "that",
@@ -309,5 +479,11 @@
         "translationVi": "Nhóm pháp chế của chúng tôi đã xác minh rằng tất cả hợp đồng nhà cung cấp đều có điều khoản bảo mật rõ ràng."
       }
     }
-  ]
+  ],
+  "track": "toeic",
+  "examTags": [
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "ETS 800+: Cao"
 }

@@ -1,0 +1,474 @@
+{
+  "id": "ielts-inversion-cleft-sentences",
+  "order": 25,
+  "title": "Đảo ngữ nâng cao & Câu chẻ nhấn mạnh (Inversion & Cleft Sentences)",
+  "subtitle": "Chinh phục Band 7.5–8.5+ GRA với Not only... but also, Seldom/Rarely, Only by + V-ing, It is X that... và What-cleft nhấn mạnh trọng tâm",
+  "track": "ielts",
+  "examTags": [
+    "IELTS"
+  ],
+  "importanceLabel": "IELTS Band 7.5–8.5+",
+  "level": "advanced",
+  "levelLabel": "Band 7.5–8.5+",
+  "ieltsBandLabel": "Band 7.5–8.5+",
+  "estimatedMinutes": 20,
+  "tags": [
+    "Band 8.0+",
+    "Inversion",
+    "Cleft Sentences",
+    "Emphasis"
+  ],
+  "summaryVi": "Sử dụng có kiểm soát 1–2 cấu trúc **Đảo ngữ (Inversion)** hoặc **Câu chẻ nhấn mạnh (Cleft Sentences)** trong bài IELTS Writing Task 2 là cách rõ ràng nhất để chứng minh phạm vi ngữ pháp rộng ở mức **Band 7.5–8.5+**. Điểm mấu chốt là dùng đúng ngữ cảnh (nhấn mạnh lợi ích kép bằng *Not only...*, nhấn mạnh điều kiện tiên quyết bằng *Only by...*, hoặc phản biện sắc bén bằng *It is X rather than Y that...*) chứ không nhồi nhét gượng ép.",
+  "keyTakeaways": [
+    "**Not only + Aux + S + V, but S also + V**: đảo trợ động từ ở vế 1, vế 2 giữ trật tự bình thường.",
+    "**Only by + V-ing / Only when + S+V + Aux + S + V**: đảo ngữ xảy ra ở **MỆNH ĐỀ CHÍNH** phía sau, không đảo trong cụm 'Only...'.",
+    "**Seldom / Rarely / Little / Never + Aux + S + V**: nhấn mạnh tần suất cực hiếm hoặc sự bất ngờ trong phân tích học thuật.",
+    "**It is [X] rather than [Y] that + V...**: câu chẻ sắc nét cho câu luận điểm (Thesis Statement) — luôn dùng **that** (KHÔNG dùng 'what')."
+  ],
+  "formulaTables": [
+    {
+      "title": "Bảng công thức Đảo ngữ & Câu chẻ chuẩn Band 8.0+",
+      "headers": [
+        "Cấu trúc",
+        "Công thức chính xác",
+        "Ví dụ IELTS Task 2"
+      ],
+      "rows": [
+        [
+          "Đảo ngữ Not only",
+          "**Not only + Aux + S + V**, but S also + V",
+          "**Not only does** urban cycling cut emissions, **but it also** lowers obesity rates."
+        ],
+        [
+          "Đảo ngữ Only by",
+          "**Only by + V-ing + Aux + S + V**",
+          "**Only by** reforming vocational training **can nations** close skill gaps."
+        ],
+        [
+          "Đảo ngữ Phủ định",
+          "**Rarely / Seldom / Little + Aux + S + V**",
+          "**Rarely have** policymakers confronted such an interconnected housing crisis."
+        ],
+        [
+          "Câu chẻ It-cleft",
+          "**It is** X (**rather than** Y) **that** + V...",
+          "**It is** preventative healthcare, **rather than** costly surgery, **that** saves lives at scale."
+        ],
+        [
+          "Câu chẻ What-cleft",
+          "**What** + S + V + **is** + N / to V / that...",
+          "**What** struggling schools require most **is** targeted teacher mentorship."
+        ]
+      ]
+    },
+    {
+      "title": "So sánh nâng cấp câu: Band 5.5 vs. Band 7.5+",
+      "headers": [
+        "Band 5.5 (Cấu trúc phẳng, thiếu điểm nhấn)",
+        "Band 7.5–8.5 (Đảo ngữ / Câu chẻ đầy sức nặng)",
+        "Kỹ thuật nâng cấp GRA"
+      ],
+      "rows": [
+        [
+          "Public parks reduce heat and also improve mental health.",
+          "**Not only do** urban parks mitigate heat islands, **but they also** foster mental well-being.",
+          "Đảo ngữ 'Not only do...' nhấn mạnh lợi ích kép"
+        ],
+        [
+          "Governments can only solve climate change by working together.",
+          "**Only through** coordinated international action **can governments** address climate change effectively.",
+          "Đảo ngữ 'Only through... can...' cho câu kết đoạn"
+        ],
+        [
+          "Lack of training, not lack of jobs, causes youth unemployment.",
+          "**It is** inadequate training, **rather than** a shortage of jobs, **that** drives youth unemployment.",
+          "Câu chẻ 'It is X rather than Y that...' sắc bén"
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "Not only + ___ + S + V",
+      "rule": "Bắt buộc đảo trợ động từ (do/does/did/can/has/will) lên trước Chủ ngữ.",
+      "example": "Not only **does** it save fuel, but it also cuts noise."
+    },
+    {
+      "signal": "Only by + V-ing + ___ + S + V",
+      "rule": "KHÔNG có dấu phẩy ngăn cách — đảo trợ động từ ngay trước Chủ ngữ mệnh đề chính.",
+      "example": "Only by taxing pollution **can** firms be nudged to innovate."
+    },
+    {
+      "signal": "It is + [X] + ___ + V",
+      "rule": "Câu chẻ It-cleft luôn dùng **that** (hoặc *who* cho người), TUYỆT ĐỐI không dùng 'what'.",
+      "example": "It is teacher quality **that** shapes outcomes."
+    },
+    {
+      "signal": "Little / Seldom / Rarely + Aux + S + V0/V3",
+      "rule": "Sau did/do/does dùng V0; sau have/has/had dùng V3.",
+      "example": "Little **did** early planners **foresee** this boom."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "Quên đảo trợ động từ sau 'Only by + V-ing' hoặc 'Not only'",
+      "wrongExample": "Only by investing in clean rail governments can reduce domestic flight emissions.",
+      "correctExample": "Only by investing in clean rail can governments reduce domestic flight emissions.",
+      "explanationVi": "Cụm 'Only by + V-ing' đứng đầu câu bắt buộc đảo động từ khuyết thiếu **can** lên trước chủ ngữ **governments**."
+    },
+    {
+      "title": "Chia thì sai động từ chính sau khi đã đảo trợ động từ 'did / does'",
+      "wrongExample": "Not only did the policy lowered inflation, but it also stabilized wages.",
+      "correctExample": "Not only did the policy lower inflation, but it also stabilized wages.",
+      "explanationVi": "Khi đã mượn trợ động từ **did / does**, động từ chính phía sau phải trả về nguyên mẫu không 'to' (**lower**)."
+    },
+    {
+      "title": "Dùng nhầm 'what' thay cho 'that' trong câu chẻ It-cleft",
+      "wrongExample": "It is sustained community engagement what guarantees the success of recycling laws.",
+      "correctExample": "It is sustained community engagement that guarantees the success of recycling laws.",
+      "explanationVi": "Câu chẻ It-cleft chuẩn luôn đi với **that** (chỉ dùng 'what' ở đầu câu trong cấu trúc What-cleft)."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "**Not only does** early bilingualism strengthen executive control, **but it also** cultivates intercultural empathy.",
+      "vi": "Song ngữ sớm không chỉ tăng cường khả năng kiểm soát nhận thức mà còn nuôi dưỡng sự thấu cảm liên văn hóa.",
+      "noteVi": "Mẫu câu thân bài Task 2 tự nhiên chuẩn Band 8.5."
+    },
+    {
+      "en": "**Only by** combining affordable housing subsidies with zoning reform **can cities** prevent working families from being priced out.",
+      "vi": "Chỉ bằng cách kết hợp trợ cấp nhà ở phải chăng với cải cách quy hoạch, các thành phố mới có thể ngăn gia đình lao động bị đẩy ra ngoài vì giá nhà.",
+      "noteVi": "Câu kết đoạn giải pháp đầy thuyết phục."
+    },
+    {
+      "en": "**It is** consistent daily exposure, **rather than** intensive last-minute cramming, **that** builds lasting fluency.",
+      "vi": "Chính sự tiếp xúc đều đặn hằng ngày, chứ không phải việc học nhồi nhét phút chót, mới xây dựng sự trôi chảy bền vững.",
+      "noteVi": "Câu chẻ đối chiếu sắc sảo cho câu luận điểm."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ielts-ic-1",
+      "type": "mcq",
+      "prompt": "Not only ____ urban congestion, but well-connected metro lines also revitalize suburban businesses.",
+      "options": [
+        {
+          "key": "A",
+          "text": "they relieve"
+        },
+        {
+          "key": "B",
+          "text": "do they relieve"
+        },
+        {
+          "key": "C",
+          "text": "relieve they"
+        },
+        {
+          "key": "D",
+          "text": "are they relieve"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "'Not only' đứng đầu câu → đảo trợ động từ trước chủ ngữ số nhiều 'they'.",
+        "formulaAndEliminationVi": "Đảo **do** lên trước 'they' + V0 'relieve' → **B (do they relieve)**.",
+        "translationVi": "Không chỉ giảm ùn tắc đô thị, các tuyến tàu điện kết nối tốt còn vực dậy doanh nghiệp ngoại ô."
+      }
+    },
+    {
+      "id": "ielts-ic-2",
+      "type": "mcq",
+      "prompt": "Only by tackling the structural causes of poverty ____ achieve lasting reductions in youth crime.",
+      "options": [
+        {
+          "key": "A",
+          "text": "societies can"
+        },
+        {
+          "key": "B",
+          "text": "can societies"
+        },
+        {
+          "key": "C",
+          "text": "societies will"
+        },
+        {
+          "key": "D",
+          "text": "do societies can"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Cụm 'Only by + V-ing' đầu câu yêu cầu đảo ngữ ở mệnh đề chính.",
+        "formulaAndEliminationVi": "Đảo **can** lên trước chủ ngữ **societies** → **B (can societies)**.",
+        "translationVi": "Chỉ bằng cách giải quyết nguyên nhân gốc rễ của nghèo đói, xã hội mới đạt được mức giảm tội phạm thanh thiếu niên bền vững."
+      }
+    },
+    {
+      "id": "ielts-ic-3",
+      "type": "mcq",
+      "prompt": "It is equitable teacher training, rather than expensive classroom gadgets, ____ drives measurable learning gains.",
+      "options": [
+        {
+          "key": "A",
+          "text": "what"
+        },
+        {
+          "key": "B",
+          "text": "whom"
+        },
+        {
+          "key": "C",
+          "text": "that"
+        },
+        {
+          "key": "D",
+          "text": "it"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc câu chẻ nhấn mạnh 'It is X, rather than Y, ____ V...'",
+        "formulaAndEliminationVi": "Câu chẻ It-cleft chuẩn dùng **that** (tuyệt đối không dùng 'what').",
+        "translationVi": "Chính việc đào tạo giáo viên công bằng, chứ không phải thiết bị lớp học đắt tiền, mới thúc đẩy tiến bộ học tập rõ rệt."
+      }
+    },
+    {
+      "id": "ielts-ic-4",
+      "type": "mcq",
+      "prompt": "Rarely ____ such a rapid transformation in office norms as seen after the rise of hybrid work.",
+      "options": [
+        {
+          "key": "A",
+          "text": "economists have witnessed"
+        },
+        {
+          "key": "B",
+          "text": "have economists witnessed"
+        },
+        {
+          "key": "C",
+          "text": "did economists witnessed"
+        },
+        {
+          "key": "D",
+          "text": "witnessed economists"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Trạng từ phủ định 'Rarely' đầu câu → bắt buộc đảo trợ động từ.",
+        "formulaAndEliminationVi": "Đảo **have** lên trước 'economists' + V3 'witnessed' → **B**. Loại C (sau 'did' phải dùng V0).",
+        "translationVi": "Hiếm khi các nhà kinh tế chứng kiến sự chuyển đổi nhanh chóng trong chuẩn mực công sở như sau sự trỗi dậy của làm việc kết hợp."
+      }
+    },
+    {
+      "id": "ielts-ic-5",
+      "type": "mcq",
+      "prompt": "Seldom ____ a single policy intervention resolve both housing shortages and environmental degradation simultaneously.",
+      "options": [
+        {
+          "key": "A",
+          "text": "can"
+        },
+        {
+          "key": "B",
+          "text": "is"
+        },
+        {
+          "key": "C",
+          "text": "it can"
+        },
+        {
+          "key": "D",
+          "text": "was"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "'Seldom' đứng đầu câu + V0 'resolve' → cần trợ động từ khuyết thiếu đảo lên trước chủ ngữ.",
+        "formulaAndEliminationVi": "Đảo **can** lên trước 'a single policy intervention' + V0 'resolve' → **A**.",
+        "translationVi": "Hiếm khi một biện pháp chính sách đơn lẻ có thể giải quyết đồng thời cả thiếu hụt nhà ở lẫn suy thoái môi trường."
+      }
+    },
+    {
+      "id": "ielts-ic-6",
+      "type": "mcq",
+      "prompt": "____ distinguishes top-tier healthcare systems is their emphasis on early preventative screening.",
+      "options": [
+        {
+          "key": "A",
+          "text": "That"
+        },
+        {
+          "key": "B",
+          "text": "It"
+        },
+        {
+          "key": "C",
+          "text": "What"
+        },
+        {
+          "key": "D",
+          "text": "Which"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc câu chẻ What-cleft: '____ + V (distinguishes) + is + N'.",
+        "formulaAndEliminationVi": "**What** làm chủ ngữ của câu chẻ nhấn mạnh → **C (What)**.",
+        "translationVi": "Điều tạo nên sự khác biệt của các hệ thống y tế hàng đầu là sự chú trọng vào tầm soát phòng ngừa sớm."
+      }
+    },
+    {
+      "id": "ielts-ic-7",
+      "type": "mcq",
+      "prompt": "Which sentence is the most accurate Band 8.0+ upgrade of: 'We can only protect oceans if we strictly limit industrial overfishing.'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only by strictly limiting industrial overfishing we can protect marine ecosystems."
+        },
+        {
+          "key": "B",
+          "text": "Only by strictly limiting industrial overfishing can we safeguard marine ecosystems."
+        },
+        {
+          "key": "C",
+          "text": "Not only by limiting overfishing, we can also safeguard marine ecosystems."
+        },
+        {
+          "key": "D",
+          "text": "Only when we strictly limit overfishing, then we can protect oceans."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Kiểm tra quy tắc đảo ngữ chính xác với 'Only by + V-ing'.",
+        "formulaAndEliminationVi": "**B** đảo đúng **can we safeguard** ngay sau cụm 'Only by + V-ing' (không thừa dấu phẩy hay 'then').",
+        "translationVi": "Chỉ bằng cách giới hạn nghiêm ngặt tình trạng đánh bắt công nghiệp quá mức, chúng ta mới có thể bảo vệ hệ sinh thái biển."
+      }
+    },
+    {
+      "id": "ielts-ic-8",
+      "type": "mcq",
+      "prompt": "Under no circumstances ____ personal medical records be shared with commercial advertisers without explicit consent.",
+      "options": [
+        {
+          "key": "A",
+          "text": "should"
+        },
+        {
+          "key": "B",
+          "text": "they should"
+        },
+        {
+          "key": "C",
+          "text": "are"
+        },
+        {
+          "key": "D",
+          "text": "do"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Cụm phủ định 'Under no circumstances' đầu câu + V0 'be shared'.",
+        "formulaAndEliminationVi": "Đảo trợ động từ khuyết thiếu **should** lên trước chủ ngữ 'personal medical records' → **A**.",
+        "translationVi": "Trong bất kỳ hoàn cảnh nào, hồ sơ y tế cá nhân cũng không được chia sẻ với nhà quảng cáo thương mại khi chưa có sự đồng thuận rõ ràng."
+      }
+    },
+    {
+      "id": "ielts-ic-9",
+      "type": "fill-blank",
+      "prompt": "Little ____ early urban planners anticipate how severely private cars would congest historic districts.",
+      "baseWord": "do",
+      "correctAnswer": "did",
+      "acceptedAnswers": [
+        "did"
+      ],
+      "explanation": {
+        "signalVi": "Trạng từ phủ định 'Little' đầu câu + ngữ cảnh quá khứ + V0 'anticipate'.",
+        "formulaAndEliminationVi": "Đảo trợ động từ quá khứ **did** lên trước chủ ngữ.",
+        "translationVi": "Các nhà quy hoạch đô thị thời kỳ đầu hầu như không lường trước được ô tô cá nhân sẽ gây ùn tắc khu phố cổ nghiêm trọng đến mức nào."
+      }
+    },
+    {
+      "id": "ielts-ic-10",
+      "type": "fill-blank",
+      "prompt": "Not only ____ renewable microgrids lower rural electricity bills, but they also enhance resilience during storms.",
+      "baseWord": "do",
+      "correctAnswer": "do",
+      "acceptedAnswers": [
+        "do"
+      ],
+      "explanation": {
+        "signalVi": "'Not only' đầu câu + chủ ngữ số nhiều 'renewable microgrids' + V0 'lower' (hiện tại đơn).",
+        "formulaAndEliminationVi": "Đảo trợ động từ **do** lên trước chủ ngữ số nhiều.",
+        "translationVi": "Các lưới điện siêu nhỏ tái tạo không chỉ giảm hóa đơn tiền điện nông thôn mà còn tăng khả năng chống chịu trong bão."
+      }
+    },
+    {
+      "id": "ielts-ic-11",
+      "type": "error-correction",
+      "prompt": "[A] Only through sustained international cooperation [B] nations can [C] effectively curb [D] transboundary air pollution.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only through sustained international cooperation"
+        },
+        {
+          "key": "B",
+          "text": "nations can"
+        },
+        {
+          "key": "C",
+          "text": "effectively curb"
+        },
+        {
+          "key": "D",
+          "text": "transboundary air pollution"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "can nations",
+      "explanation": {
+        "signalVi": "Cụm 'Only through + N' đứng đầu câu đòi hỏi đảo ngữ ở mệnh đề chính.",
+        "formulaAndEliminationVi": "Sửa **[B]** từ 'nations can' thành **can nations**.",
+        "translationVi": "Chỉ thông qua hợp tác quốc tế bền bỉ, các quốc gia mới có thể kiềm chế hiệu quả ô nhiễm không khí xuyên biên giới."
+      }
+    },
+    {
+      "id": "ielts-ic-12",
+      "type": "error-correction",
+      "prompt": "It is [A] chronic underfunding, [B] rather than staff apathy, [C] what undermines [D] public library services.",
+      "options": [
+        {
+          "key": "A",
+          "text": "chronic underfunding"
+        },
+        {
+          "key": "B",
+          "text": "rather than staff apathy"
+        },
+        {
+          "key": "C",
+          "text": "what undermines"
+        },
+        {
+          "key": "D",
+          "text": "public library services"
+        }
+      ],
+      "correctAnswer": "C",
+      "correctionText": "that undermines",
+      "explanation": {
+        "signalVi": "Câu chẻ It-cleft dùng sai 'what' thay vì 'that'.",
+        "formulaAndEliminationVi": "Sửa **[C]** từ 'what undermines' thành **that undermines**.",
+        "translationVi": "Chính tình trạng thiếu vốn kéo dài, chứ không phải sự thờ ơ của nhân viên, mới làm suy yếu dịch vụ thư viện công cộng."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

@@ -8,7 +8,11 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 16,
   "exerciseCount": 12,
-  "tags": ["Part 5", "Bị động", "Nội động từ"],
+  "tags": [
+    "Part 5",
+    "Bị động",
+    "Nội động từ"
+  ],
   "summaryVi": "Phân biệt Chủ động và Bị động xuất hiện dày đặc trong TOEIC Part 5 & 6 (cả ở dạng động từ chính lẫn rút gọn phân từ). Thay vì dịch dài dòng, quy tắc 3 giây của dân thi 900+ là kiểm tra ngay PHÍA SAU chỗ trống: nếu có Tân ngữ trực tiếp → ưu tiên Chủ động; nếu theo sau bởi Giới từ / Trạng từ / Hết câu → ưu tiên Bị động (trừ Nội động từ!).",
   "keyTakeaways": [
     "Công thức Bị động bắt buộc có đủ 2 yếu tố: BE (chia theo thì & chủ ngữ) + V3/ed.",
@@ -19,23 +23,74 @@
   "formulaTables": [
     {
       "title": "Bảng chuyển đổi nhanh Chủ động ↔ Bị động theo 6 thì hay thi nhất",
-      "headers": ["Thì động từ", "Chủ động (Active)", "Bị động (Passive)", "Ví dụ Bị động chuẩn ETS"],
+      "headers": [
+        "Thì động từ",
+        "Chủ động (Active)",
+        "Bị động (Passive)",
+        "Ví dụ Bị động chuẩn ETS"
+      ],
       "rows": [
-        ["Hiện tại đơn", "V(s/es)", "am / is / are + V3", "Invoices **are issued** automatically."],
-        ["Quá khứ đơn", "V2 / V-ed", "was / were + V3", "The contract **was signed** yesterday."],
-        ["Hiện tại tiếp diễn", "am/is/are + V-ing", "am/is/are + being + V3", "The lobby **is being renovated** now."],
-        ["Hiện tại hoàn thành", "have / has + V3", "have / has + been + V3", "The deadline **has been extended**."],
-        ["Tương lai đơn / Modal", "will / must / can + V", "will / must / can + be + V3", "All items **must be inspected** carefully."],
-        ["Tương lai hoàn thành", "will have + V3", "will have + been + V3", "The bridge **will have been completed** by May."]
+        [
+          "Hiện tại đơn",
+          "V(s/es)",
+          "am / is / are + V3",
+          "Invoices **are issued** automatically."
+        ],
+        [
+          "Quá khứ đơn",
+          "V2 / V-ed",
+          "was / were + V3",
+          "The contract **was signed** yesterday."
+        ],
+        [
+          "Hiện tại tiếp diễn",
+          "am/is/are + V-ing",
+          "am/is/are + being + V3",
+          "The lobby **is being renovated** now."
+        ],
+        [
+          "Hiện tại hoàn thành",
+          "have / has + V3",
+          "have / has + been + V3",
+          "The deadline **has been extended**."
+        ],
+        [
+          "Tương lai đơn / Modal",
+          "will / must / can + V",
+          "will / must / can + be + V3",
+          "All items **must be inspected** carefully."
+        ],
+        [
+          "Tương lai hoàn thành",
+          "will have + V3",
+          "will have + been + V3",
+          "The bridge **will have been completed** by May."
+        ]
       ]
     },
     {
       "title": "Nhóm Nội động từ & Cụm Bị động đặc biệt bắt buộc thuộc lòng",
-      "headers": ["Nhóm từ", "Danh sách cốt lõi trong TOEIC", "Lưu ý phòng thi"],
+      "headers": [
+        "Nhóm từ",
+        "Danh sách cốt lõi trong TOEIC",
+        "Lưu ý phòng thi"
+      ],
       "rows": [
-        ["Nội động từ (KHÔNG chia bị động)", "occur, happen, take place, arrive, depart, rise, increase, fall, expire, exist, remain, consist of, result in", "Sai: was occurred / was expired → Đúng: occurred / expired"],
-        ["Bị động + Giới từ đặc biệt (không dùng 'by')", "be equipped with, be filled with, be covered with, be satisfied with, be interested in, be composed of, be dedicated to", "Nhìn giới từ phía sau (with/in/of/to) chốt ngay bị động"],
-        ["Động từ 2 tân ngữ / Bổ ngữ (vẫn có N sau bị động)", "be offered/given/awarded + N, be named/appointed/elected + chức danh, be asked/required + to-V", "Ms. Lee **was appointed** vice president. (Vẫn chia bị động dù có N phía sau!)"]
+        [
+          "Nội động từ (KHÔNG chia bị động)",
+          "occur, happen, take place, arrive, depart, rise, increase, fall, expire, exist, remain, consist of, result in",
+          "Sai: was occurred / was expired → Đúng: occurred / expired"
+        ],
+        [
+          "Bị động + Giới từ đặc biệt (không dùng 'by')",
+          "be equipped with, be filled with, be covered with, be satisfied with, be interested in, be composed of, be dedicated to",
+          "Nhìn giới từ phía sau (with/in/of/to) chốt ngay bị động"
+        ],
+        [
+          "Động từ 2 tân ngữ / Bổ ngữ (vẫn có N sau bị động)",
+          "be offered/given/awarded + N, be named/appointed/elected + chức danh, be asked/required + to-V",
+          "Ms. Lee **was appointed** vice president. (Vẫn chia bị động dù có N phía sau!)"
+        ]
       ]
     }
   ],
@@ -109,10 +164,22 @@
       "type": "mcq",
       "prompt": "All confidential client files must ____ in the locked cabinet before staff leave for the day.",
       "options": [
-        { "key": "A", "text": "store" },
-        { "key": "B", "text": "be stored" },
-        { "key": "C", "text": "storing" },
-        { "key": "D", "text": "have stored" }
+        {
+          "key": "A",
+          "text": "store"
+        },
+        {
+          "key": "B",
+          "text": "be stored"
+        },
+        {
+          "key": "C",
+          "text": "storing"
+        },
+        {
+          "key": "D",
+          "text": "have stored"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -126,10 +193,22 @@
       "type": "mcq",
       "prompt": "The revised employee handbook ____ to all department heads via email yesterday morning.",
       "options": [
-        { "key": "A", "text": "distributed" },
-        { "key": "B", "text": "was distributed" },
-        { "key": "C", "text": "has distributed" },
-        { "key": "D", "text": "is distributing" }
+        {
+          "key": "A",
+          "text": "distributed"
+        },
+        {
+          "key": "B",
+          "text": "was distributed"
+        },
+        {
+          "key": "C",
+          "text": "has distributed"
+        },
+        {
+          "key": "D",
+          "text": "is distributing"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -143,10 +222,22 @@
       "type": "mcq",
       "prompt": "Because the server migration is not finished, several internal databases ____ at the moment.",
       "options": [
-        { "key": "A", "text": "are updating" },
-        { "key": "B", "text": "are being updated" },
-        { "key": "C", "text": "have updated" },
-        { "key": "D", "text": "updated" }
+        {
+          "key": "A",
+          "text": "are updating"
+        },
+        {
+          "key": "B",
+          "text": "are being updated"
+        },
+        {
+          "key": "C",
+          "text": "have updated"
+        },
+        {
+          "key": "D",
+          "text": "updated"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -160,10 +251,22 @@
       "type": "mcq",
       "prompt": "A technical malfunction ____ during the final test run of the automated packaging machine.",
       "options": [
-        { "key": "A", "text": "was occurred" },
-        { "key": "B", "text": "has been occurred" },
-        { "key": "C", "text": "occurred" },
-        { "key": "D", "text": "is occurring by" }
+        {
+          "key": "A",
+          "text": "was occurred"
+        },
+        {
+          "key": "B",
+          "text": "has been occurred"
+        },
+        {
+          "key": "C",
+          "text": "occurred"
+        },
+        {
+          "key": "D",
+          "text": "is occurring by"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -177,10 +280,22 @@
       "type": "mcq",
       "prompt": "The architecture firm ____ an innovative solar-powered office complex for the city council.",
       "options": [
-        { "key": "A", "text": "was designed" },
-        { "key": "B", "text": "designed" },
-        { "key": "C", "text": "is being designed" },
-        { "key": "D", "text": "has been designed" }
+        {
+          "key": "A",
+          "text": "was designed"
+        },
+        {
+          "key": "B",
+          "text": "designed"
+        },
+        {
+          "key": "C",
+          "text": "is being designed"
+        },
+        {
+          "key": "D",
+          "text": "has been designed"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -194,10 +309,22 @@
       "type": "mcq",
       "prompt": "Mr. Ramirez ____ director of international operations following his successful launch of the Madrid branch.",
       "options": [
-        { "key": "A", "text": "named" },
-        { "key": "B", "text": "was named" },
-        { "key": "C", "text": "naming" },
-        { "key": "D", "text": "has named" }
+        {
+          "key": "A",
+          "text": "named"
+        },
+        {
+          "key": "B",
+          "text": "was named"
+        },
+        {
+          "key": "C",
+          "text": "naming"
+        },
+        {
+          "key": "D",
+          "text": "has named"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -211,10 +338,22 @@
       "type": "mcq",
       "prompt": "All conference attendees are strongly ____ to download the mobile schedule prior to arrival.",
       "options": [
-        { "key": "A", "text": "advise" },
-        { "key": "B", "text": "advising" },
-        { "key": "C", "text": "advised" },
-        { "key": "D", "text": "advice" }
+        {
+          "key": "A",
+          "text": "advise"
+        },
+        {
+          "key": "B",
+          "text": "advising"
+        },
+        {
+          "key": "C",
+          "text": "advised"
+        },
+        {
+          "key": "D",
+          "text": "advice"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -228,10 +367,22 @@
       "type": "mcq",
       "prompt": "The new regional logistics hub ____ of three automated sorting halls and a cold-storage wing.",
       "options": [
-        { "key": "A", "text": "is consisted" },
-        { "key": "B", "text": "consists" },
-        { "key": "C", "text": "was consisted" },
-        { "key": "D", "text": "has been consisted" }
+        {
+          "key": "A",
+          "text": "is consisted"
+        },
+        {
+          "key": "B",
+          "text": "consists"
+        },
+        {
+          "key": "C",
+          "text": "was consisted"
+        },
+        {
+          "key": "D",
+          "text": "has been consisted"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -246,7 +397,9 @@
       "prompt": "Since January, more than three hundred solar panels have been ____ on the warehouse roof.",
       "baseWord": "install",
       "correctAnswer": "installed",
-      "acceptedAnswers": ["installed"],
+      "acceptedAnswers": [
+        "installed"
+      ],
       "explanation": {
         "signalVi": "Trước chỗ trống đã có 'have been' + sau chỗ trống là giới từ 'on'.",
         "formulaAndEliminationVi": "Công thức Hiện tại hoàn thành bị động: have/has + been + V3/ed → 'installed'.",
@@ -259,7 +412,11 @@
       "prompt": "Please renew your parking permit immediately, as your current pass ____ on March 31.",
       "baseWord": "expire",
       "correctAnswer": "expires",
-      "acceptedAnswers": ["expires", "expired", "will expire"],
+      "acceptedAnswers": [
+        "expires",
+        "expired",
+        "will expire"
+      ],
       "explanation": {
         "signalVi": "Động từ 'expire' (hết hạn) là nội động từ, chủ ngữ 'your current pass' số ít.",
         "formulaAndEliminationVi": "'expire' KHÔNG chia bị động (không viết 'is expired') → chia chủ động 'expires' (hoặc 'will expire' / 'expired').",
@@ -271,10 +428,22 @@
       "type": "error-correction",
       "prompt": "The updated travel [A] reimbursement policy [B] has already approved [C] by the executive [D] board.",
       "options": [
-        { "key": "A", "text": "reimbursement policy" },
-        { "key": "B", "text": "has already approved" },
-        { "key": "C", "text": "by the executive" },
-        { "key": "D", "text": "board" }
+        {
+          "key": "A",
+          "text": "reimbursement policy"
+        },
+        {
+          "key": "B",
+          "text": "has already approved"
+        },
+        {
+          "key": "C",
+          "text": "by the executive"
+        },
+        {
+          "key": "D",
+          "text": "board"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "has already been approved",
@@ -289,10 +458,22 @@
       "type": "error-correction",
       "prompt": "The annual shareholder [A] meeting [B] will be taken place [C] in the grand ballroom [D] next Friday.",
       "options": [
-        { "key": "A", "text": "meeting" },
-        { "key": "B", "text": "will be taken place" },
-        { "key": "C", "text": "in the grand ballroom" },
-        { "key": "D", "text": "next Friday" }
+        {
+          "key": "A",
+          "text": "meeting"
+        },
+        {
+          "key": "B",
+          "text": "will be taken place"
+        },
+        {
+          "key": "C",
+          "text": "in the grand ballroom"
+        },
+        {
+          "key": "D",
+          "text": "next Friday"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "will take place",
@@ -302,5 +483,12 @@
         "translationVi": "Cuộc họp cổ đông thường niên sẽ diễn ra tại phòng khiêu vũ lớn vào thứ Sáu tới."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Cốt lõi • Đa kỳ thi"
 }

@@ -1,0 +1,478 @@
+{
+  "id": "toeic-parallel-correlative",
+  "order": 17,
+  "title": "Cấu trúc song song & Liên từ tương quan (Part 5–6)",
+  "subtitle": "Bẫy đối xứng từ loại với and/or/but, 4 cặp liên từ tương quan kinh điển (both...and, either...or, neither...nor, not only...but also) và quy tắc hòa hợp động từ theo chủ ngữ gần nhất",
+  "track": "toeic",
+  "examTags": [
+    "TOEIC",
+    "CORE"
+  ],
+  "importanceLabel": "ETS Part 5–6: Rất cao",
+  "level": "intermediate",
+  "levelLabel": "Trung cấp (650–750)",
+  "etsFrequency": "Rất cao",
+  "estimatedMinutes": 16,
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Parallelism",
+    "Liên từ tương quan"
+  ],
+  "summaryVi": "**Cấu trúc song song (Parallelism)** và **Liên từ tương quan (Correlative Conjunctions)** là nhóm câu hỏi 'nhìn là chọn trong 3 giây' cực kỳ thường gặp ở TOEIC Part 5–6. Chỉ cần nhận ra một nửa cặp liên từ (VD: thấy *neither* → chọn ngay *nor*; thấy *both* → chọn ngay *and*) hoặc đối chiếu dạng từ ở hai bên *and / or / but*, bạn có thể ăn trọn điểm mà không cần dịch hết câu.",
+  "keyTakeaways": [
+    "4 cặp cố định 100% không được ghép chéo: **both A and B** · **either A or B** · **neither A nor B** · **not only A but also B**.",
+    "Hai vế nối bằng *and / or / but / than* bắt buộc cùng từ loại và cùng dạng thức (N & N, Adj & Adj, V-ing & V-ing, to V & [to] V).",
+    "Quy tắc chia động từ kinh điển ETS: **both A and B + V (số nhiều)**; còn **either A or B / neither A nor B / not only A but also B** chia động từ theo **chủ ngữ B gần nhất**.",
+    "Cẩn thận cặp **between A and B** (KHÔNG dùng *between A to B*) và **from A to B** (KHÔNG dùng *from A and B*)."
+  ],
+  "formulaTables": [
+    {
+      "title": "Bảng 4 cặp Liên từ tương quan & Quy tắc chia động từ chuẩn ETS",
+      "headers": [
+        "Cặp liên từ",
+        "Nghĩa tiếng Việt",
+        "Chia động từ",
+        "Ví dụ công sở TOEIC"
+      ],
+      "rows": [
+        [
+          "**both A and B**",
+          "Cả A lẫn B",
+          "Luôn chia **SỐ NHIỀU**",
+          "**Both** the invoice **and** the receipt **were** attached."
+        ],
+        [
+          "**either A or B**",
+          "Hoặc A hoặc B",
+          "Chia theo **B** (gần V nhất)",
+          "**Either** the managers **or** the director **is** signing the deal."
+        ],
+        [
+          "**neither A nor B**",
+          "Không A cũng không B",
+          "Chia theo **B** (gần V nhất)",
+          "**Neither** the printer **nor** the scanners **are** working today."
+        ],
+        [
+          "**not only A but also B**",
+          "Không những A mà còn B",
+          "Chia theo **B** (gần V nhất)",
+          "**Not only** the CEO **but also** the interns **attend** the briefing."
+        ]
+      ]
+    },
+    {
+      "title": "Đối chiếu song song (Parallel Structure) trong câu liệt kê",
+      "headers": [
+        "Loại liệt kê",
+        "Cấu trúc song song chuẩn",
+        "Ví dụ Part 5"
+      ],
+      "rows": [
+        [
+          "Danh từ / V-ing",
+          "A, B, and C (cùng N hoặc cùng V-ing)",
+          "Duties include **drafting** memos, **scheduling** meetings, and **updating** logs."
+        ],
+        [
+          "Tính từ",
+          "Adj1, Adj2, and Adj3",
+          "The new software is **fast**, **intuitive**, and **reliable**."
+        ],
+        [
+          "Động từ nguyên mẫu",
+          "to V1, (to) V2, and (to) V3",
+          "We aim **to reduce** waste, **improve** safety, and **lower** costs."
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "neither ... ___ / either ... ___",
+      "rule": "Thấy neither → chọn ngay **nor**; thấy either → chọn ngay **or** trong 2 giây.",
+      "example": "**Neither** Mr. Kim **nor** his assistants attended."
+    },
+    {
+      "signal": "both ... ___ / between ... ___",
+      "rule": "Cả 'both' lẫn 'between' đều đi cặp cố định với **and**.",
+      "example": "Choose **between** the morning **and** afternoon sessions."
+    },
+    {
+      "signal": "V-ing, V-ing, and ___",
+      "rule": "Nhìn 2 phần tử trước 'and' đang ở dạng V-ing → chỗ trống 100% là V-ing.",
+      "example": "focused on **designing**, **testing**, and **launching** the app."
+    },
+    {
+      "signal": "Not only + [Cụm A] + but also + [Cụm B]",
+      "rule": "Kiểm tra dạng từ sau 'not only' để chọn đúng dạng song song sau 'but also'.",
+      "example": "not only **efficiently** but also **economically**."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "Ghép sai cặp 'neither... or' hoặc 'both... as well as'",
+      "wrongExample": "The warranty covers both labor as well as replacement parts.",
+      "correctExample": "The warranty covers both labor and replacement parts.",
+      "explanationVi": "ETS rất hay gài đáp án 'as well as' hoặc 'or' sau 'both / neither'. Luôn nhớ: **both... and**, **neither... nor**."
+    },
+    {
+      "title": "Lệch dạng từ loại trong chuỗi liệt kê song song",
+      "wrongExample": "Applicants should be punctual, detail-oriented, and have reliability.",
+      "correctExample": "Applicants should be punctual, detail-oriented, and reliable.",
+      "explanationVi": "Hai từ đầu là Tính từ (punctual, detail-oriented) nên phần tử thứ 3 phải là Tính từ **reliable**, không dùng cụm động từ 'have reliability'."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "The revised safety protocol applies to **both** permanent staff **and** temporary contractors.",
+      "vi": "Quy trình an toàn sửa đổi áp dụng cho cả nhân viên chính thức lẫn nhà thầu tạm thời.",
+      "noteVi": "Cặp 'both... and' nối 2 cụm danh từ song song."
+    },
+    {
+      "en": "**Neither** the regional branch **nor** the headquarters **has** received the signed addendum yet.",
+      "vi": "Cả chi nhánh khu vực lẫn trụ sở chính đều chưa nhận được phụ lục đã ký.",
+      "noteVi": "Động từ 'has' chia theo danh từ gần nhất (headquarters dùng nghĩa trụ sở đơn lẻ)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "toeic-pc-1",
+      "type": "mcq",
+      "prompt": "The renovated conference center can accommodate both keynote presentations ____ interactive workshops.",
+      "options": [
+        {
+          "key": "A",
+          "text": "or"
+        },
+        {
+          "key": "B",
+          "text": "nor"
+        },
+        {
+          "key": "C",
+          "text": "and"
+        },
+        {
+          "key": "D",
+          "text": "as well as"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Xuất hiện từ khóa 'both' phía trước chỗ trống.",
+        "formulaAndEliminationVi": "Cặp liên từ tương quan cố định **both A and B** → chọn ngay **C (and)** trong 2 giây.",
+        "translationVi": "Trung tâm hội nghị mới cải tạo có thể đáp ứng cả các bài thuyết trình chính lẫn hội thảo tương tác."
+      }
+    },
+    {
+      "id": "toeic-pc-2",
+      "type": "mcq",
+      "prompt": "Neither the logistics coordinator ____ the warehouse supervisors were notified of the delivery delay.",
+      "options": [
+        {
+          "key": "A",
+          "text": "or"
+        },
+        {
+          "key": "B",
+          "text": "nor"
+        },
+        {
+          "key": "C",
+          "text": "and"
+        },
+        {
+          "key": "D",
+          "text": "but"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Xuất hiện 'Neither' ở đầu câu.",
+        "formulaAndEliminationVi": "Cặp cố định **neither A nor B** → **B (nor)**.",
+        "translationVi": "Cả điều phối viên hậu cần lẫn các giám sát viên kho hàng đều không được thông báo về việc giao hàng trễ."
+      }
+    },
+    {
+      "id": "toeic-pc-3",
+      "type": "mcq",
+      "prompt": "Ms. Patel’s responsibilities include auditing quarterly ledgers, preparing tax filings, and ____ junior analysts.",
+      "options": [
+        {
+          "key": "A",
+          "text": "supervise"
+        },
+        {
+          "key": "B",
+          "text": "supervision"
+        },
+        {
+          "key": "C",
+          "text": "supervising"
+        },
+        {
+          "key": "D",
+          "text": "supervised"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Chuỗi liệt kê song song sau 'include': auditing..., preparing..., and ____.",
+        "formulaAndEliminationVi": "Hai phần tử trước đều là danh động từ (V-ing) → chỗ trống bắt buộc là **C (supervising)**.",
+        "translationVi": "Trách nhiệm của cô Patel bao gồm kiểm toán sổ cái hằng quý, chuẩn bị hồ sơ thuế và giám sát các chuyên viên phân tích trẻ."
+      }
+    },
+    {
+      "id": "toeic-pc-4",
+      "type": "mcq",
+      "prompt": "Either the operations team or the plant manager ____ expected to approve the overtime schedule by noon.",
+      "options": [
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "is"
+        },
+        {
+          "key": "C",
+          "text": "were"
+        },
+        {
+          "key": "D",
+          "text": "have been"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Chủ ngữ dạng 'Either A or B' → chia động từ theo danh từ B gần nhất.",
+        "formulaAndEliminationVi": "Danh từ gần nhất là **the plant manager** (số ít) → chọn **B (is)**.",
+        "translationVi": "Hoặc nhóm vận hành hoặc quản lý nhà máy dự kiến sẽ phê duyệt lịch làm thêm giờ trước buổi trưa."
+      }
+    },
+    {
+      "id": "toeic-pc-5",
+      "type": "mcq",
+      "prompt": "The updated client portal is not only visually appealing ____ remarkably easy to navigate on mobile devices.",
+      "options": [
+        {
+          "key": "A",
+          "text": "and also"
+        },
+        {
+          "key": "B",
+          "text": "or else"
+        },
+        {
+          "key": "C",
+          "text": "but also"
+        },
+        {
+          "key": "D",
+          "text": "as well"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Phía trước có 'not only' → tìm nửa cặp còn lại.",
+        "formulaAndEliminationVi": "Cặp liên từ tương quan chuẩn **not only ... but also** → **C (but also)**.",
+        "translationVi": "Cổng thông tin khách hàng cập nhật không chỉ đẹp mắt mà còn cực kỳ dễ điều hướng trên thiết bị di động."
+      }
+    },
+    {
+      "id": "toeic-pc-6",
+      "type": "mcq",
+      "prompt": "Customers may choose between receiving a full refund ____ applying the credit toward a future booking.",
+      "options": [
+        {
+          "key": "A",
+          "text": "or"
+        },
+        {
+          "key": "B",
+          "text": "to"
+        },
+        {
+          "key": "C",
+          "text": "and"
+        },
+        {
+          "key": "D",
+          "text": "nor"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Xuất hiện giới từ 'between' phía trước.",
+        "formulaAndEliminationVi": "Cấu trúc cố định **between A and B** (KHÔNG dùng 'or' hay 'to') → **C (and)**.",
+        "translationVi": "Khách hàng có thể lựa chọn giữa việc nhận hoàn tiền toàn bộ và áp dụng khoản tín dụng cho lần đặt chỗ sau."
+      }
+    },
+    {
+      "id": "toeic-pc-7",
+      "type": "mcq",
+      "prompt": "The proposed office chairs were praised for being ergonomic, durable, and ____ priced.",
+      "options": [
+        {
+          "key": "A",
+          "text": "reasonable"
+        },
+        {
+          "key": "B",
+          "text": "reason"
+        },
+        {
+          "key": "C",
+          "text": "reasonably"
+        },
+        {
+          "key": "D",
+          "text": "reasonableness"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Chú ý bẫy song song: phía sau chỗ trống có phân từ 'priced' đóng vai trò tính từ (ergonomic, durable, and [Adv + Adj]).",
+        "formulaAndEliminationVi": "Cần trạng từ bổ nghĩa cho tính từ 'priced' để tạo cụm tính từ song song với 'ergonomic, durable' → **C (reasonably)**.",
+        "translationVi": "Những chiếc ghế văn phòng đề xuất được khen ngợi vì tính công thái học, độ bền và mức giá hợp lý."
+      }
+    },
+    {
+      "id": "toeic-pc-8",
+      "type": "mcq",
+      "prompt": "Both the marketing brochure and the revised pricing sheet ____ finalized before the trade show opens.",
+      "options": [
+        {
+          "key": "A",
+          "text": "has been"
+        },
+        {
+          "key": "B",
+          "text": "was"
+        },
+        {
+          "key": "C",
+          "text": "have been"
+        },
+        {
+          "key": "D",
+          "text": "is being"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Chủ ngữ dạng 'Both A and B' luôn chia động từ số nhiều.",
+        "formulaAndEliminationVi": "**Both A and B** luôn đi với động từ số nhiều → **C (have been)**.",
+        "translationVi": "Cả tờ rơi tiếp thị lẫn bảng giá sửa đổi đều đã được hoàn thiện trước khi hội chợ thương mại khai mạc."
+      }
+    },
+    {
+      "id": "toeic-pc-9",
+      "type": "mcq",
+      "prompt": "The internship program aims to strengthen technical skills, foster teamwork, and ____ industry mentors.",
+      "options": [
+        {
+          "key": "A",
+          "text": "connecting with"
+        },
+        {
+          "key": "B",
+          "text": "connection to"
+        },
+        {
+          "key": "C",
+          "text": "connect with"
+        },
+        {
+          "key": "D",
+          "text": "connected with"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Chuỗi song song sau 'aims to': strengthen..., foster..., and ____.",
+        "formulaAndEliminationVi": "Các động từ song song dùng nguyên mẫu V0 (lược 'to' lặp lại) → **C (connect with)**.",
+        "translationVi": "Chương trình thực tập nhằm củng cố kỹ năng kỹ thuật, nuôi dưỡng tinh thần đồng đội và kết nối với các cố vấn trong ngành."
+      }
+    },
+    {
+      "id": "toeic-pc-10",
+      "type": "fill-blank",
+      "prompt": "Neither the flight attendants ____ the gate agents could confirm the revised boarding time.",
+      "baseWord": "nor",
+      "correctAnswer": "nor",
+      "acceptedAnswers": [
+        "nor"
+      ],
+      "explanation": {
+        "signalVi": "Cặp liên từ tương quan bắt đầu bằng 'Neither'.",
+        "formulaAndEliminationVi": "Điền **nor** để hoàn thiện cặp **Neither ... nor**.",
+        "translationVi": "Cả tiếp viên hàng không lẫn nhân viên cửa ra máy bay đều không thể xác nhận giờ lên tàu bay mới."
+      }
+    },
+    {
+      "id": "toeic-pc-11",
+      "type": "error-correction",
+      "prompt": "The consultant recommended [A] streamlining the workflow, [B] upgrading legacy servers, [C] and to train [D] all support staff.",
+      "options": [
+        {
+          "key": "A",
+          "text": "streamlining the workflow"
+        },
+        {
+          "key": "B",
+          "text": "upgrading legacy servers"
+        },
+        {
+          "key": "C",
+          "text": "and to train"
+        },
+        {
+          "key": "D",
+          "text": "all support staff"
+        }
+      ],
+      "correctAnswer": "C",
+      "correctionText": "and training",
+      "explanation": {
+        "signalVi": "Chuỗi liệt kê song song sau 'recommended': V-ing, V-ing, and ___.",
+        "formulaAndEliminationVi": "Sửa **[C]** từ 'and to train' thành **and training** để song song với 'streamlining' và 'upgrading'.",
+        "translationVi": "Chuyên gia tư vấn đề xuất tinh gọn quy trình, nâng cấp máy chủ cũ và đào tạo toàn bộ nhân viên hỗ trợ."
+      }
+    },
+    {
+      "id": "toeic-pc-12",
+      "type": "error-correction",
+      "prompt": "The new wellness benefit [A] covers both [B] dental checkups [C] as well as [D] annual vision exams.",
+      "options": [
+        {
+          "key": "A",
+          "text": "covers both"
+        },
+        {
+          "key": "B",
+          "text": "dental checkups"
+        },
+        {
+          "key": "C",
+          "text": "as well as"
+        },
+        {
+          "key": "D",
+          "text": "annual vision exams"
+        }
+      ],
+      "correctAnswer": "C",
+      "correctionText": "and",
+      "explanation": {
+        "signalVi": "Ghép sai cặp 'both ... as well as'.",
+        "formulaAndEliminationVi": "Sửa **[C]** từ 'as well as' thành **and** (**both A and B**).",
+        "translationVi": "Phúc lợi sức khỏe mới chi trả cho cả khám nha khoa lẫn kiểm tra thị lực hằng năm."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

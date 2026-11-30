@@ -848,7 +848,9 @@ export interface VideoProgressRecord {
   lastStudiedAt: number;
 }
 
-// ================= GRAMMAR TOEIC TYPES =================
+// ================= GRAMMAR COMPREHENSIVE TYPES =================
+export type GrammarTrack = 'core' | 'toeic' | 'ielts';
+export type GrammarExamTag = 'CORE' | 'TOEIC' | 'IELTS';
 export type GrammarLevel = 'basic' | 'intermediate' | 'advanced';
 export type GrammarExerciseType = 'mcq' | 'fill-blank' | 'error-correction';
 
@@ -857,9 +859,13 @@ export interface GrammarCatalogItem {
   order: number;
   title: string;
   subtitle: string;
+  track: GrammarTrack;
+  examTags: GrammarExamTag[];
+  importanceLabel: string;
   level: GrammarLevel;
   levelLabel: string;
-  etsFrequency: 'Rất cao' | 'Cao' | 'Trung bình';
+  ieltsBandLabel?: string;
+  etsFrequency?: 'Rất cao' | 'Cao' | 'Trung bình';
   estimatedMinutes: number;
   exerciseCount: number;
   tags: string[];

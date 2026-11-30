@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 18,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Part 6", "Liên từ", "Trạng từ liên kết"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Liên từ",
+    "Trạng từ liên kết"
+  ],
   "summaryVi": "Liên từ và Trạng từ liên kết xuất hiện 100% trong mọi đề thi TOEIC (trung bình 4–6 câu Part 5 & Part 6). Để chọn đáp án trong 5 giây mà không mắc bẫy, hãy làm đúng 2 bước: (1) Kiểm tra CẤU TRÚC sau chỗ trống là Mệnh đề (S + V) hay Cụm danh từ (NP), (2) Kiểm tra DẤU CÂU (dấu chấm / chấm phẩy + dấu phẩy đi với Trạng từ liên kết như However, Therefore) rồi mới xét nghĩa.",
   "keyTakeaways": [
     "LIÊN TỪ (although, because, while, since, unless, even though) nối 2 mệnh đề → theo sau BẮT BUỘC có S + V.",
@@ -19,23 +24,72 @@
   "formulaTables": [
     {
       "title": "Bảng đối chiếu 3 tầng: Liên từ vs. Giới từ vs. Trạng từ liên kết",
-      "headers": ["Mối quan hệ nghĩa", "Liên từ (+ S + V)", "Giới từ (+ N / V-ing)", "Trạng từ liên kết (. / ; ____ ,)"],
+      "headers": [
+        "Mối quan hệ nghĩa",
+        "Liên từ (+ S + V)",
+        "Giới từ (+ N / V-ing)",
+        "Trạng từ liên kết (. / ; ____ ,)"
+      ],
       "rows": [
-        ["Nhượng bộ / Tương phản", "although, though, even though, whereas, while", "despite, in spite of, regardless of, notwithstanding", "however, nevertheless, nonetheless, still, yet"],
-        ["Nguyên nhân – Kết quả", "because, since, as, now that, so that (+ S+V)", "because of, due to, owing to, on account of, thanks to", "therefore, consequently, thus, hence, accordingly"],
-        ["Thời gian", "when, while, before, after, until, once, as soon as", "during, prior to, following, until, by, upon", "meanwhile, subsequently, afterward, then"],
-        ["Bổ sung / Điều kiện", "if, unless, provided that, as long as, in case", "in addition to, besides, apart from, without, in case of", "moreover, furthermore, additionally, otherwise"]
+        [
+          "Nhượng bộ / Tương phản",
+          "although, though, even though, whereas, while",
+          "despite, in spite of, regardless of, notwithstanding",
+          "however, nevertheless, nonetheless, still, yet"
+        ],
+        [
+          "Nguyên nhân – Kết quả",
+          "because, since, as, now that, so that (+ S+V)",
+          "because of, due to, owing to, on account of, thanks to",
+          "therefore, consequently, thus, hence, accordingly"
+        ],
+        [
+          "Thời gian",
+          "when, while, before, after, until, once, as soon as",
+          "during, prior to, following, until, by, upon",
+          "meanwhile, subsequently, afterward, then"
+        ],
+        [
+          "Bổ sung / Điều kiện",
+          "if, unless, provided that, as long as, in case",
+          "in addition to, besides, apart from, without, in case of",
+          "moreover, furthermore, additionally, otherwise"
+        ]
       ]
     },
     {
       "title": "4 cặp Liên từ tương quan & Quy tắc cấu trúc song song",
-      "headers": ["Cặp liên từ", "Nghĩa tiếng Việt", "Ví dụ chuẩn Part 5"],
+      "headers": [
+        "Cặp liên từ",
+        "Nghĩa tiếng Việt",
+        "Ví dụ chuẩn Part 5"
+      ],
       "rows": [
-        ["both A and B", "cả A lẫn B (động từ luôn SỐ NHIỀU)", "The seminar is open to **both** full-time staff **and** contractors."],
-        ["either A or B", "hoặc A hoặc B (chia V theo B)", "Please contact **either** Ms. Park **or** the billing desk."],
-        ["neither A nor B", "không A cũng không B (chia V theo B)", "**Neither** the invoice **nor** the receipt was attached."],
-        ["not only A but (also) B", "không những A mà còn B (chia V theo B)", "The tool **not only** saves time **but also** lowers costs."],
-        ["whether A or B", "liệu A hay B / dù A hay B", "The shipment will depart on time **whether** it rains **or** not."]
+        [
+          "both A and B",
+          "cả A lẫn B (động từ luôn SỐ NHIỀU)",
+          "The seminar is open to **both** full-time staff **and** contractors."
+        ],
+        [
+          "either A or B",
+          "hoặc A hoặc B (chia V theo B)",
+          "Please contact **either** Ms. Park **or** the billing desk."
+        ],
+        [
+          "neither A nor B",
+          "không A cũng không B (chia V theo B)",
+          "**Neither** the invoice **nor** the receipt was attached."
+        ],
+        [
+          "not only A but (also) B",
+          "không những A mà còn B (chia V theo B)",
+          "The tool **not only** saves time **but also** lowers costs."
+        ],
+        [
+          "whether A or B",
+          "liệu A hay B / dù A hay B",
+          "The shipment will depart on time **whether** it rains **or** not."
+        ]
       ]
     }
   ],
@@ -109,10 +163,22 @@
       "type": "mcq",
       "prompt": "____ the sudden resignation of the lead architect, the stadium project remained strictly on schedule.",
       "options": [
-        { "key": "A", "text": "Although" },
-        { "key": "B", "text": "Despite" },
-        { "key": "C", "text": "Even though" },
-        { "key": "D", "text": "However" }
+        {
+          "key": "A",
+          "text": "Although"
+        },
+        {
+          "key": "B",
+          "text": "Despite"
+        },
+        {
+          "key": "C",
+          "text": "Even though"
+        },
+        {
+          "key": "D",
+          "text": "However"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -126,10 +192,22 @@
       "type": "mcq",
       "prompt": "The regional warehouse was temporarily closed ____ a scheduled electrical system upgrade.",
       "options": [
-        { "key": "A", "text": "because" },
-        { "key": "B", "text": "since" },
-        { "key": "C", "text": "due to" },
-        { "key": "D", "text": "therefore" }
+        {
+          "key": "A",
+          "text": "because"
+        },
+        {
+          "key": "B",
+          "text": "since"
+        },
+        {
+          "key": "C",
+          "text": "due to"
+        },
+        {
+          "key": "D",
+          "text": "therefore"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -143,10 +221,22 @@
       "type": "mcq",
       "prompt": "Raw material prices surged by nearly 18 percent this quarter; ____, our retail pricing will remain unchanged.",
       "options": [
-        { "key": "A", "text": "although" },
-        { "key": "B", "text": "despite" },
-        { "key": "C", "text": "nevertheless" },
-        { "key": "D", "text": "because" }
+        {
+          "key": "A",
+          "text": "although"
+        },
+        {
+          "key": "B",
+          "text": "despite"
+        },
+        {
+          "key": "C",
+          "text": "nevertheless"
+        },
+        {
+          "key": "D",
+          "text": "because"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -160,10 +250,22 @@
       "type": "mcq",
       "prompt": "The new accounting platform integrates seamlessly with ____ desktop workstations and mobile devices.",
       "options": [
-        { "key": "A", "text": "either" },
-        { "key": "B", "text": "neither" },
-        { "key": "C", "text": "both" },
-        { "key": "D", "text": "not only" }
+        {
+          "key": "A",
+          "text": "either"
+        },
+        {
+          "key": "B",
+          "text": "neither"
+        },
+        {
+          "key": "C",
+          "text": "both"
+        },
+        {
+          "key": "D",
+          "text": "not only"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -177,10 +279,22 @@
       "type": "mcq",
       "prompt": "____ the catering team prepared extra vegetarian meals, every single tray was finished before noon.",
       "options": [
-        { "key": "A", "text": "In spite of" },
-        { "key": "B", "text": "Even though" },
-        { "key": "C", "text": "Nevertheless" },
-        { "key": "D", "text": "During" }
+        {
+          "key": "A",
+          "text": "In spite of"
+        },
+        {
+          "key": "B",
+          "text": "Even though"
+        },
+        {
+          "key": "C",
+          "text": "Nevertheless"
+        },
+        {
+          "key": "D",
+          "text": "During"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -194,10 +308,22 @@
       "type": "mcq",
       "prompt": "Please back up all active project folders tonight; ____, unsaved edits may be lost during the server reboot.",
       "options": [
-        { "key": "A", "text": "otherwise" },
-        { "key": "B", "text": "moreover" },
-        { "key": "C", "text": "unless" },
-        { "key": "D", "text": "because of" }
+        {
+          "key": "A",
+          "text": "otherwise"
+        },
+        {
+          "key": "B",
+          "text": "moreover"
+        },
+        {
+          "key": "C",
+          "text": "unless"
+        },
+        {
+          "key": "D",
+          "text": "because of"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -211,10 +337,22 @@
       "type": "mcq",
       "prompt": "Employees should bring a valid photo ID ____ the building security scanners require manual verification.",
       "options": [
-        { "key": "A", "text": "in case of" },
-        { "key": "B", "text": "in case" },
-        { "key": "C", "text": "due to" },
-        { "key": "D", "text": "regardless of" }
+        {
+          "key": "A",
+          "text": "in case of"
+        },
+        {
+          "key": "B",
+          "text": "in case"
+        },
+        {
+          "key": "C",
+          "text": "due to"
+        },
+        {
+          "key": "D",
+          "text": "regardless of"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -228,10 +366,22 @@
       "type": "mcq",
       "prompt": "The revised handbook covers not only workplace safety protocols ____ remote-work reimbursement guidelines.",
       "options": [
-        { "key": "A", "text": "or" },
-        { "key": "B", "text": "nor" },
-        { "key": "C", "text": "but also" },
-        { "key": "D", "text": "as well" }
+        {
+          "key": "A",
+          "text": "or"
+        },
+        {
+          "key": "B",
+          "text": "nor"
+        },
+        {
+          "key": "C",
+          "text": "but also"
+        },
+        {
+          "key": "D",
+          "text": "as well"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -245,10 +395,22 @@
       "type": "mcq",
       "prompt": "____ the downtown store focuses on luxury accessories, the suburban outlet specializes in budget homeware.",
       "options": [
-        { "key": "A", "text": "Whereas" },
-        { "key": "B", "text": "Despite" },
-        { "key": "C", "text": "Therefore" },
-        { "key": "D", "text": "Because of" }
+        {
+          "key": "A",
+          "text": "Whereas"
+        },
+        {
+          "key": "B",
+          "text": "Despite"
+        },
+        {
+          "key": "C",
+          "text": "Therefore"
+        },
+        {
+          "key": "D",
+          "text": "Because of"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -263,7 +425,13 @@
       "prompt": "The keynote presentation was delayed by thirty minutes; ____, the closing Q&A session had to be shortened.",
       "baseWord": "therefore / consequently",
       "correctAnswer": "therefore",
-      "acceptedAnswers": ["therefore", "consequently", "thus", "hence", "accordingly"],
+      "acceptedAnswers": [
+        "therefore",
+        "consequently",
+        "thus",
+        "hence",
+        "accordingly"
+      ],
       "explanation": {
         "signalVi": "Giữa dấu `;` và `,`, vế sau là kết quả trực tiếp của vế trước (trễ 30 phút → phải rút ngắn phần hỏi đáp).",
         "formulaAndEliminationVi": "Cần Trạng từ liên kết chỉ kết quả: 'therefore' hoặc 'consequently' / 'thus' / 'accordingly'.",
@@ -276,7 +444,9 @@
       "prompt": "The conference will proceed as planned ____ or not the guest speaker from London can attend in person.",
       "baseWord": "whether / if",
       "correctAnswer": "whether",
-      "acceptedAnswers": ["whether"],
+      "acceptedAnswers": [
+        "whether"
+      ],
       "explanation": {
         "signalVi": "Ngay sau chỗ trống có cụm 'or not' ('____ or not').",
         "formulaAndEliminationVi": "Chỉ dùng 'whether' ngay trước 'or not' (tuyệt đối không viết 'if or not').",
@@ -288,10 +458,22 @@
       "type": "error-correction",
       "prompt": "[A] Because the heavy rainfall [B] across the coastal highway, [C] several morning deliveries [D] arrived behind schedule.",
       "options": [
-        { "key": "A", "text": "Because" },
-        { "key": "B", "text": "across the coastal highway" },
-        { "key": "C", "text": "several morning deliveries" },
-        { "key": "D", "text": "arrived behind schedule" }
+        {
+          "key": "A",
+          "text": "Because"
+        },
+        {
+          "key": "B",
+          "text": "across the coastal highway"
+        },
+        {
+          "key": "C",
+          "text": "several morning deliveries"
+        },
+        {
+          "key": "D",
+          "text": "arrived behind schedule"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "Because of (hoặc Due to)",
@@ -306,10 +488,22 @@
       "type": "error-correction",
       "prompt": "The revised proposal [A] met all technical requirements, [B] however, the board [C] asked for a lower [D] licensing fee.",
       "options": [
-        { "key": "A", "text": "met all technical requirements" },
-        { "key": "B", "text": ", however," },
-        { "key": "C", "text": "asked for a lower" },
-        { "key": "D", "text": "licensing fee" }
+        {
+          "key": "A",
+          "text": "met all technical requirements"
+        },
+        {
+          "key": "B",
+          "text": ", however,"
+        },
+        {
+          "key": "C",
+          "text": "asked for a lower"
+        },
+        {
+          "key": "D",
+          "text": "licensing fee"
+        }
       ],
       "correctAnswer": "B",
       "correctionText": "; however, (hoặc , but)",
@@ -319,5 +513,11 @@
         "translationVi": "Bản đề xuất sửa đổi đáp ứng mọi yêu cầu kỹ thuật; tuy nhiên, hội đồng quản trị vẫn yêu cầu mức phí bản quyền thấp hơn."
       }
     }
-  ]
+  ],
+  "track": "toeic",
+  "examTags": [
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "ETS Part 5–6: Rất cao"
 }

@@ -219,8 +219,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { to: '/vocabulary', label: 'Từ vựng', sublabel: '16 Bộ thẻ • 10.996 từ', icon: BookOpen },
     {
       to: '/grammar',
-      label: 'Ngữ pháp TOEIC',
-      sublabel: 'Lộ trình 450–990 • Part 5–6',
+      label: 'Ngữ pháp',
+      sublabel: 'Nền tảng • TOEIC • IELTS',
       icon: BookMarked,
     },
     {

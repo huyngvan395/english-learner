@@ -1,0 +1,480 @@
+{
+  "id": "ielts-complex-sentences",
+  "order": 19,
+  "title": "Câu phức, Câu ghép & Lỗi Run-on / Comma Splice",
+  "subtitle": "Nền tảng tránh mất điểm GRA trong Writing: nối mệnh đề chuẩn xác với although / whereas / while / unless và triệt tiêu lỗi nối câu bằng dấu phẩy",
+  "track": "ielts",
+  "examTags": [
+    "IELTS",
+    "CORE"
+  ],
+  "importanceLabel": "IELTS Writing & Reading",
+  "level": "basic",
+  "levelLabel": "Band 5.5–6.5",
+  "ieltsBandLabel": "Band 5.5–6.5",
+  "estimatedMinutes": 18,
+  "tags": [
+    "IELTS Writing",
+    "Câu phức",
+    "Comma Splice",
+    "Run-on Sentences"
+  ],
+  "summaryVi": "Trong tiêu chí Grammatical Range & Accuracy (GRA) của IELTS Writing, chỉ cần mắc lặp đi lặp lại lỗi **Comma Splice** (nối 2 câu hoàn chỉnh bằng dấu phẩy) hoặc **Run-on Sentence** (dính liền 2 mệnh đề không dấu câu/liên từ), điểm ngữ pháp sẽ bị giữ ở Band 5.5–6.0. Ngược lại, kiểm soát chặt chẽ câu phức (Subordination) và câu ghép (Coordination) là bước đệm trực tiếp lên Band 7.0+.",
+  "keyTakeaways": [
+    "Một câu phức chỉ dùng MỘT liên từ phụ thuộc (**Although** S1+V1, S2+V2 — tuyệt đối KHÔNG thêm 'but').",
+    "Hai mệnh đề độc lập KHÔNG thể nối chỉ bằng dấu phẩy hoặc ', however,' — phải dùng dấu chấm phẩy (**; however,**) hoặc liên từ FANBOYS (, yet / , so / , but).",
+    "Sử dụng **whereas / while** đặt sau dấu phẩy để tạo câu đối lập cực kỳ mượt cho cả Writing Task 1 và Task 2.",
+    "Kiểm tra lỗi **Sentence Fragment** (câu cụt): mệnh đề mở đầu bằng Because / Although / Which bắt buộc phải có mệnh đề chính đi kèm."
+  ],
+  "formulaTables": [
+    {
+      "title": "Bảng công thức & Dấu câu chuẩn cho Câu phức / Câu ghép",
+      "headers": [
+        "Loại câu",
+        "Công thức dấu câu chuẩn",
+        "Liên từ tiêu biểu",
+        "Ví dụ IELTS"
+      ],
+      "rows": [
+        [
+          "Câu ghép (FANBOYS)",
+          "S1 + V1**, [FANBOYS]** S2 + V2",
+          "for, and, nor, but, or, yet, so",
+          "Public transport is affordable**, yet** many commuters still drive."
+        ],
+        [
+          "Câu phức (Đầu câu)",
+          "**Subordinator** + S1 + V1**,** S2 + V2",
+          "Although, Whereas, Since, Unless, Provided that",
+          "**Although** tuition fees rose, enrolment remained steady."
+        ],
+        [
+          "Câu phức (Giữa câu)",
+          "S1 + V1 + **Subordinator** + S2 + V2",
+          "because, unless, while, whereas",
+          "Urban density grew**, whereas** rural populations declined."
+        ],
+        [
+          "Trạng từ liên kết",
+          "S1 + V1**; [Adv],** S2 + V2",
+          "however, therefore, consequently, nevertheless",
+          "Solar panels cost more upfront**; however,** they lower bills long-term."
+        ]
+      ]
+    },
+    {
+      "title": "So sánh nâng cấp câu: Band 5.5 vs. Band 7.5+",
+      "headers": [
+        "Band 5.5 (Câu rời rạc / Lỗi Comma Splice)",
+        "Band 7.5+ (Câu phức mạch lạc, chính xác)",
+        "Kỹ thuật nâng cấp GRA"
+      ],
+      "rows": [
+        [
+          "Traffic is bad, people should use buses.",
+          "**Because** traffic congestion is worsening, commuters should be encouraged to use public buses.",
+          "Sửa Comma Splice bằng mệnh đề nguyên nhân"
+        ],
+        [
+          "Although online study is flexible, but students feel lonely.",
+          "**While** online study offers remarkable flexibility, it often leaves learners feeling socially isolated.",
+          "Bỏ lỗi thừa 'but', nâng cấp bằng 'While'"
+        ],
+        [
+          "Coal use fell. Solar power rose at the same time.",
+          "Coal consumption declined steadily, **whereas** solar power output doubled over the same period.",
+          "Ghép 2 câu đơn thành câu phức đối lập với 'whereas'"
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "Although ... , but ...",
+      "rule": "Sai 100% — chỉ giữ Although HOẶC but, không dùng cả hai.",
+      "example": "**Although** costs rose, profits stayed high."
+    },
+    {
+      "signal": "S1+V1, however, S2+V2",
+      "rule": "Lỗi Comma Splice — bắt buộc đổi dấu phẩy trước however thành dấu chấm phẩy (;).",
+      "example": "Costs rose**; however,** quality improved."
+    },
+    {
+      "signal": "Despite / In spite of + N/V-ing",
+      "rule": "Giới từ chỉ cộng cụm danh từ/V-ing, KHÔNG cộng mệnh đề S+V.",
+      "example": "**Despite** the delay, the launch succeeded."
+    },
+    {
+      "signal": "S1+V1, which + V (số ít)",
+      "rule": "Mệnh đề quan hệ nối tiếp bổ nghĩa cho cả câu trước, tránh dùng ', it + V' (Comma Splice).",
+      "example": "Housing costs soared, **which** strained young families."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "Lỗi Comma Splice với 'however / therefore / moreover'",
+      "wrongExample": "Automation boosts productivity, however, it eliminates routine jobs.",
+      "correctExample": "Automation boosts productivity; however, it eliminates routine jobs.",
+      "explanationVi": "Người Việt hay nghĩ 'however' giống 'but', nhưng 'however' là trạng từ liên kết chứ không phải liên từ. Phải đặt dấu chấm phẩy (;) hoặc chấm câu trước nó."
+    },
+    {
+      "title": "Lỗi dịch từng chữ 'Mặc dù... nhưng...' (Although... but...)",
+      "wrongExample": "Although renewable energy is clean, but its initial setup is expensive.",
+      "correctExample": "Although renewable energy is clean, its initial setup is expensive.",
+      "explanationVi": "Tiếng Anh chỉ cho phép một từ nối quan hệ giữa 2 mệnh đề. Bỏ 'but' để câu phức đạt chuẩn học thuật."
+    },
+    {
+      "title": "Lỗi Câu cụt (Sentence Fragment) do cắt mệnh đề phụ làm câu riêng",
+      "wrongExample": "Many graduates move to megacities. Because job opportunities there are far more abundant.",
+      "correctExample": "Many graduates move to megacities because job opportunities there are far more abundant.",
+      "explanationVi": "Mệnh đề bắt đầu bằng 'Because' là mệnh đề phụ thuộc, không được tách thành một câu đứng độc lập trong văn viết học thuật IELTS."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "**Whereas** older generations tend to favour print media, younger cohorts predominantly consume news via short-form video platforms.",
+      "vi": "Trong khi các thế hệ lớn tuổi có xu hướng chuộng báo in, nhóm trẻ chủ yếu tiếp nhận tin tức qua các nền tảng video ngắn.",
+      "noteVi": "Câu phức đối lập cực gọn cho Writing Task 2 & Task 1."
+    },
+    {
+      "en": "Urban green spaces require continuous municipal funding**; nevertheless,** their long-term public health benefits far outweigh the expenditure.",
+      "vi": "Không gian xanh đô thị đòi hỏi ngân sách thành phố liên tục; tuy nhiên, lợi ích sức khỏe cộng đồng dài hạn vượt xa chi phí bỏ ra.",
+      "noteVi": "Dùng '; nevertheless,' đúng chuẩn dấu câu giúp nâng điểm GRA lên Band 7.5."
+    },
+    {
+      "en": "Cities will fail to meet climate targets **unless** commuters are offered reliable alternatives to private cars.",
+      "vi": "Các thành phố sẽ không đạt mục tiêu khí hậu trừ khi người đi làm được cung cấp các phương án thay thế đáng tin cậy cho ô tô cá nhân.",
+      "noteVi": "Mệnh đề điều kiện phủ định với 'unless' rất sắc nét trong lập luận giải pháp."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ielts-cs-1",
+      "type": "mcq",
+      "prompt": "____ electric vehicles emit zero tailpipe pollutants, battery production still generates a substantial carbon footprint.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Despite"
+        },
+        {
+          "key": "B",
+          "text": "Although"
+        },
+        {
+          "key": "C",
+          "text": "However"
+        },
+        {
+          "key": "D",
+          "text": "Because of"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Phía sau là mệnh đề đầy đủ (S: battery production + V: generates) mang ý tương phản.",
+        "formulaAndEliminationVi": "Cần liên từ phụ thuộc + S+V → **B (Although)**. Loại A, D (+ danh từ) và C (trạng từ liên kết).",
+        "translationVi": "Mặc dù xe điện không phát thải từ ống xả, quá trình sản xuất pin vẫn tạo ra lượng khí thải carbon đáng kể."
+      }
+    },
+    {
+      "id": "ielts-cs-2",
+      "type": "mcq",
+      "prompt": "Healthcare expenditure rose steadily over the decade, ____ defence spending declined by almost 15%.",
+      "options": [
+        {
+          "key": "A",
+          "text": "despite"
+        },
+        {
+          "key": "B",
+          "text": "however"
+        },
+        {
+          "key": "C",
+          "text": "whereas"
+        },
+        {
+          "key": "D",
+          "text": "therefore"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Hai vế đối lập số liệu trực tiếp, ngăn cách bởi dấu phẩy.",
+        "formulaAndEliminationVi": "**Whereas** nối trực tiếp 2 mệnh đề đối lập sau dấu phẩy. Dùng B hay D sau dấu phẩy sẽ gây lỗi Comma Splice.",
+        "translationVi": "Chi tiêu y tế tăng đều suốt thập kỷ, trong khi chi tiêu quốc phòng giảm gần 15%."
+      }
+    },
+    {
+      "id": "ielts-cs-3",
+      "type": "mcq",
+      "prompt": "Remote working eliminates daily commutes____ many staff report feeling disconnected from colleagues.",
+      "options": [
+        {
+          "key": "A",
+          "text": ", however,"
+        },
+        {
+          "key": "B",
+          "text": "; however,"
+        },
+        {
+          "key": "C",
+          "text": ", therefore,"
+        },
+        {
+          "key": "D",
+          "text": "however"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Hai mệnh đề hoàn chỉnh tương phản cần dấu câu chuẩn với trạng từ liên kết.",
+        "formulaAndEliminationVi": "Trước trạng từ liên kết **however** giữa 2 mệnh đề độc lập bắt buộc dùng dấu chấm phẩy → **B (; however,)**.",
+        "translationVi": "Làm việc từ xa loại bỏ việc đi lại hằng ngày; tuy nhiên, nhiều nhân viên cho biết họ cảm thấy xa cách đồng nghiệp."
+      }
+    },
+    {
+      "id": "ielts-cs-4",
+      "type": "mcq",
+      "prompt": "Governments will struggle to curb plastic waste ____ strict levies are imposed on single-use packaging.",
+      "options": [
+        {
+          "key": "A",
+          "text": "unless"
+        },
+        {
+          "key": "B",
+          "text": "despite"
+        },
+        {
+          "key": "C",
+          "text": "whereas"
+        },
+        {
+          "key": "D",
+          "text": "consequently"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Mệnh đề sau nêu điều kiện phủ định ('trừ khi áp thuế nghiêm ngặt').",
+        "formulaAndEliminationVi": "**Unless** (= if... not) + S+V tạo câu phức điều kiện chuẩn xác.",
+        "translationVi": "Các chính phủ sẽ khó kiềm chế rác thải nhựa trừ khi áp đặt mức thuế nghiêm ngặt lên bao bì dùng một lần."
+      }
+    },
+    {
+      "id": "ielts-cs-5",
+      "type": "mcq",
+      "prompt": "____ the rapid growth of online universities, campus-based degrees remain essential for laboratory disciplines.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Although"
+        },
+        {
+          "key": "B",
+          "text": "Even though"
+        },
+        {
+          "key": "C",
+          "text": "Despite"
+        },
+        {
+          "key": "D",
+          "text": "While"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Sau chỗ trống là cụm danh từ 'the rapid growth of online universities' (không có động từ chia thì).",
+        "formulaAndEliminationVi": "**Despite + Noun Phrase** diễn tả nhượng bộ. A, B, D đều đòi hỏi mệnh đề đầy đủ S+V.",
+        "translationVi": "Bất chấp sự phát triển nhanh của đại học trực tuyến, bằng cấp học tại trường vẫn thiết yếu với các ngành thí nghiệm."
+      }
+    },
+    {
+      "id": "ielts-cs-6",
+      "type": "mcq",
+      "prompt": "Public libraries offer free digital access, ____ helps narrow the educational divide for low-income families.",
+      "options": [
+        {
+          "key": "A",
+          "text": "that"
+        },
+        {
+          "key": "B",
+          "text": "what"
+        },
+        {
+          "key": "C",
+          "text": "which"
+        },
+        {
+          "key": "D",
+          "text": "it"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Dấu phẩy + động từ 'helps' bổ nghĩa cho cả mệnh đề phía trước.",
+        "formulaAndEliminationVi": "Dùng **, which + V (số ít)** nối tiếp ý trước. Loại D (gây Comma Splice) và A (không dùng 'that' sau dấu phẩy).",
+        "translationVi": "Thư viện công cộng cung cấp truy cập số miễn phí, điều này giúp thu hẹp khoảng cách giáo dục cho các gia đình thu nhập thấp."
+      }
+    },
+    {
+      "id": "ielts-cs-7",
+      "type": "mcq",
+      "prompt": "Which sentence is the most accurate Band 7.5+ paraphrase of: 'Fast food is cheap, so busy workers eat it often, and this causes obesity.'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fast food is cheap, therefore busy workers eat it often, causing obesity."
+        },
+        {
+          "key": "B",
+          "text": "Because fast food is affordable, time-pressed workers consume it frequently, which contributes to rising obesity rates."
+        },
+        {
+          "key": "C",
+          "text": "Although fast food is affordable, so busy workers eat it often and causing obesity."
+        },
+        {
+          "key": "D",
+          "text": "Fast food being cheap, busy workers eat it often; causing obesity."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Chọn câu paraphrase đúng ngữ pháp, không mắc Comma Splice hay lỗi thừa liên từ.",
+        "formulaAndEliminationVi": "**B** kết hợp chuẩn xác mệnh đề nguyên nhân (**Because**...) và mệnh đề quan hệ nối tiếp (**, which contributes...**). A mắc Comma Splice với 'therefore'; C thừa 'so'; D sai chấm phẩy trước cụm phân từ.",
+        "translationVi": "Vì thức ăn nhanh có giá phải chăng, người lao động bận rộn tiêu thụ nó thường xuyên, điều này góp phần làm gia tăng tỷ lệ béo phì."
+      }
+    },
+    {
+      "id": "ielts-cs-8",
+      "type": "mcq",
+      "prompt": "Tourism can revitalise rural economies, ____ poorly regulated visitor numbers risk damaging fragile habitats.",
+      "options": [
+        {
+          "key": "A",
+          "text": "yet"
+        },
+        {
+          "key": "B",
+          "text": "however"
+        },
+        {
+          "key": "C",
+          "text": "despite"
+        },
+        {
+          "key": "D",
+          "text": "therefore"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Sau dấu phẩy là mệnh đề độc lập thứ 2 mang nghĩa tương phản ('nhưng').",
+        "formulaAndEliminationVi": "**yet** thuộc nhóm liên từ FANBOYS nên đứng hợp lệ ngay sau dấu phẩy nối 2 mệnh đề độc lập. B và D sẽ gây Comma Splice.",
+        "translationVi": "Du lịch có thể vực dậy kinh tế nông thôn, nhưng lượng khách thiếu kiểm soát có nguy cơ phá hủy môi trường sống mong manh."
+      }
+    },
+    {
+      "id": "ielts-cs-9",
+      "type": "fill-blank",
+      "prompt": "Although urban green roofs require higher upfront expenditure, ____ significantly reduce cooling costs over time.",
+      "baseWord": "they",
+      "correctAnswer": "they",
+      "acceptedAnswers": [
+        "they"
+      ],
+      "explanation": {
+        "signalVi": "Mệnh đề đầu đã có 'Although', mệnh đề chính chỉ cần Chủ ngữ thay cho 'urban green roofs'.",
+        "formulaAndEliminationVi": "Không thêm 'but' — điền trực tiếp đại từ chủ ngữ số nhiều **they**.",
+        "translationVi": "Mặc dù mái nhà xanh đô thị đòi hỏi chi phí ban đầu cao hơn, chúng giảm đáng kể chi phí làm mát theo thời gian."
+      }
+    },
+    {
+      "id": "ielts-cs-10",
+      "type": "fill-blank",
+      "prompt": "The museum attracted fewer domestic visitors in 2022, ____ international attendance reached a ten-year high.",
+      "baseWord": "whereas / while",
+      "correctAnswer": "whereas",
+      "acceptedAnswers": [
+        "whereas",
+        "while",
+        "although",
+        "though",
+        "yet",
+        "but"
+      ],
+      "explanation": {
+        "signalVi": "Hai mệnh đề hoàn chỉnh đối lập số liệu, nối bằng dấu phẩy.",
+        "formulaAndEliminationVi": "Điền liên từ đối lập **whereas** (hoặc **while / yet / but**) ngay sau dấu phẩy.",
+        "translationVi": "Bảo tàng thu hút ít khách nội địa hơn vào năm 2022, trong khi lượng khách quốc tế đạt mức cao nhất mười năm."
+      }
+    },
+    {
+      "id": "ielts-cs-11",
+      "type": "error-correction",
+      "prompt": "[A] Although automation has elevated factory output, [B] but it has displaced [C] a considerable share of [D] routine jobs.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Although"
+        },
+        {
+          "key": "B",
+          "text": "but it has displaced"
+        },
+        {
+          "key": "C",
+          "text": "a considerable share of"
+        },
+        {
+          "key": "D",
+          "text": "routine jobs"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "it has displaced",
+      "explanation": {
+        "signalVi": "Xuất hiện cặp từ sai 'Although ... but ...' trong cùng một câu.",
+        "formulaAndEliminationVi": "Bỏ 'but' tại **[B]** để sửa thành **it has displaced**.",
+        "translationVi": "Mặc dù tự động hóa đã nâng cao sản lượng nhà máy, nó cũng thay thế một tỷ lệ đáng kể công việc lặp lại."
+      }
+    },
+    {
+      "id": "ielts-cs-12",
+      "type": "error-correction",
+      "prompt": "Many adolescents spend [A] excessive hours on social apps, [B] consequently, their sleep duration [C] and concentration [D] deteriorate markedly.",
+      "options": [
+        {
+          "key": "A",
+          "text": "excessive hours"
+        },
+        {
+          "key": "B",
+          "text": ", consequently,"
+        },
+        {
+          "key": "C",
+          "text": "and concentration"
+        },
+        {
+          "key": "D",
+          "text": "deteriorate markedly"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "; consequently,",
+      "explanation": {
+        "signalVi": "Lỗi Comma Splice: hai mệnh đề độc lập chỉ nối bằng ', consequently,'.",
+        "formulaAndEliminationVi": "Đổi dấu phẩy trước trạng từ liên kết thành dấu chấm phẩy → sửa **[B]** thành **; consequently,**.",
+        "translationVi": "Nhiều thanh thiếu niên dành quá nhiều giờ trên mạng xã hội; hệ quả là thời lượng giấc ngủ và khả năng tập trung suy giảm rõ rệt."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

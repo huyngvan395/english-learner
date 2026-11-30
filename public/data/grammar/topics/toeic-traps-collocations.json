@@ -8,7 +8,12 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 20,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Part 6", "Bẫy ETS", "Parallelism"],
+  "tags": [
+    "Part 5",
+    "Part 6",
+    "Bẫy ETS",
+    "Parallelism"
+  ],
   "summaryVi": "Chuyên đề chốt chặng 900+ tổng hợp toàn bộ những cặp từ gây nhiễu kinh điển nhất của ETS TOEIC (hard vs. hardly, late vs. lately, high vs. highly, almost vs. most, make vs. do, spend vs. take, used to vs. be used to) cùng quy tắc Cấu trúc song song (Parallelism) giúp bạn tránh sạch những cú lừa tinh vi trong Part 5 & Part 6.",
   "keyTakeaways": [
     "Cặp Trạng từ KHÔNG -ly vs. CÓ -ly khác nghĩa hoàn toàn: `hard` (chăm chỉ/mạnh) ≠ `hardly` (hầu như không); `late` (muộn) ≠ `lately` (gần đây); `high` (cao vật lý) ≠ `highly` (rất/cực kỳ); `near` (gần) ≠ `nearly` (gần như).",
@@ -19,25 +24,77 @@
   "formulaTables": [
     {
       "title": "Bảng 8 cặp từ dễ nhầm lẫn bị ETS khai thác nhiều nhất",
-      "headers": ["Cặp từ dễ nhầm", "Phân biệt chuẩn nghĩa & ngữ pháp", "Ví dụ chuẩn Part 5"],
+      "headers": [
+        "Cặp từ dễ nhầm",
+        "Phân biệt chuẩn nghĩa & ngữ pháp",
+        "Ví dụ chuẩn Part 5"
+      ],
       "rows": [
-        ["hard vs. hardly", "**hard** (adj/adv): chăm chỉ, khó, mạnh\n**hardly** (adv): hầu như KHÔNG (nghĩa phủ định)", "She worked **hard** all quarter.\nThere is **hardly** any space left."],
-        ["late vs. lately", "**late** (adj/adv): trễ, muộn\n**lately** (adv): gần đây (= recently → hay đi với HTHT)", "The courier arrived **late**.\nSales have surged **lately**."],
-        ["high vs. highly", "**high** (adj/adv): cao (vị trí, mức độ)\n**highly** (adv): rất, cực kỳ (+ Adj/V3: highly recommended)", "Production costs remain **high**.\nMs. Park is **highly** qualified."],
-        ["almost vs. most", "**almost** (adv): gần như (+ all / every / 90% / Adj)\n**most** (det): hầu hết (+ N hoặc + of the N)", "**Almost all** staff attended.\n**Most** staff attended. (KHÔNG: *Almost staff*)"],
-        ["make vs. do", "**make**: tạo ra / quyết định (make a decision, make progress, make an appointment, make arrangements)\n**do**: thực hiện công việc (do research, do business, do a favor, do repairs)", "We **do business** globally and **make** fast **decisions**."],
-        ["spend vs. take", "S(người) + **spend** + [time/money] + V-ing / on N\n**It takes** + (sb) + [time] + **to-V**", "We **spent** two hours **reviewing**.\n**It took** us two hours **to review**."],
-        ["used to vs. be used to", "**used to + V0**: đã từng làm trong quá khứ\n**be/get used to + V-ing/N**: quen với việc gì", "The firm **used to rent** small offices.\nStaff **are used to working** remotely."],
-        ["rise vs. raise", "**rise** (nội V: rose–risen): TỰ tăng (KHÔNG có O)\n**raise** (ngoại V: raised–raised): nâng lên / gây quỹ (+ O)", "Fuel prices **rose** sharply.\nThe charity **raised** $50,000."]
+        [
+          "hard vs. hardly",
+          "**hard** (adj/adv): chăm chỉ, khó, mạnh\n**hardly** (adv): hầu như KHÔNG (nghĩa phủ định)",
+          "She worked **hard** all quarter.\nThere is **hardly** any space left."
+        ],
+        [
+          "late vs. lately",
+          "**late** (adj/adv): trễ, muộn\n**lately** (adv): gần đây (= recently → hay đi với HTHT)",
+          "The courier arrived **late**.\nSales have surged **lately**."
+        ],
+        [
+          "high vs. highly",
+          "**high** (adj/adv): cao (vị trí, mức độ)\n**highly** (adv): rất, cực kỳ (+ Adj/V3: highly recommended)",
+          "Production costs remain **high**.\nMs. Park is **highly** qualified."
+        ],
+        [
+          "almost vs. most",
+          "**almost** (adv): gần như (+ all / every / 90% / Adj)\n**most** (det): hầu hết (+ N hoặc + of the N)",
+          "**Almost all** staff attended.\n**Most** staff attended. (KHÔNG: *Almost staff*)"
+        ],
+        [
+          "make vs. do",
+          "**make**: tạo ra / quyết định (make a decision, make progress, make an appointment, make arrangements)\n**do**: thực hiện công việc (do research, do business, do a favor, do repairs)",
+          "We **do business** globally and **make** fast **decisions**."
+        ],
+        [
+          "spend vs. take",
+          "S(người) + **spend** + [time/money] + V-ing / on N\n**It takes** + (sb) + [time] + **to-V**",
+          "We **spent** two hours **reviewing**.\n**It took** us two hours **to review**."
+        ],
+        [
+          "used to vs. be used to",
+          "**used to + V0**: đã từng làm trong quá khứ\n**be/get used to + V-ing/N**: quen với việc gì",
+          "The firm **used to rent** small offices.\nStaff **are used to working** remotely."
+        ],
+        [
+          "rise vs. raise",
+          "**rise** (nội V: rose–risen): TỰ tăng (KHÔNG có O)\n**raise** (ngoại V: raised–raised): nâng lên / gây quỹ (+ O)",
+          "Fuel prices **rose** sharply.\nThe charity **raised** $50,000."
+        ]
       ]
     },
     {
       "title": "Quy tắc Cấu trúc song song (Parallelism) trong TOEIC",
-      "headers": ["Liên từ báo hiệu song song", "Yêu cầu đồng dạng", "Ví dụ chuẩn ETS"],
+      "headers": [
+        "Liên từ báo hiệu song song",
+        "Yêu cầu đồng dạng",
+        "Ví dụ chuẩn ETS"
+      ],
       "rows": [
-        ["A, B, and C / A or B", "Cùng N, cùng Adj, cùng V-ing, hoặc cùng V chia thì", "The role involves **planning** budgets, **hiring** staff, and **auditing** expenses."],
-        ["not only A but also B / both A and B", "Vế A và vế B phải cùng cấu trúc ngữ pháp", "The device is both **compact** and **affordable**."],
-        ["rather than / instead of / as well as", "So sánh / nối hai cụm đồng cấp", "We aim to **expand** online sales rather than **open** physical branches."]
+        [
+          "A, B, and C / A or B",
+          "Cùng N, cùng Adj, cùng V-ing, hoặc cùng V chia thì",
+          "The role involves **planning** budgets, **hiring** staff, and **auditing** expenses."
+        ],
+        [
+          "not only A but also B / both A and B",
+          "Vế A và vế B phải cùng cấu trúc ngữ pháp",
+          "The device is both **compact** and **affordable**."
+        ],
+        [
+          "rather than / instead of / as well as",
+          "So sánh / nối hai cụm đồng cấp",
+          "We aim to **expand** online sales rather than **open** physical branches."
+        ]
       ]
     }
   ],
@@ -111,10 +168,22 @@
       "type": "mcq",
       "prompt": "Dr. Henderson is a ____ respected cybersecurity architect with twenty years of industry experience.",
       "options": [
-        { "key": "A", "text": "high" },
-        { "key": "B", "text": "highly" },
-        { "key": "C", "text": "height" },
-        { "key": "D", "text": "higher" }
+        {
+          "key": "A",
+          "text": "high"
+        },
+        {
+          "key": "B",
+          "text": "highly"
+        },
+        {
+          "key": "C",
+          "text": "height"
+        },
+        {
+          "key": "D",
+          "text": "higher"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -128,10 +197,22 @@
       "type": "mcq",
       "prompt": "____ employees in the customer care division have completed the updated privacy training.",
       "options": [
-        { "key": "A", "text": "Almost" },
-        { "key": "B", "text": "Most" },
-        { "key": "C", "text": "Mostly" },
-        { "key": "D", "text": "Nearly" }
+        {
+          "key": "A",
+          "text": "Almost"
+        },
+        {
+          "key": "B",
+          "text": "Most"
+        },
+        {
+          "key": "C",
+          "text": "Mostly"
+        },
+        {
+          "key": "D",
+          "text": "Nearly"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -145,10 +226,22 @@
       "type": "mcq",
       "prompt": "Due to rising steel prices, the board voted to ____ retail prices by five percent starting in July.",
       "options": [
-        { "key": "A", "text": "rise" },
-        { "key": "B", "text": "raise" },
-        { "key": "C", "text": "arise" },
-        { "key": "D", "text": "risen" }
+        {
+          "key": "A",
+          "text": "rise"
+        },
+        {
+          "key": "B",
+          "text": "raise"
+        },
+        {
+          "key": "C",
+          "text": "arise"
+        },
+        {
+          "key": "D",
+          "text": "risen"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -162,10 +255,22 @@
       "type": "mcq",
       "prompt": "Because the new airport terminal is so spacious, passengers ____ have to wait in long security lines.",
       "options": [
-        { "key": "A", "text": "hard" },
-        { "key": "B", "text": "hardly" },
-        { "key": "C", "text": "hardest" },
-        { "key": "D", "text": "hardness" }
+        {
+          "key": "A",
+          "text": "hard"
+        },
+        {
+          "key": "B",
+          "text": "hardly"
+        },
+        {
+          "key": "C",
+          "text": "hardest"
+        },
+        {
+          "key": "D",
+          "text": "hardness"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -179,10 +284,22 @@
       "type": "mcq",
       "prompt": "The executive assistant will ____ all travel and accommodation arrangements for the visiting board members.",
       "options": [
-        { "key": "A", "text": "do" },
-        { "key": "B", "text": "make" },
-        { "key": "C", "text": "take" },
-        { "key": "D", "text": "spend" }
+        {
+          "key": "A",
+          "text": "do"
+        },
+        {
+          "key": "B",
+          "text": "make"
+        },
+        {
+          "key": "C",
+          "text": "take"
+        },
+        {
+          "key": "D",
+          "text": "spend"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -196,10 +313,22 @@
       "type": "mcq",
       "prompt": "Our operations team is accustomed to ____ tight deadlines during peak manufacturing quarters.",
       "options": [
-        { "key": "A", "text": "meet" },
-        { "key": "B", "text": "meeting" },
-        { "key": "C", "text": "met" },
-        { "key": "D", "text": "meets" }
+        {
+          "key": "A",
+          "text": "meet"
+        },
+        {
+          "key": "B",
+          "text": "meeting"
+        },
+        {
+          "key": "C",
+          "text": "met"
+        },
+        {
+          "key": "D",
+          "text": "meets"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -213,10 +342,22 @@
       "type": "mcq",
       "prompt": "The new regional manager is responsible for auditing branch budgets, mentoring team leads, and ____ vendor contracts.",
       "options": [
-        { "key": "A", "text": "negotiate" },
-        { "key": "B", "text": "to negotiate" },
-        { "key": "C", "text": "negotiating" },
-        { "key": "D", "text": "negotiation" }
+        {
+          "key": "A",
+          "text": "negotiate"
+        },
+        {
+          "key": "B",
+          "text": "to negotiate"
+        },
+        {
+          "key": "C",
+          "text": "negotiating"
+        },
+        {
+          "key": "D",
+          "text": "negotiation"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -230,10 +371,22 @@
       "type": "mcq",
       "prompt": "Have you noticed any recurring voltage drops in the east assembly wing ____?",
       "options": [
-        { "key": "A", "text": "late" },
-        { "key": "B", "text": "lately" },
-        { "key": "C", "text": "later" },
-        { "key": "D", "text": "latest" }
+        {
+          "key": "A",
+          "text": "late"
+        },
+        {
+          "key": "B",
+          "text": "lately"
+        },
+        {
+          "key": "C",
+          "text": "later"
+        },
+        {
+          "key": "D",
+          "text": "latest"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -247,10 +400,22 @@
       "type": "mcq",
       "prompt": "Before entering the European market, our analysts will ____ comprehensive research on local consumer habits.",
       "options": [
-        { "key": "A", "text": "make" },
-        { "key": "B", "text": "do" },
-        { "key": "C", "text": "create" },
-        { "key": "D", "text": "spend" }
+        {
+          "key": "A",
+          "text": "make"
+        },
+        {
+          "key": "B",
+          "text": "do"
+        },
+        {
+          "key": "C",
+          "text": "create"
+        },
+        {
+          "key": "D",
+          "text": "spend"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -265,7 +430,9 @@
       "prompt": "It usually ____ our warehouse staff less than two hours to process an expedited international order.",
       "baseWord": "take / spend",
       "correctAnswer": "takes",
-      "acceptedAnswers": ["takes"],
+      "acceptedAnswers": [
+        "takes"
+      ],
       "explanation": {
         "signalVi": "Cấu trúc chủ ngữ giả 'It usually ____ + sb + [time] + to process (to-V)'.",
         "formulaAndEliminationVi": "Công thức chuẩn: 'It takes + sb + time + to-V' → chủ ngữ 'It' + 'usually' chia Hiện tại đơn số ít 'takes'. (Không dùng 'spend' với chủ ngữ 'It').",
@@ -278,7 +445,9 @@
       "prompt": "Before adopting cloud automation, our accounting team ____ to reconcile every vendor receipt manually.",
       "baseWord": "use",
       "correctAnswer": "used",
-      "acceptedAnswers": ["used"],
+      "acceptedAnswers": [
+        "used"
+      ],
       "explanation": {
         "signalVi": "'Before adopting cloud automation' (thói quen cũ trong quá khứ) + '____ to reconcile (to-V)'.",
         "formulaAndEliminationVi": "Diễn tả thói quen trong quá khứ nay không còn nữa: 'used to + V0' → điền 'used'.",
@@ -290,10 +459,22 @@
       "type": "error-correction",
       "prompt": "[A] Almost participants at the [B] leadership forum praised the [C] clarity and practical depth [D] of the case studies.",
       "options": [
-        { "key": "A", "text": "Almost participants" },
-        { "key": "B", "text": "leadership forum" },
-        { "key": "C", "text": "clarity and practical depth" },
-        { "key": "D", "text": "of the case studies" }
+        {
+          "key": "A",
+          "text": "Almost participants"
+        },
+        {
+          "key": "B",
+          "text": "leadership forum"
+        },
+        {
+          "key": "C",
+          "text": "clarity and practical depth"
+        },
+        {
+          "key": "D",
+          "text": "of the case studies"
+        }
       ],
       "correctAnswer": "A",
       "correctionText": "Most participants (hoặc Almost all participants)",
@@ -308,10 +489,22 @@
       "type": "error-correction",
       "prompt": "The redesigned portal [A] allows clients [B] to track shipments, [C] download invoices, and [D] modifying delivery addresses.",
       "options": [
-        { "key": "A", "text": "allows clients" },
-        { "key": "B", "text": "to track shipments" },
-        { "key": "C", "text": "download invoices" },
-        { "key": "D", "text": "modifying delivery addresses" }
+        {
+          "key": "A",
+          "text": "allows clients"
+        },
+        {
+          "key": "B",
+          "text": "to track shipments"
+        },
+        {
+          "key": "C",
+          "text": "download invoices"
+        },
+        {
+          "key": "D",
+          "text": "modifying delivery addresses"
+        }
       ],
       "correctAnswer": "D",
       "correctionText": "modify delivery addresses",
@@ -321,5 +514,10 @@
         "translationVi": "Cổng thông tin thiết kế lại cho phép khách hàng theo dõi lô hàng, tải xuống hóa đơn và chỉnh sửa địa chỉ giao hàng."
       }
     }
-  ]
+  ],
+  "track": "toeic",
+  "examTags": [
+    "TOEIC"
+  ],
+  "importanceLabel": "ETS Part 5–6: Rất cao"
 }

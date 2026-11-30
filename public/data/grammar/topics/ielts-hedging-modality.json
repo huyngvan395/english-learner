@@ -1,0 +1,475 @@
+{
+  "id": "ielts-hedging-modality",
+  "order": 23,
+  "title": "Hedging & Modality (Ngôn ngữ thận trọng học thuật)",
+  "subtitle": "Tránh khẳng định tuyệt đối thiếu khách quan bằng tend to, is likely to, arguably, appear to, may/might — chìa khóa đạt Band 7.5+ Writing & nhận diện bẫy Reading",
+  "track": "ielts",
+  "examTags": [
+    "IELTS"
+  ],
+  "importanceLabel": "IELTS Writing & Reading",
+  "level": "intermediate",
+  "levelLabel": "Band 6.5–8.0",
+  "ieltsBandLabel": "Band 6.5–8.0",
+  "estimatedMinutes": 16,
+  "tags": [
+    "Hedging",
+    "Modality",
+    "Academic Tone",
+    "YNNG Traps"
+  ],
+  "summaryVi": "Trong văn phong học thuật tiếng Anh, các khẳng định tuyệt đối như *always, never, proves, all people* thường bị đánh giá là thiếu cơ sở khoa học (Overgeneralization). **Hedging & Modality** giúp bạn điều chỉnh mức độ chắc chắn của lập luận một cách chính xác (từ khả năng thấp *might* đến xu hướng phổ biến *tend to / is widely regarded as*), giúp bài Writing Task 2 thuyết phục hơn hẳn và giúp bạn bắt thóp ngay các bẫy từ tuyệt đối trong IELTS Reading (True/False/Not Given & Yes/No/Not Given).",
+  "keyTakeaways": [
+    "Dùng động từ khuyết thiếu (**may / might / could**) thay cho khẳng định chắc nịch (*will always / definitely*) khi dự đoán hệ quả xã hội.",
+    "Dùng nhóm động từ thận trọng (**tend to / appear to / seem to + V0**) và tính từ xác suất (**be likely to / be prone to + V0/N**).",
+    "Dùng trạng từ rào đón (**arguably, predominantly, potentially, to a certain extent, largely**) và lượng từ giới hạn (**a substantial proportion of, certain groups**) thay cho *all / everyone*.",
+    "Cẩn thận bẫy Reading: bài đọc viết *'suggests / may contribute to'* (có Hedging), nhưng câu hỏi đổi thành *'proves / is the sole cause'* (tuyệt đối) → đáp án là **FALSE / NO**."
+  ],
+  "formulaTables": [
+    {
+      "title": "Thang sắc thái Hedging & Modality chuẩn học thuật",
+      "headers": [
+        "Công cụ",
+        "Cấu trúc chuẩn",
+        "Sắc thái / Mức độ",
+        "Ví dụ IELTS"
+      ],
+      "rows": [
+        [
+          "Modal Verbs",
+          "**may / might / could** + V0 (hoặc **may well** + V0)",
+          "Khả năng có thể xảy ra",
+          "Higher fuel taxes **could** encourage commuters to switch to rail."
+        ],
+        [
+          "Lexical Verbs",
+          "**tend to / appear to / seem to** + V0; **suggest / indicate** that...",
+          "Xu hướng chung / Bằng chứng cho thấy",
+          "Bilingual learners **tend to** exhibit stronger problem-solving skills."
+        ],
+        [
+          "Adjectives & Adverbs",
+          "**be likely to** + V0 | **arguably / potentially / largely**",
+          "Xác suất cao / Thận trọng",
+          "AI tools are **likely to** automate routine administrative tasks."
+        ],
+        [
+          "Passive Reporting",
+          "**It is widely argued / generally acknowledged that**...",
+          "Quan điểm khách quan phổ biến",
+          "**It is generally acknowledged that** early nutrition shapes cognition."
+        ]
+      ]
+    },
+    {
+      "title": "So sánh nâng cấp câu: Band 5.5 vs. Band 7.5+",
+      "headers": [
+        "Band 5.5 (Khẳng định tuyệt đối / Chủ quan)",
+        "Band 7.5+ (Thận trọng, sắc thái học thuật)",
+        "Kỹ thuật nâng cấp"
+      ],
+      "rows": [
+        [
+          "Video games always make all teenagers violent.",
+          "Prolonged exposure to violent video games **may contribute to** aggressive tendencies among **certain** adolescents.",
+          "Thay 'always/all' bằng 'may contribute to' + 'certain'"
+        ],
+        [
+          "I am 100% sure that remote work destroys teamwork.",
+          "Remote working **can arguably** weaken spontaneous collaboration **to some extent**.",
+          "Bỏ 'I am 100% sure', dùng 'can arguably' + 'to some extent'"
+        ],
+        [
+          "Social media definitely causes depression in everyone.",
+          "Heavy social media use **appears to be linked to** heightened anxiety among **a growing proportion of** young users.",
+          "Dùng 'appears to be linked to' + lượng từ giới hạn"
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "be likely + ___",
+      "rule": "Luôn đi với **to V0** (KHÔNG dùng V-ing trực tiếp).",
+      "example": "Costs **are likely to rise** next quarter."
+    },
+    {
+      "signal": "tend + ___",
+      "rule": "Luôn đi với **to V0** (diễn tả xu hướng phổ biến, chia số ít/nhiều theo chủ ngữ).",
+      "example": "Urban residents **tend to delay** marriage."
+    },
+    {
+      "signal": "appear / seem + to have V3",
+      "rule": "Diễn tả việc dường như ĐÃ xảy ra trong quá khứ.",
+      "example": "The policy **appears to have reduced** youth smoking."
+    },
+    {
+      "signal": "It is + Adv + V3 + that...",
+      "rule": "Cấu trúc bị động rào đón: 'It is widely believed / often suggested that...'",
+      "example": "**It is widely argued that** exams undervalue creativity."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "Dùng 'can/may' cộng 'to V0' hoặc chia '-s' sau động từ khuyết thiếu",
+      "wrongExample": "Stricter laws might to reduce illegal logging in tropical forests.",
+      "correctExample": "Stricter laws might reduce illegal logging in tropical forests.",
+      "explanationVi": "Sau động từ khuyết thiếu (may, might, could, can, should) luôn là động từ nguyên mẫu KHÔNG 'to' (V0)."
+    },
+    {
+      "title": "Nhầm 'be likely to V0' với 'be likely V-ing' hoặc dùng 'probably' sai vị trí",
+      "wrongExample": "Rising rents are likely forcing graduates to leave the city.",
+      "correctExample": "Rising rents are likely to force graduates to leave the city.",
+      "explanationVi": "Cấu trúc cố định là **S + be likely + to V0** (hoặc *It is likely that S + will V0*)."
+    },
+    {
+      "title": "Dùng 'seem / appear' ở thì Tiếp diễn (is seeming / are appearing)",
+      "wrongExample": "Digital textbooks are seeming to replace printed books in universities.",
+      "correctExample": "Digital textbooks seem to be replacing printed books in universities.",
+      "explanationVi": "Trong nghĩa rào đón ('dường như'), *seem* và *appear* là động từ trạng thái (Stative Verbs) nên KHÔNG chia thì tiếp diễn."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "While automation **may well** displace routine clerical roles, it **is also likely to** generate demand for specialized technical positions.",
+      "vi": "Mặc dù tự động hóa hoàn toàn có thể thay thế các công việc văn phòng lặp lại, nó cũng nhiều khả năng tạo ra nhu cầu cho các vị trí kỹ thuật chuyên sâu.",
+      "noteVi": "'may well + V0' diễn tả khả năng khá cao một cách cực kỳ tự nhiên chuẩn Band 8.0."
+    },
+    {
+      "en": "Recent longitudinal data **suggests** that sleep deprivation **tends to** impair emotional regulation among adolescents.",
+      "vi": "Dữ liệu theo dõi dài hạn gần đây gợi ý rằng thiếu ngủ có xu hướng làm suy giảm khả năng điều tiết cảm xúc ở thanh thiếu niên.",
+      "noteVi": "Kết hợp 'suggests' và 'tends to' tạo độ khách quan khoa học cao."
+    },
+    {
+      "en": "**Arguably**, investing in preventive primary care represents a more cost-effective strategy than expanding emergency hospital wards.",
+      "vi": "Có thể lập luận rằng việc đầu tư vào chăm sóc sức khỏe ban đầu mang tính phòng ngừa là chiến lược hiệu quả chi phí hơn so với mở rộng khoa cấp cứu.",
+      "noteVi": "Đặt 'Arguably,' ở đầu câu thể hiện tư duy phản biện sắc bén trong IELTS Task 2."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ielts-hm-1",
+      "type": "mcq",
+      "prompt": "Students who receive formative feedback ____ achieve stronger academic progress than those given scores alone.",
+      "options": [
+        {
+          "key": "A",
+          "text": "tend to"
+        },
+        {
+          "key": "B",
+          "text": "tends to"
+        },
+        {
+          "key": "C",
+          "text": "are tending to"
+        },
+        {
+          "key": "D",
+          "text": "tend that"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Chủ ngữ số nhiều 'Students' + V0 'achieve' → cấu trúc Hedging diễn tả xu hướng.",
+        "formulaAndEliminationVi": "**tend to + V0** chia số nhiều theo 'Students' → **A (tend to)**.",
+        "translationVi": "Học sinh nhận phản hồi quá trình thường đạt tiến bộ học tập tốt hơn nhóm chỉ nhận điểm số."
+      }
+    },
+    {
+      "id": "ielts-hm-2",
+      "type": "mcq",
+      "prompt": "It is widely ____ that early childhood literacy shapes long-term earning potential.",
+      "options": [
+        {
+          "key": "A",
+          "text": "acknowledge"
+        },
+        {
+          "key": "B",
+          "text": "acknowledging"
+        },
+        {
+          "key": "C",
+          "text": "acknowledged"
+        },
+        {
+          "key": "D",
+          "text": "acknowledgement"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc bị động rào đón khách quan 'It is + Adv + V3 + that...'",
+        "formulaAndEliminationVi": "Cần quá khứ phân từ **acknowledged** để tạo cấu trúc bị động.",
+        "translationVi": "Người ta công nhận rộng rãi rằng khả năng đọc viết đầu đời định hình tiềm năng thu nhập dài hạn."
+      }
+    },
+    {
+      "id": "ielts-hm-3",
+      "type": "mcq",
+      "prompt": "Higher congestion fees are ____ deter non-essential private car journeys during rush hour.",
+      "options": [
+        {
+          "key": "A",
+          "text": "likely to"
+        },
+        {
+          "key": "B",
+          "text": "likely"
+        },
+        {
+          "key": "C",
+          "text": "probably to"
+        },
+        {
+          "key": "D",
+          "text": "tending"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Sau 'are' và trước V0 'deter' cần cấu trúc tính từ xác suất.",
+        "formulaAndEliminationVi": "**be likely to + V0** → **A (likely to)**. Loại C ('probably' là trạng từ không đi với 'to').",
+        "translationVi": "Mức phí tắc nghẽn cao hơn nhiều khả năng sẽ hạn chế các chuyến xe cá nhân không thiết yếu vào giờ cao điểm."
+      }
+    },
+    {
+      "id": "ielts-hm-4",
+      "type": "mcq",
+      "prompt": "The pilot subsidy scheme ____ to have boosted rooftop solar installations by nearly a third.",
+      "options": [
+        {
+          "key": "A",
+          "text": "is appearing"
+        },
+        {
+          "key": "B",
+          "text": "appears"
+        },
+        {
+          "key": "C",
+          "text": "appeared that"
+        },
+        {
+          "key": "D",
+          "text": "is seemed"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Động từ trạng thái rào đón đi với 'to have V3' (dường như đã...).",
+        "formulaAndEliminationVi": "**appear** không chia tiếp diễn ở nghĩa 'dường như'; chủ ngữ số ít 'scheme' → **B (appears)**.",
+        "translationVi": "Chương trình trợ cấp thí điểm dường như đã thúc đẩy việc lắp đặt điện mặt trời áp mái tăng gần một phần ba."
+      }
+    },
+    {
+      "id": "ielts-hm-5",
+      "type": "mcq",
+      "prompt": "Which sentence demonstrates the most appropriate academic hedging for an IELTS Task 2 essay?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Online advertising always forces every shopper to waste money."
+        },
+        {
+          "key": "B",
+          "text": "Online advertising can subtly influence purchasing behaviour among susceptible consumers."
+        },
+        {
+          "key": "C",
+          "text": "Online advertising definitely proves that buyers have zero willpower."
+        },
+        {
+          "key": "D",
+          "text": "I totally believe online advertising ruins everyone’s finances."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Loại bỏ các câu chứa từ tuyệt đối (always, every, definitely, zero, everyone) và giọng văn chủ quan ('I totally believe').",
+        "formulaAndEliminationVi": "**B** kết hợp động từ khuyết thiếu 'can', trạng từ 'subtly' và phạm vi giới hạn 'among susceptible consumers'.",
+        "translationVi": "Quảng cáo trực tuyến có thể tác động tinh vi đến hành vi mua sắm của những người tiêu dùng dễ bị ảnh hưởng."
+      }
+    },
+    {
+      "id": "ielts-hm-6",
+      "type": "mcq",
+      "prompt": "In IELTS Reading, the text says: 'The fossil evidence indicates that the species may have migrated seasonally.' Statement: 'Scientists have proved that the species migrated every winter.' What is the answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TRUE — both mention seasonal migration"
+        },
+        {
+          "key": "B",
+          "text": "FALSE — the text uses hedging ('indicates / may have'), contradicting 'proved' and 'every winter'"
+        },
+        {
+          "key": "C",
+          "text": "NOT GIVEN — winter is never mentioned"
+        },
+        {
+          "key": "D",
+          "text": "TRUE — 'may have' equals 'proved'"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Nhận diện bẫy Hedging trong IELTS Reading (TFNG): bài đọc thận trọng ('indicates', 'may have') vs câu hỏi khẳng định tuyệt đối ('proved', 'every winter').",
+        "formulaAndEliminationVi": "Sự đối lập trực tiếp giữa ngôn ngữ giả thuyết ('may have') và khẳng định đã chứng minh chắc chắn ('proved') khiến câu phát biểu là **FALSE** → **B**.",
+        "translationVi": "SAI — bài đọc dùng ngôn ngữ thận trọng ('indicates / may have'), trái ngược với 'đã chứng minh' và 'mỗi mùa đông'."
+      }
+    },
+    {
+      "id": "ielts-hm-7",
+      "type": "mcq",
+      "prompt": "____, equitable access to high-speed internet has become as essential to social mobility as traditional public utilities.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arguable"
+        },
+        {
+          "key": "B",
+          "text": "Arguably"
+        },
+        {
+          "key": "C",
+          "text": "Argue"
+        },
+        {
+          "key": "D",
+          "text": "Argument"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Trạng từ đứng đầu câu trước dấu phẩy để rào đón cả mệnh đề phía sau.",
+        "formulaAndEliminationVi": "Cần trạng từ **Arguably** ('có thể lập luận rằng') bổ nghĩa cho cả câu.",
+        "translationVi": "Có thể nói rằng việc tiếp cận công bằng internet tốc độ cao đã trở nên thiết yếu cho dịch chuyển xã hội không kém gì các tiện ích công cộng truyền thống."
+      }
+    },
+    {
+      "id": "ielts-hm-8",
+      "type": "mcq",
+      "prompt": "Without targeted retraining, automation ____ widen income disparities in regions dependent on manufacturing.",
+      "options": [
+        {
+          "key": "A",
+          "text": "may well"
+        },
+        {
+          "key": "B",
+          "text": "may to"
+        },
+        {
+          "key": "C",
+          "text": "likely to"
+        },
+        {
+          "key": "D",
+          "text": "could being"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Sau chủ ngữ 'automation' và trước V0 'widen' cần trợ động từ khuyết thiếu.",
+        "formulaAndEliminationVi": "**may well + V0** (hoàn toàn có thể) là cấu trúc modality Band 8.0 chuẩn xác. C thiếu động từ 'is'.",
+        "translationVi": "Nếu không có đào tạo lại có trọng tâm, tự động hóa hoàn toàn có thể nới rộng khoảng cách thu nhập ở các vùng phụ thuộc sản xuất."
+      }
+    },
+    {
+      "id": "ielts-hm-9",
+      "type": "fill-blank",
+      "prompt": "Prolonged exposure to excessive traffic noise ____ to elevate stress hormone levels over time.",
+      "baseWord": "seem",
+      "correctAnswer": "seems",
+      "acceptedAnswers": [
+        "seems"
+      ],
+      "explanation": {
+        "signalVi": "Chủ ngữ không đếm được 'Prolonged exposure' + 'to elevate'.",
+        "formulaAndEliminationVi": "Động từ trạng thái **seem** chia hiện tại đơn ngôi thứ 3 số ít → **seems**.",
+        "translationVi": "Việc tiếp xúc kéo dài với tiếng ồn giao thông quá mức dường như làm tăng nồng độ hormone căng thẳng theo thời gian."
+      }
+    },
+    {
+      "id": "ielts-hm-10",
+      "type": "fill-blank",
+      "prompt": "To a certain ____, public resistance to carbon taxes stems from concerns about household living costs.",
+      "baseWord": "extent",
+      "correctAnswer": "extent",
+      "acceptedAnswers": [
+        "extent",
+        "degree"
+      ],
+      "explanation": {
+        "signalVi": "Cụm rào đón cố định 'To a certain ____,' (ở một mức độ nhất định).",
+        "formulaAndEliminationVi": "Điền **extent** (hoặc **degree**) để hoàn thiện cụm **To a certain extent**.",
+        "translationVi": "Ở một mức độ nhất định, sự phản đối của công chúng đối với thuế carbon bắt nguồn từ lo ngại về chi phí sinh hoạt hộ gia đình."
+      }
+    },
+    {
+      "id": "ielts-hm-11",
+      "type": "error-correction",
+      "prompt": "Escalating tuition fees [A] are likely [B] discouraging [C] low-income applicants [D] from pursuing medical degrees.",
+      "options": [
+        {
+          "key": "A",
+          "text": "are likely"
+        },
+        {
+          "key": "B",
+          "text": "discouraging"
+        },
+        {
+          "key": "C",
+          "text": "low-income applicants"
+        },
+        {
+          "key": "D",
+          "text": "from pursuing"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "to discourage",
+      "explanation": {
+        "signalVi": "Cấu trúc 'be likely' không đi trực tiếp với V-ing.",
+        "formulaAndEliminationVi": "Sửa **[B]** từ 'discouraging' thành **to discourage** (**be likely to V0**).",
+        "translationVi": "Học phí leo thang nhiều khả năng sẽ làm nản lòng các thí sinh thu nhập thấp theo đuổi ngành y."
+      }
+    },
+    {
+      "id": "ielts-hm-12",
+      "type": "error-correction",
+      "prompt": "Recent dietary surveys [A] are seeming [B] to indicate a gradual shift [C] away from [D] ultra-processed snacks.",
+      "options": [
+        {
+          "key": "A",
+          "text": "are seeming"
+        },
+        {
+          "key": "B",
+          "text": "to indicate"
+        },
+        {
+          "key": "C",
+          "text": "away from"
+        },
+        {
+          "key": "D",
+          "text": "ultra-processed snacks"
+        }
+      ],
+      "correctAnswer": "A",
+      "correctionText": "seem",
+      "explanation": {
+        "signalVi": "Động từ rào đón 'seem' không chia ở thì Hiện tại tiếp diễn.",
+        "formulaAndEliminationVi": "Sửa **[A]** từ 'are seeming' thành **seem** (hòa hợp với chủ ngữ số nhiều 'surveys').",
+        "translationVi": "Các khảo sát dinh dưỡng gần đây dường như cho thấy sự chuyển dịch dần khỏi đồ ăn vặt siêu chế biến."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

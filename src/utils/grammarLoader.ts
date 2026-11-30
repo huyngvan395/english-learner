@@ -6,7 +6,7 @@ const topicCache = new Map<string, GrammarTopicDetail>();
 export async function loadGrammarCatalog(): Promise<GrammarCatalogItem[]> {
   if (catalogCache) return catalogCache;
   const res = await fetch('/data/grammar/catalog.json');
-  if (!res.ok) throw new Error('Không thể tải danh mục Ngữ pháp TOEIC.');
+  if (!res.ok) throw new Error('Không thể tải danh mục Ngữ pháp.');
   const data = (await res.json()) as GrammarCatalogItem[];
   catalogCache = data;
   return data;

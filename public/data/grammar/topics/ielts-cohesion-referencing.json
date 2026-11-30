@@ -1,0 +1,480 @@
+{
+  "id": "ielts-cohesion-referencing",
+  "order": 26,
+  "title": "Liên kết mạch lạc, Phép thay thế & Tỉnh lược (Cohesion, Reference & Ellipsis)",
+  "subtitle": "Nâng điểm Coherence & Cohesion và giải mã IELTS Reading với This/These + Summary Noun, the former/the latter, that of/those of, such + N, do so và tỉnh lược học thuật",
+  "track": "ielts",
+  "examTags": [
+    "IELTS"
+  ],
+  "importanceLabel": "IELTS Band 7.0–8.5",
+  "level": "advanced",
+  "levelLabel": "Band 7.0–8.5",
+  "ieltsBandLabel": "Band 7.0–8.5",
+  "estimatedMinutes": 18,
+  "tags": [
+    "Cohesion",
+    "Referencing",
+    "Substitution",
+    "Ellipsis",
+    "Band 8.0"
+  ],
+  "summaryVi": "Bài viết Band 8.0+ ở tiêu chí **Coherence & Cohesion** không lạm dụng các từ nối máy móc (*Firstly, Secondly, Moreover*), mà tạo liên kết tự nhiên như người bản xứ bằng **Phép quy chiếu** (*This/These + Summary Noun*, *the former / the latter*, *such + N*), **Phép thay thế** (*that of / those of*, *do so*, *one/ones*) và **Phép tỉnh lược** (*Ellipsis* — lược bỏ phần lặp lại thừa thãi). Trong IELTS Reading, đây chính là chìa khóa đọc xuyên suốt mạch lập luận của tác giả.",
+  "keyTakeaways": [
+    "**This / These / Such + Summary Noun** (*This trend, This phenomenon, These measures, Such policies*) giúp nối 2 câu cực chặt và thể hiện vốn từ vựng học thuật.",
+    "**The former** = đối tượng nêu TRƯỚC; **the latter** = đối tượng nêu SAU (luôn đi kèm mạo từ 'the').",
+    "Tránh lặp danh từ khi so sánh bằng **that of** (số ít/không đếm được) và **those of** (số nhiều); tránh lặp cụm động từ bằng **do so / doing so**.",
+    "**Tỉnh lược (Ellipsis)** lược bỏ thành phần đã rõ ngữ cảnh sau liên từ/so sánh (*while [they are] awaiting approval*, *if [it is] left unchecked*, *more rapidly than [it was] anticipated*)."
+  ],
+  "formulaTables": [
+    {
+      "title": "5 công cụ Liên kết, Thay thế & Tỉnh lược chuẩn Band 8.0+",
+      "headers": [
+        "Kỹ thuật",
+        "Cấu trúc chuẩn",
+        "Ví dụ IELTS"
+      ],
+      "rows": [
+        [
+          "Summary Noun",
+          "**This / These / Such** + Danh từ tóm tắt",
+          "Graduates increasingly favour freelance work. **This shift** reshapes pension planning."
+        ],
+        [
+          "Đối chiếu cặp",
+          "**the former** ... **the latter**",
+          "Cities expand roads or rail; **the former** gives quick relief, while **the latter** ensures sustainability."
+        ],
+        [
+          "Thay thế danh từ",
+          "**that of** (số ít) / **those of** (số nhiều) / **those who**",
+          "Aviation emissions remain lower than **those of** private road transport."
+        ],
+        [
+          "Thay thế động từ",
+          "**do so / doing so** / **not**",
+          "Firms must audit suppliers; failure **to do so** risks severe penalties."
+        ],
+        [
+          "Tỉnh lược (Ellipsis)",
+          "**If / When / While / Although + V3 / Adj** (lược S + be)",
+          "**If left unchecked**, urban sprawl can permanently fragment wildlife corridors."
+        ]
+      ]
+    },
+    {
+      "title": "So sánh nâng cấp câu: Band 5.5 vs. Band 7.5+",
+      "headers": [
+        "Band 5.5 (Lặp từ & Lạm dụng từ nối cơ học)",
+        "Band 7.5–8.5 (Quy chiếu, Thay thế & Tỉnh lược tinh tế)",
+        "Kỹ thuật nâng cấp C&C + GRA"
+      ],
+      "rows": [
+        [
+          "Many youths move to cities. This causes problems in villages.",
+          "Young workers are migrating to cities in record numbers. **This demographic drain** leaves rural economies struggling.",
+          "Thay 'This' mơ hồ bằng 'This + Summary Noun'"
+        ],
+        [
+          "The air quality in villages is cleaner than the air quality in big cities.",
+          "The air quality in rural districts is markedly cleaner than **that** in industrial metropolises.",
+          "Dùng phép thay thế 'that' tránh lặp 'air quality'"
+        ],
+        [
+          "When plastic waste is left untreated, plastic waste pollutes oceans.",
+          "**When left untreated**, plastic waste severely contaminates marine food chains.",
+          "Dùng phép tỉnh lược 'When [it is] left untreated'"
+        ]
+      ]
+    }
+  ],
+  "quickSignals": [
+    {
+      "signal": "that of vs. those of",
+      "rule": "Kiểm tra danh từ trung tâm ở vế 1 là SỐ ÍT (**that of**) hay SỐ NHIỀU (**those of**).",
+      "example": "The **rate** ... than **that of** / The **rates** ... than **those of**."
+    },
+    {
+      "signal": "to do so / in doing so",
+      "rule": "Thay cho toàn bộ cụm động từ vừa nhắc, không dùng 'do it so' hay 'make so'.",
+      "example": "Schools should teach coding, and **in doing so**, boost employability."
+    },
+    {
+      "signal": "If / Unless / When / Once + V3/Adj",
+      "rule": "Phép tỉnh lược bỏ 'S + be' khi 2 vế cùng chủ ngữ — rất gọn và học thuật.",
+      "example": "**Once implemented**, the reform cut waiting times in half."
+    },
+    {
+      "signal": "Such + N (số nhiều / không đếm được)",
+      "rule": "Gom các ví dụ trước đó mà không cần dùng 'a/an' với danh từ số nhiều.",
+      "example": "**Such initiatives** foster community trust."
+    }
+  ],
+  "etsTraps": [
+    {
+      "title": "So sánh khập khiễng hoặc chia sai số ít/nhiều giữa 'that of' và 'those of'",
+      "wrongExample": "The literacy rates in northern provinces are higher than southern provinces.",
+      "correctExample": "The literacy rates in northern provinces are higher than those in southern provinces.",
+      "explanationVi": "Không thể so sánh 'tỷ lệ biết chữ' với 'các tỉnh phía nam'. Vì 'rates' là số nhiều nên cần đại từ thay thế **those**."
+    },
+    {
+      "title": "Dùng 'This' đứng một mình gây mơ hồ đối tượng quy chiếu",
+      "wrongExample": "Cities are banning older diesel cars and expanding bike lanes. This is expensive.",
+      "correctExample": "Cities are banning older diesel cars and expanding bike lanes. Such infrastructural reforms are initially costly.",
+      "explanationVi": "Khi câu trước có nhiều ý, 'This' đứng trơ trọi làm giảm độ rõ ràng. Thêm Summary Noun (*Such infrastructural reforms*) giúp ý mạch lạc và tăng điểm từ vựng."
+    },
+    {
+      "title": "Tỉnh lược sai khi 2 mệnh đề KHÔNG cùng chủ ngữ",
+      "wrongExample": "If properly funded, researchers can develop safer vaccines faster.",
+      "correctExample": "If properly funded, medical institutes can accelerate the development of safer vaccines.",
+      "explanationVi": "Tỉnh lược 'If [S is] properly funded' phải khớp với chủ ngữ đứng sau dấu phẩy (chính viện nghiên cứu/chương trình được tài trợ)."
+    }
+  ],
+  "bilingualExamples": [
+    {
+      "en": "Policymakers may either subsidise electric vehicles or tax petrol; while **the former** incentivises adoption, **the latter** generates public revenue.",
+      "vi": "Các nhà hoạch định có thể trợ giá xe điện hoặc đánh thuế xăng; trong khi giải pháp trước khuyến khích áp dụng, giải pháp sau tạo nguồn thu công.",
+      "noteVi": "Cặp quy chiếu 'the former ... the latter' gọn gàng chuẩn Band 8.0."
+    },
+    {
+      "en": "**Once fully operational**, the offshore wind array will supply electricity equivalent to **that** consumed by half a million homes.",
+      "vi": "Một khi đi vào vận hành hoàn chỉnh, tổ hợp điện gió ngoài khơi sẽ cung cấp lượng điện tương đương lượng tiêu thụ của nửa triệu hộ gia đình.",
+      "noteVi": "Kết hợp hoàn hảo Tỉnh lược ('Once [it is] fully operational') và Phép thay thế ('that consumed by...')."
+    },
+    {
+      "en": "Several nations have introduced four-day workweek trials, and **in doing so**, uncovered unexpected gains in staff retention.",
+      "vi": "Một số quốc gia đã thử nghiệm tuần làm việc bốn ngày, và khi làm vậy, phát hiện những cải thiện bất ngờ về tỷ lệ giữ chân nhân sự.",
+      "noteVi": "Phép thay thế động từ 'in doing so' giúp tránh lặp lại cụm dài phía trước."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ielts-cr-1",
+      "type": "mcq",
+      "prompt": "The median salary of software engineers in Zurich is considerably higher than ____ of junior teachers.",
+      "options": [
+        {
+          "key": "A",
+          "text": "those"
+        },
+        {
+          "key": "B",
+          "text": "that"
+        },
+        {
+          "key": "C",
+          "text": "it"
+        },
+        {
+          "key": "D",
+          "text": "which"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "Danh từ cần thay thế là 'The median salary' (số ít).",
+        "formulaAndEliminationVi": "Dùng **that** (of) để thay cho danh từ số ít, tránh lặp từ 'salary'.",
+        "translationVi": "Mức lương trung vị của kỹ sư phần mềm ở Zurich cao hơn đáng kể so với giáo viên mới vào nghề."
+      }
+    },
+    {
+      "id": "ielts-cr-2",
+      "type": "mcq",
+      "prompt": "Greenhouse emissions from domestic aviation remain smaller than ____ produced by private road vehicles.",
+      "options": [
+        {
+          "key": "A",
+          "text": "that"
+        },
+        {
+          "key": "B",
+          "text": "one"
+        },
+        {
+          "key": "C",
+          "text": "those"
+        },
+        {
+          "key": "D",
+          "text": "them"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Danh từ trung tâm cần thay thế là 'Greenhouse emissions' (số nhiều).",
+        "formulaAndEliminationVi": "Dùng **those** (+ phân từ 'produced') để thay cho danh từ số nhiều 'emissions'.",
+        "translationVi": "Khí thải nhà kính từ hàng không nội địa vẫn nhỏ hơn so với lượng phát thải từ xe cơ giới cá nhân."
+      }
+    },
+    {
+      "id": "ielts-cr-3",
+      "type": "mcq",
+      "prompt": "Corporations are urged to audit their carbon footprints, yet many hesitate to ____ due to compliance costs.",
+      "options": [
+        {
+          "key": "A",
+          "text": "do so"
+        },
+        {
+          "key": "B",
+          "text": "make so"
+        },
+        {
+          "key": "C",
+          "text": "do such"
+        },
+        {
+          "key": "D",
+          "text": "be so"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Cần phép thay thế cho cả cụm động từ 'audit their carbon footprints'.",
+        "formulaAndEliminationVi": "**do so** là cụm thay thế động từ chuẩn học thuật.",
+        "translationVi": "Các tập đoàn được kêu gọi kiểm toán dấu chân carbon, nhưng nhiều đơn vị ngần ngại làm vậy vì chi phí tuân thủ."
+      }
+    },
+    {
+      "id": "ielts-cr-4",
+      "type": "mcq",
+      "prompt": "Shoppers often balance cost against longevity; while ____ is clear at purchase, ____ only emerges after years of wear.",
+      "options": [
+        {
+          "key": "A",
+          "text": "the latter / the former"
+        },
+        {
+          "key": "B",
+          "text": "the former / the latter"
+        },
+        {
+          "key": "C",
+          "text": "this / those"
+        },
+        {
+          "key": "D",
+          "text": "former / latter"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": {
+        "signalVi": "'cost' nêu trước (rõ ngay lúc mua), 'longevity' nêu sau (chỉ bộc lộ sau nhiều năm).",
+        "formulaAndEliminationVi": "Đầu = **the former**, sau = **the latter** (bắt buộc có mạo từ 'the').",
+        "translationVi": "Người mua thường cân nhắc giữa giá cả và độ bền; trong khi yếu tố trước rõ ngay khi mua, yếu tố sau chỉ bộc lộ sau nhiều năm dùng."
+      }
+    },
+    {
+      "id": "ielts-cr-5",
+      "type": "mcq",
+      "prompt": "Several cities have banned disposable plastics and launched bottle-deposit schemes. ____ have cut coastal waste sharply.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Such measures"
+        },
+        {
+          "key": "B",
+          "text": "This measure"
+        },
+        {
+          "key": "C",
+          "text": "That policies"
+        },
+        {
+          "key": "D",
+          "text": "Those problem"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Câu trước nêu 2 biện pháp số nhiều + động từ 'have cut' (số nhiều).",
+        "formulaAndEliminationVi": "**Such measures** (những biện pháp như vậy) gom ý chính xác và hòa hợp số nhiều.",
+        "translationVi": "Nhiều thành phố đã cấm nhựa dùng một lần và triển khai cơ chế đặt cọc vỏ chai. Những biện pháp như vậy đã giảm mạnh rác thải ven biển."
+      }
+    },
+    {
+      "id": "ielts-cr-6",
+      "type": "mcq",
+      "prompt": "____ left unchecked, antibiotic overuse could render common surgical procedures dangerously risky.",
+      "options": [
+        {
+          "key": "A",
+          "text": "If"
+        },
+        {
+          "key": "B",
+          "text": "Despite"
+        },
+        {
+          "key": "C",
+          "text": "During"
+        },
+        {
+          "key": "D",
+          "text": "Because of"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Phép tỉnh lược học thuật '____ [it is] left unchecked' mang nghĩa điều kiện ('Nếu để mặc không kiểm soát').",
+        "formulaAndEliminationVi": "Dùng liên từ điều kiện **If** + V3 tỉnh lược → **A (If)**.",
+        "translationVi": "Nếu không được kiểm soát, việc lạm dụng kháng sinh có thể khiến các ca phẫu thuật thông thường trở nên cực kỳ rủi ro."
+      }
+    },
+    {
+      "id": "ielts-cr-7",
+      "type": "mcq",
+      "prompt": "Which sentence best applies ellipsis and referencing to upgrade: 'When solar panels are properly maintained, solar panels can last longer than wind turbines last.'?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When properly maintained, solar panels can outlast wind turbines."
+        },
+        {
+          "key": "B",
+          "text": "When maintaining properly, solar panels last longer than wind turbines."
+        },
+        {
+          "key": "C",
+          "text": "Properly maintained, they last longer than that of wind turbines."
+        },
+        {
+          "key": "D",
+          "text": "When properly maintained, wind turbines are outlasted."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": {
+        "signalVi": "Chọn câu tỉnh lược đúng chủ động/bị động và gọn súc tích nhất.",
+        "formulaAndEliminationVi": "**A** tỉnh lược chính xác 'When [they are] properly maintained' kết hợp động từ học thuật 'outlast'. B sai chủ động 'maintaining'; C sai 'that of'; D thiếu vế so sánh.",
+        "translationVi": "Khi được bảo trì đúng cách, tấm pin mặt trời có thể có tuổi thọ cao hơn tua-bin gió."
+      }
+    },
+    {
+      "id": "ielts-cr-8",
+      "type": "mcq",
+      "prompt": "Merit-based grants should be targeted primarily at ____ who lack the financial means to attend university.",
+      "options": [
+        {
+          "key": "A",
+          "text": "them"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "those"
+        },
+        {
+          "key": "D",
+          "text": "these"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": {
+        "signalVi": "Cấu trúc học thuật 'những người mà...' trước mệnh đề quan hệ 'who lack...'",
+        "formulaAndEliminationVi": "Luôn dùng **those who** (không dùng 'them who').",
+        "translationVi": "Các khoản tài trợ dựa trên năng lực nên hướng chủ yếu tới những người không đủ điều kiện tài chính vào đại học."
+      }
+    },
+    {
+      "id": "ielts-cr-9",
+      "type": "fill-blank",
+      "prompt": "The water quality in protected highland lakes is far purer than ____ in downstream industrial canals.",
+      "baseWord": "that",
+      "correctAnswer": "that",
+      "acceptedAnswers": [
+        "that"
+      ],
+      "explanation": {
+        "signalVi": "Thay thế cho danh từ không đếm được 'The water quality'.",
+        "formulaAndEliminationVi": "Điền **that** để đối chiếu cân xứng hai đối tượng.",
+        "translationVi": "Chất lượng nước ở các hồ vùng cao được bảo vệ tinh khiết hơn nhiều so với các kênh công nghiệp hạ lưu."
+      }
+    },
+    {
+      "id": "ielts-cr-10",
+      "type": "fill-blank",
+      "prompt": "____ implemented nationwide, the congestion fee is projected to cut inner-city traffic by twenty percent.",
+      "baseWord": "once / if / when",
+      "correctAnswer": "Once",
+      "acceptedAnswers": [
+        "Once",
+        "once",
+        "If",
+        "if",
+        "When",
+        "when"
+      ],
+      "explanation": {
+        "signalVi": "Phép tỉnh lược '____ [it is] implemented nationwide' ở đầu câu.",
+        "formulaAndEliminationVi": "Điền liên từ tỉnh lược **Once** (hoặc **If / When**) trước quá khứ phân từ 'implemented'.",
+        "translationVi": "Một khi được triển khai trên toàn quốc, phí tắc nghẽn dự kiến sẽ giảm 20% lượng giao thông nội đô."
+      }
+    },
+    {
+      "id": "ielts-cr-11",
+      "type": "error-correction",
+      "prompt": "Healthcare outcomes in Nordic states [A] consistently surpass [B] that of [C] many larger [D] industrial economies.",
+      "options": [
+        {
+          "key": "A",
+          "text": "consistently surpass"
+        },
+        {
+          "key": "B",
+          "text": "that of"
+        },
+        {
+          "key": "C",
+          "text": "many larger"
+        },
+        {
+          "key": "D",
+          "text": "industrial economies"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "those of",
+      "explanation": {
+        "signalVi": "Danh từ được thay thế là 'Healthcare outcomes' (số nhiều).",
+        "formulaAndEliminationVi": "Sửa **[B]** từ 'that of' thành **those of**.",
+        "translationVi": "Kết quả chăm sóc y tế tại các quốc gia Bắc Âu luôn vượt qua nhiều nền kinh tế công nghiệp lớn hơn."
+      }
+    },
+    {
+      "id": "ielts-cr-12",
+      "type": "error-correction",
+      "prompt": "Students who revise [A] regularly outperform [B] them who [C] rely solely on [D] last-minute memorisation.",
+      "options": [
+        {
+          "key": "A",
+          "text": "regularly outperform"
+        },
+        {
+          "key": "B",
+          "text": "them who"
+        },
+        {
+          "key": "C",
+          "text": "rely solely on"
+        },
+        {
+          "key": "D",
+          "text": "last-minute memorisation"
+        }
+      ],
+      "correctAnswer": "B",
+      "correctionText": "those who",
+      "explanation": {
+        "signalVi": "Không dùng đại từ tân ngữ 'them' đứng trước mệnh đề quan hệ 'who'.",
+        "formulaAndEliminationVi": "Sửa **[B]** từ 'them who' thành **those who**.",
+        "translationVi": "Học sinh ôn tập đều đặn đạt kết quả vượt trội so với những em chỉ dựa vào học thuộc lòng phút chót."
+      }
+    }
+  ],
+  "exerciseCount": 12
+}

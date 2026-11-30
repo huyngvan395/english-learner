@@ -8,7 +8,11 @@
   "etsFrequency": "Rất cao",
   "estimatedMinutes": 15,
   "exerciseCount": 12,
-  "tags": ["Part 5", "Hòa hợp S–V", "Số ít / Số nhiều"],
+  "tags": [
+    "Part 5",
+    "Hòa hợp S–V",
+    "Số ít / Số nhiều"
+  ],
   "summaryVi": "Trong TOEIC, ETS hiếm khi đặt Chủ ngữ và Động từ đứng sát nhau mà thường chèn thêm cụm giới từ (of / in / with / along with) hoặc mệnh đề quan hệ ở giữa để đánh lạc hướng. Chìa khóa là gạt bỏ phần bổ nghĩa chen giữa để tìm đúng DANH TỪ CHÍNH của chủ ngữ.",
   "keyTakeaways": [
     "Gạch bỏ tạm mọi cụm giới từ (of..., in..., for..., with...) đứng sau chủ ngữ để nhìn rõ chủ ngữ thật sự.",
@@ -19,16 +23,52 @@
   "formulaTables": [
     {
       "title": "Bảng quy tắc Hòa hợp Chủ ngữ – Động từ chuẩn ETS TOEIC",
-      "headers": ["Cấu trúc Chủ ngữ", "Động từ chia", "Ví dụ thực chiến"],
+      "headers": [
+        "Cấu trúc Chủ ngữ",
+        "Động từ chia",
+        "Ví dụ thực chiến"
+      ],
       "rows": [
-        ["N1 + prep (of/in/on/with) + N2", "Chia theo N1", "The **list** of registered attendees **is** ready."],
-        ["S1 + as well as / along with / together with + S2", "Chia theo S1", "The **manager**, along with her assistants, **attends** the summit."],
-        ["Either S1 or S2 / Neither S1 nor S2 / Not only S1 but also S2", "Chia theo S2 (gần động từ hơn)", "Neither the director nor the **analysts** **were** informed."],
-        ["A number of + N(nhiều)  (nhiều...)", "Động từ SỐ NHIỀU", "A number of **clients** **have** requested a refund."],
-        ["The number of + N(nhiều)  (số lượng...)", "Động từ SỐ ÍT", "**The number** of applicants **has** doubled."],
-        ["Each / Every / One of + N(nhiều)", "Động từ SỐ ÍT", "**Each** of the offices **receives** a monthly budget."],
-        ["V-ing / To-V / That-clause làm chủ ngữ", "Động từ SỐ ÍT", "**Reviewing** quarterly reports **takes** several hours."],
-        ["Some / Most / All / Half / % + of + N", "Chia theo N sau 'of'", "Half of the **budget** **is** spent / Half of the **seats** **are** full."]
+        [
+          "N1 + prep (of/in/on/with) + N2",
+          "Chia theo N1",
+          "The **list** of registered attendees **is** ready."
+        ],
+        [
+          "S1 + as well as / along with / together with + S2",
+          "Chia theo S1",
+          "The **manager**, along with her assistants, **attends** the summit."
+        ],
+        [
+          "Either S1 or S2 / Neither S1 nor S2 / Not only S1 but also S2",
+          "Chia theo S2 (gần động từ hơn)",
+          "Neither the director nor the **analysts** **were** informed."
+        ],
+        [
+          "A number of + N(nhiều)  (nhiều...)",
+          "Động từ SỐ NHIỀU",
+          "A number of **clients** **have** requested a refund."
+        ],
+        [
+          "The number of + N(nhiều)  (số lượng...)",
+          "Động từ SỐ ÍT",
+          "**The number** of applicants **has** doubled."
+        ],
+        [
+          "Each / Every / One of + N(nhiều)",
+          "Động từ SỐ ÍT",
+          "**Each** of the offices **receives** a monthly budget."
+        ],
+        [
+          "V-ing / To-V / That-clause làm chủ ngữ",
+          "Động từ SỐ ÍT",
+          "**Reviewing** quarterly reports **takes** several hours."
+        ],
+        [
+          "Some / Most / All / Half / % + of + N",
+          "Chia theo N sau 'of'",
+          "Half of the **budget** **is** spent / Half of the **seats** **are** full."
+        ]
       ]
     }
   ],
@@ -102,10 +142,22 @@
       "type": "mcq",
       "prompt": "The number of subscribers to our digital newsletter ____ increased by 25 percent this quarter.",
       "options": [
-        { "key": "A", "text": "have" },
-        { "key": "B", "text": "has" },
-        { "key": "C", "text": "are" },
-        { "key": "D", "text": "were" }
+        {
+          "key": "A",
+          "text": "have"
+        },
+        {
+          "key": "B",
+          "text": "has"
+        },
+        {
+          "key": "C",
+          "text": "are"
+        },
+        {
+          "key": "D",
+          "text": "were"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -119,10 +171,22 @@
       "type": "mcq",
       "prompt": "A number of regional distributors ____ expressed interest in carrying our organic beverage line.",
       "options": [
-        { "key": "A", "text": "has" },
-        { "key": "B", "text": "have" },
-        { "key": "C", "text": "is" },
-        { "key": "D", "text": "was" }
+        {
+          "key": "A",
+          "text": "has"
+        },
+        {
+          "key": "B",
+          "text": "have"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "was"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -136,10 +200,22 @@
       "type": "mcq",
       "prompt": "Ms. Alvarez, along with two senior auditors from the headquarters, ____ scheduled to inspect the warehouse.",
       "options": [
-        { "key": "A", "text": "are" },
-        { "key": "B", "text": "were" },
-        { "key": "C", "text": "is" },
-        { "key": "D", "text": "have been" }
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "were"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "have been"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -153,10 +229,22 @@
       "type": "mcq",
       "prompt": "Each of the newly hired sales representatives ____ required to attend a two-day orientation.",
       "options": [
-        { "key": "A", "text": "is" },
-        { "key": "B", "text": "are" },
-        { "key": "C", "text": "were" },
-        { "key": "D", "text": "have" }
+        {
+          "key": "A",
+          "text": "is"
+        },
+        {
+          "key": "B",
+          "text": "are"
+        },
+        {
+          "key": "C",
+          "text": "were"
+        },
+        {
+          "key": "D",
+          "text": "have"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -170,10 +258,22 @@
       "type": "mcq",
       "prompt": "Neither the keynote speaker nor the panelists ____ received the updated itinerary yet.",
       "options": [
-        { "key": "A", "text": "has" },
-        { "key": "B", "text": "have" },
-        { "key": "C", "text": "is" },
-        { "key": "D", "text": "was" }
+        {
+          "key": "A",
+          "text": "has"
+        },
+        {
+          "key": "B",
+          "text": "have"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "was"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -187,10 +287,22 @@
       "type": "mcq",
       "prompt": "Maintaining accurate inventory records across all warehouses ____ essential for minimizing shipping delays.",
       "options": [
-        { "key": "A", "text": "are" },
-        { "key": "B", "text": "were" },
-        { "key": "C", "text": "is" },
-        { "key": "D", "text": "be" }
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "were"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "be"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -204,10 +316,22 @@
       "type": "mcq",
       "prompt": "All office furniture and electronic equipment purchased for the new annex ____ covered under a three-year warranty.",
       "options": [
-        { "key": "A", "text": "is" },
-        { "key": "B", "text": "are" },
-        { "key": "C", "text": "have" },
-        { "key": "D", "text": "being" }
+        {
+          "key": "A",
+          "text": "is"
+        },
+        {
+          "key": "B",
+          "text": "are"
+        },
+        {
+          "key": "C",
+          "text": "have"
+        },
+        {
+          "key": "D",
+          "text": "being"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -221,10 +345,22 @@
       "type": "mcq",
       "prompt": "Nearly sixty percent of the annual research budget ____ allocated to clean energy initiatives.",
       "options": [
-        { "key": "A", "text": "are" },
-        { "key": "B", "text": "were" },
-        { "key": "C", "text": "is" },
-        { "key": "D", "text": "have been" }
+        {
+          "key": "A",
+          "text": "are"
+        },
+        {
+          "key": "B",
+          "text": "were"
+        },
+        {
+          "key": "C",
+          "text": "is"
+        },
+        {
+          "key": "D",
+          "text": "have been"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -239,7 +375,9 @@
       "prompt": "The detailed specifications in the user manual ____ all troubleshooting procedures clearly.",
       "baseWord": "outline",
       "correctAnswer": "outline",
-      "acceptedAnswers": ["outline"],
+      "acceptedAnswers": [
+        "outline"
+      ],
       "explanation": {
         "signalVi": "Chủ ngữ chính là 'The detailed specifications' (số nhiều); 'in the user manual' chỉ là cụm giới từ bổ nghĩa.",
         "formulaAndEliminationVi": "Gạt bỏ 'in the user manual' → chủ ngữ số nhiều 'specifications' chia động từ Hiện tại đơn nguyên mẫu 'outline' (không thêm -s).",
@@ -252,7 +390,10 @@
       "prompt": "Every department head and branch manager ____ asked to review the revised safety protocol.",
       "baseWord": "be",
       "correctAnswer": "was",
-      "acceptedAnswers": ["was", "is"],
+      "acceptedAnswers": [
+        "was",
+        "is"
+      ],
       "explanation": {
         "signalVi": "Cấu trúc 'Every + N1 and N2' (có 'Every' đứng đầu).",
         "formulaAndEliminationVi": "Dù có 'and', khi đứng sau 'Every' hoặc 'Each' thì chủ ngữ luôn được xem là SỐ ÍT → chia 'is' hoặc 'was' (không dùng are/were).",
@@ -264,10 +405,22 @@
       "type": "error-correction",
       "prompt": "The list of [A] approved vendors for [B] corporate catering [C] have been posted on [D] the intranet.",
       "options": [
-        { "key": "A", "text": "approved vendors" },
-        { "key": "B", "text": "corporate catering" },
-        { "key": "C", "text": "have been posted" },
-        { "key": "D", "text": "the intranet" }
+        {
+          "key": "A",
+          "text": "approved vendors"
+        },
+        {
+          "key": "B",
+          "text": "corporate catering"
+        },
+        {
+          "key": "C",
+          "text": "have been posted"
+        },
+        {
+          "key": "D",
+          "text": "the intranet"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "has been posted",
@@ -282,10 +435,22 @@
       "type": "error-correction",
       "prompt": "Either the regional [A] managers or the chief [B] executive [C] are going to address [D] the shareholders.",
       "options": [
-        { "key": "A", "text": "managers" },
-        { "key": "B", "text": "executive" },
-        { "key": "C", "text": "are going to" },
-        { "key": "D", "text": "the shareholders" }
+        {
+          "key": "A",
+          "text": "managers"
+        },
+        {
+          "key": "B",
+          "text": "executive"
+        },
+        {
+          "key": "C",
+          "text": "are going to"
+        },
+        {
+          "key": "D",
+          "text": "the shareholders"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "is going to",
@@ -295,5 +460,12 @@
         "translationVi": "Hoặc các giám đốc khu vực hoặc giám đốc điều hành sẽ phát biểu trước các cổ đông."
       }
     }
-  ]
+  ],
+  "track": "core",
+  "examTags": [
+    "CORE",
+    "TOEIC",
+    "IELTS"
+  ],
+  "importanceLabel": "Nền tảng cốt lõi"
 }

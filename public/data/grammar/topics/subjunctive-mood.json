@@ -8,7 +8,11 @@
   "etsFrequency": "Cao",
   "estimatedMinutes": 15,
   "exerciseCount": 13,
-  "tags": ["Part 5", "Giả định", "V0 nguyên mẫu"],
+  "tags": [
+    "Part 5",
+    "Giả định",
+    "V0 nguyên mẫu"
+  ],
   "summaryVi": "Thức giả định (Subjunctive Mood) là dạng câu 'dễ mất điểm oan nhất' nếu làm theo thói quen chia động từ bình thường, nhưng lại cực kỳ dễ ăn điểm 100% khi bạn thuộc nhóm từ kích hoạt. Trong mệnh đề 'that' đi sau động từ/tính từ/danh từ mang nghĩa ĐỀ XUẤT – YÊU CẦU – CẤP THIẾT, động từ BẮT BUỘC ở dạng nguyên mẫu không 'to' (**V0** chủ động hoặc **be + V3** bị động), bất kể chủ ngữ số ít hay thì quá khứ!",
   "keyTakeaways": [
     "Công thức vàng: `[Từ kích hoạt] + that + S + (should) + V0 (chủ động) / be + V3 (bị động)`.",
@@ -19,21 +23,57 @@
   "formulaTables": [
     {
       "title": "Bảng 3 nhóm từ kích hoạt Thức giả định hay xuất hiện nhất trong đề ETS",
-      "headers": ["Nhóm từ loại", "Danh sách từ kích hoạt cốt lõi", "Ví dụ chuẩn Part 5"],
+      "headers": [
+        "Nhóm từ loại",
+        "Danh sách từ kích hoạt cốt lõi",
+        "Ví dụ chuẩn Part 5"
+      ],
       "rows": [
-        ["Động từ yêu cầu / đề xuất", "recommend, suggest, propose, insist, demand, request, require, ask, advise, urge, order, mandate", "The auditor **recommended that** the firm **revise** its billing policy."],
-        ["Tính từ cấp thiết (`It is + Adj + that...`)", "essential, imperative, vital, crucial, necessary, important, mandatory, urgent, advisable, recommended", "It is **imperative that** all files **be backed up** nightly."],
-        ["Danh từ tương ứng (`The + N + that...`)", "recommendation, suggestion, proposal, demand, request, requirement, insistence", "We accepted his **suggestion that** the launch **be postponed**."]
+        [
+          "Động từ yêu cầu / đề xuất",
+          "recommend, suggest, propose, insist, demand, request, require, ask, advise, urge, order, mandate",
+          "The auditor **recommended that** the firm **revise** its billing policy."
+        ],
+        [
+          "Tính từ cấp thiết (`It is + Adj + that...`)",
+          "essential, imperative, vital, crucial, necessary, important, mandatory, urgent, advisable, recommended",
+          "It is **imperative that** all files **be backed up** nightly."
+        ],
+        [
+          "Danh từ tương ứng (`The + N + that...`)",
+          "recommendation, suggestion, proposal, demand, request, requirement, insistence",
+          "We accepted his **suggestion that** the launch **be postponed**."
+        ]
       ]
     },
     {
       "title": "4 dạng chia động từ trong mệnh đề giả định 'that + S + ____'",
-      "headers": ["Thể & Khẳng/Phủ định", "Công thức chuẩn", "Ví dụ công sở"],
+      "headers": [
+        "Thể & Khẳng/Phủ định",
+        "Công thức chuẩn",
+        "Ví dụ công sở"
+      ],
       "rows": [
-        ["Chủ động khẳng định", "**V0** (nguyên mẫu không s/ed)", "...that Ms. Chen **attend** the summit."],
-        ["Chủ động phủ định", "**not + V0** (không dùng don't/doesn't)", "...that employees **not share** their passwords."],
-        ["Bị động khẳng định", "**be + V3/ed** (không dùng is/are/was)", "...that the invoice **be approved** by Friday."],
-        ["Bị động phủ định", "**not be + V3/ed**", "...that confidential data **not be disclosed**."]
+        [
+          "Chủ động khẳng định",
+          "**V0** (nguyên mẫu không s/ed)",
+          "...that Ms. Chen **attend** the summit."
+        ],
+        [
+          "Chủ động phủ định",
+          "**not + V0** (không dùng don't/doesn't)",
+          "...that employees **not share** their passwords."
+        ],
+        [
+          "Bị động khẳng định",
+          "**be + V3/ed** (không dùng is/are/was)",
+          "...that the invoice **be approved** by Friday."
+        ],
+        [
+          "Bị động phủ định",
+          "**not be + V3/ed**",
+          "...that confidential data **not be disclosed**."
+        ]
       ]
     }
   ],
@@ -102,10 +142,22 @@
       "type": "mcq",
       "prompt": "The external auditor recommended that the finance department ____ its invoice verification procedures.",
       "options": [
-        { "key": "A", "text": "strengthens" },
-        { "key": "B", "text": "strengthen" },
-        { "key": "C", "text": "strengthened" },
-        { "key": "D", "text": "strengthening" }
+        {
+          "key": "A",
+          "text": "strengthens"
+        },
+        {
+          "key": "B",
+          "text": "strengthen"
+        },
+        {
+          "key": "C",
+          "text": "strengthened"
+        },
+        {
+          "key": "D",
+          "text": "strengthening"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -119,10 +171,22 @@
       "type": "mcq",
       "prompt": "It is imperative that all confidential prototypes ____ inside the secure research lab at all times.",
       "options": [
-        { "key": "A", "text": "are kept" },
-        { "key": "B", "text": "were kept" },
-        { "key": "C", "text": "be kept" },
-        { "key": "D", "text": "being kept" }
+        {
+          "key": "A",
+          "text": "are kept"
+        },
+        {
+          "key": "B",
+          "text": "were kept"
+        },
+        {
+          "key": "C",
+          "text": "be kept"
+        },
+        {
+          "key": "D",
+          "text": "being kept"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -136,10 +200,22 @@
       "type": "mcq",
       "prompt": "The IT security policy mandates that staff ____ their login credentials with anyone outside the department.",
       "options": [
-        { "key": "A", "text": "do not share" },
-        { "key": "B", "text": "not share" },
-        { "key": "C", "text": "not sharing" },
-        { "key": "D", "text": "did not share" }
+        {
+          "key": "A",
+          "text": "do not share"
+        },
+        {
+          "key": "B",
+          "text": "not share"
+        },
+        {
+          "key": "C",
+          "text": "not sharing"
+        },
+        {
+          "key": "D",
+          "text": "did not share"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -153,10 +229,22 @@
       "type": "mcq",
       "prompt": "Ms. Takahashi insisted that the regional manager ____ the opening ceremony in person.",
       "options": [
-        { "key": "A", "text": "attends" },
-        { "key": "B", "text": "attended" },
-        { "key": "C", "text": "attend" },
-        { "key": "D", "text": "attending" }
+        {
+          "key": "A",
+          "text": "attends"
+        },
+        {
+          "key": "B",
+          "text": "attended"
+        },
+        {
+          "key": "C",
+          "text": "attend"
+        },
+        {
+          "key": "D",
+          "text": "attending"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -170,10 +258,22 @@
       "type": "mcq",
       "prompt": "It is essential that every new supplier ____ a thorough quality assurance audit before signing a contract.",
       "options": [
-        { "key": "A", "text": "undergoes" },
-        { "key": "B", "text": "undergo" },
-        { "key": "C", "text": "underwent" },
-        { "key": "D", "text": "is undergoing" }
+        {
+          "key": "A",
+          "text": "undergoes"
+        },
+        {
+          "key": "B",
+          "text": "undergo"
+        },
+        {
+          "key": "C",
+          "text": "underwent"
+        },
+        {
+          "key": "D",
+          "text": "is undergoing"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -187,10 +287,22 @@
       "type": "mcq",
       "prompt": "The board approved the consultant's suggestion that the outdated fleet ____ with hybrid vehicles.",
       "options": [
-        { "key": "A", "text": "is replaced" },
-        { "key": "B", "text": "be replaced" },
-        { "key": "C", "text": "replaces" },
-        { "key": "D", "text": "replaced" }
+        {
+          "key": "A",
+          "text": "is replaced"
+        },
+        {
+          "key": "B",
+          "text": "be replaced"
+        },
+        {
+          "key": "C",
+          "text": "replaces"
+        },
+        {
+          "key": "D",
+          "text": "replaced"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -204,10 +316,22 @@
       "type": "mcq",
       "prompt": "The airline urgently requested that all transit passengers ____ seated until the cabin doors fully open.",
       "options": [
-        { "key": "A", "text": "remain" },
-        { "key": "B", "text": "remained" },
-        { "key": "C", "text": "remaining" },
-        { "key": "D", "text": "will remain" }
+        {
+          "key": "A",
+          "text": "remain"
+        },
+        {
+          "key": "B",
+          "text": "remained"
+        },
+        {
+          "key": "C",
+          "text": "remaining"
+        },
+        {
+          "key": "D",
+          "text": "will remain"
+        }
       ],
       "correctAnswer": "A",
       "explanation": {
@@ -221,10 +345,22 @@
       "type": "mcq",
       "prompt": "It is vital that the emergency evacuation map ____ clearly on every floor of the office tower.",
       "options": [
-        { "key": "A", "text": "posts" },
-        { "key": "B", "text": "be posted" },
-        { "key": "C", "text": "is posted" },
-        { "key": "D", "text": "to be posted" }
+        {
+          "key": "A",
+          "text": "posts"
+        },
+        {
+          "key": "B",
+          "text": "be posted"
+        },
+        {
+          "key": "C",
+          "text": "is posted"
+        },
+        {
+          "key": "D",
+          "text": "to be posted"
+        }
       ],
       "correctAnswer": "B",
       "explanation": {
@@ -238,10 +374,22 @@
       "type": "mcq",
       "prompt": "The project director demanded that the design agency ____ the final mockups no later than Thursday noon.",
       "options": [
-        { "key": "A", "text": "delivers" },
-        { "key": "B", "text": "delivered" },
-        { "key": "C", "text": "deliver" },
-        { "key": "D", "text": "has delivered" }
+        {
+          "key": "A",
+          "text": "delivers"
+        },
+        {
+          "key": "B",
+          "text": "delivered"
+        },
+        {
+          "key": "C",
+          "text": "deliver"
+        },
+        {
+          "key": "D",
+          "text": "has delivered"
+        }
       ],
       "correctAnswer": "C",
       "explanation": {
@@ -256,7 +404,9 @@
       "prompt": "The HR department advised that every traveling employee ____ copies of all hotel and meal receipts.",
       "baseWord": "retain",
       "correctAnswer": "retain",
-      "acceptedAnswers": ["retain"],
+      "acceptedAnswers": [
+        "retain"
+      ],
       "explanation": {
         "signalVi": "Động từ 'advised that' + chủ ngữ số ít 'every traveling employee' + tân ngữ 'copies...'.",
         "formulaAndEliminationVi": "Thức giả định chủ động giữ nguyên mẫu không 's' → điền 'retain'.",
@@ -269,7 +419,9 @@
       "prompt": "It is mandatory that each expense voucher ____ signed by a supervising manager before reimbursement.",
       "baseWord": "be",
       "correctAnswer": "be",
-      "acceptedAnswers": ["be"],
+      "acceptedAnswers": [
+        "be"
+      ],
       "explanation": {
         "signalVi": "'It is mandatory that each expense voucher ____ signed by...'.",
         "formulaAndEliminationVi": "Bị động thức giả định sau 'mandatory that' luôn dùng nguyên mẫu 'be' (không dùng 'is' hay 'was').",
@@ -281,10 +433,22 @@
       "type": "error-correction",
       "prompt": "The legal advisor [A] urged that the [B] contractor [C] submits proof of insurance [D] prior to mobilization.",
       "options": [
-        { "key": "A", "text": "urged that" },
-        { "key": "B", "text": "contractor" },
-        { "key": "C", "text": "submits" },
-        { "key": "D", "text": "prior to mobilization" }
+        {
+          "key": "A",
+          "text": "urged that"
+        },
+        {
+          "key": "B",
+          "text": "contractor"
+        },
+        {
+          "key": "C",
+          "text": "submits"
+        },
+        {
+          "key": "D",
+          "text": "prior to mobilization"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "submit",
@@ -299,10 +463,22 @@
       "type": "error-correction",
       "prompt": "It is [A] crucial that [B] sensitive payroll records [C] are not left [D] unattended on public desks.",
       "options": [
-        { "key": "A", "text": "crucial that" },
-        { "key": "B", "text": "sensitive payroll records" },
-        { "key": "C", "text": "are not left" },
-        { "key": "D", "text": "unattended on public desks" }
+        {
+          "key": "A",
+          "text": "crucial that"
+        },
+        {
+          "key": "B",
+          "text": "sensitive payroll records"
+        },
+        {
+          "key": "C",
+          "text": "are not left"
+        },
+        {
+          "key": "D",
+          "text": "unattended on public desks"
+        }
       ],
       "correctAnswer": "C",
       "correctionText": "not be left",
@@ -312,5 +488,10 @@
         "translationVi": "Điều cốt yếu là hồ sơ bảng lương nhạy cảm không được để không có người trông coi trên các bàn làm việc công cộng."
       }
     }
-  ]
+  ],
+  "track": "toeic",
+  "examTags": [
+    "TOEIC"
+  ],
+  "importanceLabel": "ETS Part 5: Cao"
 }
