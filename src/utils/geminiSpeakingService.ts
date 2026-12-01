@@ -5,9 +5,9 @@ import {
   IeltsSpeakingNaturalExpression,
 } from '../types';
 import {
-  GeminiJsonParseError,
+  callGeminiJsonWithCascade,
   getEffectiveGeminiKey,
-  safeParseGeminiJson,
+  HEAVY_AI_MODEL_CASCADE,
 } from './geminiWritingService';
 
 const SPEAKING_EVALUATION_RESPONSE_SCHEMA = {
@@ -99,28 +99,6 @@ function roundToHalfBand(val: unknown): number {
   if (!Number.isFinite(num)) return 0;
   const clamped = Math.max(0, Math.min(9, num));
   return Math.round(clamped * 2) / 2;
-}
-
-function parseFriendlySpeakingHttpError(
-  status: number,
-  bodyText: string,
-  model: GeminiModelId
-): string {
-  const lower = bodyText.toLowerCase();
-  if (status === 400 && (lower.includes('api key') || lower.includes('api_key_invalid'))) {
-    return 'Gemini API Key không hợp lệ. Vui lòng mở "Cài đặt Gemini API" để kiểm tra lại khóa.';
-  }
-  if (status === 401 || status === 403) {
-    return 'API Key bị từ chối quyền truy cập (401/403). Hãy kiểm tra lại khóa tại Google AI Studio.';
-  }
-  if (status === 429) {
-    const altModel = model === 'gemini-2.5-flash' ? 'gemini-2.0-flash' : 'gemini-2.5-flash';
-    return `Đã chạm giới hạn tốc độ/quota của ${model} (429). Vui lòng đợi 30–60 giây hoặc chuyển sang model dự phòng "${altModel}".`;
-  }
-  if (status >= 500) {
-    return `Máy chủ Google Gemini đang quá tải tạm thời (HTTP ${status}). Vui lòng thử lại sau vài giây.`;
-  }
-  return `Lỗi gọi Gemini API (HTTP ${status}): ${bodyText.slice(0, 180)}`;
 }
 
 function normalizeSpeakingEvaluation(raw: Record<string, unknown>): IeltsSpeakingEvaluationResult {
@@ -246,7 +224,7 @@ export interface EvaluateIeltsSpeakingParams {
   questionOrCueCard: string;
   transcript: string;
   durationSec?: number;
-  model: GeminiModelId;
+  model?: GeminiModelId;
 }
 
 export async function evaluateIeltsSpeakingWithGemini(
@@ -255,7 +233,7 @@ export async function evaluateIeltsSpeakingWithGemini(
   const { key } = getEffectiveGeminiKey();
   if (!key) {
     throw new Error(
-      'Chưa có Gemini API Key. Hãy bấm "Cài đặt Gemini API" ở góc trên để dán khóa miễn phí từ Google AI Studio.'
+      'Hệ thống AI chưa có API Key khả dụng. Bạn có thể bấm nút trạng thái AI ở góc trên để dùng API Key cá nhân.'
     );
   }
 
@@ -303,72 +281,33 @@ YÊU CẦU CHẤM ĐIỂM BẮT BUỘC:
 3. issues: Chỉ ra 2–6 lỗi cụ thể về lặp từ, ngữ pháp, hoặc diễn đạt kém tự nhiên kèm giải thích súc tích bằng tiếng Việt.
 4. naturalExpressions: Gợi ý 4–5 cụm từ tự nhiên (Idiom / Collocation / Discourse Marker / Phrasal Verb) áp dụng ngay vào chính chủ đề này.
 5. upgradedResponse: Viết lại bài nói phiên bản nâng cấp chuẩn **Band 7.5–8.0** bằng văn nói tiếng Anh tự nhiên (giữ trọn vẹn ý tưởng gốc của thí sinh, không bịa hoàn toàn câu chuyện khác).
-6. Toàn bộ lời nhận xét và giải thích viết bằng tiếng Việt rõ ràng, thực chiến, súc tích.`;
+6. Toàn bộ lời nhận xét và giải thích viết bằng tiếng Việt rõ ràng, thực chiến, súc tích.
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${params.model}:generateContent?key=${encodeURIComponent(
-    key
-  )}`;
+TRẢ VỀ JSON ĐÚNG CẤU TRÚC:
+{
+  "overallBand": 6.5,
+  "cefrLevel": "B2",
+  "verdictLabel": "Tốt",
+  "summaryFeedbackVi": "...",
+  "criteriaBands": { "fluencyCoherence": 6.5, "lexicalResource": 6.5, "grammaticalRange": 6.5, "pronunciationNaturalness": 6.5 },
+  "criteriaFeedbackVi": { "fluencyCoherence": "...", "lexicalResource": "...", "grammaticalRange": "...", "pronunciationNaturalness": "..." },
+  "issues": [{ "original": "...", "corrected": "...", "category": "Ngữ pháp", "explanationVi": "..." }],
+  "naturalExpressions": [{ "phrase": "...", "type": "Collocation", "meaningVi": "...", "exampleEn": "..." }],
+  "upgradedResponse": "..."
+}`;
 
-  const MAX_ATTEMPTS = 2;
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-    const promptForAttempt =
-      attempt === 1
-        ? systemPrompt
-        : `${systemPrompt}\n\nCHÚ Ý: Chỉ trả về duy nhất 1 JSON object hợp lệ chuẩn RFC-8259 khớp schema, không thêm markdown hay giải thích ngoài JSON.`;
+  const { data: parsed, modelUsed } = await callGeminiJsonWithCascade<Record<string, unknown>>({
+    apiKey: key,
+    cascade: HEAVY_AI_MODEL_CASCADE,
+    preferredModel: params.model,
+    userPrompt: systemPrompt,
+    responseSchema: SPEAKING_EVALUATION_RESPONSE_SCHEMA as unknown as Record<string, unknown>,
+    temperature: 0.25,
+    maxOutputTokens: 6144,
+  });
 
-    let res: Response;
-    try {
-      res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptForAttempt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: SPEAKING_EVALUATION_RESPONSE_SCHEMA,
-            temperature: attempt === 1 ? 0.25 : 0.15,
-            maxOutputTokens: 6144,
-          },
-        }),
-      });
-    } catch {
-      throw new Error(
-        'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng và thử lại.'
-      );
-    }
-
-    if (!res.ok) {
-      const errBody = await res.text();
-      throw new Error(parseFriendlySpeakingHttpError(res.status, errBody, params.model));
-    }
-
-    const payload = (await res.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const text =
-      payload.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-
-    if (!text.trim()) {
-      if (attempt < MAX_ATTEMPTS) continue;
-      throw new Error('Gemini AI không trả về dữ liệu chấm Speaking. Vui lòng thử chấm lại.');
-    }
-
-    try {
-      const parsed = safeParseGeminiJson<Record<string, unknown>>(text);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new GeminiJsonParseError();
-      }
-      return normalizeSpeakingEvaluation(parsed);
-    } catch (err) {
-      if (err instanceof GeminiJsonParseError && attempt < MAX_ATTEMPTS) {
-        await new Promise((r) => setTimeout(r, 300));
-        continue;
-      }
-      throw err instanceof GeminiJsonParseError
-        ? new Error('Phản hồi chấm Speaking từ Gemini chưa đúng chuẩn JSON. Vui lòng bấm thử lại.')
-        : err;
-    }
-  }
-
-  throw new Error('Không thể hoàn tất chấm điểm IELTS Speaking lúc này.');
+  return {
+    ...normalizeSpeakingEvaluation(parsed),
+    modelUsed,
+  };
 }

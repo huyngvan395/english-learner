@@ -11,18 +11,64 @@ import {
 const GEMINI_KEY_STORAGE = 'tmh_gemini_api_key_v1';
 const GEMINI_MODEL_STORAGE = 'tmh_gemini_model_v1';
 
+/**
+ * Verified high-quota Model Cascades (confirmed live against GET /v1beta/models):
+ * - HEAVY_AI_MODEL_CASCADE: Writing (TOEIC/IELTS) & IELTS Speaking (>1,000 RPD combined)
+ * - LIGHT_AI_MODEL_CASCADE: Quick bilingual vocab examples (prioritizes Gemma 4 26B 14.4K RPD)
+ */
+export const HEAVY_AI_MODEL_CASCADE: GeminiModelId[] = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-2.5-flash-lite',
+  'gemma-4-26b-a4b-it',
+];
+
+export const LIGHT_AI_MODEL_CASCADE: GeminiModelId[] = [
+  'gemma-4-26b-a4b-it',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+];
+
+export const DEFAULT_GEMINI_MODEL: GeminiModelId = 'gemini-3.5-flash-lite';
+
 export const GEMINI_MODELS: { id: GeminiModelId; label: string; note: string }[] = [
   {
-    id: 'gemini-2.5-flash',
-    label: 'gemini-2.5-flash (Mặc định)',
-    note: 'Chấm điểm sâu sắc, sửa lỗi tự nhiên & ổn định nhất',
+    id: 'gemini-3.5-flash-lite',
+    label: 'gemini-3.5-flash-lite (Mặc định • Tự động Cascade)',
+    note: 'Ưu tiên số 1 (500 lượt/ngày), tự động chuyển tiếp qua 5 model dự phòng nếu chạm 429/503',
   },
   {
-    id: 'gemini-2.0-flash',
-    label: 'gemini-2.0-flash (Dự phòng quota)',
-    note: 'Tốc độ cực nhanh, dùng thay thế khi model chính chạm giới hạn 429',
+    id: 'gemini-3.1-flash-lite',
+    label: 'gemini-3.1-flash-lite (500 lượt/ngày)',
+    note: 'Tốc độ rất nhanh, quota cao, phù hợp chấm Writing & Speaking liên tục',
+  },
+  {
+    id: 'gemini-3.8-flash',
+    label: 'gemini-3.8-flash (Phân tích sâu)',
+    note: 'Đánh giá lập luận sắc bén; tự động hạ xuống bản Lite/Gemma nếu chạm giới hạn ngày',
+  },
+  {
+    id: 'gemini-3.6-flash',
+    label: 'gemini-3.6-flash (Cân bằng)',
+    note: 'Chất lượng ổn định, nằm trong chuỗi dự phòng tự động của hệ thống',
+  },
+  {
+    id: 'gemini-2.5-flash-lite',
+    label: 'gemini-2.5-flash-lite (Dự phòng ổn định)',
+    note: 'Model Lite thế hệ 2.5 làm tầng dự phòng an toàn',
+  },
+  {
+    id: 'gemma-4-26b-a4b-it',
+    label: 'gemma-4-26b-a4b-it (Gemma 4 26B • 14.4K lượt/ngày)',
+    note: 'Hạn mức cực lớn (14.400 lượt/ngày), ưu tiên cho tạo ví dụ nhanh & fallback cuối cùng',
   },
 ];
+
+export function isGemmaModel(modelId: string): boolean {
+  return String(modelId || '').trim().toLowerCase().startsWith('gemma-');
+}
 
 export function getSavedLocalGeminiKey(): string {
   try {
@@ -46,31 +92,40 @@ export function saveLocalGeminiKey(apiKey: string): void {
 }
 
 export function getEnvGeminiKey(): string {
-  const envVal = (import.meta.env?.VITE_GEMINI_API_KEY as string | undefined) || '';
+  const envVal =
+    (import.meta.env?.VITE_GEMINI_API_KEY as string | undefined) ||
+    (import.meta.env?.GEMINI_API_KEY as string | undefined) ||
+    '';
   return envVal.trim();
 }
 
+/**
+ * Zero-Config centralized key resolver:
+ * - Built-in system key (VITE_GEMINI_API_KEY / GEMINI_API_KEY) works automatically out-of-the-box.
+ * - Optional user personal key in localStorage overrides the system key when explicitly set.
+ */
 export function getEffectiveGeminiKey(): {
   key: string;
   source: 'local' | 'env' | 'none';
+  hasBuiltInKey: boolean;
 } {
-  const localKey = getSavedLocalGeminiKey();
-  if (localKey) return { key: localKey, source: 'local' };
   const envKey = getEnvGeminiKey();
-  if (envKey) return { key: envKey, source: 'env' };
-  return { key: '', source: 'none' };
+  const localKey = getSavedLocalGeminiKey();
+  if (localKey) return { key: localKey, source: 'local', hasBuiltInKey: Boolean(envKey) };
+  if (envKey) return { key: envKey, source: 'env', hasBuiltInKey: true };
+  return { key: '', source: 'none', hasBuiltInKey: false };
 }
 
 export function getSavedGeminiModel(): GeminiModelId {
   try {
-    const val = localStorage.getItem(GEMINI_MODEL_STORAGE);
-    if (val === 'gemini-2.0-flash' || val === 'gemini-2.5-flash') {
-      return val;
+    const val = (localStorage.getItem(GEMINI_MODEL_STORAGE) || '').trim();
+    if (val && HEAVY_AI_MODEL_CASCADE.includes(val as GeminiModelId)) {
+      return val as GeminiModelId;
     }
   } catch {
     // Ignore
   }
-  return 'gemini-2.5-flash';
+  return DEFAULT_GEMINI_MODEL;
 }
 
 export function saveGeminiModel(model: GeminiModelId): void {
@@ -311,22 +366,197 @@ export function safeParseGeminiJson<T = Record<string, unknown>>(rawText: string
 function parseFriendlyHttpError(status: number, bodyText: string, model: GeminiModelId): string {
   const lower = bodyText.toLowerCase();
   if (status === 400 && (lower.includes('api key') || lower.includes('api_key_invalid'))) {
-    return 'Gemini API Key không hợp lệ. Vui lòng mở "⚙ Cài đặt Gemini API" để kiểm tra lại khóa.';
+    return 'Gemini API Key không hợp lệ. Vui lòng kiểm tra lại khóa cá nhân hoặc quay về khóa mặc định của hệ thống.';
   }
   if (status === 401 || status === 403) {
-    return 'API Key bị từ chối quyền truy cập (401/403). Hãy kiểm tra lại khóa hoặc tạo khóa mới tại Google AI Studio.';
+    return 'API Key bị từ chối quyền truy cập (401/403). Hãy kiểm tra lại khóa cá nhân hoặc quay về khóa mặc định hệ thống.';
   }
   if (status === 429) {
-    const altModel = model === 'gemini-2.5-flash' ? 'gemini-2.0-flash' : 'gemini-2.5-flash';
-    return `Đã chạm giới hạn tốc độ/quota miễn phí của ${model} (Lỗi 429). Bạn có thể đợi 30–60 giây hoặc mở Cài đặt chuyển sang model dự phòng "${altModel}".`;
+    return `Toàn bộ các model AI dự phòng đều đang tạm chạm giới hạn tốc độ (429, cuối cùng: ${model}). Vui lòng thử lại sau 30–60 giây.`;
   }
   if (status === 404) {
-    return `Model "${model}" hiện không khả dụng trên tài khoản này (404). Hãy chuyển sang model dự phòng trong Cài đặt Gemini API.`;
+    return `Model "${model}" hiện không khả dụng (404). Vui lòng thử lại sau.`;
   }
   if (status >= 500) {
     return `Máy chủ Google Gemini đang quá tải tạm thời (HTTP ${status}). Vui lòng thử lại sau vài giây.`;
   }
   return `Lỗi gọi Gemini API (HTTP ${status}): ${bodyText.slice(0, 180)}`;
+}
+
+function isApiKeyAuthError(status: number, bodyText: string): boolean {
+  if (status === 401 || status === 403) return true;
+  if (status === 400) {
+    const lower = bodyText.toLowerCase();
+    return lower.includes('api key') || lower.includes('api_key_invalid');
+  }
+  return false;
+}
+
+function isCascadeableHttpStatus(status: number): boolean {
+  return status === 429 || status === 404 || status === 500 || status === 502 || status === 503 || status === 504;
+}
+
+export interface CallGeminiJsonCascadeOptions {
+  apiKey?: string;
+  cascade: GeminiModelId[];
+  preferredModel?: GeminiModelId;
+  systemInstruction?: string;
+  userPrompt: string;
+  responseSchema?: Record<string, unknown>;
+  temperature?: number;
+  maxOutputTokens?: number;
+}
+
+/**
+ * Shared Smart Model Cascade runner for Writing AI, Speaking AI, and Quick Example AI.
+ * - Automatically cascades on HTTP 429 / 503 / 5xx / 404 or unrecoverable JSON formatting failures.
+ * - Handles Gemma models cleanly: omits responseMimeType & responseSchema, merges systemInstruction
+ *   into the user prompt, and parses output safely with safeParseGeminiJson().
+ */
+export async function callGeminiJsonWithCascade<T = Record<string, unknown>>(
+  options: CallGeminiJsonCascadeOptions
+): Promise<{ data: T; modelUsed: GeminiModelId }> {
+  const key = (options.apiKey || getEffectiveGeminiKey().key).trim();
+  if (!key) {
+    throw new Error(
+      'Hệ thống AI chưa có API Key khả dụng. Bạn có thể bấm nút trạng thái AI ở góc trên để gắn API Key cá nhân.'
+    );
+  }
+
+  const orderedModels: GeminiModelId[] = [];
+  if (options.preferredModel && !orderedModels.includes(options.preferredModel)) {
+    orderedModels.push(options.preferredModel);
+  }
+  for (const m of options.cascade) {
+    if (!orderedModels.includes(m)) orderedModels.push(m);
+  }
+
+  let lastErrorMessage = 'Không thể kết nối tới hệ thống Google Gemini AI. Vui lòng thử lại sau giây lát.';
+
+  for (let idx = 0; idx < orderedModels.length; idx += 1) {
+    const model = orderedModels[idx];
+    const gemma = isGemmaModel(model);
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(key)}`;
+
+    const gemmaJsonGuard =
+      'QUY TẮC ĐẦU RA BẮT BUỘC: Chỉ trả về DUY NHẤT một JSON object hợp lệ chuẩn RFC-8529 (không giải thích thêm trước hoặc sau JSON, mọi dấu xuống dòng trong chuỗi đều escape thành \\n, không trailing comma).';
+
+    const requestBody: Record<string, unknown> = gemma
+      ? {
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                {
+                  text: [options.systemInstruction?.trim(), options.userPrompt.trim(), gemmaJsonGuard]
+                    .filter(Boolean)
+                    .join('\n\n'),
+                },
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: options.temperature ?? 0.25,
+            maxOutputTokens: options.maxOutputTokens ?? 8192,
+          },
+        }
+      : {
+          ...(options.systemInstruction?.trim()
+            ? {
+                systemInstruction: {
+                  parts: [{ text: options.systemInstruction.trim() }],
+                },
+              }
+            : {}),
+          contents: [{ role: 'user', parts: [{ text: options.userPrompt.trim() }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            ...(options.responseSchema ? { responseSchema: options.responseSchema } : {}),
+            temperature: options.temperature ?? 0.25,
+            maxOutputTokens: options.maxOutputTokens ?? 8192,
+          },
+        };
+
+    let res: Response;
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestBody),
+      });
+    } catch {
+      lastErrorMessage =
+        'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng rồi thử lại.';
+      if (idx + 1 < orderedModels.length) {
+        console.info(`[AI Cascade] Lỗi mạng với ${model}, thử chuyển sang ${orderedModels[idx + 1]}...`);
+        continue;
+      }
+      throw new Error(lastErrorMessage);
+    }
+
+    if (!res.ok) {
+      const errBody = await res.text();
+      if (isApiKeyAuthError(res.status, errBody)) {
+        throw new Error(parseFriendlyHttpError(res.status, errBody, model));
+      }
+      lastErrorMessage = parseFriendlyHttpError(res.status, errBody, model);
+      if (isCascadeableHttpStatus(res.status) && idx + 1 < orderedModels.length) {
+        console.info(
+          `[AI Cascade] ${model} gặp HTTP ${res.status} — tự động chuyển sang ${orderedModels[idx + 1]}`
+        );
+        continue;
+      }
+      throw new Error(lastErrorMessage);
+    }
+
+    const payload = (await res.json()) as {
+      candidates?: {
+        content?: { parts?: { text?: string }[] };
+        finishReason?: string;
+      }[];
+    };
+    const candidate = payload.candidates?.[0];
+    const text = candidate?.content?.parts?.map((p) => p.text || '').join('') || '';
+
+    if (!text.trim()) {
+      lastErrorMessage = 'Gemini AI trả về phản hồi trống. Vui lòng thử chấm lại.';
+      if (idx + 1 < orderedModels.length) {
+        console.info(`[AI Cascade] ${model} trả về rỗng — chuyển sang ${orderedModels[idx + 1]}`);
+        continue;
+      }
+      throw new Error(lastErrorMessage);
+    }
+
+    try {
+      const parsed = safeParseGeminiJson<T>(text);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new GeminiJsonParseError();
+      }
+      if (idx > 0) {
+        console.info(`[AI Cascade] Hoàn tất thành công bằng model dự phòng: ${model}`);
+      }
+      return { data: parsed, modelUsed: model };
+    } catch (err) {
+      if (err instanceof GeminiJsonParseError) {
+        lastErrorMessage =
+          candidate?.finishReason === 'MAX_TOKENS'
+            ? 'Phản hồi chấm bài từ AI bị ngắt giữa chừng do quá dài. Vui lòng bấm "Thử chấm lại".'
+            : 'Phản hồi JSON từ AI chưa chuẩn định dạng. Vui lòng bấm "Thử chấm lại".';
+        if (idx + 1 < orderedModels.length) {
+          console.info(
+            `[AI Cascade] ${model} trả JSON chưa chuẩn — chuyển sang ${orderedModels[idx + 1]}`
+          );
+          continue;
+        }
+        throw new Error(lastErrorMessage);
+      }
+      throw err;
+    }
+  }
+
+  throw new Error(lastErrorMessage);
 }
 
 function clampScore(val: unknown, max: number): number {
@@ -511,48 +741,39 @@ export async function testGeminiConnection(
 ): Promise<{ ok: boolean; message: string; latencyMs?: number }> {
   const key = apiKey.trim();
   if (!key) {
-    return { ok: false, message: 'Vui lòng nhập Gemini API Key trước khi kiểm tra.' };
+    return { ok: false, message: 'Không tìm thấy API Key để kiểm tra kết nối.' };
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-    key
-  )}`;
   const t0 = performance.now();
   try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: 'Reply with JSON {"status":"ok"}' }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0,
-          maxOutputTokens: 32,
-        },
-      }),
+    const { modelUsed } = await callGeminiJsonWithCascade<{ status?: string }>({
+      apiKey: key,
+      cascade: HEAVY_AI_MODEL_CASCADE,
+      preferredModel: model,
+      userPrompt: 'Reply strictly with JSON: {"status":"ok"}',
+      temperature: 0,
+      maxOutputTokens: 64,
     });
-
     const latencyMs = Math.round(performance.now() - t0);
-    if (!res.ok) {
-      const errBody = await res.text();
-      return { ok: false, message: parseFriendlyHttpError(res.status, errBody, model) };
-    }
     return {
       ok: true,
       latencyMs,
-      message: `Kết nối thành công tới ${model} (${latencyMs}ms). Bạn đã sẵn sàng chấm bài Writing!`,
+      message: `Kết nối thành công tới ${modelUsed} (${latencyMs}ms). Hệ thống AI đã sẵn sàng!`,
     };
-  } catch {
+  } catch (err) {
     return {
       ok: false,
-      message: 'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng.',
+      message:
+        err instanceof Error
+          ? err.message
+          : 'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng.',
     };
   }
 }
 
 export interface EvaluateWritingParams {
-  apiKey: string;
-  model: GeminiModelId;
+  apiKey?: string;
+  model?: GeminiModelId;
   mode: WritingMode;
   ieltsTask?: 'task1' | 'task2';
   ieltsSubtype?: string;
@@ -567,9 +788,9 @@ export interface EvaluateWritingParams {
 export async function evaluateWritingWithGemini(
   params: EvaluateWritingParams
 ): Promise<WritingEvaluationResult> {
-  const key = params.apiKey.trim();
+  const key = (params.apiKey || getEffectiveGeminiKey().key).trim();
   if (!key) {
-    throw new Error('Chưa cấu hình Gemini API Key. Hãy bấm "⚙ Cài đặt Gemini API" ở góc trên phải để nhập khóa miễn phí.');
+    throw new Error('Hệ thống AI chưa có API Key khả dụng. Vui lòng kiểm tra cấu hình hoặc nhập API Key cá nhân.');
   }
 
   const checklistBlock =
@@ -741,92 +962,18 @@ QUY TẮC CHẤM BẮT BUỘC:
 - inlineCorrections: liệt kê tối đa 10 lỗi quan trọng nhất (nếu bài gần như hoàn hảo, vẫn gợi ý 1–2 chỗ nâng cấp diễn đạt tự nhiên hơn).
 - vocabTakeaways: trích xuất từ 3 đến 6 từ/collocations đắt giá nhất có trong smoothRevision / upgradedVersion.`;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${params.model}:generateContent?key=${encodeURIComponent(
-    key
-  )}`;
+  const { data: parsed, modelUsed } = await callGeminiJsonWithCascade<Record<string, unknown>>({
+    apiKey: key,
+    cascade: HEAVY_AI_MODEL_CASCADE,
+    preferredModel: params.model,
+    userPrompt: systemPrompt,
+    responseSchema: WRITING_EVALUATION_RESPONSE_SCHEMA as unknown as Record<string, unknown>,
+    temperature: 0.25,
+    maxOutputTokens: 8192,
+  });
 
-  const MAX_ATTEMPTS = 2;
-  let lastParseFailure = false;
-
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-    const promptForAttempt =
-      attempt === 1
-        ? systemPrompt
-        : `${systemPrompt}\n\nLƯU Ý QUAN TRỌNG: Chỉ trả về duy nhất 1 JSON object hợp lệ chuẩn RFC-8259 (không trailing comma, mọi chuỗi xuống dòng đều escape thành \\n, không thêm text hay markdown bên ngoài).`;
-
-    let res: Response;
-    try {
-      res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptForAttempt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: WRITING_EVALUATION_RESPONSE_SCHEMA,
-            temperature: attempt === 1 ? 0.25 : 0.15,
-            maxOutputTokens: 8192,
-          },
-        }),
-      });
-    } catch {
-      throw new Error(
-        'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng rồi bấm "Thử chấm lại".'
-      );
-    }
-
-    if (!res.ok) {
-      const errBody = await res.text();
-      throw new Error(parseFriendlyHttpError(res.status, errBody, params.model));
-    }
-
-    const payload = (await res.json()) as {
-      candidates?: {
-        content?: { parts?: { text?: string }[] };
-        finishReason?: string;
-      }[];
-    };
-
-    const candidate = payload.candidates?.[0];
-    const text = candidate?.content?.parts?.map((p) => p.text || '').join('') || '';
-
-    if (!text.trim()) {
-      lastParseFailure = true;
-      if (attempt < MAX_ATTEMPTS) {
-        await new Promise((r) => setTimeout(r, 350));
-        continue;
-      }
-      throw new Error(
-        'Gemini AI không trả về nội dung đánh giá. Vui lòng bấm "Thử chấm lại" hoặc kiểm tra lại độ dài bài viết.'
-      );
-    }
-
-    try {
-      const parsed = safeParseGeminiJson<Record<string, unknown>>(text);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new GeminiJsonParseError();
-      }
-      return normalizeEvaluation(parsed, params.checklist, params.mode, params.ieltsTask);
-    } catch (err) {
-      if (err instanceof GeminiJsonParseError) {
-        lastParseFailure = true;
-        if (attempt < MAX_ATTEMPTS) {
-          await new Promise((r) => setTimeout(r, 350));
-          continue;
-        }
-        throw new Error(
-          candidate?.finishReason === 'MAX_TOKENS'
-            ? 'Phản hồi chấm bài từ Gemini bị ngắt giữa chừng do quá dài. Vui lòng bấm "Thử chấm lại" hoặc rút gọn nhẹ bài viết.'
-            : 'Gemini AI trả về định dạng chấm bài chưa chuẩn sau 2 lần thử. Vui lòng bấm "Thử chấm lại" hoặc chuyển sang model dự phòng trong Cài đặt.'
-        );
-      }
-      throw err;
-    }
-  }
-
-  throw new Error(
-    lastParseFailure
-      ? 'Gemini AI trả về định dạng chấm bài chưa chuẩn. Vui lòng bấm "Thử chấm lại".'
-      : 'Có lỗi xảy ra khi chấm bài bằng Gemini AI. Vui lòng thử lại.'
-  );
+  return {
+    ...normalizeEvaluation(parsed, params.checklist, params.mode, params.ieltsTask),
+    modelUsed,
+  };
 }

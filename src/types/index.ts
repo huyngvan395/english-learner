@@ -646,7 +646,14 @@ export interface ToeicExamHistoryItem {
 // ================= AI WRITING STUDIO TYPES =================
 export type WritingMode = 'translation' | 'toeic-email' | 'opinion' | 'ielts' | 'custom';
 export type WritingDifficulty = 'Cơ bản' | 'Trung bình' | 'Nâng cao';
-export type GeminiModelId = 'gemini-2.5-flash' | 'gemini-2.0-flash';
+export type GeminiModelId =
+  | 'gemini-3.5-flash-lite'
+  | 'gemini-3.1-flash-lite'
+  | 'gemini-3.8-flash'
+  | 'gemini-3.6-flash'
+  | 'gemini-2.5-flash-lite'
+  | 'gemma-4-26b-a4b-it'
+  | (string & {});
 
 export interface WritingVocabHint {
   phrase: string;
@@ -752,6 +759,7 @@ export interface WritingEvaluationResult {
   smoothRevision: string;
   upgradedVersion: string;
   vocabTakeaways: WritingVocabTakeaway[];
+  modelUsed?: GeminiModelId;
 }
 
 export interface WritingSubmissionRecord {
@@ -1207,6 +1215,7 @@ export interface IeltsSpeakingEvaluationResult {
   issues: IeltsSpeakingEvaluationIssue[];
   naturalExpressions: IeltsSpeakingNaturalExpression[];
   upgradedResponse: string;
+  modelUsed?: GeminiModelId;
 }
 
 /**

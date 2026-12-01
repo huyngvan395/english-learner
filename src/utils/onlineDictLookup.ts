@@ -1,8 +1,8 @@
 import { SearchIndexEntry, VocabWord, WordPOS } from '../types';
 import {
+  callGeminiJsonWithCascade,
   getEffectiveGeminiKey,
-  getSavedGeminiModel,
-  safeParseGeminiJson,
+  LIGHT_AI_MODEL_CASCADE,
 } from './geminiWritingService';
 import { buildLemmaCandidates } from './lemmatizer';
 import { RelationDetailEntry } from './vocabLoader';
@@ -713,9 +713,9 @@ export async function fetchOnlineDictDetails(
 }
 
 /**
- * Optional Layer-3 helper: when an arbitrary highlighted word outside both local banks
- * has no example from dictionaryapi.dev and the user has configured a Gemini API key,
- * generate a crisp, natural TOEIC/everyday bilingual example on demand.
+ * Lightweight AI helper: generates a concise, natural bilingual example on demand.
+ * Uses LIGHT_AI_MODEL_CASCADE (Gemma 4 26B 14.4K RPD first -> Gemini 3.5/3.1 Flash Lite)
+ * so high-quota Flash Lite capacity is preserved for Writing & Speaking grading.
  */
 export async function generateAiBilingualExample(params: {
   word: string;
@@ -726,9 +726,8 @@ export async function generateAiBilingualExample(params: {
   const { key } = getEffectiveGeminiKey();
   if (!key) return null;
 
-  const model = getSavedGeminiModel();
   const prompt = [
-    `Create ONE concise, natural, practical English sentence (10-18 words, workplace or everyday TOEIC style) using the exact word/phrase "${params.word}" (${params.pos || 'n'}).`,
+    `Create ONE concise, natural, practical English sentence (10-18 words, workplace or everyday TOEIC/IELTS style) using the exact word/phrase "${params.word}" (${params.pos || 'n'}).`,
     params.meaningVi ? `Vietnamese meaning context: ${params.meaningVi}.` : '',
     params.definitionEn ? `English definition: ${params.definitionEn}.` : '',
     'Return ONLY valid JSON with exact keys: {"en": "...", "vi": "..."} where "vi" is a natural Vietnamese translation.',
@@ -736,43 +735,22 @@ export async function generateAiBilingualExample(params: {
     .filter(Boolean)
     .join('\n');
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent?key=${encodeURIComponent(key)}`;
-
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 512,
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: 'OBJECT',
-          properties: {
-            en: { type: 'STRING' },
-            vi: { type: 'STRING' },
-          },
-          required: ['en', 'vi'],
-        },
+  const { data: parsed } = await callGeminiJsonWithCascade<{ en?: string; vi?: string }>({
+    apiKey: key,
+    cascade: LIGHT_AI_MODEL_CASCADE,
+    userPrompt: prompt,
+    responseSchema: {
+      type: 'OBJECT',
+      properties: {
+        en: { type: 'STRING' },
+        vi: { type: 'STRING' },
       },
-    }),
+      required: ['en', 'vi'],
+    },
+    temperature: 0.3,
+    maxOutputTokens: 512,
   });
 
-  if (!res.ok) {
-    throw new Error(`Gemini API lỗi HTTP ${res.status}`);
-  }
-
-  const data = await res.json();
-  const rawText: string =
-    data?.candidates?.[0]?.content?.parts
-      ?.map((p: { text?: string }) => p.text || '')
-      .join('')
-      .trim() || '';
-
-  const parsed = safeParseGeminiJson<{ en?: string; vi?: string }>(rawText);
   if (parsed?.en?.trim() && parsed?.vi?.trim()) {
     return { en: parsed.en.trim(), vi: parsed.vi.trim() };
   }

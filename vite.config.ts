@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  envPrefix: ['VITE_', 'SUPABASE_'],
+  envPrefix: ['VITE_', 'SUPABASE_', 'GEMINI_'],
   server: {
     watch: {
       ignored: ['**/scripts/**'],

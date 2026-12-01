@@ -580,14 +580,24 @@ export const IeltsSpeakingView: React.FC = () => {
               ))}
             </div>
 
-            {/* Gemini API Settings */}
+            {/* Zero-Config AI Status Badge (click for optional personal key override) */}
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 transition"
+              title="Tùy chọn Google Gemini AI (dùng khóa mặc định hoặc nhập key cá nhân)"
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition ${
+                keyStatus.source !== 'none'
+                  ? 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200'
+                  : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-200'
+              }`}
             >
-              <Settings className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-              {keyStatus.source === 'none' ? 'Cài Gemini Key' : geminiModel}
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  keyStatus.source !== 'none' ? 'bg-emerald-500' : 'bg-amber-500'
+                }`}
+              />
+              <span>{keyStatus.source !== 'none' ? 'AI Đã sẵn sàng' : 'Tùy chọn AI'}</span>
+              <Settings className="h-3.5 w-3.5 opacity-75" />
             </button>
 
             <Link
@@ -1214,6 +1224,11 @@ export const IeltsSpeakingView: React.FC = () => {
                       <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-800 dark:border-indigo-500/35 dark:bg-indigo-500/20 dark:text-indigo-200">
                         CEFR {currentEvaluation.cefrLevel}
                       </span>
+                      {currentEvaluation.modelUsed && (
+                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                          {currentEvaluation.modelUsed}
+                        </span>
+                      )}
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                       {currentEvaluation.summaryFeedbackVi}
@@ -1412,7 +1427,7 @@ export const IeltsSpeakingView: React.FC = () => {
         </div>
       </div>
 
-      {/* Shared Gemini BYOK Settings Modal */}
+      {/* Shared Optional Gemini AI Settings Modal */}
       <GeminiSettingsModal
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}

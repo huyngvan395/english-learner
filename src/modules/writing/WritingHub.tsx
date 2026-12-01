@@ -385,8 +385,7 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
     const effective = getEffectiveGeminiKey();
     setKeyStatus(effective);
     if (!effective.key) {
-      setSettingsOpen(true);
-      setGradeError('Vui lòng nhập Google Gemini API Key miễn phí để bắt đầu chấm bài.');
+      setGradeError('Hệ thống AI hiện chưa có API Key khả dụng. Bạn có thể bấm nút trạng thái AI ở góc trên để nhập khóa cá nhân.');
       return;
     }
 
@@ -457,7 +456,7 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
         mode,
         userText: userText.trim(),
         wordCount,
-        modelUsed: geminiModel,
+        modelUsed: evaluation.modelUsed || geminiModel,
         evaluation,
       });
 
@@ -546,7 +545,7 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 border border-violet-500/35 px-3 py-1 text-xs font-bold text-violet-300">
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">AI Writing Studio • Google Gemini (BYOK)</span>
+              <span className="truncate">AI Writing Studio • Google Gemini</span>
             </div>
             <h2 className="mt-2 text-xl sm:text-3xl font-extrabold tracking-tight text-white">
               Luyện Viết &amp; Chấm Bài Chuyên Sâu
@@ -569,23 +568,25 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-extrabold transition ${
+              title="Tùy chọn Google Gemini AI (dùng khóa mặc định hệ thống hoặc nhập key cá nhân)"
+              className={`inline-flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-extrabold transition ${
                 keyStatus.source !== 'none'
-                  ? 'border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200'
-                  : 'border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200'
+                  ? 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200'
+                  : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-200'
               }`}
             >
-              <Settings className="h-4 w-4" />
-              <span>Cài đặt Gemini API</span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
-                  keyStatus.source !== 'none'
-                    ? 'bg-emerald-500/30 text-emerald-100'
-                    : 'bg-amber-500/30 text-amber-100'
+                className={`h-2 w-2 rounded-full ${
+                  keyStatus.source !== 'none' ? 'bg-emerald-500' : 'bg-amber-500'
                 }`}
-              >
-                {keyStatus.source !== 'none' ? 'Đã kết nối' : 'Chưa gắn API Key'}
-              </span>
+              />
+              <span>{keyStatus.source !== 'none' ? 'AI Đã sẵn sàng' : 'Tùy chọn AI'}</span>
+              {keyStatus.source === 'local' && (
+                <span className="rounded-full bg-emerald-200/80 dark:bg-emerald-500/30 px-2 py-0.5 text-[10px] font-black text-emerald-900 dark:text-emerald-100">
+                  Key cá nhân
+                </span>
+              )}
+              <Settings className="h-3.5 w-3.5 opacity-75" />
             </button>
           </div>
         </div>
@@ -1359,7 +1360,7 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
                       className="inline-flex items-center gap-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/35 px-2.5 py-1.5 text-[11px] font-bold text-white transition"
                     >
                       <Settings className="h-3 w-3" />
-                      Mở Cài đặt Gemini API
+                      Tùy chọn AI / Key cá nhân
                     </button>
                   ) : null}
                 </div>
