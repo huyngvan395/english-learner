@@ -32,10 +32,7 @@ import {
 } from '../../types';
 import { loadIeltsFullTest, loadIeltsUnifiedCatalog } from '../../utils/ieltsLoader';
 import { getBandBadgeStyle } from '../../utils/ieltsScoring';
-import {
-  getEffectiveGeminiKey,
-  getSavedGeminiModel,
-} from '../../utils/geminiWritingService';
+import { getSavedGeminiModel } from '../../utils/geminiWritingService';
 import { evaluateIeltsSpeakingWithGemini } from '../../utils/geminiSpeakingService';
 import { speakText } from '../../utils/speech';
 import { playSuccess } from '../../lib/soundEffects';
@@ -139,7 +136,6 @@ export const IeltsSpeakingView: React.FC = () => {
   // Gemini AI Grading state
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [geminiModel, setGeminiModel] = useState<GeminiModelId>(() => getSavedGeminiModel());
-  const [keyStatus, setKeyStatus] = useState(() => getEffectiveGeminiKey());
   const [grading, setGrading] = useState(false);
   const [gradeError, setGradeError] = useState<string | null>(null);
   const [evaluations, setEvaluations] = useState<Record<string, IeltsSpeakingEvaluationResult>>({});
@@ -580,23 +576,15 @@ export const IeltsSpeakingView: React.FC = () => {
               ))}
             </div>
 
-            {/* Zero-Config AI Status Badge (click for optional personal key override) */}
+            {/* System AI Status Badge */}
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              title="Tùy chọn Google Gemini AI (dùng khóa mặc định hoặc nhập key cá nhân)"
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-extrabold transition ${
-                keyStatus.source !== 'none'
-                  ? 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200'
-                  : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-200'
-              }`}
+              title="Tùy chọn model Google Gemini AI & kiểm tra kết nối"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200 px-3 py-2 text-xs font-extrabold transition"
             >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  keyStatus.source !== 'none' ? 'bg-emerald-500' : 'bg-amber-500'
-                }`}
-              />
-              <span>{keyStatus.source !== 'none' ? 'AI Đã sẵn sàng' : 'Tùy chọn AI'}</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>AI Đã sẵn sàng</span>
               <Settings className="h-3.5 w-3.5 opacity-75" />
             </button>
 
@@ -1427,14 +1415,13 @@ export const IeltsSpeakingView: React.FC = () => {
         </div>
       </div>
 
-      {/* Shared Optional Gemini AI Settings Modal */}
+      {/* Shared Optional Gemini Model Settings Modal */}
       <GeminiSettingsModal
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         currentModel={geminiModel}
         onConfigUpdated={(m) => {
           setGeminiModel(m);
-          setKeyStatus(getEffectiveGeminiKey());
         }}
       />
     </div>

@@ -33,7 +33,6 @@ import {
   normalizeWordPos,
   OnlineDictDetails,
 } from '../utils/onlineDictLookup';
-import { getEffectiveGeminiKey } from '../utils/geminiWritingService';
 import {
   findExactPhraseEntry,
   findRelatedPhrases,
@@ -629,8 +628,6 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
 
   const audioUrlUS = fullWord?.audioUrlUS || onlineDetails?.audioUrlUS;
   const audioUrlUK = fullWord?.audioUrlUK || onlineDetails?.audioUrlUK || audioUrlUS;
-  const hasGeminiKey = Boolean(getEffectiveGeminiKey().key);
-
   const handleGenerateAiExample = async () => {
     if (aiGenerating) return;
     setAiGenerating(true);
@@ -1128,7 +1125,7 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
                 </div>
               ))}
             </div>
-          ) : !enrichingOnline && hasGeminiKey ? (
+          ) : !enrichingOnline ? (
             <div className="rounded-xl border border-dashed border-indigo-300 dark:border-indigo-500/35 bg-indigo-50/40 dark:bg-indigo-950/20 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <p className="text-xs text-slate-600 dark:text-slate-300">
                 Từ này chưa có câu ví dụ song ngữ.

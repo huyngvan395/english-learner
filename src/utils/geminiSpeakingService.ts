@@ -6,7 +6,6 @@ import {
 } from '../types';
 import {
   callGeminiJsonWithCascade,
-  getEffectiveGeminiKey,
   HEAVY_AI_MODEL_CASCADE,
 } from './geminiWritingService';
 
@@ -230,13 +229,6 @@ export interface EvaluateIeltsSpeakingParams {
 export async function evaluateIeltsSpeakingWithGemini(
   params: EvaluateIeltsSpeakingParams
 ): Promise<IeltsSpeakingEvaluationResult> {
-  const { key } = getEffectiveGeminiKey();
-  if (!key) {
-    throw new Error(
-      'Hệ thống AI chưa có API Key khả dụng. Bạn có thể bấm nút trạng thái AI ở góc trên để dùng API Key cá nhân.'
-    );
-  }
-
   const trimmed = params.transcript.trim();
   if (!trimmed || trimmed.split(/\s+/).length < 4) {
     throw new Error('Nội dung câu trả lời nói quá ngắn. Hãy thu âm hoặc nhập tối thiểu 1 câu hoàn chỉnh trước khi chấm.');
@@ -297,7 +289,6 @@ TRẢ VỀ JSON ĐÚNG CẤU TRÚC:
 }`;
 
   const { data: parsed, modelUsed } = await callGeminiJsonWithCascade<Record<string, unknown>>({
-    apiKey: key,
     cascade: HEAVY_AI_MODEL_CASCADE,
     preferredModel: params.model,
     userPrompt: systemPrompt,

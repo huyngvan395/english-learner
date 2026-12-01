@@ -1,7 +1,6 @@
 import { SearchIndexEntry, VocabWord, WordPOS } from '../types';
 import {
   callGeminiJsonWithCascade,
-  getEffectiveGeminiKey,
   LIGHT_AI_MODEL_CASCADE,
 } from './geminiWritingService';
 import { buildLemmaCandidates } from './lemmatizer';
@@ -723,9 +722,6 @@ export async function generateAiBilingualExample(params: {
   meaningVi?: string;
   definitionEn?: string;
 }): Promise<{ en: string; vi: string } | null> {
-  const { key } = getEffectiveGeminiKey();
-  if (!key) return null;
-
   const prompt = [
     `Create ONE concise, natural, practical English sentence (10-18 words, workplace or everyday TOEIC/IELTS style) using the exact word/phrase "${params.word}" (${params.pos || 'n'}).`,
     params.meaningVi ? `Vietnamese meaning context: ${params.meaningVi}.` : '',
@@ -736,7 +732,6 @@ export async function generateAiBilingualExample(params: {
     .join('\n');
 
   const { data: parsed } = await callGeminiJsonWithCascade<{ en?: string; vi?: string }>({
-    apiKey: key,
     cascade: LIGHT_AI_MODEL_CASCADE,
     userPrompt: prompt,
     responseSchema: {

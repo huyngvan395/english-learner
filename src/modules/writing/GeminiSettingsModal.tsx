@@ -1,25 +1,16 @@
 import React, { useState } from 'react';
 import {
   CheckCircle2,
-  ExternalLink,
-  Eye,
-  EyeOff,
   Loader2,
-  RotateCcw,
   ShieldCheck,
   Sparkles,
-  Trash2,
   X,
   XCircle,
 } from 'lucide-react';
 import { GeminiModelId } from '../../types';
 import {
-  DEFAULT_GEMINI_MODEL,
   GEMINI_MODELS,
-  getEnvGeminiKey,
-  getSavedLocalGeminiKey,
   saveGeminiModel,
-  saveLocalGeminiKey,
   testGeminiConnection,
 } from '../../utils/geminiWritingService';
 
@@ -36,39 +27,23 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
   currentModel,
   onConfigUpdated,
 }) => {
-  const [apiKeyInput, setApiKeyInput] = useState<string>(() => getSavedLocalGeminiKey());
   const [selectedModel, setSelectedModel] = useState<GeminiModelId>(currentModel);
-  const [showKey, setShowKey] = useState(false);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
-
-  const hasBuiltInKey = Boolean(getEnvGeminiKey());
-  const usingCustomKey = Boolean(apiKeyInput.trim());
 
   if (!open) return null;
 
   const handleSave = () => {
-    saveLocalGeminiKey(apiKeyInput);
     saveGeminiModel(selectedModel);
     onConfigUpdated(selectedModel);
     onClose();
   };
 
-  const handleResetToSystemDefault = () => {
-    setApiKeyInput('');
-    saveLocalGeminiKey('');
-    setSelectedModel(DEFAULT_GEMINI_MODEL);
-    saveGeminiModel(DEFAULT_GEMINI_MODEL);
-    setTestResult(null);
-    onConfigUpdated(DEFAULT_GEMINI_MODEL);
-  };
-
   const handleTest = async () => {
-    const keyToTest = apiKeyInput.trim() || getEnvGeminiKey();
     setTesting(true);
     setTestResult(null);
     try {
-      const res = await testGeminiConnection(keyToTest, selectedModel);
+      const res = await testGeminiConnection(selectedModel);
       setTestResult({ ok: res.ok, message: res.message });
     } finally {
       setTesting(false);
@@ -98,9 +73,7 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
                 Tùy chọn Google Gemini AI
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                {hasBuiltInKey
-                  ? 'Hệ thống đã tích hợp sẵn AI dùng ngay • Tự động chuyển đổi thông minh qua 6 model'
-                  : 'Dán API Key cá nhân (lưu cục bộ trên trình duyệt) để kích hoạt AI'}
+                AI tích hợp sẵn trên hệ thống • Tự động chuyển đổi thông minh giữa 6 model tốc độ cao
               </p>
             </div>
           </div>
@@ -115,102 +88,29 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
         </div>
 
         <div className="p-5 sm:p-6 space-y-5 flex-1 overflow-y-auto">
-          {/* Built-in AI Ready Banner */}
-          {hasBuiltInKey && (
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 dark:border-emerald-500/35 dark:bg-emerald-950/25 p-3.5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5 text-xs leading-relaxed">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
-                <div>
-                  <p className="font-extrabold text-emerald-900 dark:text-emerald-200">
-                    {usingCustomKey
-                      ? 'Đang dùng API Key cá nhân (Ghi đè khóa hệ thống)'
-                      : 'AI Đã sẵn sàng — Đang dùng khóa mặc định của hệ thống'}
-                  </p>
-                  <p className="text-emerald-800/90 dark:text-slate-300 mt-0.5">
-                    Chuỗi dự phòng tự động: <span className="font-mono font-semibold">gemini-3.5-flash-lite</span> →{' '}
-                    <span className="font-mono font-semibold">3.1-flash-lite</span> →{' '}
-                    <span className="font-mono font-semibold">3.8/3.6/2.5</span> →{' '}
-                    <span className="font-mono font-semibold">gemma-4-26b-a4b-it</span>.
-                  </p>
-                </div>
-              </div>
-              {usingCustomKey && (
-                <button
-                  type="button"
-                  onClick={handleResetToSystemDefault}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white hover:bg-emerald-50 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 px-3 py-1.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-200 transition shrink-0"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Quay lại khóa mặc định
-                </button>
-              )}
+          {/* AI Ready Status Banner */}
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 dark:border-emerald-500/35 dark:bg-emerald-950/25 p-3.5 flex items-start gap-2.5 text-xs leading-relaxed">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+            <div>
+              <p className="font-extrabold text-emerald-900 dark:text-emerald-200">
+                AI Đã sẵn sàng — Sử dụng ngay không cần cấu hình
+              </p>
+              <p className="text-emerald-800/90 dark:text-slate-300 mt-0.5">
+                Chuỗi dự phòng tự động:{' '}
+                <span className="font-mono font-semibold">gemini-3.5-flash-lite</span> →{' '}
+                <span className="font-mono font-semibold">3.1-flash-lite</span> →{' '}
+                <span className="font-mono font-semibold">3.8/3.6/2.5</span> →{' '}
+                <span className="font-mono font-semibold">gemma-4-26b-a4b-it</span>.
+              </p>
             </div>
-          )}
-
-          {/* Optional Personal API Key Override */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Dùng API Key cá nhân (không bắt buộc)
-              </label>
-              <a
-                href="https://aistudio.google.com/apikey"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 dark:text-cyan-300 dark:hover:text-cyan-200"
-              >
-                Lấy Free Key tại Google AI Studio
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-            <div className="relative flex items-center">
-              <input
-                type={showKey ? 'text' : 'password'}
-                value={apiKeyInput}
-                onChange={(e) => {
-                  setApiKeyInput(e.target.value);
-                  setTestResult(null);
-                }}
-                placeholder={
-                  hasBuiltInKey
-                    ? 'Để trống để dùng khóa mặc định của hệ thống (hoặc dán AIzaSy...)'
-                    : 'Dán Gemini API Key (AIzaSy...)'
-                }
-                autoComplete="off"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/90 pl-4 pr-20 py-2.5 text-sm font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
-              />
-              <div className="absolute right-2 flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setShowKey((v) => !v)}
-                  title={showKey ? 'Ẩn khóa' : 'Hiện khóa'}
-                  className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
-                >
-                  {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-                {apiKeyInput && (
-                  <button
-                    type="button"
-                    onClick={handleResetToSystemDefault}
-                    title="Xóa khóa cá nhân và dùng khóa mặc định"
-                    className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-500/20 hover:text-rose-600 dark:hover:text-rose-300"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Khóa cá nhân (nếu bạn nhập) chỉ lưu cục bộ trên trình duyệt này và không đồng bộ lên máy chủ.
-            </p>
           </div>
 
           {/* Preferred First Model in Cascade */}
           <div className="space-y-2">
             <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Model ưu tiên đầu tiên (tự động dự phòng nếu chạm hạn mức)
+              Model ưu tiên đầu tiên (tự động chuyển dự phòng nếu chạm hạn mức)
             </label>
-            <div className="grid grid-cols-1 gap-2 max-h-56 overflow-y-auto pr-0.5">
+            <div className="grid grid-cols-1 gap-2 max-h-64 overflow-y-auto pr-0.5">
               {GEMINI_MODELS.map((m) => {
                 const active = selectedModel === m.id;
                 return (
@@ -233,7 +133,9 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
                       </span>
                       <span
                         className={`h-4 w-4 shrink-0 rounded-full border flex items-center justify-center ${
-                          active ? 'border-indigo-500 bg-indigo-600' : 'border-slate-400 dark:border-slate-600'
+                          active
+                            ? 'border-indigo-500 bg-indigo-600'
+                            : 'border-slate-400 dark:border-slate-600'
                         }`}
                       >
                         {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -269,7 +171,7 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-5 sm:px-6 py-3.5 sm:py-4">
           <button
             type="button"
-            disabled={testing || (!apiKeyInput.trim() && !hasBuiltInKey)}
+            disabled={testing}
             onClick={handleTest}
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 px-4 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 transition"
           >

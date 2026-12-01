@@ -8,8 +8,18 @@ import {
   WritingVocabTakeaway,
 } from '../types';
 
-const GEMINI_KEY_STORAGE = 'tmh_gemini_api_key_v1';
+const LEGACY_GEMINI_KEY_STORAGE = 'tmh_gemini_api_key_v1';
 const GEMINI_MODEL_STORAGE = 'tmh_gemini_model_v1';
+const GEMINI_PROXY_ENDPOINT = '/api/gemini';
+
+// Automatically clean up any legacy personal API key left in older browser sessions
+try {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.removeItem(LEGACY_GEMINI_KEY_STORAGE);
+  }
+} catch {
+  // Ignore storage cleanup errors
+}
 
 /**
  * Verified high-quota Model Cascades (confirmed live against GET /v1beta/models):
@@ -42,12 +52,12 @@ export const GEMINI_MODELS: { id: GeminiModelId; label: string; note: string }[]
   {
     id: 'gemini-3.1-flash-lite',
     label: 'gemini-3.1-flash-lite (500 lượt/ngày)',
-    note: 'Tốc độ rất nhanh, quota cao, phù hợp chấm Writing & Speaking liên tục',
+    note: 'Tốc độ rất nhanh, hạn mức cao, phù hợp chấm Writing & Speaking liên tục',
   },
   {
     id: 'gemini-3.8-flash',
     label: 'gemini-3.8-flash (Phân tích sâu)',
-    note: 'Đánh giá lập luận sắc bén; tự động hạ xuống bản Lite/Gemma nếu chạm giới hạn ngày',
+    note: 'Đánh giá lập luận sắc bén; tự động chuyển xuống bản Lite/Gemma nếu chạm giới hạn ngày',
   },
   {
     id: 'gemini-3.6-flash',
@@ -68,52 +78,6 @@ export const GEMINI_MODELS: { id: GeminiModelId; label: string; note: string }[]
 
 export function isGemmaModel(modelId: string): boolean {
   return String(modelId || '').trim().toLowerCase().startsWith('gemma-');
-}
-
-export function getSavedLocalGeminiKey(): string {
-  try {
-    return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
-  } catch {
-    return '';
-  }
-}
-
-export function saveLocalGeminiKey(apiKey: string): void {
-  try {
-    const trimmed = apiKey.trim();
-    if (!trimmed) {
-      localStorage.removeItem(GEMINI_KEY_STORAGE);
-    } else {
-      localStorage.setItem(GEMINI_KEY_STORAGE, trimmed);
-    }
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-export function getEnvGeminiKey(): string {
-  const envVal =
-    (import.meta.env?.VITE_GEMINI_API_KEY as string | undefined) ||
-    (import.meta.env?.GEMINI_API_KEY as string | undefined) ||
-    '';
-  return envVal.trim();
-}
-
-/**
- * Zero-Config centralized key resolver:
- * - Built-in system key (VITE_GEMINI_API_KEY / GEMINI_API_KEY) works automatically out-of-the-box.
- * - Optional user personal key in localStorage overrides the system key when explicitly set.
- */
-export function getEffectiveGeminiKey(): {
-  key: string;
-  source: 'local' | 'env' | 'none';
-  hasBuiltInKey: boolean;
-} {
-  const envKey = getEnvGeminiKey();
-  const localKey = getSavedLocalGeminiKey();
-  if (localKey) return { key: localKey, source: 'local', hasBuiltInKey: Boolean(envKey) };
-  if (envKey) return { key: envKey, source: 'env', hasBuiltInKey: true };
-  return { key: '', source: 'none', hasBuiltInKey: false };
 }
 
 export function getSavedGeminiModel(): GeminiModelId {
@@ -365,25 +329,22 @@ export function safeParseGeminiJson<T = Record<string, unknown>>(rawText: string
 
 function parseFriendlyHttpError(status: number, bodyText: string, model: GeminiModelId): string {
   const lower = bodyText.toLowerCase();
-  if (status === 400 && (lower.includes('api key') || lower.includes('api_key_invalid'))) {
-    return 'Gemini API Key không hợp lệ. Vui lòng kiểm tra lại khóa cá nhân hoặc quay về khóa mặc định của hệ thống.';
-  }
-  if (status === 401 || status === 403) {
-    return 'API Key bị từ chối quyền truy cập (401/403). Hãy kiểm tra lại khóa cá nhân hoặc quay về khóa mặc định hệ thống.';
+  if (status === 401 || status === 403 || (status === 400 && (lower.includes('api key') || lower.includes('api_key_invalid')))) {
+    return 'Dịch vụ Google Gemini AI của hệ thống đang tạm gián đoạn xác thực. Vui lòng thử lại sau ít phút.';
   }
   if (status === 429) {
-    return `Toàn bộ các model AI dự phòng đều đang tạm chạm giới hạn tốc độ (429, cuối cùng: ${model}). Vui lòng thử lại sau 30–60 giây.`;
+    return `Hệ thống AI đang tạm chạm giới hạn tốc độ trên toàn bộ model dự phòng (${model}). Vui lòng thử lại sau 30–60 giây.`;
   }
   if (status === 404) {
-    return `Model "${model}" hiện không khả dụng (404). Vui lòng thử lại sau.`;
+    return `Model AI "${model}" hiện không khả dụng (404). Vui lòng thử lại sau.`;
   }
   if (status >= 500) {
-    return `Máy chủ Google Gemini đang quá tải tạm thời (HTTP ${status}). Vui lòng thử lại sau vài giây.`;
+    return `Máy chủ AI đang quá tải tạm thời (HTTP ${status}). Vui lòng thử lại sau vài giây.`;
   }
-  return `Lỗi gọi Gemini API (HTTP ${status}): ${bodyText.slice(0, 180)}`;
+  return `Lỗi kết nối dịch vụ AI (HTTP ${status}). Vui lòng thử lại sau giây lát.`;
 }
 
-function isApiKeyAuthError(status: number, bodyText: string): boolean {
+function isServerAuthError(status: number, bodyText: string): boolean {
   if (status === 401 || status === 403) return true;
   if (status === 400) {
     const lower = bodyText.toLowerCase();
@@ -397,7 +358,6 @@ function isCascadeableHttpStatus(status: number): boolean {
 }
 
 export interface CallGeminiJsonCascadeOptions {
-  apiKey?: string;
   cascade: GeminiModelId[];
   preferredModel?: GeminiModelId;
   systemInstruction?: string;
@@ -408,21 +368,15 @@ export interface CallGeminiJsonCascadeOptions {
 }
 
 /**
- * Shared Smart Model Cascade runner for Writing AI, Speaking AI, and Quick Example AI.
- * - Automatically cascades on HTTP 429 / 503 / 5xx / 404 or unrecoverable JSON formatting failures.
+ * Shared Smart Model Cascade runner calling the server-side proxy `/api/gemini`
+ * so the system GEMINI_API_KEY is NEVER exposed in browser code or F12 Network.
+ * - Automatically cascades on HTTP 429 / 503 / 5xx / 404 or malformed JSON responses.
  * - Handles Gemma models cleanly: omits responseMimeType & responseSchema, merges systemInstruction
  *   into the user prompt, and parses output safely with safeParseGeminiJson().
  */
 export async function callGeminiJsonWithCascade<T = Record<string, unknown>>(
   options: CallGeminiJsonCascadeOptions
 ): Promise<{ data: T; modelUsed: GeminiModelId }> {
-  const key = (options.apiKey || getEffectiveGeminiKey().key).trim();
-  if (!key) {
-    throw new Error(
-      'Hệ thống AI chưa có API Key khả dụng. Bạn có thể bấm nút trạng thái AI ở góc trên để gắn API Key cá nhân.'
-    );
-  }
-
   const orderedModels: GeminiModelId[] = [];
   if (options.preferredModel && !orderedModels.includes(options.preferredModel)) {
     orderedModels.push(options.preferredModel);
@@ -436,9 +390,6 @@ export async function callGeminiJsonWithCascade<T = Record<string, unknown>>(
   for (let idx = 0; idx < orderedModels.length; idx += 1) {
     const model = orderedModels[idx];
     const gemma = isGemmaModel(model);
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(key)}`;
 
     const gemmaJsonGuard =
       'QUY TẮC ĐẦU RA BẮT BUỘC: Chỉ trả về DUY NHẤT một JSON object hợp lệ chuẩn RFC-8529 (không giải thích thêm trước hoặc sau JSON, mọi dấu xuống dòng trong chuỗi đều escape thành \\n, không trailing comma).';
@@ -481,14 +432,14 @@ export async function callGeminiJsonWithCascade<T = Record<string, unknown>>(
 
     let res: Response;
     try {
-      res = await fetch(endpoint, {
+      res = await fetch(GEMINI_PROXY_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(requestBody),
+        body: JSON.stringify({ model, body: requestBody }),
       });
     } catch {
       lastErrorMessage =
-        'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng rồi thử lại.';
+        'Không thể kết nối tới máy chủ AI. Vui lòng kiểm tra kết nối mạng rồi thử lại.';
       if (idx + 1 < orderedModels.length) {
         console.info(`[AI Cascade] Lỗi mạng với ${model}, thử chuyển sang ${orderedModels[idx + 1]}...`);
         continue;
@@ -498,7 +449,7 @@ export async function callGeminiJsonWithCascade<T = Record<string, unknown>>(
 
     if (!res.ok) {
       const errBody = await res.text();
-      if (isApiKeyAuthError(res.status, errBody)) {
+      if (isServerAuthError(res.status, errBody)) {
         throw new Error(parseFriendlyHttpError(res.status, errBody, model));
       }
       lastErrorMessage = parseFriendlyHttpError(res.status, errBody, model);
@@ -521,7 +472,7 @@ export async function callGeminiJsonWithCascade<T = Record<string, unknown>>(
     const text = candidate?.content?.parts?.map((p) => p.text || '').join('') || '';
 
     if (!text.trim()) {
-      lastErrorMessage = 'Gemini AI trả về phản hồi trống. Vui lòng thử chấm lại.';
+      lastErrorMessage = 'Hệ thống AI trả về phản hồi trống. Vui lòng bấm "Thử chấm lại".';
       if (idx + 1 < orderedModels.length) {
         console.info(`[AI Cascade] ${model} trả về rỗng — chuyển sang ${orderedModels[idx + 1]}`);
         continue;
@@ -736,18 +687,11 @@ function normalizeEvaluation(
 }
 
 export async function testGeminiConnection(
-  apiKey: string,
   model: GeminiModelId
 ): Promise<{ ok: boolean; message: string; latencyMs?: number }> {
-  const key = apiKey.trim();
-  if (!key) {
-    return { ok: false, message: 'Không tìm thấy API Key để kiểm tra kết nối.' };
-  }
-
   const t0 = performance.now();
   try {
     const { modelUsed } = await callGeminiJsonWithCascade<{ status?: string }>({
-      apiKey: key,
       cascade: HEAVY_AI_MODEL_CASCADE,
       preferredModel: model,
       userPrompt: 'Reply strictly with JSON: {"status":"ok"}',
@@ -766,13 +710,12 @@ export async function testGeminiConnection(
       message:
         err instanceof Error
           ? err.message
-          : 'Không thể kết nối tới máy chủ Google Gemini. Vui lòng kiểm tra kết nối mạng.',
+          : 'Không thể kết nối tới dịch vụ AI. Vui lòng kiểm tra kết nối mạng.',
     };
   }
 }
 
 export interface EvaluateWritingParams {
-  apiKey?: string;
   model?: GeminiModelId;
   mode: WritingMode;
   ieltsTask?: 'task1' | 'task2';
@@ -788,10 +731,6 @@ export interface EvaluateWritingParams {
 export async function evaluateWritingWithGemini(
   params: EvaluateWritingParams
 ): Promise<WritingEvaluationResult> {
-  const key = (params.apiKey || getEffectiveGeminiKey().key).trim();
-  if (!key) {
-    throw new Error('Hệ thống AI chưa có API Key khả dụng. Vui lòng kiểm tra cấu hình hoặc nhập API Key cá nhân.');
-  }
 
   const checklistBlock =
     params.checklist.length > 0
@@ -963,7 +902,6 @@ QUY TẮC CHẤM BẮT BUỘC:
 - vocabTakeaways: trích xuất từ 3 đến 6 từ/collocations đắt giá nhất có trong smoothRevision / upgradedVersion.`;
 
   const { data: parsed, modelUsed } = await callGeminiJsonWithCascade<Record<string, unknown>>({
-    apiKey: key,
     cascade: HEAVY_AI_MODEL_CASCADE,
     preferredModel: params.model,
     userPrompt: systemPrompt,

@@ -7,8 +7,6 @@ interface ImportMetaEnv {
   readonly SUPABASE_URL?: string;
   readonly SUPABASE_PUBLISH_KEY?: string;
   readonly SUPABASE_ANON_KEY?: string;
-  readonly VITE_GEMINI_API_KEY?: string;
-  readonly GEMINI_API_KEY?: string;
 }
 
 interface ImportMeta {

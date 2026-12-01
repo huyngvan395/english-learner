@@ -356,8 +356,7 @@ export const AuthModal: React.FC = () => {
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 flex items-start gap-2 text-[11px] text-slate-400 leading-relaxed">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
             <span>
-              Tiến độ hiện có trên máy sẽ được tự động gộp an toàn khi đăng nhập. Khóa{' '}
-              <strong className="text-slate-300">Gemini API Key</strong> cá nhân luôn giữ cục bộ trên trình duyệt, không đồng bộ lên Cloud.
+              Tiến độ hiện có trên máy sẽ được tự động gộp an toàn khi đăng nhập và đồng bộ xuyên suốt trên mọi thiết bị của bạn.
             </span>
           </div>
         </div>

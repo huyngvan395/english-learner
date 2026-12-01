@@ -41,7 +41,6 @@ import { loadWritingMeta, loadWritingPromptsByMode } from '../../utils/writingLo
 import { loadIeltsTestWritingSuite } from '../../utils/ieltsLoader';
 import {
   evaluateWritingWithGemini,
-  getEffectiveGeminiKey,
   getSavedGeminiModel,
 } from '../../utils/geminiWritingService';
 import { GeminiSettingsModal } from './GeminiSettingsModal';
@@ -173,10 +172,9 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
   const [timerRunning, setTimerRunning] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(10 * 60);
 
-  // Gemini config & grading state
+  // Gemini model & grading state
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [geminiModel, setGeminiModel] = useState<GeminiModelId>(() => getSavedGeminiModel());
-  const [keyStatus, setKeyStatus] = useState(() => getEffectiveGeminiKey());
   const [grading, setGrading] = useState(false);
   const [gradeError, setGradeError] = useState<string | null>(null);
   const [activeSubmission, setActiveSubmission] = useState<WritingSubmissionRecord | null>(null);
@@ -382,13 +380,6 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
   };
 
   const handleGrade = async () => {
-    const effective = getEffectiveGeminiKey();
-    setKeyStatus(effective);
-    if (!effective.key) {
-      setGradeError('Hệ thống AI hiện chưa có API Key khả dụng. Bạn có thể bấm nút trạng thái AI ở góc trên để nhập khóa cá nhân.');
-      return;
-    }
-
     if (wordCount < 5) {
       setGradeError('Bài viết đang quá ngắn (dưới 5 từ). Hãy viết ít nhất một vài câu hoàn chỉnh trước khi chấm.');
       return;
@@ -437,7 +428,6 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
           : currentPrompt!.checklist;
 
       const evaluation = await evaluateWritingWithGemini({
-        apiKey: effective.key,
         model: geminiModel,
         mode,
         ieltsTask: mode === 'ielts' ? currentPrompt?.ieltsTask : undefined,
@@ -568,24 +558,11 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              title="Tùy chọn Google Gemini AI (dùng khóa mặc định hệ thống hoặc nhập key cá nhân)"
-              className={`inline-flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-extrabold transition ${
-                keyStatus.source !== 'none'
-                  ? 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200'
-                  : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 dark:border-amber-400/50 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-200'
-              }`}
+              title="Tùy chọn model Google Gemini AI & kiểm tra kết nối"
+              className="inline-flex items-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:border-emerald-500/45 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-200 px-3.5 py-2.5 text-xs font-extrabold transition"
             >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  keyStatus.source !== 'none' ? 'bg-emerald-500' : 'bg-amber-500'
-                }`}
-              />
-              <span>{keyStatus.source !== 'none' ? 'AI Đã sẵn sàng' : 'Tùy chọn AI'}</span>
-              {keyStatus.source === 'local' && (
-                <span className="rounded-full bg-emerald-200/80 dark:bg-emerald-500/30 px-2 py-0.5 text-[10px] font-black text-emerald-900 dark:text-emerald-100">
-                  Key cá nhân
-                </span>
-              )}
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>AI Đã sẵn sàng</span>
               <Settings className="h-3.5 w-3.5 opacity-75" />
             </button>
           </div>
@@ -1339,7 +1316,7 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
               <div className="flex-1 space-y-2">
                 <p>{gradeError}</p>
                 <div className="flex flex-wrap items-center gap-2">
-                  {keyStatus.key && wordCount >= 5 && (
+                  {wordCount >= 5 && (
                     <button
                       type="button"
                       disabled={grading}
@@ -1350,19 +1327,14 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
                       Thử chấm lại
                     </button>
                   )}
-                  {gradeError.includes('429') ||
-                  gradeError.includes('API Key') ||
-                  gradeError.includes('model') ||
-                  gradeError.includes('Cài đặt') ? (
-                    <button
-                      type="button"
-                      onClick={() => setSettingsOpen(true)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/35 px-2.5 py-1.5 text-[11px] font-bold text-white transition"
-                    >
-                      <Settings className="h-3 w-3" />
-                      Tùy chọn AI / Key cá nhân
-                    </button>
-                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => setSettingsOpen(true)}
+                    className="inline-flex items-center gap-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/35 px-2.5 py-1.5 text-[11px] font-bold text-white transition"
+                  >
+                    <Settings className="h-3 w-3" />
+                    Chọn model AI
+                  </button>
                 </div>
               </div>
             </div>
@@ -1417,14 +1389,13 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
         </div>
       )}
 
-      {/* Gemini API Key Settings Modal */}
+      {/* Optional Gemini Model Settings Modal */}
       <GeminiSettingsModal
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         currentModel={geminiModel}
         onConfigUpdated={(newModel) => {
           setGeminiModel(newModel);
-          setKeyStatus(getEffectiveGeminiKey());
         }}
       />
     </div>

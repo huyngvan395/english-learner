@@ -38,7 +38,6 @@ import {
   OnlineDictDetails,
   translatePassageEnToVi,
 } from '../utils/onlineDictLookup';
-import { getEffectiveGeminiKey } from '../utils/geminiWritingService';
 import {
   findContainingPhrase,
   findExactPhraseEntry,
@@ -998,8 +997,6 @@ export const TextSelectionLookup: React.FC = () => {
     const displayExampleVi =
       rawExampleVi && normCmp(rawExampleVi) !== normCmp(displayExampleEn) ? rawExampleVi : '';
 
-    const hasGeminiKey = Boolean(getEffectiveGeminiKey().key);
-
     const handleGenerateAiExample = async () => {
       if (aiGenerating) return;
       setAiGenerating(true);
@@ -1251,7 +1248,7 @@ export const TextSelectionLookup: React.FC = () => {
                     </p>
                   )}
                 </div>
-              ) : !wLookup.loading && hasGeminiKey ? (
+              ) : !wLookup.loading ? (
                 <button
                   type="button"
                   disabled={aiGenerating}
