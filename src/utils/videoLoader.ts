@@ -5,6 +5,7 @@ import {
   VideoQuizItem,
   VideoSentence,
 } from '../types';
+import { generateFullVideoQuiz } from './videoQuizGenerator';
 
 let catalogCache: VideoCatalogItem[] | null = null;
 let channelsCache: VideoChannelMeta[] | null = null;
@@ -194,69 +195,10 @@ export function parseSubtitleInput(rawText: string, estimatedDurationSec = 180):
     .filter((s) => s.textEn.length > 0);
 }
 
-const STOPWORDS = new Set([
-  'about', 'after', 'again', 'against', 'almost', 'already', 'always', 'another',
-  'because', 'before', 'being', 'between', 'could', 'doing', 'during', 'every',
-  'first', 'found', 'great', 'having', 'however', 'might', 'never', 'other',
-  'people', 'really', 'right', 'should', 'since', 'small', 'still', 'their',
-  'there', 'these', 'thing', 'things', 'think', 'those', 'through', 'today',
-  'under', 'using', 'where', 'which', 'while', 'without', 'world', 'would', 'years',
-]);
-
-/** Auto-generates listening fill-in-the-blank quiz items for user-pasted custom videos. */
-export function buildCustomVideoQuizItems(sentences: VideoSentence[]): VideoQuizItem[] {
-  const wordPool: string[] = [];
-  for (const s of sentences) {
-    const words = s.textEn.match(/\b[A-Za-z]{5,}\b/g) || [];
-    for (const w of words) {
-      const low = w.toLowerCase();
-      if (!STOPWORDS.has(low) && !wordPool.includes(low)) {
-        wordPool.push(low);
-      }
-    }
-  }
-  const fallbackPool = ['improve', 'practice', 'language', 'strategy', 'business', 'solution', 'schedule', 'effective'];
-  const fullPool = wordPool.length >= 8 ? wordPool : [...wordPool, ...fallbackPool];
-
-  const items: VideoQuizItem[] = [];
-  const usedWords = new Set<string>();
-  const step = Math.max(1, Math.floor(sentences.length / 8));
-
-  for (let i = 0; i < sentences.length && items.length < 8; i += step) {
-    const sent = sentences[i];
-    const cands = (sent.textEn.match(/\b[A-Za-z]{5,}\b/g) || []).filter(
-      (w) => !STOPWORDS.has(w.toLowerCase()) && !usedWords.has(w.toLowerCase())
-    );
-    if (cands.length === 0) continue;
-    const answer = cands[0];
-    usedWords.add(answer.toLowerCase());
-
-    const prompt = sent.textEn.replace(new RegExp(`\\b${answer}\\b`), '____');
-    if (!prompt.includes('____')) continue;
-
-    const distractors = fullPool
-      .filter((w) => w !== answer.toLowerCase() && !sent.textEn.toLowerCase().includes(w))
-      .slice(0, 3);
-    while (distractors.length < 3) {
-      distractors.push(fallbackPool[distractors.length % fallbackPool.length]);
-    }
-    const options = [answer, ...distractors].sort((a, b) => a.localeCompare(b));
-
-    items.push({
-      id: `cq-${items.length + 1}`,
-      sentenceIndex: sent.index,
-      start: sent.start,
-      end: sent.end,
-      prompt,
-      sentenceVi: sent.textVi,
-      answer,
-      options,
-      meaningVi: 'Từ khóa xuất hiện trong câu nói — bôi đen để tra nghĩa chi tiết.',
-      cefr: 'B1',
-      ipa: '',
-      pos: 'n',
-    });
-  }
-
-  return items;
+/** Auto-generates full-length listening fill-in-the-blank quiz items for user-pasted custom videos. */
+export function buildCustomVideoQuizItems(
+  sentences: VideoSentence[],
+  videoId = 'custom-video'
+): VideoQuizItem[] {
+  return generateFullVideoQuiz(videoId, sentences, [], []);
 }

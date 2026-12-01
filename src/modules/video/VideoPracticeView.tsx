@@ -6,11 +6,14 @@ import {
   Bookmark,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Eye,
   EyeOff,
   HelpCircle,
   Keyboard,
   Languages,
+  LayoutGrid,
   Lightbulb,
   Loader2,
   Mic,
@@ -24,10 +27,19 @@ import {
   Star,
   Subtitles,
   Volume2,
+  XCircle,
 } from 'lucide-react';
-import { VideoDetailItem, VideoPracticeMode, VideoSentence, WordPOS } from '../../types';
+import {
+  SearchIndexEntry,
+  VideoDetailItem,
+  VideoPracticeMode,
+  VideoSentence,
+  WordPOS,
+} from '../../types';
 import { useApp } from '../../context/AppContext';
 import { formatVideoDuration, loadVideoDetail } from '../../utils/videoLoader';
+import { loadVocabSearchIndex } from '../../utils/vocabLoader';
+import { generateFullVideoQuiz } from '../../utils/videoQuizGenerator';
 import { playCorrect, playFlip, playKeyTick, playSuccess, playWrong } from '../../lib/soundEffects';
 import { QuickWordTarget, VocabQuickDetailModal } from '../../components/VocabQuickDetailModal';
 import {
@@ -129,6 +141,95 @@ function mapPos(raw?: string): WordPOS {
   return 'n';
 }
 
+type QuizNavigatorFilter = 'all' | 'unanswered' | 'wrong' | 'correct';
+
+interface SavedVideoQuizProgress {
+  answers: Record<string, string>;
+  currentIndex: number;
+  updatedAt: number;
+}
+
+const VIDEO_QUIZ_PROGRESS_STORAGE_KEY = 'tmh_video_quiz_progress_v1';
+const MAX_STORED_VIDEO_QUIZZES = 80;
+
+function readAllSavedVideoQuizProgress(): Record<string, SavedVideoQuizProgress> {
+  try {
+    const raw = window.localStorage.getItem(VIDEO_QUIZ_PROGRESS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    return parsed as Record<string, SavedVideoQuizProgress>;
+  } catch {
+    return {};
+  }
+}
+
+function readSavedVideoQuizProgress(videoId: string): SavedVideoQuizProgress | null {
+  const all = readAllSavedVideoQuizProgress();
+  const rec = all[videoId];
+  if (!rec || typeof rec !== 'object') return null;
+  const answers =
+    rec.answers && typeof rec.answers === 'object' && !Array.isArray(rec.answers)
+      ? rec.answers
+      : {};
+  const currentIndex = typeof rec.currentIndex === 'number' && rec.currentIndex >= 0 ? rec.currentIndex : 0;
+  return {
+    answers,
+    currentIndex,
+    updatedAt: typeof rec.updatedAt === 'number' ? rec.updatedAt : Date.now(),
+  };
+}
+
+function writeSavedVideoQuizProgress(
+  videoId: string,
+  answers: Record<string, string>,
+  currentIndex: number
+): void {
+  try {
+    const all = readAllSavedVideoQuizProgress();
+    const hasProgress = Object.keys(answers).length > 0 || currentIndex > 0;
+    if (!hasProgress) {
+      if (videoId in all) {
+        delete all[videoId];
+        window.localStorage.setItem(VIDEO_QUIZ_PROGRESS_STORAGE_KEY, JSON.stringify(all));
+      }
+      return;
+    }
+
+    all[videoId] = {
+      answers,
+      currentIndex,
+      updatedAt: Date.now(),
+    };
+
+    const keys = Object.keys(all);
+    if (keys.length > MAX_STORED_VIDEO_QUIZZES) {
+      keys
+        .sort((a, b) => (all[b]?.updatedAt || 0) - (all[a]?.updatedAt || 0))
+        .slice(MAX_STORED_VIDEO_QUIZZES)
+        .forEach((staleId) => {
+          delete all[staleId];
+        });
+    }
+
+    window.localStorage.setItem(VIDEO_QUIZ_PROGRESS_STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Ignore storage quota / private mode errors
+  }
+}
+
+function clearSavedVideoQuizProgress(videoId: string): void {
+  try {
+    const all = readAllSavedVideoQuizProgress();
+    if (videoId in all) {
+      delete all[videoId];
+      window.localStorage.setItem(VIDEO_QUIZ_PROGRESS_STORAGE_KEY, JSON.stringify(all));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId }) => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -160,6 +261,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   };
 
   const [video, setVideo] = useState<VideoDetailItem | null>(null);
+  const [vocabSearchIndex, setVocabSearchIndex] = useState<SearchIndexEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -169,6 +271,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   const subtitlesListRef = useRef<HTMLDivElement | null>(null);
   const subtitleRowRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const autoAdvanceTimerRef = useRef<number | null>(null);
+  const quizHydratedVideoIdRef = useRef<string | null>(null);
 
   // Shared active sentence pointer
   const [sentenceIdx, setSentenceIdx] = useState(0);
@@ -196,6 +299,8 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
   const [quizFinished, setQuizFinished] = useState(false);
+  const [quizGridOpen, setQuizGridOpen] = useState(false);
+  const [quizFilter, setQuizFilter] = useState<QuizNavigatorFilter>('all');
 
   // Subtitles state
   const [showSubVi, setShowSubVi] = useState(true);
@@ -222,10 +327,11 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     };
   }, [clearAutoAdvanceTimer]);
 
-  // Load video detail JSON & reset all per-video session state cleanly
+  // Load video detail JSON + internal dictionary index in parallel, hydrating saved Quiz progress
   useEffect(() => {
     let mounted = true;
     clearAutoAdvanceTimer();
+    quizHydratedVideoIdRef.current = null;
     setLoading(true);
     setError(null);
     setDictationInput('');
@@ -237,10 +343,16 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     setQuizIndex(0);
     setQuizAnswers({});
     setQuizFinished(false);
+    setQuizGridOpen(false);
+    setQuizFilter('all');
 
-    loadVideoDetail(videoId, customVideos)
-      .then((detail) => {
+    Promise.all([
+      loadVideoDetail(videoId, customVideos),
+      loadVocabSearchIndex().catch(() => [] as SearchIndexEntry[]),
+    ])
+      .then(([detail, searchIdx]) => {
         if (!mounted) return;
+        setVocabSearchIndex(searchIdx);
         setVideo(detail);
         const savedProg = videoProgress[detail.id];
         const initialIdx =
@@ -250,6 +362,20 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
             ? savedProg.lastSentenceIndex
             : 0;
         setSentenceIdx(initialIdx);
+
+        // Restore saved Quiz answers & question pointer for this video
+        const savedQuiz = readSavedVideoQuizProgress(detail.id);
+        const totalQuestions = detail.sentences.length;
+        if (savedQuiz && totalQuestions > 0) {
+          const clampedQuizIdx = Math.min(
+            Math.max(0, savedQuiz.currentIndex),
+            Math.max(0, totalQuestions - 1)
+          );
+          setQuizAnswers(savedQuiz.answers);
+          setQuizIndex(clampedQuizIdx);
+          setQuizFinished(Object.keys(savedQuiz.answers).length >= totalQuestions);
+        }
+        quizHydratedVideoIdRef.current = detail.id;
       })
       .catch((err) => {
         if (mounted) setError(err instanceof Error ? err.message : 'Không thể tải bài học video.');
@@ -261,6 +387,12 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       mounted = false;
     };
   }, [videoId, customVideos, clearAutoAdvanceTimer]);
+
+  // Auto-save per-video Quiz answers & active question index to localStorage
+  useEffect(() => {
+    if (!video || quizHydratedVideoIdRef.current !== video.id) return;
+    writeSavedVideoQuizProgress(video.id, quizAnswers, quizIndex);
+  }, [video?.id, quizAnswers, quizIndex]);
 
   // Reset per-mode defaults smoothly when switching tabs
   useEffect(() => {
@@ -284,8 +416,58 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
   const sentences = video?.sentences || [];
   const currentSentence: VideoSentence | null = sentences[sentenceIdx] || null;
-  const quizItems = video?.quizItems || [];
+  const quizItems = useMemo(() => {
+    if (!video || sentences.length === 0) return [];
+    return generateFullVideoQuiz(video.id, sentences, video.quizItems || [], vocabSearchIndex);
+  }, [video, sentences, vocabSearchIndex]);
   const currentQuiz = quizItems[quizIndex] || null;
+
+  const quizStats = useMemo(() => {
+    let answeredCount = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    const wrongIndices: number[] = [];
+    const unansweredIndices: number[] = [];
+    const correctIndices: number[] = [];
+
+    for (let i = 0; i < quizItems.length; i += 1) {
+      const q = quizItems[i];
+      const chosen = quizAnswers[q.id];
+      if (!chosen) {
+        unansweredIndices.push(i);
+      } else {
+        answeredCount += 1;
+        if (chosen.toLowerCase() === q.answer.toLowerCase()) {
+          correctCount += 1;
+          correctIndices.push(i);
+        } else {
+          wrongCount += 1;
+          wrongIndices.push(i);
+        }
+      }
+    }
+
+    const total = quizItems.length;
+    const quizPct = total > 0 ? Math.min(100, Math.round((answeredCount / total) * 100)) : 0;
+    return {
+      total,
+      answeredCount,
+      correctCount,
+      wrongCount,
+      unansweredCount: unansweredIndices.length,
+      quizPct,
+      wrongIndices,
+      unansweredIndices,
+      correctIndices,
+    };
+  }, [quizItems, quizAnswers]);
+
+  const filteredQuizIndices = useMemo(() => {
+    if (quizFilter === 'unanswered') return quizStats.unansweredIndices;
+    if (quizFilter === 'wrong') return quizStats.wrongIndices;
+    if (quizFilter === 'correct') return quizStats.correctIndices;
+    return quizItems.map((_, idx) => idx);
+  }, [quizFilter, quizItems, quizStats]);
 
   const progressRec = video ? videoProgress[video.id] : undefined;
   const completedSet = useMemo(
@@ -384,39 +566,60 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     }
   }, [activeMode, currentQuiz, currentSentence, sentenceIdx, sentences]);
 
+  const jumpToQuizQuestion = useCallback(
+    (nextIdx: number, shouldPlay = true) => {
+      if (nextIdx < 0 || nextIdx >= quizItems.length) return;
+      setQuizIndex(nextIdx);
+      const q = quizItems[nextIdx];
+      if (shouldPlay && q) {
+        const prevS = q.sentenceIndex > 0 ? sentences[q.sentenceIndex - 1] : null;
+        const nextS = q.sentenceIndex + 1 < sentences.length ? sentences[q.sentenceIndex + 1] : null;
+        playerRef.current?.playSegment(q.start, q.end, prevS?.end ?? null, nextS?.start ?? null);
+      }
+    },
+    [quizItems, sentences]
+  );
+
+  const handleResetQuiz = useCallback(() => {
+    if (!video) return;
+    clearSavedVideoQuizProgress(video.id);
+    setQuizAnswers({});
+    setQuizIndex(0);
+    setQuizFinished(false);
+    setQuizFilter('all');
+    const firstQ = quizItems[0];
+    if (firstQ) {
+      const nextS = firstQ.sentenceIndex + 1 < sentences.length ? sentences[firstQ.sentenceIndex + 1] : null;
+      playerRef.current?.playSegment(firstQ.start, firstQ.end, null, nextS?.start ?? null);
+    }
+  }, [video, quizItems, sentences]);
+
+  const handleJumpNextWrong = useCallback(() => {
+    if (quizStats.wrongIndices.length === 0) return;
+    const afterCurrent = quizStats.wrongIndices.find((idx) => idx > quizIndex);
+    const targetIdx = afterCurrent !== undefined ? afterCurrent : quizStats.wrongIndices[0];
+    jumpToQuizQuestion(targetIdx, true);
+  }, [quizStats.wrongIndices, quizIndex, jumpToQuizQuestion]);
+
   const handlePrev = useCallback(() => {
     if (activeMode === 'quiz') {
       if (quizIndex > 0) {
-        const nextIdx = quizIndex - 1;
-        setQuizIndex(nextIdx);
-        const q = quizItems[nextIdx];
-        if (q) {
-          const prevS = q.sentenceIndex > 0 ? sentences[q.sentenceIndex - 1] : null;
-          const nextS = q.sentenceIndex + 1 < sentences.length ? sentences[q.sentenceIndex + 1] : null;
-          playerRef.current?.playSegment(q.start, q.end, prevS?.end ?? null, nextS?.start ?? null);
-        }
+        jumpToQuizQuestion(quizIndex - 1, true);
       }
       return;
     }
     jumpToSentence(sentenceIdx - 1, true);
-  }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx, sentences]);
+  }, [activeMode, quizIndex, jumpToQuizQuestion, jumpToSentence, sentenceIdx]);
 
   const handleNext = useCallback(() => {
     if (activeMode === 'quiz') {
       if (quizIndex + 1 < quizItems.length) {
-        const nextIdx = quizIndex + 1;
-        setQuizIndex(nextIdx);
-        const q = quizItems[nextIdx];
-        if (q) {
-          const prevS = q.sentenceIndex > 0 ? sentences[q.sentenceIndex - 1] : null;
-          const nextS = q.sentenceIndex + 1 < sentences.length ? sentences[q.sentenceIndex + 1] : null;
-          playerRef.current?.playSegment(q.start, q.end, prevS?.end ?? null, nextS?.start ?? null);
-        }
+        jumpToQuizQuestion(quizIndex + 1, true);
       }
       return;
     }
     jumpToSentence(sentenceIdx + 1, true);
-  }, [activeMode, quizIndex, quizItems, jumpToSentence, sentenceIdx, sentences]);
+  }, [activeMode, quizIndex, quizItems.length, jumpToQuizQuestion, jumpToSentence, sentenceIdx]);
 
   // Live subtitle time sync in Subtitles mode (container-scoped smooth scroll; switches immediately at next sentence start)
   const handlePlayerTimeUpdate = useCallback(
@@ -897,15 +1100,31 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
           {/* Compact Progress Bar */}
           <div className="hidden sm:block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-3 space-y-1.5 shadow-card">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-600 dark:text-slate-300">
-                Tiến độ: <b className="text-slate-900 dark:text-white">{completedCount}/{sentences.length} câu đã chép</b>
-              </span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">{progressPct}%</span>
+              {activeMode === 'quiz' ? (
+                <>
+                  <span className="text-slate-600 dark:text-slate-300">
+                    Tiến độ Quiz:{' '}
+                    <b className="text-slate-900 dark:text-white">
+                      {quizStats.answeredCount}/{quizItems.length} câu đã làm
+                    </b>
+                  </span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">
+                    {quizStats.quizPct}%
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="text-slate-600 dark:text-slate-300">
+                    Tiến độ: <b className="text-slate-900 dark:text-white">{completedCount}/{sentences.length} câu đã chép</b>
+                  </span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">{progressPct}%</span>
+                </>
+              )}
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
+                style={{ width: `${activeMode === 'quiz' ? quizStats.quizPct : progressPct}%` }}
               />
             </div>
           </div>
@@ -1471,32 +1690,206 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
 
           {/* ================= MODE 3: QUIZ ================= */}
           {activeMode === 'quiz' && (
-            <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card space-y-5">
+            <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] p-4 sm:p-6 shadow-card space-y-4 sm:space-y-5">
               {quizItems.length === 0 ? (
                 <p className="text-sm text-slate-500 dark:text-slate-400 text-center py-8">
                   Video này chưa có câu hỏi Quiz tự động. Hãy chuyển sang chế độ Dictation hoặc Subtitles!
                 </p>
               ) : (
                 <>
+                  {/* Compact Quiz Progress Summary & Question Navigator Toggle */}
+                  <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 p-3 sm:p-3.5 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                        <span className="text-slate-700 dark:text-slate-200">
+                          Đã làm{' '}
+                          <b className="text-slate-900 dark:text-white">
+                            {quizStats.answeredCount}/{quizItems.length}
+                          </b>
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-400/35 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-200">
+                          <CheckCircle2 className="h-3 w-3" />
+                          {quizStats.correctCount} đúng
+                        </span>
+                        {quizStats.wrongCount > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 dark:bg-rose-500/20 border border-rose-200 dark:border-rose-400/35 px-2 py-0.5 text-[11px] font-extrabold text-rose-800 dark:text-rose-200">
+                            <XCircle className="h-3 w-3" />
+                            {quizStats.wrongCount} sai
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {quizStats.wrongCount > 0 && (
+                          <button
+                            type="button"
+                            onClick={handleJumpNextWrong}
+                            className="min-h-[34px] inline-flex items-center gap-1 rounded-xl border border-rose-300 dark:border-rose-400/40 bg-rose-50 dark:bg-rose-500/15 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:text-rose-200 hover:brightness-105 active:scale-95 transition"
+                          >
+                            Câu sai tiếp →
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => setQuizGridOpen((open) => !open)}
+                          aria-expanded={quizGridOpen}
+                          className={`min-h-[34px] inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-bold active:scale-95 transition ${
+                            quizGridOpen
+                              ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm'
+                              : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
+                          }`}
+                        >
+                          <LayoutGrid className="h-3.5 w-3.5" />
+                          <span>Bảng câu hỏi (1–{quizItems.length})</span>
+                          {quizGridOpen ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+
+                        {(quizStats.answeredCount > 0 || quizIndex > 0) && (
+                          <button
+                            type="button"
+                            onClick={handleResetQuiz}
+                            title="Xóa tiến độ Quiz của video này và làm lại từ câu 1"
+                            className="min-h-[34px] inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:border-rose-400 hover:text-rose-700 dark:hover:text-rose-300 active:scale-95 transition"
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            <span>Làm lại từ đầu</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Slim Progress Bar */}
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-500 transition-all duration-300"
+                        style={{ width: `${quizStats.quizPct}%` }}
+                      />
+                    </div>
+
+                    {/* Collapsible Question Navigator Grid */}
+                    {quizGridOpen && (
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                        {/* Filter Pills */}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {(
+                            [
+                              { id: 'all', label: 'Tất cả', count: quizItems.length },
+                              { id: 'unanswered', label: 'Chưa làm', count: quizStats.unansweredCount },
+                              { id: 'wrong', label: 'Làm sai', count: quizStats.wrongCount },
+                              { id: 'correct', label: 'Làm đúng', count: quizStats.correctCount },
+                            ] as const
+                          ).map((tab) => {
+                            const active = quizFilter === tab.id;
+                            return (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setQuizFilter(tab.id)}
+                                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                                  active
+                                    ? 'bg-indigo-600 text-white shadow-sm'
+                                    : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400'
+                                }`}
+                              >
+                                {tab.label} ({tab.count})
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* Numbered Question Grid */}
+                        {filteredQuizIndices.length === 0 ? (
+                          <p className="py-3 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+                            Không có câu hỏi nào trong mục này.
+                          </p>
+                        ) : (
+                          <div className="max-h-52 overflow-y-auto pr-1 grid grid-cols-6 sm:grid-cols-9 md:grid-cols-11 gap-1.5">
+                            {filteredQuizIndices.map((idx) => {
+                              const q = quizItems[idx];
+                              const ans = quizAnswers[q.id];
+                              const isCurrent = idx === quizIndex;
+                              const isCorrect =
+                                Boolean(ans) && ans.toLowerCase() === q.answer.toLowerCase();
+                              const isWrong = Boolean(ans) && !isCorrect;
+
+                              let tileCls =
+                                'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/20';
+                              if (isCorrect) {
+                                tileCls =
+                                  'border-emerald-300 dark:border-emerald-400/50 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200';
+                              } else if (isWrong) {
+                                tileCls =
+                                  'border-rose-300 dark:border-rose-400/50 bg-rose-100 dark:bg-rose-500/20 text-rose-900 dark:text-rose-200';
+                              }
+
+                              if (isCurrent) {
+                                tileCls +=
+                                  ' ring-2 ring-indigo-600 dark:ring-indigo-400 ring-offset-1 ring-offset-slate-50 dark:ring-offset-slate-900 font-black';
+                              }
+
+                              return (
+                                <button
+                                  key={q.id}
+                                  type="button"
+                                  onClick={() => jumpToQuizQuestion(idx, true)}
+                                  title={`Câu ${idx + 1}${isCorrect ? ' (Đúng)' : isWrong ? ' (Sai)' : ' (Chưa làm)'}`}
+                                  className={`h-8 rounded-lg border text-xs font-bold transition active:scale-95 ${tileCls}`}
+                                >
+                                  {idx + 1}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {/* Compact Legend */}
+                        <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded-sm bg-white dark:bg-slate-800 ring-2 ring-indigo-600 dark:ring-indigo-400" />
+                            Đang xem
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-200 dark:bg-emerald-500/40 border border-emerald-400" />
+                            Đúng
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded-sm bg-rose-200 dark:bg-rose-500/40 border border-rose-400" />
+                            Sai
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="h-2.5 w-2.5 rounded-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600" />
+                            Chưa làm
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Active Question Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-lg bg-amber-100 dark:bg-amber-500/20 border border-amber-200 dark:border-amber-400/35 px-2.5 py-1 text-xs font-extrabold text-amber-800 dark:text-amber-200">
                         Câu hỏi {quizIndex + 1}/{quizItems.length}
                       </span>
-                      {currentQuiz?.cefr && (
-                        <span className="rounded-md bg-indigo-50 dark:bg-indigo-500/20 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                      {currentQuiz?.cefr ? (
+                        <span className="rounded-md bg-indigo-50 dark:bg-indigo-500/20 border border-indigo-200/80 dark:border-indigo-400/30 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-200">
                           Từ khóa {currentQuiz.cefr}
+                        </span>
+                      ) : (
+                        <span className="rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                          Từ khóa trong câu
                         </span>
                       )}
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => {
-                        if (currentQuiz) {
-                          playerRef.current?.playSegment(currentQuiz.start, currentQuiz.end);
-                        }
-                      }}
+                      onClick={handleReplayCurrent}
                       className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/35 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-200 hover:brightness-105 active:scale-95 transition"
                     >
                       <Volume2 className="h-4 w-4" />
@@ -1548,19 +1941,19 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                                   'border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-500/20 dark:text-rose-100';
                               } else {
                                 cls =
-                                  'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 text-slate-400';
+                                  'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400';
                               }
                             }
 
                             return (
                               <button
-                                key={opt}
+                                key={`${currentQuiz.id}-${oi}-${opt}`}
                                 type="button"
                                 disabled={isAnswered}
                                 onClick={() => handleSelectQuizOption(opt)}
                                 className={`w-full min-h-[48px] flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm font-bold transition active:scale-[0.98] ${cls}`}
                               >
-                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold">
                                   {letters[oi] || oi + 1}
                                 </span>
                                 <span className="whitespace-normal break-words leading-snug">{opt}</span>
@@ -1628,7 +2021,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                         )}
 
                         {/* Quiz Navigation */}
-                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                           <button
                             type="button"
                             disabled={quizIndex === 0}
@@ -1642,26 +2035,15 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             <div className="flex items-center gap-2">
                               <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
                                 <Sparkles className="h-4 w-4" />
-                                {
-                                  quizItems.filter(
-                                    (q) =>
-                                      (quizAnswers[q.id] || '').toLowerCase() ===
-                                      q.answer.toLowerCase()
-                                  ).length
-                                }
-                                /{quizItems.length}
+                                Hoàn thành {quizStats.correctCount}/{quizItems.length}
                               </span>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setQuizAnswers({});
-                                  setQuizIndex(0);
-                                  setQuizFinished(false);
-                                }}
+                                onClick={handleResetQuiz}
                                 className="min-h-[42px] inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white active:scale-95 transition"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" />
-                                Làm lại
+                                Làm lại từ đầu
                               </button>
                             </div>
                           ) : (
