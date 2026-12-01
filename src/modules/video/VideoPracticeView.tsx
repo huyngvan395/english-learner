@@ -23,6 +23,7 @@ import {
   RotateCcw,
   SkipBack,
   SkipForward,
+  SlidersHorizontal,
   Sparkles,
   Star,
   Subtitles,
@@ -48,7 +49,13 @@ import {
   matchPhrasesInSentence,
 } from '../../utils/phraseMatcher';
 import { CEFR_BADGE_STYLES } from './VideoHub';
-import { YouTubePlayerBox, YouTubePlayerHandle } from './YouTubePlayerBox';
+import {
+  readSavedVideoSyncOffset,
+  saveVideoSyncOffset,
+  SYNC_OFFSET_OPTIONS,
+  YouTubePlayerBox,
+  YouTubePlayerHandle,
+} from './YouTubePlayerBox';
 
 interface VideoPracticeViewProps {
   videoId: string;
@@ -272,6 +279,11 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
   const subtitleRowRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const autoAdvanceTimerRef = useRef<number | null>(null);
   const quizHydratedVideoIdRef = useRef<string | null>(null);
+  const settingsPopoverRef = useRef<HTMLDivElement | null>(null);
+
+  // Top-bar Sync & Keyboard Shortcuts Popover
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [syncOffset, setSyncOffset] = useState<number>(() => readSavedVideoSyncOffset(videoId));
 
   // Shared active sentence pointer
   const [sentenceIdx, setSentenceIdx] = useState(0);
@@ -312,6 +324,38 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
       autoAdvanceTimerRef.current = null;
     }
   }, []);
+
+  // Reload saved sync offset when video changes
+  useEffect(() => {
+    setSyncOffset(readSavedVideoSyncOffset(video?.id || videoId));
+  }, [video?.id, videoId]);
+
+  const handleChangeSyncOffset = useCallback(
+    (nextVal: number) => {
+      setSyncOffset(nextVal);
+      saveVideoSyncOffset(video?.id || videoId, nextVal);
+    },
+    [video?.id, videoId]
+  );
+
+  // Close Sync & Shortcuts popover on outside click or Escape
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const handlePointer = (e: MouseEvent) => {
+      if (settingsPopoverRef.current && !settingsPopoverRef.current.contains(e.target as Node)) {
+        setSettingsOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSettingsOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointer);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handlePointer);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [settingsOpen]);
 
   // Stop speech recognition & pending timers cleanly on unmount
   useEffect(() => {
@@ -973,95 +1017,223 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     else setShowSubVi((v) => !v);
   };
 
+  const playerStatusBadge =
+    activeMode === 'quiz'
+      ? `Quiz ${quizIndex + 1}/${quizItems.length}`
+      : activeMode === 'dictation'
+      ? dictationRevealed
+        ? `Câu ${sentenceIdx + 1}/${sentences.length}`
+        : `Câu ${sentenceIdx + 1}/${sentences.length} · Phụ đề đang ẩn`
+      : activeMode === 'shadowing'
+      ? `Shadowing ${sentenceIdx + 1}/${sentences.length}`
+      : `Subtitles ${sentenceIdx + 1}/${sentences.length}`;
+
   return (
-    <div className="space-y-3.5 sm:space-y-4 min-w-0">
-      {/* ================= TOP HEADER BAR ================= */}
-      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 sm:px-5 py-2.5 sm:py-3.5 shadow-card space-y-2.5 sm:space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+    <div className="space-y-3 min-w-0">
+      {/* ================= COMPACT SINGLE-ROW TOP HEADER BAR (Desktop 1-row, Mobile 2-row) ================= */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-2.5 sm:px-3.5 py-2 shadow-card">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-2.5">
+          {/* Left: Back Button + CEFR Badge + Truncated Title */}
+          <div className="order-1 flex items-center gap-2 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => navigate('/videos')}
-              className="shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:border-indigo-400 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition"
+              className="shrink-0 h-9 inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 hover:border-indigo-400 px-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 active:scale-95 transition"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               <span>Video</span>
             </button>
 
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <span
-                  className={`shrink-0 rounded-md border px-1.5 sm:px-2 py-0.5 text-[10px] font-extrabold ${
-                    CEFR_BADGE_STYLES[video.level]
-                  }`}
-                >
-                  {video.level}
-                </span>
-                <h2 className="truncate text-[13px] sm:text-base font-extrabold text-slate-900 dark:text-white">
-                  {video.titleEn}
-                </h2>
-              </div>
-              <p className="truncate text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                {video.channel} · {video.wpm} WPM
-              </p>
-            </div>
+            <span
+              className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${
+                CEFR_BADGE_STYLES[video.level]
+              }`}
+            >
+              {video.level}
+            </span>
+
+            <h2
+              title={`${video.titleEn} · ${video.channel} (${video.wpm} WPM)`}
+              className="min-w-0 truncate text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white"
+            >
+              {video.titleEn}
+            </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => toggleFavoriteVideo(video.id)}
-            aria-label={isFav ? 'Bỏ lưu video' : 'Lưu video'}
-            className={`shrink-0 min-h-[40px] min-w-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-1.5 text-xs font-bold active:scale-95 transition ${
-              isFav
-                ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
-                : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-500'
-            }`}
-          >
-            <Star className={`h-4 w-4 ${isFav ? 'fill-amber-500 text-amber-500' : ''}`} />
-            <span className="hidden sm:inline">{isFav ? 'Đã lưu' : 'Lưu video'}</span>
-          </button>
-        </div>
+          {/* Center on Desktop (Row 2 on Mobile): 4 Practice Mode Tabs */}
+          <div className="order-3 lg:order-2 w-full lg:w-auto flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800/80 shrink-0">
+            {MODE_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const active = activeMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveMode(tab.id)}
+                  className={`shrink-0 h-9 inline-flex items-center gap-1.5 rounded-xl px-2.5 xl:px-3 text-xs font-extrabold transition active:scale-95 ${
+                    active
+                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
+                      : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/85 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{tab.label}</span>
+                  {tab.id === 'quiz' && quizItems.length > 0 && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-black leading-none ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300'
+                      }`}
+                    >
+                      {quizItems.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-        {/* 4 Practice Mode Tabs (single-row horizontal scroll on Mobile) */}
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 -mx-0.5 px-0.5">
-          {MODE_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const active = activeMode === tab.id;
-            return (
+          {/* Right: Sync & Shortcuts Settings Popover + Favorite Toggle */}
+          <div className="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+            <div ref={settingsPopoverRef} className="relative">
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setActiveMode(tab.id)}
-                className={`shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-xl px-3 sm:px-3.5 py-2 text-xs font-extrabold transition active:scale-95 ${
-                  active
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                    : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/85 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                onClick={() => setSettingsOpen((open) => !open)}
+                title="Cài đặt Sync âm thanh & Phím tắt"
+                aria-label="Cài đặt Sync âm thanh và phím tắt"
+                aria-expanded={settingsOpen}
+                className={`relative h-9 w-9 inline-flex items-center justify-center rounded-xl border transition active:scale-95 ${
+                  settingsOpen
+                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-200'
+                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
-                {tab.label}
-                {tab.id === 'quiz' && quizItems.length > 0 && (
+                <SlidersHorizontal className="h-4 w-4" />
+                {syncOffset !== 0 && (
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-black ${
-                      active ? 'bg-white/20 text-white' : 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300'
-                    }`}
-                  >
-                    {quizItems.length}
-                  </span>
+                    aria-hidden="true"
+                    className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white dark:ring-[#111827]"
+                  />
                 )}
               </button>
-            );
-          })}
+
+              {settingsOpen && (
+                <div className="absolute right-0 top-full mt-2 z-40 w-72 sm:w-80 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] p-3.5 shadow-2xl space-y-3">
+                  {/* Video metadata line */}
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                      Cài đặt phát &amp; Phím tắt
+                    </span>
+                    <span className="truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      {video.channel} · {video.wpm} WPM
+                    </span>
+                  </div>
+
+                  {/* Sync Offset Adjust */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <span className="inline-flex items-center gap-1.5">
+                        <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-500" />
+                        Đồng bộ âm thanh (Sync)
+                      </span>
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        {syncOffset > 0 ? `+${syncOffset.toFixed(1)}s` : `${syncOffset.toFixed(1)}s`}
+                      </span>
+                    </div>
+                    <div
+                      role="group"
+                      aria-label="Tinh chỉnh đồng bộ âm thanh"
+                      className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 p-1"
+                    >
+                      {SYNC_OFFSET_OPTIONS.map((opt) => {
+                        const active = syncOffset === opt;
+                        const label = opt > 0 ? `+${opt.toFixed(1)}s` : `${opt.toFixed(1)}s`;
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => handleChangeSyncOffset(opt)}
+                            aria-pressed={active}
+                            className={`h-8 rounded-lg font-mono text-xs font-bold transition ${
+                              active
+                                ? opt === 0
+                                  ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 shadow-sm'
+                                  : 'bg-amber-500 text-white shadow-sm'
+                                : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                      Tự động lưu cho riêng video này nếu phụ đề hơi lệch nhịp.
+                    </p>
+                  </div>
+
+                  {/* Keyboard Shortcuts */}
+                  <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <Keyboard className="h-3.5 w-3.5 text-indigo-500" />
+                      Phím tắt nhanh
+                    </div>
+                    <div className="space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                      <div className="flex items-center justify-between">
+                        <span>Nghe lại câu hiện tại</span>
+                        <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                          Ctrl
+                        </kbd>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Phát / Tạm dừng video</span>
+                        <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                          Space
+                        </kbd>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Chuyển câu trước / câu tiếp</span>
+                        <span className="inline-flex items-center gap-1">
+                          <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                            ←
+                          </kbd>
+                          <kbd className="rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                            →
+                          </kbd>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => toggleFavoriteVideo(video.id)}
+              title={isFav ? 'Bỏ lưu video' : 'Lưu video'}
+              aria-label={isFav ? 'Bỏ lưu video' : 'Lưu video'}
+              className={`shrink-0 h-9 min-w-[36px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold active:scale-95 transition ${
+                isFav
+                  ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-500'
+              }`}
+            >
+              <Star className={`h-4 w-4 ${isFav ? 'fill-amber-500 text-amber-500' : ''}`} />
+              <span className="hidden xl:inline">{isFav ? 'Đã lưu' : 'Lưu video'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ================= 2-COLUMN WORKSPACE (Smart Sticky Video Left, Interactive Panel Right) ================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-5 items-start">
-        {/* LEFT COLUMN: On Mobile Dictation, player stays non-sticky so virtual keyboard never gets blocked; on Subtitles/Shadowing/Quiz & Desktop, stays cleanly sticky */}
+      {/* ================= 2-COLUMN WORKSPACE (Balanced 7/5 Desktop Split: Video Left, Interactive Panel Right) ================= */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-start">
+        {/* LEFT COLUMN (7/12): Wide 16:9 YouTube Player + Slim Progress Bar */}
         <div
-          className={`lg:col-span-5 ${
+          className={`lg:col-span-7 ${
             activeMode === 'dictation' ? 'lg:sticky lg:top-20' : 'sticky top-14 md:top-16 lg:top-20 z-20'
-          } space-y-3`}
+          } space-y-2.5`}
         >
           <YouTubePlayerBox
             ref={playerRef}
@@ -1090,15 +1262,12 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
             onPlayingChange={setPlayerIsPlaying}
             showSubVi={activeMode !== 'quiz' ? activeViVisible : undefined}
             onToggleSubVi={activeMode !== 'quiz' ? handleToggleActiveVi : undefined}
-            sentenceLabel={
-              activeMode === 'quiz'
-                ? `Quiz ${quizIndex + 1}/${quizItems.length}`
-                : `Câu ${sentenceIdx + 1}/${sentences.length}`
-            }
+            sentenceLabel={playerStatusBadge}
+            syncOffset={syncOffset}
           />
 
           {/* Compact Progress Bar */}
-          <div className="hidden sm:block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-4 py-3 space-y-1.5 shadow-card">
+          <div className="hidden sm:block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3.5 py-2.5 space-y-1.5 shadow-card">
             <div className="flex items-center justify-between text-xs font-bold">
               {activeMode === 'quiz' ? (
                 <>
@@ -1121,7 +1290,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                 </>
               )}
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 transition-all duration-300"
                 style={{ width: `${activeMode === 'quiz' ? quizStats.quizPct : progressPct}%` }}
@@ -1130,8 +1299,8 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
           </div>
         </div>
 
-        {/* RIGHT COLUMN: ACTIVE PRACTICE MODE */}
-        <div className="lg:col-span-7 min-w-0 space-y-4">
+        {/* RIGHT COLUMN (5/12): ACTIVE PRACTICE MODE */}
+        <div className="lg:col-span-5 min-w-0 space-y-3.5">
           {/* ================= MODE 1: DICTATION ================= */}
           {activeMode === 'dictation' && currentSentence && (
             <div className="space-y-3.5 sm:space-y-4">
@@ -1808,7 +1977,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                             Không có câu hỏi nào trong mục này.
                           </p>
                         ) : (
-                          <div className="max-h-52 overflow-y-auto pr-1 grid grid-cols-6 sm:grid-cols-9 md:grid-cols-11 gap-1.5">
+                          <div className="max-h-52 overflow-y-auto pr-1 grid grid-cols-6 sm:grid-cols-8 xl:grid-cols-9 gap-1.5">
                             {filteredQuizIndices.map((idx) => {
                               const q = quizItems[idx];
                               const ans = quizAnswers[q.id];

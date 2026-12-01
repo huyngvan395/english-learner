@@ -4,14 +4,11 @@ import {
   Pause,
   Play,
   Repeat,
-  RotateCcw,
   SkipBack,
   SkipForward,
-  SlidersHorizontal,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { formatVideoDuration } from '../../utils/videoLoader';
 
 declare global {
   interface Window {
@@ -117,14 +114,15 @@ interface YouTubePlayerBoxProps {
   sentenceLabel?: string;
   showSubVi?: boolean;
   onToggleSubVi?: () => void;
+  syncOffset?: number;
 }
 
-const PLAYBACK_RATES = [0.75, 0.8, 1, 1.2];
-const SYNC_OFFSET_OPTIONS = [-0.5, 0, 0.5] as const;
+const PLAYBACK_RATES = [0.75, 1, 1.2] as const;
+export const SYNC_OFFSET_OPTIONS = [-0.5, 0, 0.5] as const;
 
-function readSavedSyncOffset(storageKey: string): number {
+export function readSavedVideoSyncOffset(videoKey: string): number {
   try {
-    const raw = window.localStorage.getItem(storageKey);
+    const raw = window.localStorage.getItem(`tmh_video_sync_offset_${videoKey}`);
     if (raw === null) return 0;
     const parsed = Number(raw);
     if (SYNC_OFFSET_OPTIONS.includes(parsed as (typeof SYNC_OFFSET_OPTIONS)[number])) {
@@ -134,6 +132,25 @@ function readSavedSyncOffset(storageKey: string): number {
     // Ignore storage access errors
   }
   return 0;
+}
+
+export function saveVideoSyncOffset(videoKey: string, nextVal: number): void {
+  try {
+    window.localStorage.setItem(`tmh_video_sync_offset_${videoKey}`, String(nextVal));
+  } catch {
+    // Ignore storage quota / private mode
+  }
+}
+
+function formatPaddedTime(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(Number.isFinite(totalSeconds) ? totalSeconds : 0));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  const mm = String(mins).padStart(2, '0');
+  const ss = String(secs).padStart(2, '0');
+  if (hrs > 0) return `${hrs}:${mm}:${ss}`;
+  return `${mm}:${ss}`;
 }
 
 /**
@@ -204,39 +221,54 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
       sentenceLabel,
       showSubVi,
       onToggleSubVi,
+      syncOffset: controlledSyncOffset,
     },
     ref
   ) => {
     const mountRef = useRef<HTMLDivElement | null>(null);
     const playerRef = useRef<YTPlayerInstance | null>(null);
+    const volumePopoverRef = useRef<HTMLDivElement | null>(null);
     const loopTimerRef = useRef<number | null>(null);
     const seekGuardRef = useRef<{ target: number; armedAt: number; settled: boolean } | null>(null);
     const activeWindowRef = useRef<{ playStart: number; hardEnd: number | null } | null>(null);
     const lastUiEmitRef = useRef<number>(0);
 
-    const syncStorageKey = `tmh_video_sync_offset_${videoId || youtubeId}`;
-    const [syncOffset, setSyncOffset] = useState<number>(() => readSavedSyncOffset(syncStorageKey));
+    const videoSyncKey = videoId || youtubeId;
+    const [internalSyncOffset, setInternalSyncOffset] = useState<number>(() =>
+      readSavedVideoSyncOffset(videoSyncKey)
+    );
+    const syncOffset =
+      controlledSyncOffset !== undefined ? controlledSyncOffset : internalSyncOffset;
     const [playerReady, setPlayerReady] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [currentTime, setCurrentTime] = useState(0);
     const [totalDuration, setTotalDuration] = useState(durationSec);
-    const [rate, setRate] = useState(1);
+    const [rate, setRate] = useState<number>(1);
     const [volume, setVolume] = useState(100);
     const [muted, setMuted] = useState(false);
+    const [volumePinned, setVolumePinned] = useState(false);
+    const [volumeHovered, setVolumeHovered] = useState(false);
+    const volumeOpen = volumePinned || volumeHovered;
 
-    // Reload saved per-video sync offset when switching videos
+    // Reload saved per-video sync offset when uncontrolled & switching videos
     useEffect(() => {
-      setSyncOffset(readSavedSyncOffset(syncStorageKey));
-    }, [syncStorageKey]);
-
-    const handleChangeSyncOffset = (nextVal: number) => {
-      setSyncOffset(nextVal);
-      try {
-        window.localStorage.setItem(syncStorageKey, String(nextVal));
-      } catch {
-        // Ignore storage quota / private mode
+      if (controlledSyncOffset === undefined) {
+        setInternalSyncOffset(readSavedVideoSyncOffset(videoSyncKey));
       }
-    };
+    }, [videoSyncKey, controlledSyncOffset]);
+
+    // Dismiss volume popover on outside click
+    useEffect(() => {
+      if (!volumeOpen) return;
+      const handleOutside = (e: MouseEvent) => {
+        if (volumePopoverRef.current && !volumePopoverRef.current.contains(e.target as Node)) {
+          setVolumePinned(false);
+          setVolumeHovered(false);
+        }
+      };
+      document.addEventListener('mousedown', handleOutside);
+      return () => document.removeEventListener('mousedown', handleOutside);
+    }, [volumeOpen]);
 
     // Sync playing status to parent (used by slim mobile mini-bar in Dictation mode)
     useEffect(() => {
@@ -651,11 +683,11 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
     const safeMax = Math.max(1, totalDuration || durationSec || 1);
 
     return (
-      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-card overflow-hidden">
-        {/* 16:9 Responsive YouTube IFrame Embed (Pointer-locked + Transparent Play/Pause Overlay) */}
+      <div className="p-2.5 sm:p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#111827] shadow-card">
+        {/* 16:9 Responsive YouTube IFrame Embed (Pointer-locked + Clean Corner Status Badges) */}
         <div
           data-preserve-dark="true"
-          className="relative w-full aspect-video bg-black overflow-hidden select-none"
+          className="relative aspect-video w-full rounded-xl overflow-hidden bg-black select-none"
         >
           <div
             ref={mountRef}
@@ -673,7 +705,7 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
               }`}
             >
               {!isPlaying && (
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/30 shadow-md hover:bg-black/60 hover:scale-105 active:scale-95 transition">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/50 text-white ring-1 ring-white/30 shadow-md hover:bg-black/65 hover:scale-105 active:scale-95 transition">
                   <Play className="h-5 w-5 ml-0.5 fill-white text-white" />
                 </span>
               )}
@@ -683,12 +715,149 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
               Đang kết nối trình phát YouTube...
             </div>
           )}
+
+          {/* Bottom-left compact duration overlay */}
+          <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-20 rounded-md bg-black/65 px-2 py-0.5 font-mono text-[11px] sm:text-xs font-semibold text-white backdrop-blur-sm">
+            {formatPaddedTime(currentTime)} / {formatPaddedTime(safeMax)}
+          </div>
+
+          {/* Top-right compact mode/progress badge */}
+          {sentenceLabel && (
+            <div className="pointer-events-none absolute top-2.5 right-2.5 z-20 max-w-[65%] truncate rounded-md bg-black/65 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-white ring-1 ring-white/15 backdrop-blur-sm">
+              {sentenceLabel}
+            </div>
+          )}
         </div>
 
-        {/* Custom Controls Deck (Compact & Thumb-Friendly on Mobile 360px-430px) */}
-        <div className="p-2.5 sm:p-4 space-y-2 sm:space-y-3 bg-slate-50/90 dark:bg-[#0F172A]/95 border-t border-slate-200 dark:border-slate-800">
-          {/* Scrubber + Timestamps */}
-          <div className="space-y-1">
+        {/* Unified Single-Row Compact Control Bar */}
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 pt-2.5 sm:pt-3">
+          {/* Left Cluster: Prev, Volume Popover, Prominent Circular Play/Pause, Loop, Next */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button
+              type="button"
+              disabled={!canPrev}
+              onClick={onPrevSentence}
+              title="Câu trước (←)"
+              aria-label="Câu trước"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
+            >
+              <SkipBack className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </button>
+
+            {/* Volume Icon with Compact Popover Slider */}
+            <div
+              ref={volumePopoverRef}
+              className="relative"
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+                  setVolumeHovered(true);
+                }
+              }}
+              onMouseLeave={() => {
+                if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+                  setVolumeHovered(false);
+                }
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setVolumePinned((pinned) => !pinned)}
+                title="Âm lượng video"
+                aria-label="Điều chỉnh âm lượng video"
+                aria-expanded={volumeOpen}
+                className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition active:scale-95 ${
+                  muted || volume === 0
+                    ? 'border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                    : volumeOpen
+                    ? 'border-indigo-400 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200'
+                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }`}
+              >
+                {muted || volume === 0 ? (
+                  <VolumeX className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                ) : (
+                  <Volume2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                )}
+              </button>
+
+              {volumeOpen && (
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 pb-2 z-30">
+                  <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2.5 py-2 shadow-xl">
+                    <button
+                      type="button"
+                      onClick={() => setMuted((m) => !m)}
+                      title={muted ? 'Bật tiếng' : 'Tắt tiếng'}
+                      aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}
+                      className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition"
+                    >
+                      {muted || volume === 0 ? (
+                        <VolumeX className="h-4 w-4 text-rose-500" />
+                      ) : (
+                        <Volume2 className="h-4 w-4" />
+                      )}
+                    </button>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={5}
+                      value={muted ? 0 : volume}
+                      onChange={(e) => {
+                        const next = Number(e.target.value);
+                        setVolume(next);
+                        if (next > 0 && muted) setMuted(false);
+                      }}
+                      aria-label="Thanh trượt âm lượng"
+                      className="w-24 h-1.5 accent-indigo-600 dark:accent-indigo-400 cursor-pointer"
+                    />
+                    <span className="w-8 text-right font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                      {muted ? 0 : volume}%
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Prominent Circular Play / Pause */}
+            <button
+              type="button"
+              onClick={handleTogglePlayClick}
+              title="Phát / Tạm dừng (Space)"
+              aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow hover:brightness-110 transition active:scale-95"
+            >
+              {isPlaying ? <Pause className="h-4 w-4 sm:h-5 sm:w-5" /> : <Play className="h-4 w-4 sm:h-5 sm:w-5 ml-0.5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleLoop}
+              title="Lặp lại câu hiện tại"
+              aria-label="Bật hoặc tắt lặp câu hiện tại"
+              aria-pressed={loopSegment}
+              className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border transition active:scale-95 ${
+                loopSegment
+                  ? 'border-amber-400 bg-amber-100 text-amber-800 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+              }`}
+            >
+              <Repeat className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </button>
+
+            <button
+              type="button"
+              disabled={!canNext}
+              onClick={onNextSentence}
+              title="Câu tiếp (→)"
+              aria-label="Câu tiếp"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
+            >
+              <SkipForward className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </button>
+          </div>
+
+          {/* Middle Flex-1 Progress Scrubber */}
+          <div className="order-first w-full sm:order-none sm:w-auto sm:flex-1 min-w-[72px] flex items-center">
             <input
               type="range"
               min={0}
@@ -697,196 +866,49 @@ export const YouTubePlayerBox = React.forwardRef<YouTubePlayerHandle, YouTubePla
               value={Math.min(safeMax, currentTime)}
               onChange={(e) => handleScrub(Number(e.target.value))}
               aria-label="Thanh tiến trình video"
-              className="w-full h-1.5 accent-indigo-600 dark:accent-indigo-400 cursor-pointer rounded-lg bg-slate-300 dark:bg-slate-700"
+              className="w-full h-1.5 accent-indigo-600 dark:accent-indigo-400 cursor-pointer rounded-full bg-slate-200 dark:bg-slate-700"
             />
-            <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
-              <span>{formatVideoDuration(currentTime)}</span>
-              {sentenceLabel && (
-                <span className="font-sans font-bold text-indigo-600 dark:text-indigo-300 truncate px-2">
-                  {sentenceLabel}
-                </span>
-              )}
-              <span>{formatVideoDuration(safeMax)}</span>
-            </div>
           </div>
 
-          {/* Primary Transport Buttons + Speed / Volume / EN-VI Toggle */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
-            {/* Row 1 on Mobile: 5 Core Thumb-Friendly Transport Buttons */}
-            <div className="grid grid-cols-5 sm:flex items-center gap-1.5">
+          {/* Right Cluster: Optional Compact VI Toggle + Compact Speed Pills (0.75x / 1x / 1.2x) */}
+          <div className="ml-auto sm:ml-0 flex items-center gap-1.5 shrink-0">
+            {onToggleSubVi && (
               <button
                 type="button"
-                disabled={!canPrev}
-                onClick={onPrevSentence}
-                title="Câu trước (←)"
-                aria-label="Câu trước"
-                className="flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
-              >
-                <SkipBack className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onReplaySentence}
-                title="Nghe lại câu hiện tại (Ctrl)"
-                aria-label="Nghe lại câu hiện tại"
-                className="flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-indigo-600 dark:text-cyan-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition active:scale-95"
-              >
-                <RotateCcw className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleTogglePlayClick}
-                title="Phát / Dừng (Space)"
-                aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
-                className="flex min-h-[42px] sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow hover:brightness-110 transition active:scale-95"
-              >
-                {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
-              </button>
-
-              <button
-                type="button"
-                onClick={onToggleLoop}
-                title="Lặp 1 câu"
-                aria-label="Bật hoặc tắt lặp câu hiện tại"
-                aria-pressed={loopSegment}
-                className={`flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition active:scale-95 ${
-                  loopSegment
-                    ? 'border-amber-400 bg-amber-100 text-amber-800 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300'
-                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                onClick={onToggleSubVi}
+                title={showSubVi ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}
+                aria-pressed={Boolean(showSubVi)}
+                className={`h-8 inline-flex items-center gap-1 rounded-xl border px-2 text-[11px] font-extrabold transition active:scale-95 ${
+                  showSubVi
+                    ? 'border-cyan-400 bg-cyan-50 text-cyan-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-200'
+                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <Repeat className="h-4 w-4" />
+                <Languages className="h-3.5 w-3.5" />
+                <span>VI</span>
               </button>
+            )}
 
-              <button
-                type="button"
-                disabled={!canNext}
-                onClick={onNextSentence}
-                title="Câu sau (→)"
-                aria-label="Câu sau"
-                className="flex min-h-[40px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-35 transition active:scale-95"
-              >
-                <SkipForward className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Row 2 on Mobile: Volume + EN/VI Toggle + Speed Switcher */}
-            <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2">
-              <div className="flex items-center gap-1.5">
-                <div className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-2.5 py-1">
-                  <button
-                    type="button"
-                    onClick={() => setMuted((m) => !m)}
-                    title={muted ? 'Bật âm thanh video' : 'Tắt tiếng video'}
-                    aria-label={muted ? 'Bật âm thanh video' : 'Tắt tiếng video'}
-                    className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition"
-                  >
-                    {muted || volume === 0 ? (
-                      <VolumeX className="h-4 w-4 text-rose-500" />
-                    ) : (
-                      <Volume2 className="h-4 w-4" />
-                    )}
-                  </button>
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    step={5}
-                    value={muted ? 0 : volume}
-                    onChange={(e) => {
-                      const next = Number(e.target.value);
-                      setVolume(next);
-                      if (next > 0 && muted) setMuted(false);
-                    }}
-                    aria-label="Âm lượng video"
-                    className="hidden sm:block w-14 h-1 accent-indigo-600 dark:accent-indigo-400 cursor-pointer"
-                  />
-                </div>
-
-                {onToggleSubVi && (
-                  <button
-                    type="button"
-                    onClick={onToggleSubVi}
-                    title={showSubVi ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}
-                    aria-pressed={Boolean(showSubVi)}
-                    className={`min-h-[36px] inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold transition active:scale-95 ${
-                      showSubVi
-                        ? 'border-cyan-400 bg-cyan-50 text-cyan-800 dark:border-cyan-400/50 dark:bg-cyan-500/20 dark:text-cyan-200'
-                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    <Languages className="h-3.5 w-3.5" />
-                    <span>VI</span>
-                  </button>
-                )}
-              </div>
-
-              <div className="flex items-center rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-0.5">
-                {PLAYBACK_RATES.map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setRate(r)}
-                    className={`min-h-[32px] px-2 py-1 rounded-lg text-[11px] font-bold transition ${
-                      rate === r
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    {r}x
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Sync Offset Quick Adjust (-0.5s / 0.0s / +0.5s) + Desktop Keyboard Shortcut Hint */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <div
-              className="inline-flex items-center gap-1.5"
-              title="Tinh chỉnh độ trễ âm thanh / phụ đề cho riêng video này (tự động lưu)"
+              role="group"
+              aria-label="Tốc độ phát"
+              className="flex items-center rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/90 dark:bg-slate-800/90 p-0.5"
             >
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                <SlidersHorizontal className="h-3 w-3" />
-                <span>Sync:</span>
-              </span>
-              <div
-                role="group"
-                aria-label="Tinh chỉnh đồng bộ âm thanh"
-                className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-0.5"
-              >
-                {SYNC_OFFSET_OPTIONS.map((opt) => {
-                  const active = syncOffset === opt;
-                  const label = opt > 0 ? `+${opt.toFixed(1)}s` : `${opt.toFixed(1)}s`;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => handleChangeSyncOffset(opt)}
-                      aria-pressed={active}
-                      className={`min-h-[26px] px-2 py-0.5 rounded-md font-mono text-[10px] font-bold transition ${
-                        active
-                          ? opt === 0
-                            ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 shadow-sm'
-                            : 'bg-amber-500 text-white shadow-sm'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
+              {PLAYBACK_RATES.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRate(r)}
+                  className={`h-7 px-2 rounded-lg text-[11px] font-bold transition ${
+                    rate === r
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {r}x
+                </button>
+              ))}
             </div>
-
-            <p className="hidden md:block text-[11px] text-slate-500 dark:text-slate-400">
-              Phím tắt: <kbd className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">Ctrl</kbd> nghe lại câu ·{' '}
-              <kbd className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">Space</kbd> phát/dừng ·{' '}
-              <kbd className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">←</kbd>{' '}
-              <kbd className="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">→</kbd> chuyển câu
-            </p>
           </div>
         </div>
       </div>
