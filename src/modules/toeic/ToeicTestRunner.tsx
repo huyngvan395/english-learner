@@ -8,8 +8,12 @@ import {
   ChevronRight,
   Clock,
   Filter,
+  Headphones,
   ListChecks,
+  Pause,
+  Play,
   RotateCcw,
+  RotateCw,
   Send,
   Trophy,
   X,
@@ -21,7 +25,13 @@ import {
   ToeicTestData,
 } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { getToeicLevelBadge, scaleSectionScore, TOEIC_PART_LABELS } from '../../utils/toeicScore';
+import {
+  getToeicFormatLabel,
+  getToeicLevelBadge,
+  resolveToeicExamFormat,
+  scaleSectionScore,
+  TOEIC_PART_LABELS,
+} from '../../utils/toeicScore';
 import { playSuccess } from '../../lib/soundEffects';
 import {
   Part1QuestionBlock,
@@ -98,6 +108,174 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'correct'>('all');
   const [showPalette, setShowPalette] = useState(false);
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
+
+  // Full-test single MP3 player state (used for ETS 2016–2018 & any test with fullAudioUrl)
+  const fullAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [fullAudioPlaying, setFullAudioPlaying] = useState(false);
+  const [fullAudioTime, setFullAudioTime] = useState(0);
+  const [fullAudioDuration, setFullAudioDuration] = useState(0);
+  const [fullAudioRate, setFullAudioRate] = useState(1);
+  const [activeAudioSegment, setActiveAudioSegment] = useState<{
+    id: string;
+    start: number;
+    end: number;
+    label: string;
+  } | null>(null);
+  const activeAudioSegmentRef = useRef<{
+    id: string;
+    start: number;
+    end: number;
+    label: string;
+  } | null>(null);
+  activeAudioSegmentRef.current = activeAudioSegment;
+
+  const selectedListeningParts = useMemo(
+    () => orderedParts.filter((p): p is 1 | 2 | 3 | 4 => p <= 4),
+    [orderedParts]
+  );
+  const isPartPracticeMode = config.mode === 'custom' || selectedListeningParts.length < 4;
+
+  const getPartAudioRange = useCallback(
+    (part: ToeicPartNumber) => {
+      if (!test.partAudioRanges || part > 4) return null;
+      const map = test.partAudioRanges as Record<string | number, { start: number; end: number } | undefined>;
+      const r = map[part] || map[String(part)];
+      if (!r || typeof r.start !== 'number' || typeof r.end !== 'number' || r.end <= r.start) {
+        return null;
+      }
+      return r;
+    },
+    [test.partAudioRanges]
+  );
+
+  const seekAndPlayFullAudio = useCallback(
+    (start: number, segment: { id: string; start: number; end: number; label: string } | null) => {
+      const el = fullAudioRef.current;
+      if (!el) return;
+      setActiveAudioSegment(segment);
+      activeAudioSegmentRef.current = segment;
+      const targetTime = Math.max(0, start);
+      const startPlayback = () => {
+        try {
+          el.currentTime = targetTime;
+          setFullAudioTime(targetTime);
+          el.playbackRate = fullAudioRate;
+          el.play()
+            .then(() => setFullAudioPlaying(true))
+            .catch(() => setFullAudioPlaying(false));
+        } catch {
+          setFullAudioPlaying(false);
+        }
+      };
+
+      if (el.readyState >= 1) {
+        startPlayback();
+      } else {
+        const onMeta = () => {
+          el.removeEventListener('loadedmetadata', onMeta);
+          startPlayback();
+        };
+        el.addEventListener('loadedmetadata', onMeta);
+        el.load();
+      }
+    },
+    [fullAudioRate]
+  );
+
+  const handlePlayAudioSegment = useCallback(
+    (start: number, end: number, segmentId: string, label: string) => {
+      const el = fullAudioRef.current;
+      if (!el) return;
+      if (fullAudioPlaying && activeAudioSegmentRef.current?.id === segmentId) {
+        el.pause();
+        setFullAudioPlaying(false);
+        return;
+      }
+      seekAndPlayFullAudio(start, { id: segmentId, start, end, label });
+    },
+    [fullAudioPlaying, seekAndPlayFullAudio]
+  );
+
+  const handleJumpAudioToPart = useCallback(
+    (part: 1 | 2 | 3 | 4) => {
+      setActivePart(part);
+      const range = getPartAudioRange(part);
+      if (!range) return;
+      const shouldAutoStop = isPartPracticeMode;
+      seekAndPlayFullAudio(
+        range.start,
+        shouldAutoStop ? { id: `part-${part}`, start: range.start, end: range.end, label: `Part ${part}` } : null
+      );
+    },
+    [getPartAudioRange, isPartPracticeMode, seekAndPlayFullAudio]
+  );
+
+  const examFormat = useMemo(
+    () =>
+      resolveToeicExamFormat({
+        examFormat: test.examFormat,
+        year: test.year,
+        partCounts: {
+          1: test.parts.part1.length,
+          2: test.parts.part2.length,
+          3: test.parts.part3.reduce((s, x) => s + x.questions.length, 0),
+          4: test.parts.part4.reduce((s, x) => s + x.questions.length, 0),
+          5: test.parts.part5.length,
+          6: test.parts.part6.reduce((s, x) => s + x.questions.length, 0),
+          7: test.parts.part7.reduce((s, x) => s + x.questions.length, 0),
+        },
+      }),
+    [test]
+  );
+
+  const handleToggleFullAudio = () => {
+    const el = fullAudioRef.current;
+    if (!el) return;
+    if (fullAudioPlaying) {
+      el.pause();
+      setFullAudioPlaying(false);
+      return;
+    }
+
+    // In Part practice mode, automatically jump to active Part's start & auto-stop at its end
+    if (isPartPracticeMode && activePart <= 4) {
+      const partRange = getPartAudioRange(activePart);
+      if (partRange) {
+        const cur = el.currentTime || 0;
+        const outsidePart = cur < partRange.start - 0.4 || cur >= partRange.end - 0.3;
+        const seg = {
+          id: `part-${activePart}`,
+          start: partRange.start,
+          end: partRange.end,
+          label: `Part ${activePart}`,
+        };
+        if (outsidePart || activeAudioSegmentRef.current?.id !== seg.id) {
+          seekAndPlayFullAudio(outsidePart ? partRange.start : cur, seg);
+          return;
+        }
+      }
+    }
+
+    el.playbackRate = fullAudioRate;
+    el.play()
+      .then(() => setFullAudioPlaying(true))
+      .catch(() => setFullAudioPlaying(false));
+  };
+
+  const handleStepFullAudio = (deltaSec: number) => {
+    const el = fullAudioRef.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(el.duration || 0, el.currentTime + deltaSec));
+    el.currentTime = next;
+    setFullAudioTime(next);
+  };
+
+  const handleChangeFullAudioRate = (nextRate: number) => {
+    setFullAudioRate(nextRate);
+    if (fullAudioRef.current) {
+      fullAudioRef.current.playbackRate = nextRate;
+    }
+  };
 
   // Lock background scroll while mobile Question Palette Bottom Sheet is open
   useEffect(() => {
@@ -391,6 +569,15 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-extrabold text-indigo-300 uppercase">
                   {config.mode === 'full' ? 'Full Test' : config.mode === 'mini' ? 'Mini Test (50%)' : 'Chọn Part'}
                 </span>
+                <span
+                  className={`rounded border px-2 py-0.5 text-[10px] font-extrabold ${
+                    examFormat === 'old'
+                      ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+                      : 'bg-sky-500/15 text-sky-300 border-sky-400/35'
+                  }`}
+                >
+                  {getToeicFormatLabel(examFormat)}
+                </span>
                 <span className="text-[11px] font-semibold text-slate-400">
                   {answeredCount}/{flatItems.length} câu đã làm
                 </span>
@@ -471,6 +658,163 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
             );
           })}
         </div>
+
+        {/* Full-Test Listening MP3 Bar (kept mounted across Parts 1-4 for continuous / segmented playback) */}
+        {test.fullAudioUrl && (
+          <div className={activePart <= 4 ? 'pt-2 border-t border-slate-800/80 space-y-2' : 'hidden'}>
+            <audio
+              ref={fullAudioRef}
+              src={test.fullAudioUrl}
+              preload="metadata"
+              onLoadedMetadata={(e) => {
+                setFullAudioDuration(e.currentTarget.duration || 0);
+                e.currentTarget.playbackRate = fullAudioRate;
+              }}
+              onTimeUpdate={(e) => {
+                const now = e.currentTarget.currentTime || 0;
+                setFullAudioTime(now);
+                const seg = activeAudioSegmentRef.current;
+                if (seg && now >= seg.end) {
+                  e.currentTarget.pause();
+                  setFullAudioPlaying(false);
+                }
+              }}
+              onEnded={() => setFullAudioPlaying(false)}
+            />
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 rounded-xl border border-indigo-500/30 bg-slate-900/90 px-3 py-2">
+              <div className="flex items-center gap-1.5 shrink-0">
+                <Headphones className="h-4 w-4 text-cyan-400 hidden sm:block" />
+                <button
+                  type="button"
+                  onClick={() => handleStepFullAudio(-10)}
+                  title="Tua lại 10 giây"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleToggleFullAudio}
+                  aria-label={fullAudioPlaying ? 'Tạm dừng Audio Listening' : 'Phát Audio Listening'}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow hover:brightness-110 transition"
+                >
+                  {fullAudioPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepFullAudio(10)}
+                  title="Tua tới 10 giây"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+                >
+                  <RotateCw className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <div className="flex-1 min-w-[120px] flex items-center gap-2">
+                <span className="font-mono text-[11px] font-bold text-slate-300 shrink-0">
+                  {formatTime(Math.floor(fullAudioTime))}
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={Math.max(1, fullAudioDuration)}
+                  step={0.5}
+                  value={Math.min(Math.max(1, fullAudioDuration), fullAudioTime)}
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    setFullAudioTime(next);
+                    if (fullAudioRef.current) fullAudioRef.current.currentTime = next;
+                    if (activeAudioSegmentRef.current && (next < activeAudioSegmentRef.current.start || next > activeAudioSegmentRef.current.end)) {
+                      setActiveAudioSegment(null);
+                    }
+                  }}
+                  aria-label="Thanh tiến trình audio Listening toàn bài"
+                  className="w-full h-1.5 accent-indigo-400 cursor-pointer rounded-full bg-slate-700"
+                />
+                <span className="font-mono text-[11px] font-bold text-slate-400 shrink-0">
+                  {formatTime(Math.floor(fullAudioDuration))}
+                </span>
+              </div>
+
+              <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950/70 p-0.5 shrink-0">
+                {[0.8, 1, 1.2].map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => handleChangeFullAudioRate(r)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-bold transition ${
+                      fullAudioRate === r
+                        ? 'bg-indigo-600 text-white'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {r}x
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Part Audio Jump Pills & Active Segment Badge */}
+            {(test.partAudioRanges || activeAudioSegment) && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {selectedListeningParts.length > 1 &&
+                    selectedListeningParts.map((lp) => {
+                      const pr = getPartAudioRange(lp);
+                      if (!pr) return null;
+                      const isCur = activePart === lp;
+                      return (
+                        <button
+                          key={lp}
+                          type="button"
+                          onClick={() => handleJumpAudioToPart(lp)}
+                          title={`Nhảy audio tới Part ${lp} (${formatTime(Math.floor(pr.start))}–${formatTime(Math.floor(pr.end))})`}
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold transition ${
+                            isCur
+                              ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200'
+                              : 'border-slate-700 bg-slate-800/80 text-slate-300 hover:border-indigo-400 hover:text-white'
+                          }`}
+                        >
+                          <span>Part {lp}</span>
+                          <span className="font-mono text-[10px] opacity-80">
+                            {formatTime(Math.floor(pr.start))}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  {selectedListeningParts.length === 1 && (() => {
+                    const pr = getPartAudioRange(selectedListeningParts[0]);
+                    if (!pr) return null;
+                    return (
+                      <span className="text-[11px] font-semibold text-cyan-300">
+                        Chế độ luyện Part {selectedListeningParts[0]}: tự phát từ{' '}
+                        <b className="font-mono">{formatTime(Math.floor(pr.start))}</b> → dừng tại{' '}
+                        <b className="font-mono">{formatTime(Math.floor(pr.end))}</b>
+                      </span>
+                    );
+                  })()}
+                </div>
+
+                {activeAudioSegment && (
+                  <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+                    <span>
+                      Đoạn: {activeAudioSegment.label} ({formatTime(Math.floor(activeAudioSegment.start))}–
+                      {formatTime(Math.floor(activeAudioSegment.end))})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveAudioSegment(null)}
+                      title="Phát tự do toàn bài"
+                      className="hover:text-white"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Desktop Collapsible Question Navigator Grid */}
         {showPalette && (
@@ -646,8 +990,26 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="text-lg font-extrabold text-white">{TOEIC_PART_LABELS[activePart].name}</h4>
-            <p className="text-xs text-slate-400">{TOEIC_PART_LABELS[activePart].shortDesc}</p>
+            {(() => {
+              const partItems = flatItems.filter((x) => x.part === activePart);
+              const firstNum = partItems[0]?.num;
+              const lastNum = partItems[partItems.length - 1]?.num;
+              const rangeLabel =
+                partItems.length > 0 && firstNum !== undefined && lastNum !== undefined
+                  ? ` · ${partItems.length} câu (Q${firstNum}–Q${lastNum})`
+                  : '';
+              return (
+                <>
+                  <h4 className="text-lg font-extrabold text-white">
+                    {TOEIC_PART_LABELS[activePart].name}
+                  </h4>
+                  <p className="text-xs text-slate-400">
+                    {TOEIC_PART_LABELS[activePart].shortDesc}
+                    {rangeLabel}
+                  </p>
+                </>
+              );
+            })()}
           </div>
           {orderedParts.indexOf(activePart) < orderedParts.length - 1 && (
             <button
@@ -671,6 +1033,14 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   selected={answers[item.id] as OptionKey | undefined}
                   onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
                   showExplanation={submitted}
+                  onPlayAudioSegment={
+                    test.fullAudioUrl && (submitted || isPartPracticeMode)
+                      ? handlePlayAudioSegment
+                      : undefined
+                  }
+                  activeAudioSegmentId={activeAudioSegment?.id}
+                  isAudioSegmentPlaying={fullAudioPlaying}
+                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
                 />
               </div>
             ))}
@@ -686,6 +1056,14 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   selected={answers[item.id] as Part2OptionKey | undefined}
                   onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
                   showExplanation={submitted}
+                  onPlayAudioSegment={
+                    test.fullAudioUrl && (submitted || isPartPracticeMode)
+                      ? handlePlayAudioSegment
+                      : undefined
+                  }
+                  activeAudioSegmentId={activeAudioSegment?.id}
+                  isAudioSegmentPlaying={fullAudioPlaying}
+                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
                 />
               </div>
             ))}
@@ -701,6 +1079,14 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   answers={answers as Record<string, OptionKey>}
                   onSelect={(qId, opt) => setAnswers((p) => ({ ...p, [qId]: opt }))}
                   showExplanation={submitted}
+                  onPlayAudioSegment={
+                    test.fullAudioUrl && (submitted || isPartPracticeMode)
+                      ? handlePlayAudioSegment
+                      : undefined
+                  }
+                  activeAudioSegmentId={activeAudioSegment?.id}
+                  isAudioSegmentPlaying={fullAudioPlaying}
+                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
                 />
               </div>
             ))}
@@ -716,6 +1102,14 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   answers={answers as Record<string, OptionKey>}
                   onSelect={(qId, opt) => setAnswers((p) => ({ ...p, [qId]: opt }))}
                   showExplanation={submitted}
+                  onPlayAudioSegment={
+                    test.fullAudioUrl && (submitted || isPartPracticeMode)
+                      ? handlePlayAudioSegment
+                      : undefined
+                  }
+                  activeAudioSegmentId={activeAudioSegment?.id}
+                  isAudioSegmentPlaying={fullAudioPlaying}
+                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
                 />
               </div>
             ))}

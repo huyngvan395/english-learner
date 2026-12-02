@@ -321,6 +321,7 @@ export interface ReadingPart7PassageDoc {
     headers: string[];
     rows: { id: string; cells: string[]; viNote?: string }[];
   };
+  imageUrl?: string;
   paragraphs: BilingualParagraph[];
 }
 
@@ -446,6 +447,8 @@ export interface ListeningPart1Question {
   illustrationKey: 'office-laptop' | 'meeting-whiteboard' | 'cafe-patio' | 'warehouse-shelves';
   imageUrl?: string;
   audioUrl?: string;
+  audioStart?: number;
+  audioEnd?: number;
   transcript: TranscriptLine[];
   options: Record<OptionKey, { en: string; vi: string }>;
   correctAnswer: OptionKey;
@@ -467,6 +470,8 @@ export interface ListeningPart2Question {
     | 'Trả lời gián tiếp (Indirect)';
   title: string;
   audioUrl?: string;
+  audioStart?: number;
+  audioEnd?: number;
   questionLine: TranscriptLine;
   options: Record<Part2OptionKey, { en: string; vi: string; speaker: string; voiceGender: 'male' | 'female'; accent: 'en-US' | 'en-GB'; startMs?: number; endMs?: number }>;
   correctAnswer: Part2OptionKey;
@@ -503,6 +508,8 @@ export interface ListeningPart3Set {
   graphic?: ListeningGraphicTable;
   graphicImageUrl?: string;
   audioUrl?: string;
+  audioStart?: number;
+  audioEnd?: number;
   transcript: TranscriptLine[];
   questions: ListeningSubQuestion[];
   keyVocab: ListeningVocabItem[];
@@ -517,6 +524,8 @@ export interface ListeningPart4Set {
   graphic?: ListeningGraphicTable;
   graphicImageUrl?: string;
   audioUrl?: string;
+  audioStart?: number;
+  audioEnd?: number;
   transcript: TranscriptLine[];
   questions: ListeningSubQuestion[];
   keyVocab: ListeningVocabItem[];
@@ -543,11 +552,18 @@ export interface UserProfileStats {
 
 // ================= TOEIC EXAM & 7-PART DRILLS (LAZY-LOADED) =================
 export type ToeicPartNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type ToeicExamFormat = 'new' | 'old';
+
+export interface ToeicAudioRange {
+  start: number;
+  end: number;
+}
 
 export interface ToeicTestMeta {
   id: string;
   series: string;
   year: number;
+  examFormat?: ToeicExamFormat;
   testNumber: number;
   title: string;
   subtitle: string;
@@ -565,9 +581,12 @@ export interface ToeicTestData {
   id: string;
   series: string;
   year: number;
+  examFormat?: ToeicExamFormat;
   title: string;
   subtitle: string;
   durationMinutes: number;
+  fullAudioUrl?: string;
+  partAudioRanges?: Partial<Record<ToeicPartNumber, ToeicAudioRange>>;
   parts: {
     part1: ListeningPart1Question[];
     part2: ListeningPart2Question[];

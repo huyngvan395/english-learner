@@ -30,13 +30,29 @@ import {
   loadToeicTest,
   loadToeicTestsMeta,
 } from '../../utils/toeicLoader';
-import { TOEIC_PART_LABELS } from '../../utils/toeicScore';
+import {
+  getToeicFormatLabel,
+  getToeicPartRanges,
+  resolveToeicExamFormat,
+  TOEIC_PART_LABELS,
+} from '../../utils/toeicScore';
 import { ToeicExamLaunchConfig, ToeicTestRunner } from './ToeicTestRunner';
 import { ToeicDrillRunner } from './ToeicDrillRunner';
 import { WrongNotebookView } from './WrongNotebookView';
 
 type HubTab = 'tests' | 'drills' | 'history';
-type YearFilterKey = 'all' | '2026' | '2025' | '2024' | '2023' | '2022' | '2021' | 'other';
+type YearFilterKey =
+  | 'all'
+  | '2026'
+  | '2025'
+  | '2024'
+  | '2023'
+  | '2022'
+  | '2021'
+  | '2018'
+  | '2017'
+  | '2016'
+  | 'other';
 
 const ALL_PARTS: ToeicPartNumber[] = [1, 2, 3, 4, 5, 6, 7];
 const YEAR_TABS: { key: YearFilterKey; label: string }[] = [
@@ -47,13 +63,18 @@ const YEAR_TABS: { key: YearFilterKey; label: string }[] = [
   { key: '2023', label: 'ETS 2023' },
   { key: '2022', label: 'ETS 2022' },
   { key: '2021', label: 'ETS 2021' },
+  { key: '2018', label: 'ETS 2018' },
+  { key: '2017', label: 'ETS 2017' },
+  { key: '2016', label: 'ETS 2016' },
   { key: 'other', label: 'Bộ đề khác' },
 ];
 
 function getTestYearBucket(t: ToeicTestMeta): Exclude<YearFilterKey, 'all'> {
   const s = `${t.series} ${t.title} ${t.id}`.toLowerCase();
   if (s.includes('englishclub') || s.includes('web practice')) return 'other';
-  if (t.year >= 2021 && t.year <= 2026) return String(t.year) as Exclude<YearFilterKey, 'all' | 'other'>;
+  if ((t.year >= 2021 && t.year <= 2026) || (t.year >= 2016 && t.year <= 2018)) {
+    return String(t.year) as Exclude<YearFilterKey, 'all' | 'other'>;
+  }
   return 'other';
 }
 
@@ -238,6 +259,9 @@ export const ToeicExamHub: React.FC = () => {
       '2023': 0,
       '2022': 0,
       '2021': 0,
+      '2018': 0,
+      '2017': 0,
+      '2016': 0,
       other: 0,
     };
     readyTests.forEach((t) => {
@@ -253,7 +277,18 @@ export const ToeicExamHub: React.FC = () => {
         ? readyTests
         : readyTests.filter((t) => getTestYearBucket(t) === selectedYear);
 
-    const bucketOrder: Exclude<YearFilterKey, 'all'>[] = ['2026', '2025', '2024', '2023', '2022', '2021', 'other'];
+    const bucketOrder: Exclude<YearFilterKey, 'all'>[] = [
+      '2026',
+      '2025',
+      '2024',
+      '2023',
+      '2022',
+      '2021',
+      '2018',
+      '2017',
+      '2016',
+      'other',
+    ];
     const bucketLabels: Record<Exclude<YearFilterKey, 'all'>, string> = {
       '2026': 'ETS TOEIC 2026',
       '2025': 'ETS TOEIC 2025',
@@ -261,6 +296,9 @@ export const ToeicExamHub: React.FC = () => {
       '2023': 'ETS TOEIC 2023',
       '2022': 'ETS TOEIC 2022',
       '2021': 'ETS TOEIC 2021',
+      '2018': 'ETS TOEIC 2018 (Format cũ)',
+      '2017': 'ETS TOEIC 2017 (Format cũ)',
+      '2016': 'ETS TOEIC 2016 (Format cũ)',
       other: 'Bộ đề luyện tập khác',
     };
 
@@ -411,7 +449,7 @@ export const ToeicExamHub: React.FC = () => {
           <div className="max-w-2xl space-y-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-300">
               <Trophy className="h-3.5 w-3.5" />
-              TRUNG TÂM LUYỆN THI TOEIC CHUẨN ETS 2021–2026
+              TRUNG TÂM LUYỆN THI TOEIC CHUẨN ETS 2016–2026
             </span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
               Phòng thi thử 990 &amp; Kho chuyên đề 7 Part toàn diện
@@ -451,7 +489,7 @@ export const ToeicExamHub: React.FC = () => {
           }`}
         >
           <FileCheck2 className="h-4 w-4" />
-          1. Bộ đề thi chuẩn ETS 2021–2026 ({readyTestsCount} đề)
+          1. Bộ đề thi chuẩn ETS 2016–2026 ({readyTestsCount} đề)
         </button>
 
         <button
@@ -550,6 +588,7 @@ export const ToeicExamHub: React.FC = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                       {group.items.map((t) => {
+                        const fmt = resolveToeicExamFormat(t);
                         const bestAttempt = examHistory
                           .filter((h) => h.testId === t.id && h.totalScore !== null)
                           .sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0))[0];
@@ -560,10 +599,21 @@ export const ToeicExamHub: React.FC = () => {
                             className="rounded-2xl border border-slate-700/80 bg-[#1E293B] hover:border-indigo-500/60 p-5 shadow-card flex flex-col justify-between gap-4 transition"
                           >
                             <div className="space-y-3">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="rounded-lg px-2.5 py-1 text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
-                                  {t.badge}
-                                </span>
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded-lg px-2.5 py-1 text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
+                                    {t.badge}
+                                  </span>
+                                  <span
+                                    className={`rounded-lg px-2 py-1 text-[10px] font-extrabold border ${
+                                      fmt === 'old'
+                                        ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+                                        : 'bg-sky-500/15 text-sky-300 border-sky-400/35'
+                                    }`}
+                                  >
+                                    {getToeicFormatLabel(fmt)}
+                                  </span>
+                                </div>
                                 {bestAttempt && (
                                   <span className="rounded-lg bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[11px] font-extrabold text-amber-300">
                                     Cao nhất: {bestAttempt.totalScore}/990
@@ -719,9 +769,25 @@ export const ToeicExamHub: React.FC = () => {
           <div className="w-full max-w-xl rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="rounded-md bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-indigo-300">
-                  CẤU HÌNH PHÒNG THI
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-md bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-indigo-300">
+                    CẤU HÌNH PHÒNG THI
+                  </span>
+                  {(() => {
+                    const fmt = resolveToeicExamFormat(configModalTest);
+                    return (
+                      <span
+                        className={`rounded-md border px-2 py-0.5 text-[11px] font-extrabold ${
+                          fmt === 'old'
+                            ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+                            : 'bg-sky-500/15 text-sky-300 border-sky-400/35'
+                        }`}
+                      >
+                        {getToeicFormatLabel(fmt)}
+                      </span>
+                    );
+                  })()}
+                </div>
                 <h3 className="mt-1.5 text-xl font-extrabold text-white">{configModalTest.title}</h3>
                 <p className="text-xs text-slate-400 mt-0.5">{configModalTest.subtitle}</p>
               </div>
@@ -774,30 +840,42 @@ export const ToeicExamHub: React.FC = () => {
               <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
                 <p className="text-xs font-bold text-slate-300">Chọn các Part muốn luyện:</p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {ALL_PARTS.map((p) => {
-                    const checked = customParts.includes(p);
-                    return (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() =>
-                          setCustomParts((prev) =>
-                            prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
-                          )
-                        }
-                        className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition ${
-                          checked
-                            ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                            : 'border-slate-800 bg-slate-950/70 text-slate-400'
-                        }`}
-                      >
-                        <span>
-                          Part {p} ({configModalTest.partCounts[p]})
-                        </span>
-                        {checked && <Check className="h-3.5 w-3.5 text-sky-300" />}
-                      </button>
-                    );
-                  })}
+                  {(() => {
+                    const fmt = resolveToeicExamFormat(configModalTest);
+                    const ranges = getToeicPartRanges(configModalTest.partCounts, fmt);
+                    return ALL_PARTS.map((p) => {
+                      const checked = customParts.includes(p);
+                      const r = ranges[p];
+                      return (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() =>
+                            setCustomParts((prev) =>
+                              prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
+                            )
+                          }
+                          className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                            checked
+                              ? 'border-sky-400 bg-sky-500/20 text-sky-200'
+                              : 'border-slate-800 bg-slate-950/70 text-slate-400'
+                          }`}
+                        >
+                          <div className="text-left">
+                            <div>
+                              Part {p} ({r.count})
+                            </div>
+                            {r.count > 0 && (
+                              <div className="text-[10px] font-semibold opacity-75">
+                                Q{r.start}–{r.end}
+                              </div>
+                            )}
+                          </div>
+                          {checked && <Check className="h-3.5 w-3.5 text-sky-300 shrink-0" />}
+                        </button>
+                      );
+                    });
+                  })()}
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">

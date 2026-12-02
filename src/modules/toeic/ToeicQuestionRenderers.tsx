@@ -10,6 +10,7 @@ import {
   Highlighter,
   Languages,
   MessageSquareText,
+  Pause,
   Sparkles,
   Table2,
   Users,
@@ -38,6 +39,52 @@ import { speakText } from '../../utils/speech';
 const OPT4: OptionKey[] = ['A', 'B', 'C', 'D'];
 const OPT3: Part2OptionKey[] = ['A', 'B', 'C'];
 
+function formatAudioStamp(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '00:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+const ReplaySegmentButton: React.FC<{
+  start?: number;
+  end?: number;
+  segmentId: string;
+  label: string;
+  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
+  activeAudioSegmentId?: string | null;
+  isAudioSegmentPlaying?: boolean;
+}> = ({
+  start,
+  end,
+  segmentId,
+  label,
+  onPlayAudioSegment,
+  activeAudioSegmentId,
+  isAudioSegmentPlaying,
+}) => {
+  if (!onPlayAudioSegment || start === undefined || end === undefined || end <= start) return null;
+  const isPlayingThis = Boolean(isAudioSegmentPlaying && activeAudioSegmentId === segmentId);
+  return (
+    <button
+      type="button"
+      onClick={() => onPlayAudioSegment(start, end, segmentId, label)}
+      title={`Nghe đoạn ${label} (${formatAudioStamp(start)}–${formatAudioStamp(end)})`}
+      className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold transition active:scale-95 ${
+        isPlayingThis
+          ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
+          : 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200 hover:bg-indigo-500/25'
+      }`}
+    >
+      {isPlayingThis ? <Pause className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+      <span>{isPlayingThis ? 'Đang phát' : 'Nghe đoạn này'}</span>
+      <span className="font-mono text-[10px] opacity-80">
+        {formatAudioStamp(start)}–{formatAudioStamp(end)}
+      </span>
+    </button>
+  );
+};
+
 // ============================================================================
 // PART 1 PHOTOGRAPH BLOCK
 // ============================================================================
@@ -48,7 +95,22 @@ export const Part1QuestionBlock: React.FC<{
   onSelect: (opt: OptionKey) => void;
   showExplanation: boolean;
   onCheckSingle?: () => void;
-}> = ({ item, displayNumber, selected, onSelect, showExplanation, onCheckSingle }) => {
+  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
+  activeAudioSegmentId?: string | null;
+  isAudioSegmentPlaying?: boolean;
+  hideFallbackAudioPlayer?: boolean;
+}> = ({
+  item,
+  displayNumber,
+  selected,
+  onSelect,
+  showExplanation,
+  onCheckSingle,
+  onPlayAudioSegment,
+  activeAudioSegmentId,
+  isAudioSegmentPlaying,
+  hideFallbackAudioPlayer = false,
+}) => {
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
 
@@ -70,20 +132,31 @@ export const Part1QuestionBlock: React.FC<{
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-7 space-y-3.5">
           <div className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 shadow-card">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
                   Câu {displayNumber} • Part 1
                 </span>
                 <h4 className="text-sm sm:text-base font-bold text-white">{item.title}</h4>
               </div>
-              <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
-                {item.sceneType === 'single-person'
-                  ? 'Tả 1 người'
-                  : item.sceneType === 'multiple-people'
-                  ? 'Tả nhiều người'
-                  : 'Tả vật / Không người'}
-              </span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <ReplaySegmentButton
+                  start={item.audioStart}
+                  end={item.audioEnd}
+                  segmentId={item.id}
+                  label={`Câu ${displayNumber}`}
+                  onPlayAudioSegment={onPlayAudioSegment}
+                  activeAudioSegmentId={activeAudioSegmentId}
+                  isAudioSegmentPlaying={isAudioSegmentPlaying}
+                />
+                <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
+                  {item.sceneType === 'single-person'
+                    ? 'Tả 1 người'
+                    : item.sceneType === 'multiple-people'
+                    ? 'Tả nhiều người'
+                    : 'Tả vật / Không người'}
+                </span>
+              </div>
             </div>
             <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-700/70 bg-slate-950 flex items-center justify-center">
               {item.imageUrl ? (
@@ -99,13 +172,15 @@ export const Part1QuestionBlock: React.FC<{
             </div>
           </div>
 
-          <SmartAudioPlayer
-            lines={audioLines}
-            audioUrl={item.audioUrl}
-            label={`Audio Part 1 — Câu ${displayNumber}`}
-            onActiveLineChange={(lid) => setActiveLineId(lid)}
-            externalPlayLineIndex={externalPlay}
-          />
+          {(!hideFallbackAudioPlayer || Boolean(item.audioUrl)) && (
+            <SmartAudioPlayer
+              lines={audioLines}
+              audioUrl={item.audioUrl}
+              label={`Audio Part 1 — Câu ${displayNumber}`}
+              onActiveLineChange={(lid) => setActiveLineId(lid)}
+              externalPlayLineIndex={externalPlay}
+            />
+          )}
         </div>
 
         <div className="lg:col-span-5 rounded-2xl border border-slate-700/80 bg-[#1E293B] p-5 shadow-card space-y-4">
@@ -199,7 +274,22 @@ export const Part2QuestionBlock: React.FC<{
   onSelect: (opt: Part2OptionKey) => void;
   showExplanation: boolean;
   onCheckSingle?: () => void;
-}> = ({ item, displayNumber, selected, onSelect, showExplanation, onCheckSingle }) => {
+  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
+  activeAudioSegmentId?: string | null;
+  isAudioSegmentPlaying?: boolean;
+  hideFallbackAudioPlayer?: boolean;
+}> = ({
+  item,
+  displayNumber,
+  selected,
+  onSelect,
+  showExplanation,
+  onCheckSingle,
+  onPlayAudioSegment,
+  activeAudioSegmentId,
+  isAudioSegmentPlaying,
+  hideFallbackAudioPlayer = false,
+}) => {
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
 
@@ -242,18 +332,31 @@ export const Part2QuestionBlock: React.FC<{
             </span>
             <h4 className="text-sm sm:text-base font-bold text-white">{item.title}</h4>
           </div>
-          <span className="rounded-lg bg-violet-500/20 border border-violet-500/30 px-2.5 py-1 text-[11px] font-bold text-violet-300">
-            {item.questionType}
-          </span>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <ReplaySegmentButton
+              start={item.audioStart}
+              end={item.audioEnd}
+              segmentId={item.id}
+              label={`Câu ${displayNumber}`}
+              onPlayAudioSegment={onPlayAudioSegment}
+              activeAudioSegmentId={activeAudioSegmentId}
+              isAudioSegmentPlaying={isAudioSegmentPlaying}
+            />
+            <span className="rounded-lg bg-violet-500/20 border border-violet-500/30 px-2.5 py-1 text-[11px] font-bold text-violet-300">
+              {item.questionType}
+            </span>
+          </div>
         </div>
 
-        <SmartAudioPlayer
-          lines={audioLines}
-          audioUrl={item.audioUrl}
-          label={`Audio Part 2 — Câu ${displayNumber}`}
-          onActiveLineChange={(lid) => setActiveLineId(lid)}
-          externalPlayLineIndex={externalPlay}
-        />
+        {(!hideFallbackAudioPlayer || Boolean(item.audioUrl)) && (
+          <SmartAudioPlayer
+            lines={audioLines}
+            audioUrl={item.audioUrl}
+            label={`Audio Part 2 — Câu ${displayNumber}`}
+            onActiveLineChange={(lid) => setActiveLineId(lid)}
+            externalPlayLineIndex={externalPlay}
+          />
+        )}
 
         {showExplanation && (
           <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/30 p-3.5">
@@ -343,7 +446,23 @@ export const Part34SetBlock: React.FC<{
   showExplanation: boolean;
   onCheckSet?: () => void;
   onlyQuestionId?: string;
-}> = ({ set, startQuestionNumber, answers, onSelect, showExplanation, onCheckSet, onlyQuestionId }) => {
+  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
+  activeAudioSegmentId?: string | null;
+  isAudioSegmentPlaying?: boolean;
+  hideFallbackAudioPlayer?: boolean;
+}> = ({
+  set,
+  startQuestionNumber,
+  answers,
+  onSelect,
+  showExplanation,
+  onCheckSet,
+  onlyQuestionId,
+  onPlayAudioSegment,
+  activeAudioSegmentId,
+  isAudioSegmentPlaying,
+  hideFallbackAudioPlayer = false,
+}) => {
   const { saveListeningVocab, isWordSaved } = useApp();
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
@@ -395,15 +514,26 @@ export const Part34SetBlock: React.FC<{
               </span>
             )}
           </div>
+          <ReplaySegmentButton
+            start={set.audioStart}
+            end={set.audioEnd}
+            segmentId={set.id}
+            label={set.title}
+            onPlayAudioSegment={onPlayAudioSegment}
+            activeAudioSegmentId={activeAudioSegmentId}
+            isAudioSegmentPlaying={isAudioSegmentPlaying}
+          />
         </div>
 
-        <SmartAudioPlayer
-          lines={audioLines}
-          audioUrl={set.audioUrl}
-          label={`Audio Part ${set.part} — ${set.title}`}
-          onActiveLineChange={(lid) => setActiveLineId(lid)}
-          externalPlayLineIndex={externalPlay}
-        />
+        {(!hideFallbackAudioPlayer || Boolean(set.audioUrl)) && (
+          <SmartAudioPlayer
+            lines={audioLines}
+            audioUrl={set.audioUrl}
+            label={`Audio Part ${set.part} — ${set.title}`}
+            onActiveLineChange={(lid) => setActiveLineId(lid)}
+            externalPlayLineIndex={externalPlay}
+          />
+        )}
 
         {set.graphic && (
           <div className="rounded-xl border border-amber-500/35 bg-slate-950/75 p-4 overflow-x-auto">

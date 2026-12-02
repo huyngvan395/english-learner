@@ -1,4 +1,4 @@
-import { ToeicPartNumber } from '../types';
+import { ToeicExamFormat, ToeicPartNumber } from '../types';
 
 /**
  * Official-style ETS TOEIC 990 scaled score converter (5–495 per section, step of 5).
@@ -74,3 +74,40 @@ export const TOEIC_PART_LABELS: Record<ToeicPartNumber, { name: string; section:
   6: { name: 'Part 6: Text Completion', section: 'reading', shortDesc: 'Hoàn thành đoạn văn' },
   7: { name: 'Part 7: Reading Comprehension', section: 'reading', shortDesc: 'Đọc hiểu Đơn / Kép / Ba' },
 };
+
+export const TOEIC_FORMAT_PART_COUNTS: Record<ToeicExamFormat, Record<ToeicPartNumber, number>> = {
+  old: { 1: 10, 2: 30, 3: 30, 4: 30, 5: 40, 6: 12, 7: 48 },
+  new: { 1: 6, 2: 25, 3: 39, 4: 30, 5: 30, 6: 16, 7: 54 },
+};
+
+export function resolveToeicExamFormat(input: {
+  examFormat?: ToeicExamFormat;
+  year?: number;
+  partCounts?: Partial<Record<ToeicPartNumber, number>>;
+}): ToeicExamFormat {
+  if (input.examFormat === 'old' || input.examFormat === 'new') return input.examFormat;
+  if (input.partCounts && input.partCounts[1] === 10 && input.partCounts[5] === 40) return 'old';
+  if (typeof input.year === 'number' && input.year >= 2016 && input.year <= 2018) return 'old';
+  return 'new';
+}
+
+export function getToeicFormatLabel(format: ToeicExamFormat): string {
+  return format === 'old' ? 'Format cũ (2016–2018)' : 'Format mới';
+}
+
+export function getToeicPartRanges(
+  partCounts: Partial<Record<ToeicPartNumber, number>>,
+  fallbackFormat: ToeicExamFormat = 'new'
+): Record<ToeicPartNumber, { start: number; end: number; count: number }> {
+  const defaults = TOEIC_FORMAT_PART_COUNTS[fallbackFormat];
+  const result = {} as Record<ToeicPartNumber, { start: number; end: number; count: number }>;
+  let cursor = 1;
+  ([1, 2, 3, 4, 5, 6, 7] as ToeicPartNumber[]).forEach((p) => {
+    const cnt = typeof partCounts[p] === 'number' ? partCounts[p]! : defaults[p];
+    const start = cnt > 0 ? cursor : 0;
+    const end = cnt > 0 ? cursor + cnt - 1 : 0;
+    result[p] = { start, end, count: cnt };
+    cursor += cnt;
+  });
+  return result;
+}
