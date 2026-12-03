@@ -1240,6 +1240,19 @@ export const Part7SetBlock: React.FC<{
           </div>
         )}
 
+        {currentDoc.imageUrl && (
+          <div className="rounded-xl border border-amber-500/35 bg-slate-950/75 p-3">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+              Biểu đồ / Hình ảnh đính kèm
+            </p>
+            <ZoomableImage
+              src={currentDoc.imageUrl}
+              alt={currentDoc.title || 'Part 7 visual'}
+              className="mx-auto max-h-96 max-w-full w-auto h-auto rounded-lg bg-white p-1 object-contain"
+            />
+          </div>
+        )}
+
         {currentDoc.tableData && (
           <div className="rounded-xl border border-slate-700 bg-slate-950/70 p-3 overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">

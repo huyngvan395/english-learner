@@ -49,6 +49,8 @@ type YearFilterKey =
   | '2023'
   | '2022'
   | '2021'
+  | '2020'
+  | '2019'
   | '2018'
   | '2017'
   | '2016'
@@ -63,6 +65,8 @@ const YEAR_TABS: { key: YearFilterKey; label: string }[] = [
   { key: '2023', label: 'ETS 2023' },
   { key: '2022', label: 'ETS 2022' },
   { key: '2021', label: 'ETS 2021' },
+  { key: '2020', label: 'ETS 2020' },
+  { key: '2019', label: 'ETS 2019' },
   { key: '2018', label: 'ETS 2018' },
   { key: '2017', label: 'ETS 2017' },
   { key: '2016', label: 'ETS 2016' },
@@ -72,7 +76,7 @@ const YEAR_TABS: { key: YearFilterKey; label: string }[] = [
 function getTestYearBucket(t: ToeicTestMeta): Exclude<YearFilterKey, 'all'> {
   const s = `${t.series} ${t.title} ${t.id}`.toLowerCase();
   if (s.includes('englishclub') || s.includes('web practice')) return 'other';
-  if ((t.year >= 2021 && t.year <= 2026) || (t.year >= 2016 && t.year <= 2018)) {
+  if (t.year >= 2016 && t.year <= 2026) {
     return String(t.year) as Exclude<YearFilterKey, 'all' | 'other'>;
   }
   return 'other';
@@ -259,6 +263,8 @@ export const ToeicExamHub: React.FC = () => {
       '2023': 0,
       '2022': 0,
       '2021': 0,
+      '2020': 0,
+      '2019': 0,
       '2018': 0,
       '2017': 0,
       '2016': 0,
@@ -284,6 +290,8 @@ export const ToeicExamHub: React.FC = () => {
       '2023',
       '2022',
       '2021',
+      '2020',
+      '2019',
       '2018',
       '2017',
       '2016',
@@ -296,8 +304,10 @@ export const ToeicExamHub: React.FC = () => {
       '2023': 'ETS TOEIC 2023',
       '2022': 'ETS TOEIC 2022',
       '2021': 'ETS TOEIC 2021',
-      '2018': 'ETS TOEIC 2018 (Format cũ)',
-      '2017': 'ETS TOEIC 2017 (Format cũ)',
+      '2020': 'ETS TOEIC 2020',
+      '2019': 'ETS TOEIC 2019',
+      '2018': 'ETS TOEIC 2018',
+      '2017': 'ETS TOEIC 2017',
       '2016': 'ETS TOEIC 2016 (Format cũ)',
       other: 'Bộ đề luyện tập khác',
     };
