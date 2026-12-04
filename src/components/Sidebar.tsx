@@ -24,6 +24,7 @@ import {
   PenTool,
   RefreshCw,
   Trophy,
+  Users,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -131,6 +132,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           label: 'Luyện viết',
           icon: PenTool,
           customIsActive: (p) => p.startsWith('/writing') && !p.startsWith('/writing/ielts'),
+        },
+        {
+          to: '/community',
+          label: 'Cộng đồng',
+          icon: Users,
+          customIsActive: (p) => p.startsWith('/community') || p.startsWith('/profile/'),
         },
       ],
     },

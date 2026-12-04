@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -12,6 +13,7 @@ import {
   RotateCcw,
   RotateCw,
   Send,
+  Share2,
   Trophy,
   X,
 } from 'lucide-react';
@@ -40,6 +42,8 @@ import {
 } from './ToeicQuestionRenderers';
 import { stopAllSegmentAudioPlayers } from './SegmentAudioPlayer';
 import { ToeicExplanationModal, ToeicExplanationTarget } from './ToeicExplanationModal';
+import { PostComposerModal } from '../community/PostComposerModal';
+import { TestResultAttachment } from '../../types/community';
 
 export interface ToeicExamLaunchConfig {
   mode: 'full' | 'mini' | 'custom';
@@ -60,6 +64,8 @@ function sliceHalf<T>(arr: T[]): T[] {
 
 export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, onExit }) => {
   const { recordAttempt, recordWrongQuestion, recordExamHistory } = useApp();
+  const [shareComposerOpen, setShareComposerOpen] = useState(false);
+  const [sharedSuccess, setSharedSuccess] = useState(false);
 
   // Build active slices based on Full / Mini (50%) / Custom Selected Parts
   const activeData = useMemo(() => {
@@ -845,9 +851,29 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 </button>
               ))}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Bấm <b className="text-slate-700 dark:text-slate-200">Xem giải thích chi tiết</b> dưới mỗi câu để mở transcript &amp; lời giải.
-            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {sharedSuccess ? (
+                <Link
+                  to="/community"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  Đã chia sẻ · Xem trên Cộng đồng
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShareComposerOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  Chia sẻ lên Cộng đồng
+                </button>
+              )}
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Bấm <b className="text-slate-700 dark:text-slate-200">Xem giải thích chi tiết</b> dưới mỗi câu để mở transcript &amp; lời giải.
+              </p>
+            </div>
           </div>
         </section>
       )}
@@ -1270,9 +1296,49 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       {/* ================= ON-DEMAND EXPLANATION POPUP MODAL ================= */}
       <ToeicExplanationModal
         target={explanationTarget}
+        testId={test.id}
         fullAudioUrl={test.fullAudioUrl}
         onClose={() => setExplanationTarget(null)}
       />
+
+      {/* ================= SHARE RESULT TO COMMUNITY COMPOSER ================= */}
+      {submitted && (
+        <PostComposerModal
+          open={shareComposerOpen}
+          onClose={() => setShareComposerOpen(false)}
+          onCreated={() => setSharedSuccess(true)}
+          defaultCategory="score"
+          initialTitle={
+            summary.totalScore !== null
+              ? `Vừa hoàn thành ${test.title} — đạt ${summary.totalScore}/990 điểm`
+              : `Vừa hoàn thành ${test.title} — đúng ${
+                  summary.listeningCorrect + summary.readingCorrect
+                }/${flatItems.length} câu`
+          }
+          initialContent={`Mình vừa hoàn thành bài thi **${test.title}** (${
+            config.mode === 'full' ? 'Full Test' : config.mode === 'mini' ? 'Mini Test' : 'Luyện tập'
+          }).\n\n- Số câu đúng: **${summary.listeningCorrect + summary.readingCorrect}/${
+            flatItems.length
+          }**\n- Thời gian làm bài: **${formatTime(
+            Math.max(1, initialSeconds - timeLeft)
+          )}**\n\nChia sẻ cùng mọi người để giữ nhịp ôn tập mỗi ngày!`}
+          initialTestResult={
+            {
+              testId: test.id,
+              testTitle: test.title,
+              mode: config.mode,
+              totalScore: summary.totalScore,
+              listeningScore: summary.listeningScore,
+              readingScore: summary.readingScore,
+              listeningCorrect: summary.listeningCorrect,
+              listeningTotal: summary.listeningTotal,
+              readingCorrect: summary.readingCorrect,
+              readingTotal: summary.readingTotal,
+              elapsedSeconds: Math.max(1, initialSeconds - timeLeft),
+            } satisfies TestResultAttachment
+          }
+        />
+      )}
     </div>
   );
 };

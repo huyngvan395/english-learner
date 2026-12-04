@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   BookmarkCheck,
   BookmarkPlus,
+  BookOpen,
   CheckCircle2,
   MapPin,
+  MessageSquare,
   Volume2,
   X,
   XCircle,
@@ -34,6 +36,8 @@ import { Part1Illustration } from '../../components/Part1Illustrations';
 import { QuickNoteBox } from '../../components/QuickNoteBox';
 import { SmartAudioPlayer } from '../../components/SmartAudioPlayer';
 import { SegmentAudioPlayer, stopAllSegmentAudioPlayers } from './SegmentAudioPlayer';
+import { QuestionDiscussionPanel } from '../community/QuestionDiscussionPanel';
+import { fetchQuestionDiscussions } from '../../services/communityService';
 
 export type ToeicExplanationTarget =
   | {
@@ -80,6 +84,7 @@ export type ToeicExplanationTarget =
 
 interface ToeicExplanationModalProps {
   target: ToeicExplanationTarget | null;
+  testId?: string;
   fullAudioUrl?: string;
   onClose: () => void;
 }
@@ -89,10 +94,27 @@ const OPT3: Part2OptionKey[] = ['A', 'B', 'C'];
 
 export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
   target,
+  testId,
   fullAudioUrl,
   onClose,
 }) => {
   const { saveListeningVocab, isWordSaved } = useApp();
+  const [activeTab, setActiveTab] = useState<'explanation' | 'discussion'>('explanation');
+  const [discussionCount, setDiscussionCount] = useState<number>(0);
+
+  const resolvedTestId = testId || 'toeic-practice';
+
+  useEffect(() => {
+    if (!target) return;
+    setActiveTab('explanation');
+    let active = true;
+    void fetchQuestionDiscussions(resolvedTestId, target.displayNumber).then((res) => {
+      if (active) setDiscussionCount(res.items.length);
+    });
+    return () => {
+      active = false;
+    };
+  }, [target, resolvedTestId]);
 
   // Close on Esc & lock body scroll while open
   useEffect(() => {
@@ -842,9 +864,45 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
           </button>
         </div>
 
+        {/* Segmented Tab Bar: Transcript & Giải thích | Thảo luận */}
+        <div className="shrink-0 flex items-center gap-1 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0F141D] px-5">
+          <button
+            type="button"
+            onClick={() => setActiveTab('explanation')}
+            className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'explanation'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+            }`}
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            Transcript &amp; Giải thích
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('discussion')}
+            className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold transition ${
+              activeTab === 'discussion'
+                ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+            }`}
+          >
+            <MessageSquare className="h-3.5 w-3.5" />
+            Thảo luận ({discussionCount})
+          </button>
+        </div>
+
         {/* Scrollable Body */}
         <div className="flex-1 min-h-0 overflow-y-auto px-5 py-5 space-y-5">
-          {/* Question Stem & Options */}
+          {activeTab === 'discussion' ? (
+            <QuestionDiscussionPanel
+              testId={resolvedTestId}
+              questionNumber={target.displayNumber}
+              onCountChange={setDiscussionCount}
+            />
+          ) : (
+            <>
+              {/* Question Stem & Options */}
           {target.kind === 'part1' && (
             <>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
@@ -1132,6 +1190,8 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                 </div>
               </div>
               {renderReadingDetails(target.question.explanation, target.onLocateEvidence)}
+            </>
+          )}
             </>
           )}
         </div>

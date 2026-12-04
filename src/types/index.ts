@@ -6,6 +6,7 @@ export type NavTab =
   | 'reading'
   | 'listening'
   | 'writing'
+  | 'community'
   | 'my-vocab'
   | 'notes'
   | 'analytics';

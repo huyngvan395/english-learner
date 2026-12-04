@@ -25,6 +25,8 @@ import { IeltsSpeakingView } from './modules/ielts/IeltsSpeakingView';
 import { MyVocabView } from './modules/personal/MyVocabView';
 import { MyNotesView } from './modules/personal/MyNotesView';
 import { AnalyticsView } from './modules/analytics/AnalyticsView';
+import { CommunityHub } from './modules/community/CommunityHub';
+import { UserProfilePage } from './modules/community/UserProfilePage';
 
 /**
  * Safe root redirect: preserves Supabase OAuth callback tokens (#access_token=... or ?code=...)
@@ -229,6 +231,23 @@ const AppShell: React.FC = () => {
 
               <Route path="/writing" element={<Navigate to="/writing/translation" replace />} />
               <Route path="/writing/:mode" element={<WritingHub />} />
+
+              <Route
+                path="/community"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Cộng đồng học tập">
+                    <CommunityHub />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/profile/:userId"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Hồ sơ người học">
+                    <UserProfilePage />
+                  </ErrorBoundary>
+                }
+              />
 
               <Route path="/my-vocabulary" element={<MyVocabView />} />
               <Route path="/notes" element={<MyNotesView />} />
