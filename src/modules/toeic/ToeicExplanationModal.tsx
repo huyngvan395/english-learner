@@ -32,6 +32,7 @@ import { speakText } from '../../utils/speech';
 import { ZoomableImage } from '../../components/ImageLightbox';
 import { Part1Illustration } from '../../components/Part1Illustrations';
 import { QuickNoteBox } from '../../components/QuickNoteBox';
+import { SmartAudioPlayer } from '../../components/SmartAudioPlayer';
 import { SegmentAudioPlayer, stopAllSegmentAudioPlayers } from './SegmentAudioPlayer';
 
 export type ToeicExplanationTarget =
@@ -192,7 +193,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
     optionKeys: string[],
     transcript: TranscriptLine[],
     extraVocab?: ListeningVocabItem[],
-    audioBounds?: { start?: number; end?: number; label: string }
+    audioBounds?: { start?: number; end?: number; clipAudioUrl?: string; label: string }
   ) => {
     const vocabList = extraVocab && extraVocab.length > 0 ? extraVocab : explanation.keyVocab || [];
     const hasSegmentAudio =
@@ -200,10 +201,19 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
       audioBounds?.start !== undefined &&
       audioBounds?.end !== undefined &&
       audioBounds.end > audioBounds.start;
+    const hasClipAudio = !hasSegmentAudio && Boolean(audioBounds?.clipAudioUrl);
+    const clipLines = transcript.map((t) => ({
+      id: t.id,
+      text: t.en,
+      accent: t.accent,
+      gender: t.voiceGender,
+      startMs: t.startMs,
+      endMs: t.endMs,
+    }));
 
     return (
       <div className="space-y-6">
-        {/* Audio playback bounded to [audioStart, audioEnd] */}
+        {/* Audio playback bounded to [audioStart, audioEnd] OR standalone clip audio for legacy multi-clip tests */}
         {hasSegmentAudio && fullAudioUrl && audioBounds?.start !== undefined && audioBounds?.end !== undefined && (
           <section className="space-y-2">
             <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -214,6 +224,19 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
               start={audioBounds.start}
               end={audioBounds.end}
               label={audioBounds.label}
+            />
+          </section>
+        )}
+        {hasClipAudio && audioBounds?.clipAudioUrl && (
+          <section className="space-y-2">
+            <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Nghe lại đoạn audio câu này
+            </h4>
+            <SmartAudioPlayer
+              lines={clipLines}
+              audioUrl={audioBounds.clipAudioUrl}
+              label={audioBounds.label}
+              compact
             />
           </section>
         )}
@@ -876,6 +899,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                 {
                   start: target.item.audioStart,
                   end: target.item.audioEnd,
+                  clipAudioUrl: target.item.audioUrl,
                   label: `Câu ${target.displayNumber}`,
                 }
               )}
@@ -935,6 +959,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                 {
                   start: target.item.audioStart,
                   end: target.item.audioEnd,
+                  clipAudioUrl: target.item.audioUrl,
                   label: `Câu ${target.displayNumber}`,
                 }
               )}
@@ -995,6 +1020,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                 {
                   start: target.set.audioStart,
                   end: target.set.audioEnd,
+                  clipAudioUrl: target.set.audioUrl,
                   label: target.set.title,
                 }
               )}

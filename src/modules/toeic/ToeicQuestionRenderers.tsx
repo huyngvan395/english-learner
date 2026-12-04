@@ -157,7 +157,7 @@ export const Part1QuestionBlock: React.FC<{
   showExplanation,
   onCheckSingle,
   fullAudioUrl,
-  showInlineAudio = false,
+  showInlineAudio = true,
   onOpenExplanation,
 }) => {
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
@@ -218,8 +218,8 @@ export const Part1QuestionBlock: React.FC<{
           />
         )}
 
-        {/* Standalone drill fallback ONLY when no test-level fullAudioUrl is provided */}
-        {!hasR2Audio && (
+        {/* Practice / Standalone Drill Mode: Per-question audio clip when test has no bounded R2 segment (NEVER shown in Full Test) */}
+        {showInlineAudio && !hasValidSegment && (
           <SmartAudioPlayer
             lines={audioLines}
             audioUrl={item.audioUrl}
@@ -356,7 +356,7 @@ export const Part2QuestionBlock: React.FC<{
   showExplanation,
   onCheckSingle,
   fullAudioUrl,
-  showInlineAudio = false,
+  showInlineAudio = true,
   onOpenExplanation,
 }) => {
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
@@ -426,8 +426,8 @@ export const Part2QuestionBlock: React.FC<{
           />
         )}
 
-        {/* Standalone drill fallback ONLY when no fullAudioUrl is provided */}
-        {!hasR2Audio && (
+        {/* Practice / Standalone Drill Mode: Per-question audio clip when test has no bounded R2 segment (NEVER shown in Full Test) */}
+        {showInlineAudio && !hasValidSegment && (
           <SmartAudioPlayer
             lines={audioLines}
             audioUrl={item.audioUrl}
@@ -547,7 +547,7 @@ export const Part34SetBlock: React.FC<{
   onCheckSet,
   onlyQuestionId,
   fullAudioUrl,
-  showInlineAudio = false,
+  showInlineAudio = true,
   onOpenExplanation,
 }) => {
   const { saveListeningVocab, isWordSaved } = useApp();
@@ -616,8 +616,8 @@ export const Part34SetBlock: React.FC<{
           />
         )}
 
-        {/* Standalone drill fallback ONLY when no fullAudioUrl is provided */}
-        {!hasR2Audio && (
+        {/* Practice / Standalone Drill Mode: Per-set audio clip when test has no bounded R2 segment (NEVER shown in Full Test) */}
+        {showInlineAudio && !hasValidSegment && (
           <SmartAudioPlayer
             lines={audioLines}
             audioUrl={set.audioUrl}
