@@ -520,7 +520,7 @@ export const ToeicExamHub: React.FC = () => {
             Kho đề thi TOEIC ETS
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Thi thật 200 câu với audio xuyên suốt hoặc luyện từng Part kèm lời thoại và giải thích chi tiết.
+            Luyện đề ETS 200 câu chuẩn thi thật hoặc luyện từng Part kèm lời thoại và giải thích chi tiết.
           </p>
         </div>
 
@@ -854,17 +854,17 @@ export const ToeicExamHub: React.FC = () => {
                   {
                     id: 'full' as const,
                     title: 'Thi thật (Full Test)',
-                    desc: `${configModalTest.questionCount} câu · ${configModalTest.durationMinutes}p. 1 thanh Audio xuyên suốt 46 phút.`,
+                    desc: `Đủ 7 Part · ${configModalTest.questionCount} câu · ${configModalTest.durationMinutes} phút`,
                   },
                   {
                     id: 'custom' as const,
                     title: 'Luyện tập (Chọn Part)',
-                    desc: 'Chọn từng Part 1–7. Audio cắt riêng từng câu/nhóm câu.',
+                    desc: 'Tự chọn các Part 1–7 muốn luyện',
                   },
                   {
                     id: 'mini' as const,
                     title: 'Mini Test (50%)',
-                    desc: `Rút gọn 50% (${configModalTest.miniDurationMinutes}p). Audio riêng từng câu/nhóm câu.`,
+                    desc: `Rút gọn 50% · ${Math.round(configModalTest.questionCount / 2)} câu · ${configModalTest.miniDurationMinutes} phút`,
                   },
                 ].map((m) => {
                   const selected = launchMode === m.id;

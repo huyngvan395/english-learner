@@ -53,27 +53,6 @@ interface ToeicTestRunnerProps {
   onExit: () => void;
 }
 
-interface PlaylistTrack {
-  url: string;
-  part: ToeicPartNumber;
-  label: string;
-  estimatedSec: number;
-}
-
-function estimateClipDurationSec(
-  transcript: { endMs?: number }[] | undefined,
-  fallbackSec: number
-): number {
-  if (!transcript || transcript.length === 0) return fallbackSec;
-  let maxEndMs = 0;
-  for (const line of transcript) {
-    if (typeof line.endMs === 'number' && Number.isFinite(line.endMs) && line.endMs > maxEndMs) {
-      maxEndMs = line.endMs;
-    }
-  }
-  return maxEndMs > 1000 ? Math.ceil(maxEndMs / 1000) : fallbackSec;
-}
-
 function sliceHalf<T>(arr: T[]): T[] {
   if (arr.length <= 1) return arr;
   return arr.slice(0, Math.max(1, Math.ceil(arr.length / 2)));
@@ -129,143 +108,36 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [explanationTarget, setExplanationTarget] = useState<ToeicExplanationTarget | null>(null);
 
-  // Build seamless Listening playlist queue for legacy multi-clip tests (no fullAudioUrl)
-  const legacyPlaylist = useMemo<PlaylistTrack[]>(() => {
-    if (test.fullAudioUrl) return [];
-    const queue: PlaylistTrack[] = [];
-    const pushTrack = (url: string | undefined, part: ToeicPartNumber, label: string, estimatedSec: number) => {
-      if (!url) return;
-      if (queue.length > 0 && queue[queue.length - 1].url === url) return;
-      queue.push({ url, part, label, estimatedSec });
-    };
-
-    const optionalDirectionsUrl = (test as ToeicTestData & { directionsAudioUrl?: string }).directionsAudioUrl;
-    if (optionalDirectionsUrl) {
-      pushTrack(optionalDirectionsUrl, 1, 'Giới thiệu đề thi', 60);
-    }
-
-    activeData.part1.forEach((item) => {
-      const qNum = questionNumById.get(item.id) || 1;
-      pushTrack(item.audioUrl, 1, `Part 1 · Câu ${qNum}`, estimateClipDurationSec(item.transcript, 22));
-    });
-    activeData.part2.forEach((item) => {
-      const qNum = questionNumById.get(item.id) || 1;
-      pushTrack(item.audioUrl, 2, `Part 2 · Câu ${qNum}`, estimateClipDurationSec(item.questionLine ? [item.questionLine] : undefined, 18));
-    });
-    activeData.part3.forEach((set) => {
-      const firstNum = questionNumById.get(set.questions[0]?.id) || 1;
-      const lastNum = firstNum + Math.max(0, set.questions.length - 1);
-      pushTrack(set.audioUrl, 3, `Part 3 · Câu ${firstNum}–${lastNum}`, estimateClipDurationSec(set.transcript, 45));
-    });
-    activeData.part4.forEach((set) => {
-      const firstNum = questionNumById.get(set.questions[0]?.id) || 1;
-      const lastNum = firstNum + Math.max(0, set.questions.length - 1);
-      pushTrack(set.audioUrl, 4, `Part 4 · Câu ${firstNum}–${lastNum}`, estimateClipDurationSec(set.transcript, 50));
-    });
-    return queue;
-  }, [test, activeData, questionNumById]);
-
-  // Strict Audio Mode Split (applies uniformly to BOTH R2 fullAudioUrl tests AND legacy multi-clip tests):
-  // - Full Test (`config.mode === 'full'`): 1 continuous master audio bar fixed at top (single full MP3 from 00:00 OR seamless Part 1→4 playlist queue), ZERO inline per-question audio controls.
-  // - Practice / Mini (`config.mode !== 'full'`): Master top bar is COMPLETELY HIDDEN; every P1/P2 question & P3/P4 set has its own inline mini player.
+  // Strict Audio Mode Split:
+  // - Full Test (`config.mode === 'full'`): 1 continuous master audio bar loading `test.fullAudioUrl` directly from 00:00 through the end of Part 4 (no partAudioRanges jumping, no Directions skipping, never interrupted when switching Parts 1–7); ZERO inline per-question audio controls.
+  // - Practice / Mini (`config.mode !== 'full'`): Master audio bar is hidden; every P1/P2 question & P3/P4 set has its own bounded [audioStart, audioEnd] mini player.
   const isFullTestMode = config.mode === 'full';
-  const hasSingleFullAudio = Boolean(test.fullAudioUrl);
-  const usePlaylistQueue = isFullTestMode && !hasSingleFullAudio && legacyPlaylist.length > 0;
-  const showMasterAudioBar = isFullTestMode && !submitted && (hasSingleFullAudio || legacyPlaylist.length > 0);
+  const showMasterAudioBar = isFullTestMode && !submitted && Boolean(test.fullAudioUrl);
   const showInlinePracticeAudio = !isFullTestMode && !submitted;
 
-  // Full-test continuous master player state (supports both single full MP3 and seamless multi-clip queue)
+  // Full-test continuous master MP3 player state (always starts at 00:00, never stops at part boundaries)
   const fullAudioRef = useRef<HTMLAudioElement | null>(null);
-  const preloadAudioRef = useRef<HTMLAudioElement | null>(null);
   const [fullAudioPlaying, setFullAudioPlaying] = useState(false);
   const [fullAudioTime, setFullAudioTime] = useState(0);
   const [fullAudioDuration, setFullAudioDuration] = useState(0);
   const [fullAudioRate, setFullAudioRate] = useState(1);
-  const [queueIndex, setQueueIndex] = useState(0);
-  const [clipDurations, setClipDurations] = useState<Record<number, number>>({});
 
-  const fullAudioRateRef = useRef(1);
-  const fullAudioPlayingRef = useRef(false);
-  const pendingPlayRef = useRef(false);
-  const pendingSeekRef = useRef<number | null>(null);
-  const consecutiveErrorRef = useRef(0);
-
+  // Reset master audio state when switching to a different test
   useEffect(() => {
-    fullAudioRateRef.current = fullAudioRate;
-  }, [fullAudioRate]);
-
-  useEffect(() => {
-    fullAudioPlayingRef.current = fullAudioPlaying;
-  }, [fullAudioPlaying]);
-
-  const currentQueueTrack = usePlaylistQueue ? legacyPlaylist[queueIndex] ?? legacyPlaylist[0] : null;
-  const activeMasterAudioUrl = hasSingleFullAudio ? test.fullAudioUrl : currentQueueTrack?.url;
-
-  const playlistTimeline = useMemo(() => {
-    if (!usePlaylistQueue) {
-      return { offsets: [] as number[], totalDuration: 0 };
-    }
-    const offsets: number[] = [];
-    let acc = 0;
-    for (let i = 0; i < legacyPlaylist.length; i += 1) {
-      offsets.push(acc);
-      acc += clipDurations[i] ?? legacyPlaylist[i].estimatedSec;
-    }
-    return { offsets, totalDuration: acc };
-  }, [usePlaylistQueue, legacyPlaylist, clipDurations]);
-
-  const displayMasterTime = usePlaylistQueue
-    ? (playlistTimeline.offsets[queueIndex] || 0) + fullAudioTime
-    : fullAudioTime;
-  const displayMasterDuration = usePlaylistQueue
-    ? playlistTimeline.totalDuration
-    : fullAudioDuration;
-
-  // Reset playlist state if switching to a different test
-  useEffect(() => {
-    setQueueIndex(0);
-    setClipDurations({});
     setFullAudioTime(0);
     setFullAudioDuration(0);
     setFullAudioPlaying(false);
-    pendingPlayRef.current = false;
-    pendingSeekRef.current = null;
-    consecutiveErrorRef.current = 0;
+    if (fullAudioRef.current) {
+      fullAudioRef.current.pause();
+      fullAudioRef.current.currentTime = 0;
+    }
   }, [test.id]);
-
-  // Preload next clip in background for near-zero transition gap in seamless playlist mode
-  useEffect(() => {
-    if (!usePlaylistQueue) return;
-    const nextTrack = legacyPlaylist[queueIndex + 1];
-    if (!nextTrack?.url || typeof Audio === 'undefined') return;
-    const preloader = new Audio();
-    preloader.preload = 'auto';
-    preloader.src = nextTrack.url;
-    preloadAudioRef.current = preloader;
-    return () => {
-      preloader.src = '';
-    };
-  }, [usePlaylistQueue, legacyPlaylist, queueIndex]);
-
-  // Trigger track load & seamless auto-play when playlist advances or seeks to another clip
-  useEffect(() => {
-    if (!usePlaylistQueue) return;
-    const el = fullAudioRef.current;
-    if (!el || !activeMasterAudioUrl) return;
-    if (!pendingPlayRef.current && pendingSeekRef.current === null) return;
-    el.load();
-  }, [usePlaylistQueue, activeMasterAudioUrl, queueIndex]);
 
   // Cleanup all audio cleanly on unmount (e.g. clicking "← Thoát đề")
   useEffect(() => {
     return () => {
-      pendingPlayRef.current = false;
-      pendingSeekRef.current = null;
       if (fullAudioRef.current) {
         fullAudioRef.current.pause();
-      }
-      if (preloadAudioRef.current) {
-        preloadAudioRef.current.src = '';
       }
       stopAllSegmentAudioPlayers();
     };
@@ -274,7 +146,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   // Pause master audio if any segment player (e.g. inside Explanation Modal) begins playing
   useEffect(() => {
     const onSegmentPlay = () => {
-      pendingPlayRef.current = false;
       if (fullAudioRef.current && !fullAudioRef.current.paused) {
         fullAudioRef.current.pause();
         setFullAudioPlaying(false);
@@ -306,13 +177,11 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
     const el = fullAudioRef.current;
     if (!el) return;
     if (fullAudioPlaying) {
-      pendingPlayRef.current = false;
       el.pause();
       setFullAudioPlaying(false);
       return;
     }
     stopAllSegmentAudioPlayers();
-    consecutiveErrorRef.current = 0;
     el.playbackRate = fullAudioRate;
     el.play()
       .then(() => setFullAudioPlaying(true))
@@ -320,54 +189,23 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   };
 
   const seekMasterAudio = useCallback(
-    (targetOverallSec: number) => {
+    (targetSec: number) => {
       const el = fullAudioRef.current;
       if (!el) return;
-
-      if (!usePlaylistQueue) {
-        const maxDur = el.duration || fullAudioDuration || 0;
-        const clamped = Math.max(0, Math.min(maxDur, targetOverallSec));
-        el.currentTime = clamped;
-        setFullAudioTime(clamped);
-        return;
-      }
-
-      const totalDur = playlistTimeline.totalDuration;
-      const clampedOverall = Math.max(0, Math.min(totalDur, targetOverallSec));
-      let targetIdx = legacyPlaylist.length - 1;
-      for (let i = 0; i < legacyPlaylist.length; i += 1) {
-        const start = playlistTimeline.offsets[i];
-        const end = start + (clipDurations[i] ?? legacyPlaylist[i].estimatedSec);
-        if (clampedOverall < end || i === legacyPlaylist.length - 1) {
-          targetIdx = i;
-          break;
-        }
-      }
-      const offsetInTrack = Math.max(0, clampedOverall - (playlistTimeline.offsets[targetIdx] || 0));
-
-      if (targetIdx === queueIndex) {
-        const maxTrack = el.duration || clipDurations[targetIdx] || legacyPlaylist[targetIdx].estimatedSec;
-        const clampedTrack = Math.max(0, Math.min(maxTrack, offsetInTrack));
-        el.currentTime = clampedTrack;
-        setFullAudioTime(clampedTrack);
-        return;
-      }
-
-      pendingSeekRef.current = offsetInTrack;
-      pendingPlayRef.current = fullAudioPlayingRef.current;
-      setFullAudioTime(offsetInTrack);
-      setQueueIndex(targetIdx);
+      const maxDur = el.duration || fullAudioDuration || 0;
+      const clamped = Math.max(0, Math.min(maxDur, targetSec));
+      el.currentTime = clamped;
+      setFullAudioTime(clamped);
     },
-    [usePlaylistQueue, fullAudioDuration, playlistTimeline, legacyPlaylist, clipDurations, queueIndex]
+    [fullAudioDuration]
   );
 
   const handleStepFullAudio = (deltaSec: number) => {
-    seekMasterAudio(displayMasterTime + deltaSec);
+    seekMasterAudio(fullAudioTime + deltaSec);
   };
 
   const handleChangeFullAudioRate = (nextRate: number) => {
     setFullAudioRate(nextRate);
-    fullAudioRateRef.current = nextRate;
     if (fullAudioRef.current) {
       fullAudioRef.current.playbackRate = nextRate;
     }
@@ -437,8 +275,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   const handleSubmit = useCallback(() => {
     if (submittedRef.current) return;
     submittedRef.current = true;
-    pendingPlayRef.current = false;
-    pendingSeekRef.current = null;
     if (fullAudioRef.current) {
       fullAudioRef.current.pause();
       setFullAudioPlaying(false);
@@ -638,10 +474,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
     setTimeLeft(initialSeconds);
     setActivePart(orderedParts[0] || 1);
     stopAllSegmentAudioPlayers();
-    pendingPlayRef.current = false;
-    pendingSeekRef.current = null;
-    consecutiveErrorRef.current = 0;
-    setQueueIndex(0);
     setFullAudioTime(0);
     setFullAudioPlaying(false);
     if (fullAudioRef.current) {
@@ -651,8 +483,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   };
 
   const handleExitClean = () => {
-    pendingPlayRef.current = false;
-    pendingSeekRef.current = null;
     if (fullAudioRef.current) {
       fullAudioRef.current.pause();
     }
@@ -661,7 +491,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   };
 
   const openExplanationModal = useCallback((target: ToeicExplanationTarget) => {
-    pendingPlayRef.current = false;
     if (fullAudioRef.current && !fullAudioRef.current.paused) {
       fullAudioRef.current.pause();
       setFullAudioPlaying(false);
@@ -791,78 +620,25 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
           })}
         </div>
 
-        {/* FULL TEST ONLY: Single Continuous Master Audio Bar (NEVER shown in Practice / Mini mode) */}
-        {showMasterAudioBar && activeMasterAudioUrl && (
+        {/* FULL TEST ONLY: Single Continuous Master Audio Bar (00:00 → end of Part 4, uninterrupted across Parts 1–7) */}
+        {showMasterAudioBar && test.fullAudioUrl && (
           <div
             data-master-audio-bar="true"
-            data-master-audio-mode={usePlaylistQueue ? 'playlist' : 'single'}
             className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80"
           >
             <audio
               ref={fullAudioRef}
-              src={activeMasterAudioUrl}
+              src={test.fullAudioUrl}
               preload="metadata"
               onLoadedMetadata={(e) => {
-                const el = e.currentTarget;
-                const dur = Number.isFinite(el.duration) ? el.duration : 0;
-                consecutiveErrorRef.current = 0;
-                el.playbackRate = fullAudioRateRef.current;
-
-                if (usePlaylistQueue) {
-                  if (dur > 0) {
-                    setClipDurations((prev) =>
-                      prev[queueIndex] === dur ? prev : { ...prev, [queueIndex]: dur }
-                    );
-                  }
-                } else {
-                  setFullAudioDuration(dur);
-                }
-
-                if (pendingSeekRef.current !== null) {
-                  const targetSec = Math.max(0, Math.min(dur || pendingSeekRef.current, pendingSeekRef.current));
-                  el.currentTime = targetSec;
-                  setFullAudioTime(targetSec);
-                  pendingSeekRef.current = null;
-                }
-
-                if (pendingPlayRef.current) {
-                  pendingPlayRef.current = false;
-                  el.play()
-                    .then(() => setFullAudioPlaying(true))
-                    .catch(() => setFullAudioPlaying(false));
-                }
+                const dur = Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0;
+                setFullAudioDuration(dur);
+                e.currentTarget.playbackRate = fullAudioRate;
               }}
               onTimeUpdate={(e) => {
                 setFullAudioTime(e.currentTarget.currentTime || 0);
               }}
-              onEnded={() => {
-                if (usePlaylistQueue && queueIndex < legacyPlaylist.length - 1) {
-                  pendingSeekRef.current = 0;
-                  pendingPlayRef.current = true;
-                  setFullAudioTime(0);
-                  setQueueIndex((prev) => prev + 1);
-                } else {
-                  pendingPlayRef.current = false;
-                  setFullAudioPlaying(false);
-                }
-              }}
-              onError={() => {
-                if (
-                  usePlaylistQueue &&
-                  fullAudioPlayingRef.current &&
-                  queueIndex < legacyPlaylist.length - 1 &&
-                  consecutiveErrorRef.current < 3
-                ) {
-                  consecutiveErrorRef.current += 1;
-                  pendingSeekRef.current = 0;
-                  pendingPlayRef.current = true;
-                  setFullAudioTime(0);
-                  setQueueIndex((prev) => prev + 1);
-                } else {
-                  pendingPlayRef.current = false;
-                  setFullAudioPlaying(false);
-                }
-              }}
+              onEnded={() => setFullAudioPlaying(false)}
             />
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-3 py-2">
               <div className="flex items-center gap-1.5 shrink-0">
@@ -898,20 +674,18 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
               <div className="flex-1 min-w-[160px] flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2 text-[11px] leading-none">
                   <span className="truncate font-medium text-slate-600 dark:text-slate-300">
-                    {usePlaylistQueue && currentQueueTrack
-                      ? `Phần Nghe liên tục · ${currentQueueTrack.label} (${queueIndex + 1}/${legacyPlaylist.length})`
-                      : 'Phần Nghe liên tục · Part 1 → Part 4'}
+                    Phần Nghe · Part 1 → Part 4
                   </span>
                   <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
-                    {formatTime(Math.floor(displayMasterTime))} / {formatTime(Math.floor(displayMasterDuration))}
+                    {formatTime(Math.floor(fullAudioTime))} / {formatTime(Math.floor(fullAudioDuration))}
                   </span>
                 </div>
                 <input
                   type="range"
                   min={0}
-                  max={Math.max(1, displayMasterDuration)}
+                  max={Math.max(1, fullAudioDuration)}
                   step={0.5}
-                  value={Math.min(Math.max(1, displayMasterDuration), displayMasterTime)}
+                  value={Math.min(Math.max(1, fullAudioDuration), fullAudioTime)}
                   onChange={(e) => {
                     seekMasterAudio(Number(e.target.value));
                   }}
