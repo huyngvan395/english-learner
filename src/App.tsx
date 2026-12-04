@@ -27,6 +27,10 @@ import { MyNotesView } from './modules/personal/MyNotesView';
 import { AnalyticsView } from './modules/analytics/AnalyticsView';
 import { CommunityHub } from './modules/community/CommunityHub';
 import { UserProfilePage } from './modules/community/UserProfilePage';
+import { StudyGroupsPage } from './modules/community/StudyGroupsPage';
+import { StudyGroupDetailPage } from './modules/community/StudyGroupDetailPage';
+import { StudyRoomsPage } from './modules/community/StudyRoomsPage';
+import { DirectMessagesPage } from './modules/community/DirectMessagesPage';
 
 /**
  * Safe root redirect: preserves Supabase OAuth callback tokens (#access_token=... or ?code=...)
@@ -237,6 +241,38 @@ const AppShell: React.FC = () => {
                 element={
                   <ErrorBoundary resetKey={pathname} sectionName="Cộng đồng học tập">
                     <CommunityHub />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/community/groups"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Nhóm học">
+                    <StudyGroupsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/community/groups/:slug"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Chi tiết nhóm học">
+                    <StudyGroupDetailPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/community/rooms"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Phòng tự học Pomodoro">
+                    <StudyRoomsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/messages"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Tin nhắn trực tiếp">
+                    <DirectMessagesPage />
                   </ErrorBoundary>
                 }
               />

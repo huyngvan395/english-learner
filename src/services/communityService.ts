@@ -1,4 +1,5 @@
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isPhase2SchemaReady } from './communityPhase2Service';
 import {
   CommunityCategory,
   CommunityComment,
@@ -326,6 +327,8 @@ function normalizePost(raw: Record<string, unknown>): CommunityPost {
     category: (raw.category as CommunityCategory) || 'qa',
     title: String(raw.title || ''),
     content: String(raw.content || ''),
+    content_format: raw.content_format === 'html' ? 'html' : 'markdown',
+    group_id: typeof raw.group_id === 'string' ? raw.group_id : null,
     attachment_type: (raw.attachment_type as PostAttachmentType) || 'none',
     attachment_data:
       raw.attachment_data && typeof raw.attachment_data === 'object'
@@ -388,12 +391,18 @@ export async function syncCurrentUserCommunityProfile(params: {
   }
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value?: string | null): boolean {
+  return Boolean(value && UUID_REGEX.test(value));
+}
+
 export async function fetchUserProfile(
   userId: string,
   viewerId?: string | null
 ): Promise<{ profile: CommunityUserProfile | null; isPreviewMode: boolean }> {
   const ready = await isCommunitySchemaReady();
-  if (!ready || !supabase) {
+  if (!ready || !supabase || !isUuid(userId)) {
     const found =
       PREVIEW_PROFILES.find((p) => p.id === userId) ||
       (viewerId && userId === viewerId
@@ -494,13 +503,27 @@ export async function fetchFeedPosts(params: {
   sort: CommunitySortMode;
   search?: string;
   viewerId?: string | null;
+  groupId?: string | null;
   limit?: number;
 }): Promise<{ posts: CommunityPost[]; isPreviewMode: boolean }> {
   const ready = await isCommunitySchemaReady();
+  const phase2Ready = params.groupId ? await isPhase2SchemaReady() : true;
   const searchNorm = (params.search || '').trim().toLowerCase();
 
-  if (!ready || !supabase) {
+  if (!ready || !supabase || (params.groupId && (!phase2Ready || !isUuid(params.groupId)))) {
     let list = [...PREVIEW_POSTS];
+    if (params.groupId) {
+      list = list.filter((p) => p.group_id === params.groupId || !p.group_id);
+      if (params.groupId === 'preview-group-toeic-750') {
+        list = PREVIEW_POSTS.slice(0, 2);
+      } else if (params.groupId === 'preview-group-ets') {
+        list = [PREVIEW_POSTS[0], PREVIEW_POSTS[2]];
+      } else if (params.groupId === 'preview-group-vocab') {
+        list = [PREVIEW_POSTS[1], PREVIEW_POSTS[2]];
+      } else {
+        list = PREVIEW_POSTS.slice(0, 2);
+      }
+    }
     if (params.filter !== 'all' && params.filter !== 'following') {
       list = list.filter((p) => p.category === params.filter);
     }
@@ -545,6 +568,9 @@ export async function fetchFeedPosts(params: {
 
   if (params.filter !== 'all' && params.filter !== 'following') {
     query = query.eq('category', params.filter);
+  }
+  if (params.groupId) {
+    query = query.eq('group_id', params.groupId);
   }
   if (followingIds) {
     query = query.in('author_id', followingIds);
@@ -603,7 +629,7 @@ export async function fetchUserPosts(
   viewerId?: string | null
 ): Promise<CommunityPost[]> {
   const ready = await isCommunitySchemaReady();
-  if (!ready || !supabase) {
+  if (!ready || !supabase || !isUuid(authorId)) {
     return PREVIEW_POSTS.filter((p) => p.author_id === authorId);
   }
 
@@ -691,6 +717,8 @@ export async function createCommunityPost(params: {
   category: CommunityCategory;
   title: string;
   content: string;
+  contentFormat?: 'html' | 'markdown';
+  groupId?: string | null;
   attachmentType?: PostAttachmentType;
   attachmentData?: Record<string, unknown>;
 }): Promise<{ post: CommunityPost | null; error?: string }> {
@@ -702,16 +730,22 @@ export async function createCommunityPost(params: {
     };
   }
 
-  const { data, error } = await supabase
+  const payload: Record<string, unknown> = {
+    author_id: params.authorId,
+    category: params.category,
+    title: params.title.trim(),
+    content: params.content.trim(),
+    content_format: params.contentFormat || 'html',
+    attachment_type: params.attachmentType || 'none',
+    attachment_data: params.attachmentData || {},
+  };
+  if (params.groupId) {
+    payload.group_id = params.groupId;
+  }
+
+  let { data, error } = await supabase
     .from('community_posts')
-    .insert({
-      author_id: params.authorId,
-      category: params.category,
-      title: params.title.trim(),
-      content: params.content.trim(),
-      attachment_type: params.attachmentType || 'none',
-      attachment_data: params.attachmentData || {},
-    })
+    .insert(payload)
     .select(
       `
       *,
@@ -722,8 +756,97 @@ export async function createCommunityPost(params: {
     )
     .single();
 
+  // Graceful fallback if Phase 1 schema is applied but Phase 2 columns aren't yet migrated
+  if (error && (error.message.includes('content_format') || error.message.includes('group_id'))) {
+    delete payload.content_format;
+    delete payload.group_id;
+    const retry = await supabase
+      .from('community_posts')
+      .insert(payload)
+      .select(
+        `
+        *,
+        author:user_profiles!community_posts_author_id_fkey (
+          id, display_name, avatar_url, bio, target_goal, streak_days, xp, tests_completed, is_public, created_at
+        )
+      `
+      )
+      .single();
+    data = retry.data;
+    error = retry.error;
+  }
+
   if (error || !data) {
     return { post: null, error: error?.message || 'Không thể đăng bài viết.' };
+  }
+
+  return { post: normalizePost(data as Record<string, unknown>) };
+}
+
+export async function updateCommunityPost(params: {
+  postId: string;
+  authorId: string;
+  category: CommunityCategory;
+  title: string;
+  content: string;
+  contentFormat?: 'html' | 'markdown';
+  attachmentType?: PostAttachmentType;
+  attachmentData?: Record<string, unknown>;
+}): Promise<{ post: CommunityPost | null; error?: string }> {
+  const ready = await isCommunitySchemaReady();
+  if (!ready || !supabase) {
+    return {
+      post: null,
+      error: 'Cần chạy file supabase/schema.sql trên Supabase để chỉnh sửa bài viết trực tuyến.',
+    };
+  }
+
+  const patch: Record<string, unknown> = {
+    category: params.category,
+    title: params.title.trim(),
+    content: params.content.trim(),
+    content_format: params.contentFormat || 'html',
+    attachment_type: params.attachmentType || 'none',
+    attachment_data: params.attachmentData || {},
+  };
+
+  let { data, error } = await supabase
+    .from('community_posts')
+    .update(patch)
+    .eq('id', params.postId)
+    .eq('author_id', params.authorId)
+    .select(
+      `
+      *,
+      author:user_profiles!community_posts_author_id_fkey (
+        id, display_name, avatar_url, bio, target_goal, streak_days, xp, tests_completed, is_public, created_at
+      )
+    `
+    )
+    .single();
+
+  if (error && error.message.includes('content_format')) {
+    delete patch.content_format;
+    const retry = await supabase
+      .from('community_posts')
+      .update(patch)
+      .eq('id', params.postId)
+      .eq('author_id', params.authorId)
+      .select(
+        `
+        *,
+        author:user_profiles!community_posts_author_id_fkey (
+          id, display_name, avatar_url, bio, target_goal, streak_days, xp, tests_completed, is_public, created_at
+        )
+      `
+      )
+      .single();
+    data = retry.data;
+    error = retry.error;
+  }
+
+  if (error || !data) {
+    return { post: null, error: error?.message || 'Không thể cập nhật bài viết.' };
   }
 
   return { post: normalizePost(data as Record<string, unknown>) };

@@ -838,3 +838,517 @@ grant select on public.question_discussions to anon, authenticated;
 grant insert, update, delete on public.question_discussions to authenticated;
 
 grant select, update, delete on public.notifications to authenticated;
+
+
+-- ============================================================================
+-- 10. GIAI ĐOẠN 2: RICH TEXT MEDIA, NHÓM HỌC, PHÒNG TỰ HỌC POMODORO & NHẮN TIN 1-1
+-- ============================================================================
+
+-- 10.1. Storage Bucket 'community-media' (ảnh bài viết <= 5MB, public read, auth upload)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'community-media',
+  'community-media',
+  true,
+  5242880,
+  array['image/webp', 'image/png', 'image/jpeg', 'image/gif']
+)
+on conflict (id) do update
+  set public = true,
+      file_size_limit = 5242880,
+      allowed_mime_types = array['image/webp', 'image/png', 'image/jpeg', 'image/gif'];
+
+drop policy if exists "community_media_public_read" on storage.objects;
+create policy "community_media_public_read"
+  on storage.objects
+  for select
+  to public
+  using (bucket_id = 'community-media');
+
+drop policy if exists "community_media_auth_upload" on storage.objects;
+create policy "community_media_auth_upload"
+  on storage.objects
+  for insert
+  to authenticated
+  with check (
+    bucket_id = 'community-media'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+drop policy if exists "community_media_owner_delete" on storage.objects;
+create policy "community_media_owner_delete"
+  on storage.objects
+  for delete
+  to authenticated
+  using (
+    bucket_id = 'community-media'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+-- 10.2. Bảng STUDY_GROUPS & STUDY_GROUP_MEMBERS — Nhóm học theo mục tiêu
+create table if not exists public.study_groups (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  name text not null check (char_length(trim(name)) >= 3 and char_length(name) <= 100),
+  description text not null default '',
+  goal_tag text not null default 'TOEIC 750+',
+  cover_color text not null default 'slate' check (cover_color in ('blue', 'slate', 'zinc', 'emerald')),
+  creator_id uuid references public.user_profiles(id) on delete set null,
+  members_count integer not null default 0 check (members_count >= 0),
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_study_groups_members
+  on public.study_groups (members_count desc, created_at desc);
+
+create table if not exists public.study_group_members (
+  id uuid primary key default gen_random_uuid(),
+  group_id uuid not null references public.study_groups(id) on delete cascade,
+  user_id uuid not null references public.user_profiles(id) on delete cascade,
+  role text not null default 'member' check (role in ('admin', 'member')),
+  joined_at timestamptz not null default timezone('utc', now()),
+  constraint uq_study_group_member unique (group_id, user_id)
+);
+
+create index if not exists idx_study_group_members_group
+  on public.study_group_members (group_id, joined_at desc);
+
+create index if not exists idx_study_group_members_user
+  on public.study_group_members (user_id);
+
+-- Mở rộng community_posts hỗ trợ group_id & content_format ('html' | 'markdown')
+alter table public.community_posts
+  add column if not exists group_id uuid references public.study_groups(id) on delete set null;
+
+alter table public.community_posts
+  add column if not exists content_format text not null default 'markdown';
+
+do $$
+begin
+  if not exists (
+    select 1
+    from information_schema.table_constraints
+    where constraint_schema = 'public'
+      and table_name = 'community_posts'
+      and constraint_name = 'chk_community_posts_content_format'
+  ) then
+    alter table public.community_posts
+      add constraint chk_community_posts_content_format
+      check (content_format in ('html', 'markdown'));
+  end if;
+end $$;
+
+-- Nới giới hạn độ dài content lên 40,000 ký tự để hỗ trợ bài viết Rich Text dài có bảng/ảnh
+do $$
+declare
+  v_conname text;
+begin
+  select c.conname into v_conname
+  from pg_constraint c
+  join pg_class t on t.oid = c.conrelid
+  join pg_namespace n on n.oid = t.relnamespace
+  where n.nspname = 'public'
+    and t.relname = 'community_posts'
+    and c.contype = 'c'
+    and pg_get_constraintdef(c.oid) ilike '%char_length(content) <= 10000%';
+
+  if v_conname is not null then
+    execute format('alter table public.community_posts drop constraint %I', v_conname);
+    alter table public.community_posts
+      add constraint chk_community_posts_content_len
+      check (char_length(trim(content)) >= 1 and char_length(content) <= 40000);
+  end if;
+end $$;
+
+create index if not exists idx_community_posts_group_created
+  on public.community_posts (group_id, created_at desc)
+  where group_id is not null;
+
+-- Trigger đồng bộ members_count trên study_groups
+create or replace function public.handle_study_group_member_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    update public.study_groups
+      set members_count = members_count + 1
+      where id = new.group_id;
+    return new;
+  elsif tg_op = 'DELETE' then
+    update public.study_groups
+      set members_count = greatest(0, members_count - 1)
+      where id = old.group_id;
+    return old;
+  end if;
+  return null;
+end;
+$$;
+
+drop trigger if exists trg_study_group_members_count on public.study_group_members;
+create trigger trg_study_group_members_count
+  after insert or delete on public.study_group_members
+  for each row
+  execute function public.handle_study_group_member_change();
+
+-- Seed 4 nhóm học mặc định
+insert into public.study_groups (slug, name, description, goal_tag, cover_color)
+values
+  (
+    'chinh-phuc-toeic-750',
+    'Chinh phục TOEIC 750+',
+    'Trao đổi lộ trình ôn tập từ mốc 550 lên 750+, chia sẻ chiến thuật quản lý thời gian và chữa câu khó Part 5–7.',
+    'TOEIC 750+',
+    'blue'
+  ),
+  (
+    'luyen-de-ets-2016-2026',
+    'Luyện đề ETS 2016–2026',
+    'Cập nhật phân tích độ khó các bộ đề ETS qua từng năm, tổng hợp bẫy nghe Part 2–4 và paraphrase hay gặp.',
+    'ETS Thực chiến',
+    'slate'
+  ),
+  (
+    'ielts-academic-7-0',
+    'IELTS Academic 7.0+',
+    'Chia sẻ dàn ý Writing Task 1–2, chiến lược xử lý Reading T/F/NG và từ vựng học thuật theo chủ đề.',
+    'IELTS 7.0+',
+    'zinc'
+  ),
+  (
+    'goc-tu-vung-ngu-phap',
+    'Góc Từ Vựng & Ngữ Pháp',
+    'Tổng hợp collocations thương mại, bảng so sánh ngữ pháp dễ nhầm và mẹo ôn tập lặp lại ngắt quãng (SRS).',
+    'Từ vựng',
+    'emerald'
+  )
+on conflict (slug) do nothing;
+
+-- 10.3. Bảng STUDY_ROOMS & STUDY_ROOM_MESSAGES — Phòng tự học Pomodoro Realtime
+create table if not exists public.study_rooms (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) >= 3 and char_length(name) <= 80),
+  topic text not null default '',
+  pomodoro_minutes integer not null default 25 check (pomodoro_minutes in (25, 50)),
+  break_minutes integer not null default 5 check (break_minutes in (5, 10)),
+  is_active boolean not null default true,
+  creator_id uuid references public.user_profiles(id) on delete set null,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_study_rooms_active
+  on public.study_rooms (is_active, created_at asc);
+
+create table if not exists public.study_room_messages (
+  id uuid primary key default gen_random_uuid(),
+  room_id uuid not null references public.study_rooms(id) on delete cascade,
+  author_id uuid not null references public.user_profiles(id) on delete cascade,
+  content text not null check (char_length(trim(content)) >= 1 and char_length(content) <= 2000),
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_study_room_messages_room_created
+  on public.study_room_messages (room_id, created_at desc);
+
+-- Seed 3 phòng tự học mặc định (không trùng tên)
+insert into public.study_rooms (name, topic, pomodoro_minutes, break_minutes, is_active)
+select v.name, v.topic, v.pomodoro_minutes, v.break_minutes, true
+from (
+  values
+    ('Phòng im lặng 25/5', 'Tập trung sâu — 25 phút học nghiêm túc, 5 phút thư giãn', 25, 5),
+    ('Cày đề TOEIC 50/10', 'Phiên dài 50 phút phù hợp làm Reading hoặc chữa 1 đề ETS hoàn chỉnh', 50, 10),
+    ('Ôn từ vựng buổi tối', 'Ôn SRS, luyện nghe chép chính tả và tổng hợp từ mới mỗi ngày', 25, 5)
+) as v(name, topic, pomodoro_minutes, break_minutes)
+where not exists (
+  select 1 from public.study_rooms r where r.name = v.name
+);
+
+-- 10.4. Bảng DIRECT_CONVERSATIONS & DIRECT_MESSAGES — Nhắn tin 1-1 Realtime
+create table if not exists public.direct_conversations (
+  id uuid primary key default gen_random_uuid(),
+  user_a_id uuid not null references public.user_profiles(id) on delete cascade,
+  user_b_id uuid not null references public.user_profiles(id) on delete cascade,
+  last_message_text text not null default '',
+  last_message_at timestamptz not null default timezone('utc', now()),
+  created_at timestamptz not null default timezone('utc', now()),
+  constraint chk_direct_conversations_order check (user_a_id < user_b_id),
+  constraint uq_direct_conversations_pair unique (user_a_id, user_b_id)
+);
+
+create index if not exists idx_direct_conversations_user_a
+  on public.direct_conversations (user_a_id, last_message_at desc);
+
+create index if not exists idx_direct_conversations_user_b
+  on public.direct_conversations (user_b_id, last_message_at desc);
+
+create table if not exists public.direct_messages (
+  id uuid primary key default gen_random_uuid(),
+  conversation_id uuid not null references public.direct_conversations(id) on delete cascade,
+  sender_id uuid not null references public.user_profiles(id) on delete cascade,
+  content text not null check (char_length(trim(content)) >= 1 and char_length(content) <= 4000),
+  is_read boolean not null default false,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_direct_messages_conv_created
+  on public.direct_messages (conversation_id, created_at asc);
+
+create index if not exists idx_direct_messages_unread
+  on public.direct_messages (conversation_id, is_read)
+  where is_read = false;
+
+-- Trigger cập nhật tin nhắn cuối cùng cho hội thoại 1-1
+create or replace function public.handle_direct_message_insert()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update public.direct_conversations
+    set last_message_text = left(new.content, 160),
+        last_message_at = new.created_at
+    where id = new.conversation_id;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_direct_messages_update_conv on public.direct_messages;
+create trigger trg_direct_messages_update_conv
+  after insert on public.direct_messages
+  for each row
+  execute function public.handle_direct_message_insert();
+
+-- ============================================================================
+-- 11. ROW LEVEL SECURITY (RLS) CHO GIAI ĐOẠN 2
+-- ============================================================================
+alter table public.study_groups enable row level security;
+alter table public.study_group_members enable row level security;
+alter table public.study_rooms enable row level security;
+alter table public.study_room_messages enable row level security;
+alter table public.direct_conversations enable row level security;
+alter table public.direct_messages enable row level security;
+
+-- 11.1. study_groups
+drop policy if exists "study_groups_select_all" on public.study_groups;
+create policy "study_groups_select_all"
+  on public.study_groups
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "study_groups_insert_auth" on public.study_groups;
+create policy "study_groups_insert_auth"
+  on public.study_groups
+  for insert
+  to authenticated
+  with check (auth.uid() = creator_id);
+
+drop policy if exists "study_groups_update_creator" on public.study_groups;
+create policy "study_groups_update_creator"
+  on public.study_groups
+  for update
+  to authenticated
+  using (auth.uid() = creator_id)
+  with check (auth.uid() = creator_id);
+
+drop policy if exists "study_groups_delete_creator" on public.study_groups;
+create policy "study_groups_delete_creator"
+  on public.study_groups
+  for delete
+  to authenticated
+  using (auth.uid() = creator_id);
+
+-- 11.2. study_group_members
+drop policy if exists "study_group_members_select_all" on public.study_group_members;
+create policy "study_group_members_select_all"
+  on public.study_group_members
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "study_group_members_insert_own" on public.study_group_members;
+create policy "study_group_members_insert_own"
+  on public.study_group_members
+  for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+drop policy if exists "study_group_members_delete_own" on public.study_group_members;
+create policy "study_group_members_delete_own"
+  on public.study_group_members
+  for delete
+  to authenticated
+  using (auth.uid() = user_id);
+
+-- 11.3. study_rooms
+drop policy if exists "study_rooms_select_all" on public.study_rooms;
+create policy "study_rooms_select_all"
+  on public.study_rooms
+  for select
+  to anon, authenticated
+  using (is_active = true or auth.uid() = creator_id);
+
+drop policy if exists "study_rooms_insert_auth" on public.study_rooms;
+create policy "study_rooms_insert_auth"
+  on public.study_rooms
+  for insert
+  to authenticated
+  with check (auth.uid() = creator_id);
+
+drop policy if exists "study_rooms_update_creator" on public.study_rooms;
+create policy "study_rooms_update_creator"
+  on public.study_rooms
+  for update
+  to authenticated
+  using (auth.uid() = creator_id)
+  with check (auth.uid() = creator_id);
+
+drop policy if exists "study_rooms_delete_creator" on public.study_rooms;
+create policy "study_rooms_delete_creator"
+  on public.study_rooms
+  for delete
+  to authenticated
+  using (auth.uid() = creator_id);
+
+-- 11.4. study_room_messages
+drop policy if exists "study_room_messages_select_all" on public.study_room_messages;
+create policy "study_room_messages_select_all"
+  on public.study_room_messages
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "study_room_messages_insert_own" on public.study_room_messages;
+create policy "study_room_messages_insert_own"
+  on public.study_room_messages
+  for insert
+  to authenticated
+  with check (auth.uid() = author_id);
+
+drop policy if exists "study_room_messages_delete_own" on public.study_room_messages;
+create policy "study_room_messages_delete_own"
+  on public.study_room_messages
+  for delete
+  to authenticated
+  using (auth.uid() = author_id);
+
+-- 11.5. direct_conversations (chỉ 2 thành viên hội thoại mới được đọc / tạo)
+drop policy if exists "direct_conversations_select_participants" on public.direct_conversations;
+create policy "direct_conversations_select_participants"
+  on public.direct_conversations
+  for select
+  to authenticated
+  using (auth.uid() = user_a_id or auth.uid() = user_b_id);
+
+drop policy if exists "direct_conversations_insert_participants" on public.direct_conversations;
+create policy "direct_conversations_insert_participants"
+  on public.direct_conversations
+  for insert
+  to authenticated
+  with check (auth.uid() = user_a_id or auth.uid() = user_b_id);
+
+drop policy if exists "direct_conversations_update_participants" on public.direct_conversations;
+create policy "direct_conversations_update_participants"
+  on public.direct_conversations
+  for update
+  to authenticated
+  using (auth.uid() = user_a_id or auth.uid() = user_b_id)
+  with check (auth.uid() = user_a_id or auth.uid() = user_b_id);
+
+-- 11.6. direct_messages (chỉ 2 thành viên của hội thoại tương ứng mới được đọc / gửi / đánh dấu đã đọc)
+drop policy if exists "direct_messages_select_participants" on public.direct_messages;
+create policy "direct_messages_select_participants"
+  on public.direct_messages
+  for select
+  to authenticated
+  using (
+    exists (
+      select 1
+      from public.direct_conversations dc
+      where dc.id = conversation_id
+        and (dc.user_a_id = auth.uid() or dc.user_b_id = auth.uid())
+    )
+  );
+
+drop policy if exists "direct_messages_insert_participants" on public.direct_messages;
+create policy "direct_messages_insert_participants"
+  on public.direct_messages
+  for insert
+  to authenticated
+  with check (
+    auth.uid() = sender_id
+    and exists (
+      select 1
+      from public.direct_conversations dc
+      where dc.id = conversation_id
+        and (dc.user_a_id = auth.uid() or dc.user_b_id = auth.uid())
+    )
+  );
+
+drop policy if exists "direct_messages_update_read_recipient" on public.direct_messages;
+create policy "direct_messages_update_read_recipient"
+  on public.direct_messages
+  for update
+  to authenticated
+  using (
+    exists (
+      select 1
+      from public.direct_conversations dc
+      where dc.id = conversation_id
+        and (dc.user_a_id = auth.uid() or dc.user_b_id = auth.uid())
+    )
+  )
+  with check (
+    exists (
+      select 1
+      from public.direct_conversations dc
+      where dc.id = conversation_id
+        and (dc.user_a_id = auth.uid() or dc.user_b_id = auth.uid())
+    )
+  );
+
+-- ============================================================================
+-- 12. CẤP QUYỀN & BẬT SUPABASE REALTIME PUBLICATION
+-- ============================================================================
+grant select on public.study_groups to anon, authenticated;
+grant insert, update, delete on public.study_groups to authenticated;
+
+grant select on public.study_group_members to anon, authenticated;
+grant insert, delete on public.study_group_members to authenticated;
+
+grant select on public.study_rooms to anon, authenticated;
+grant insert, update, delete on public.study_rooms to authenticated;
+
+grant select on public.study_room_messages to anon, authenticated;
+grant insert, delete on public.study_room_messages to authenticated;
+
+grant select, insert, update on public.direct_conversations to authenticated;
+grant select, insert, update on public.direct_messages to authenticated;
+
+do $$
+declare
+  v_tbl text;
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    foreach v_tbl in array array[
+      'study_room_messages',
+      'direct_messages',
+      'direct_conversations',
+      'notifications'
+    ]
+    loop
+      if not exists (
+        select 1
+        from pg_publication_tables
+        where pubname = 'supabase_realtime'
+          and schemaname = 'public'
+          and tablename = v_tbl
+      ) then
+        execute format('alter publication supabase_realtime add table public.%I', v_tbl);
+      end if;
+    end loop;
+  end if;
+end $$;

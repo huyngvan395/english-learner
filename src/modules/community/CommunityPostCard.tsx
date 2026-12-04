@@ -4,6 +4,7 @@ import {
   Bookmark,
   CheckCircle2,
   CornerDownRight,
+  Edit3,
   Flag,
   Heart,
   Loader2,
@@ -28,12 +29,14 @@ import {
   toggleCommunityLike,
 } from '../../services/communityService';
 import { CommunityAvatar } from './CommunityAvatar';
+import { CommunityRichContent } from './CommunityRichContent';
 import { MarkdownContent } from './MarkdownContent';
 import { PostAttachmentCard } from './PostAttachmentCard';
 
 interface CommunityPostCardProps {
   post: CommunityPost;
   isPreviewMode?: boolean;
+  onEditPost?: (post: CommunityPost) => void;
   onPostUpdated?: (updated: CommunityPost) => void;
   onPostDeleted?: (postId: string) => void;
 }
@@ -41,6 +44,7 @@ interface CommunityPostCardProps {
 export const CommunityPostCard: React.FC<CommunityPostCardProps> = ({
   post,
   isPreviewMode = false,
+  onEditPost,
   onPostUpdated,
   onPostDeleted,
 }) => {
@@ -325,15 +329,27 @@ export const CommunityPostCard: React.FC<CommunityPostCardProps> = ({
 
           <div className="flex items-center gap-1 shrink-0">
             {isOwner ? (
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={handleDeletePost}
-                title="Xóa bài viết"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
+              <>
+                {onEditPost && (
+                  <button
+                    type="button"
+                    onClick={() => onEditPost(post)}
+                    title="Chỉnh sửa bài viết"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 transition"
+                  >
+                    <Edit3 className="h-4 w-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={handleDeletePost}
+                  title="Xóa bài viết"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </>
             ) : (
               <button
                 type="button"
@@ -365,7 +381,7 @@ export const CommunityPostCard: React.FC<CommunityPostCardProps> = ({
           <h3 className="text-[15px] sm:text-base font-bold leading-snug text-zinc-900 dark:text-zinc-100">
             {post.title}
           </h3>
-          <MarkdownContent content={post.content} />
+          <CommunityRichContent content={post.content} format={post.content_format} />
         </div>
 
         {/* Optional Attachment */}

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Bookmark,
@@ -8,6 +8,7 @@ import {
   FileText,
   Flame,
   Loader2,
+  MessageCircle,
   Target,
   Trophy,
   UserCheck,
@@ -33,6 +34,7 @@ import { CommunityPostCard } from './CommunityPostCard';
 export const UserProfilePage: React.FC = () => {
   const { userId } = useParams<{ userId: string }>();
   const { user, openAuthModal } = useAuth();
+  const navigate = useNavigate();
 
   const [profile, setProfile] = useState<CommunityUserProfile | null>(null);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
@@ -256,27 +258,43 @@ export const UserProfilePage: React.FC = () => {
                 {editing ? 'Đóng chỉnh sửa' : 'Chỉnh sửa hồ sơ'}
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => void handleToggleFollow()}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                  profile.is_following
-                    ? 'border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                    : 'bg-blue-600 hover:bg-blue-700 text-white'
-                }`}
-              >
-                {profile.is_following ? (
-                  <>
-                    <UserCheck className="h-4 w-4" />
-                    Đang theo dõi
-                  </>
-                ) : (
-                  <>
-                    <UserPlus className="h-4 w-4" />
-                    Theo dõi
-                  </>
-                )}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!user) {
+                      openAuthModal('signin');
+                      return;
+                    }
+                    navigate(`/messages?to=${profile.id}`);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
+                >
+                  <MessageCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                  Nhắn tin
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleToggleFollow()}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                    profile.is_following
+                      ? 'border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white'
+                  }`}
+                >
+                  {profile.is_following ? (
+                    <>
+                      <UserCheck className="h-4 w-4" />
+                      Đang theo dõi
+                    </>
+                  ) : (
+                    <>
+                      <UserPlus className="h-4 w-4" />
+                      Theo dõi
+                    </>
+                  )}
+                </button>
+              </>
             )}
           </div>
         </div>

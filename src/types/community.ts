@@ -56,6 +56,8 @@ export interface CommunityPost {
   category: CommunityCategory;
   title: string;
   content: string;
+  content_format?: 'html' | 'markdown';
+  group_id?: string | null;
   attachment_type: PostAttachmentType;
   attachment_data: Record<string, unknown>;
   likes_count: number;
@@ -192,4 +194,91 @@ export function getInitials(name?: string | null): string {
   const parts = cleaned.split(/\s+/).filter(Boolean);
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+
+// ============================================================================
+// PHASE 2 TYPES — STUDY GROUPS, POMODORO ROOMS & DIRECT MESSAGES
+// ============================================================================
+export type GroupCoverColor = 'blue' | 'slate' | 'zinc' | 'emerald';
+
+export interface StudyGroup {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  goal_tag: string;
+  cover_color: GroupCoverColor;
+  creator_id: string | null;
+  members_count: number;
+  created_at: string;
+  is_member?: boolean;
+  member_role?: 'admin' | 'member';
+}
+
+export interface StudyGroupMember {
+  id: string;
+  group_id: string;
+  user_id: string;
+  role: 'admin' | 'member';
+  joined_at: string;
+  profile?: CommunityUserProfile;
+}
+
+export interface StudyRoom {
+  id: string;
+  name: string;
+  topic: string;
+  pomodoro_minutes: 25 | 50;
+  break_minutes: 5 | 10;
+  is_active: boolean;
+  creator_id: string | null;
+  created_at: string;
+  online_count?: number;
+}
+
+export interface StudyRoomMessage {
+  id: string;
+  room_id: string;
+  author_id: string;
+  content: string;
+  created_at: string;
+  author?: Pick<CommunityUserProfile, 'id' | 'display_name' | 'avatar_url' | 'target_goal'>;
+}
+
+export interface RoomPresenceParticipant {
+  user_id: string;
+  display_name: string;
+  avatar_url: string | null;
+  target_goal: string;
+  session_goal: string;
+  joined_at: string;
+}
+
+export interface PomodoroSyncState {
+  phase: 'focus' | 'break';
+  isRunning: boolean;
+  remainingSeconds: number;
+  updatedAt: number; // Date.now() ms when state was emitted
+  updatedBy?: string;
+}
+
+export interface DirectConversation {
+  id: string;
+  user_a_id: string;
+  user_b_id: string;
+  last_message_text: string;
+  last_message_at: string;
+  created_at: string;
+  other_user?: CommunityUserProfile;
+  unread_count?: number;
+}
+
+export interface DirectMessage {
+  id: string;
+  conversation_id: string;
+  sender_id: string;
+  content: string;
+  is_read: boolean;
+  created_at: string;
 }

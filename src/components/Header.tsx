@@ -34,6 +34,7 @@ import { BrandLogo } from './BrandLogo';
 import { QuickWordTarget, VocabQuickDetailModal } from './VocabQuickDetailModal';
 import { PhraseEntry, searchPhrases } from '../utils/phraseMatcher';
 import { NotificationBell } from '../modules/community/NotificationBell';
+import { MessagesTopbarButton } from '../modules/community/MessagesTopbarButton';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
@@ -359,7 +360,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               {mobileSearchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
             </button>
 
-            {/* Notification Bell Popover */}
+            {/* Direct Messages + Notification Bell */}
+            <MessagesTopbarButton />
             <NotificationBell />
 
             {/* Minimal Sound Button + Settings Popover */}

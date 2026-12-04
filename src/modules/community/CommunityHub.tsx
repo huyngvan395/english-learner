@@ -29,6 +29,7 @@ import {
 } from '../../services/communityService';
 import { CommunityAvatar } from './CommunityAvatar';
 import { CommunityPostCard } from './CommunityPostCard';
+import { CommunitySubNav } from './CommunitySubNav';
 import { PostComposerModal } from './PostComposerModal';
 
 const FILTER_TABS: { id: CommunityFilterTab; label: string }[] = [
@@ -55,6 +56,7 @@ export const CommunityHub: React.FC = () => {
   const [loadingSidebar, setLoadingSidebar] = useState(true);
 
   const [composerOpen, setComposerOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState<CommunityPost | null>(null);
 
   // Sync current user's public stats quietly on login/visit
   useEffect(() => {
@@ -141,41 +143,41 @@ export const CommunityHub: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-12">
-      {/* Page Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-zinc-200 dark:border-zinc-800">
-        <div className="space-y-1">
-          <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Cộng đồng học tập
-          </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Hỏi đáp bài khó, chia sẻ điểm luyện đề và tìm bạn đồng hành cùng mục tiêu.
-          </p>
-        </div>
+      {/* Page Header + Community Sub-Navigation */}
+      <header className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              Cộng đồng học tập
+            </h1>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              Hỏi đáp bài khó, chia sẻ điểm luyện đề và tìm bạn đồng hành cùng mục tiêu.
+            </p>
+          </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          {user && (
-            <Link
-              to={`/profile/${user.id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] hover:border-zinc-300 dark:hover:border-zinc-700 px-3.5 py-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition"
+          <div className="flex items-center gap-2 shrink-0">
+            {user && (
+              <Link
+                to={`/profile/${user.id}`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] hover:border-zinc-300 dark:hover:border-zinc-700 px-3.5 py-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition"
+              >
+                Hồ sơ của tôi
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setEditingPost(null);
+                setComposerOpen(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition active:scale-[0.99]"
             >
-              Hồ sơ của tôi
-            </Link>
-          )}
-          <button
-            type="button"
-            onClick={() => {
-              if (!user) {
-                openAuthModal('signin');
-                return;
-              }
-              setComposerOpen(true);
-            }}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition active:scale-[0.99]"
-          >
-            <PenSquare className="h-4 w-4" />
-            Viết bài mới
-          </button>
+              <PenSquare className="h-4 w-4" />
+              Viết bài mới
+            </button>
+          </div>
         </div>
+        <CommunitySubNav />
       </header>
 
       {/* Non-blocking Preview Mode Notice (only if SQL not yet applied or Supabase unconfigured) */}
@@ -308,6 +310,10 @@ export const CommunityHub: React.FC = () => {
                   key={post.id}
                   post={post}
                   isPreviewMode={isPreviewMode}
+                  onEditPost={(target) => {
+                    setEditingPost(target);
+                    setComposerOpen(true);
+                  }}
                   onPostUpdated={(updated) =>
                     setPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)))
                   }
@@ -461,12 +467,19 @@ export const CommunityHub: React.FC = () => {
         </aside>
       </div>
 
-      {/* Post Composer Modal */}
+      {/* Post Composer Modal (Create & Edit with Tiptap Rich Editor) */}
       <PostComposerModal
         open={composerOpen}
-        onClose={() => setComposerOpen(false)}
+        onClose={() => {
+          setComposerOpen(false);
+          setEditingPost(null);
+        }}
+        editingPost={editingPost}
         onCreated={(createdPost) => {
           setPosts((prev) => [createdPost, ...prev]);
+        }}
+        onUpdated={(updatedPost) => {
+          setPosts((prev) => prev.map((p) => (p.id === updatedPost.id ? updatedPost : p)));
         }}
       />
     </div>

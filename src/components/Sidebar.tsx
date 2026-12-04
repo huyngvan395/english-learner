@@ -137,7 +137,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           to: '/community',
           label: 'Cộng đồng',
           icon: Users,
-          customIsActive: (p) => p.startsWith('/community') || p.startsWith('/profile/'),
+          customIsActive: (p) =>
+            p.startsWith('/community') || p.startsWith('/profile/') || p.startsWith('/messages'),
         },
       ],
     },
