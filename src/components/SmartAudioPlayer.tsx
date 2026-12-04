@@ -245,7 +245,7 @@ export const SmartAudioPlayer: React.FC<SmartAudioPlayerProps> = ({
             <p className="text-[11px] text-slate-400 truncate">
               {useRealMp3
                 ? `Audio MP3 ETS • Câu ${Math.min(currentIndex + 1, lines.length)}/${lines.length}`
-                : `Đoạn ${Math.min(currentIndex + 1, lines.length)} / ${lines.length} • Giọng AI dự phòng`}
+                : `Đoạn ${Math.min(currentIndex + 1, lines.length)} / ${lines.length} · Đọc mẫu theo câu`}
             </p>
           </div>
         </div>

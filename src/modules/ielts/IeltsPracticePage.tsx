@@ -696,8 +696,8 @@ export const IeltsPracticePage: React.FC = () => {
             <div className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
               IELTS Listening
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-              4 Parts & Bẫy TTS • {listeningTotalQs} câu thực hành
+            <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+              4 Parts &amp; bẫy Distractor · {listeningTotalQs} câu thực hành
             </div>
           </div>
         </button>

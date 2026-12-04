@@ -41,21 +41,19 @@ export const MyNotesView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#16203A] via-[#111827] to-[#0F172A] p-6 shadow-card">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 px-3 py-1 text-xs font-bold text-indigo-300">
-          <NotebookPen className="h-3.5 w-3.5" />
-          Sổ tay cá nhân hóa
-        </div>
-        <h2 className="mt-2 text-2xl font-extrabold text-white">Ghi Chú Của Tôi ({notes.length})</h2>
-        <p className="mt-1 text-xs sm:text-sm text-slate-400">
-          Tất cả ghi chú mẹo nhớ, công thức ngữ pháp và lỗi hay mắc bạn viết ở Flashcard, Reading và Listening được lưu đồng bộ tại đây.
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      <header className="space-y-1.5 pb-1">
+        <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+          Ghi chú của tôi ({notes.length})
+        </h1>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
+          Lưu lại mẹo nhớ, công thức ngữ pháp và lỗi hay gặp từ Từ vựng, Reading và Listening.
         </p>
-      </div>
+      </header>
 
       {/* Filter & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div className="flex flex-wrap gap-1.5">
           {[
             { id: 'all' as const, label: 'Tất cả' },
             { id: 'vocab' as const, label: 'Từ vựng' },
@@ -66,10 +64,10 @@ export const MyNotesView: React.FC = () => {
               key={t.id}
               type="button"
               onClick={() => setFilter(t.id)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                 filter === t.id
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'
-                  : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white'
+                  ? 'bg-blue-600 text-white dark:text-white'
+                  : 'border border-[var(--border)] bg-[var(--g-surface)] text-zinc-700 dark:text-zinc-300 hover:border-[var(--border-strong)]'
               }`}
             >
               {t.label}
@@ -77,14 +75,14 @@ export const MyNotesView: React.FC = () => {
           ))}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+        <div className="relative w-full sm:w-64">
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm trong ghi chú..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-900 pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+            className="w-full h-9 rounded-lg border border-[var(--border)] bg-[var(--g-surface)] pl-9 pr-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:border-blue-600 focus:outline-none"
           />
         </div>
       </div>

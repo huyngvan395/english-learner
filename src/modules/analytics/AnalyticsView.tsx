@@ -2,12 +2,10 @@ import React, { useMemo } from 'react';
 import {
   AlertCircle,
   Award,
-  BarChart3,
   BookOpen,
   Flame,
   History,
   Sparkles,
-  Target,
   TrendingUp,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -69,100 +67,103 @@ export const AnalyticsView: React.FC = () => {
     totalQuestionsDone > 0 ? Math.round((totalQuestionsCorrect / totalQuestionsDone) * 100) : 0;
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#16203A] via-[#111827] to-[#0F172A] p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-bold text-emerald-300">
-            <BarChart3 className="h-3.5 w-3.5" />
-            Phân tích hiệu suất cá nhân
-          </div>
-          <h2 className="mt-2 text-2xl font-extrabold text-white">Thống Kê Học Tập TOEIC</h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-400">
-            Theo dõi tỷ lệ thuộc từ, độ chính xác từng Part 1–7 và tự động chẩn đoán chuyên đề yếu cần ôn sâu.
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      {/* Editorial Header */}
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Thống kê học tập
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Theo dõi tỷ lệ thuộc từ, độ chính xác từng Part 1–7 và các chủ điểm cần ôn thêm.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/70 bg-slate-900/90 px-4 py-3 flex items-center gap-3">
-          <Target className="h-5 w-5 text-cyan-400 shrink-0" />
-          <div>
-            <p className="text-[11px] font-semibold text-slate-400">Mục tiêu từ vựng / ngày</p>
-            <div className="mt-1 flex items-center gap-1.5">
-              {[10, 20, 30, 50].map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => setDailyGoal(g)}
-                  className={`rounded-md px-2 py-0.5 text-xs font-bold transition ${
-                    profile.dailyGoal === g
-                      ? 'bg-cyan-600 text-white'
-                      : 'bg-slate-800 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {g}
-                </button>
-              ))}
-            </div>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            Mục tiêu từ/ngày:
+          </span>
+          <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--g-surface)] p-1">
+            {[10, 20, 30, 50].map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setDailyGoal(g)}
+                className={`rounded-md px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors ${
+                  profile.dailyGoal === g
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
+                }`}
+              >
+                {g}
+              </button>
+            ))}
           </div>
         </div>
-      </div>
+      </header>
 
       {/* KPI Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-700/70 bg-[#1E293B] p-5 shadow-card">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400">Tiến độ thuộc từ</span>
-            <BookOpen className="h-4 w-4 text-indigo-400" />
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Tiến độ thuộc từ</span>
+            <BookOpen className="h-4 w-4 text-zinc-400" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-white">
+          <p className="mt-2 text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
             {vocabStats.mastered}{' '}
-            <span className="text-base font-semibold text-slate-400">/ {vocabStats.total}</span>
+            <span className="text-sm font-medium text-zinc-400">/ {vocabStats.total.toLocaleString('vi-VN')}</span>
           </p>
-          <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-900">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400"
+              className="h-full rounded-full bg-blue-600"
               style={{ width: `${vocabStats.pct}%` }}
             />
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-400">
-            Mơ hồ: {vocabStats.vague} • Chưa nhớ: {vocabStats.forgotten}
+          <p className="mt-1.5 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+            Mơ hồ: {vocabStats.vague} · Chưa nhớ: {vocabStats.forgotten}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/70 bg-[#1E293B] p-5 shadow-card">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400">Độ chính xác chung</span>
-            <TrendingUp className="h-4 w-4 text-emerald-400" />
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Độ chính xác chung</span>
+            <TrendingUp className="h-4 w-4 text-zinc-400" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-emerald-400">{overallAccuracy}%</p>
-          <p className="mt-2 text-xs text-slate-400">
-            {totalQuestionsCorrect} / {totalQuestionsDone} câu đúng qua {attempts.length} lượt luyện
+          <p className="mt-2 text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+            {overallAccuracy}%
+          </p>
+          <p className="mt-2 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+            {totalQuestionsCorrect}/{totalQuestionsDone} câu đúng · {attempts.length} lượt luyện
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/70 bg-[#1E293B] p-5 shadow-card">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400">Chuỗi ngày học</span>
-            <Flame className="h-4 w-4 text-amber-400" />
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Chuỗi ngày học</span>
+            <Flame className="h-4 w-4 text-zinc-400" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-amber-300">{profile.streak} ngày</p>
-          <p className="mt-2 text-xs text-slate-400">
-            Hôm nay đã ôn: {profile.todayWordsStudied}/{profile.dailyGoal} từ
+          <p className="mt-2 text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
+            {profile.streak} ngày
+          </p>
+          <p className="mt-2 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+            Hôm nay: {profile.todayWordsStudied}/{profile.dailyGoal} từ
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/70 bg-[#1E293B] p-5 shadow-card">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-400">Kinh nghiệm tích lũy</span>
-            <Sparkles className="h-4 w-4 text-violet-400" />
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Điểm kinh nghiệm</span>
+            <Sparkles className="h-4 w-4 text-zinc-400" />
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-violet-300">{profile.xp} XP</p>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
+            {profile.xp.toLocaleString('vi-VN')} XP
+          </p>
+          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
             {profile.xp >= 500
-              ? 'Hạng: Chuyên gia TOEIC'
+              ? 'Cấp độ nâng cao'
               : profile.xp >= 200
-              ? 'Hạng: Học viên bứt phá'
-              : 'Hạng: Người mới khởi động'}
+              ? 'Đang tăng tốc'
+              : 'Mới bắt đầu'}
           </p>
         </div>
       </div>

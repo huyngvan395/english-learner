@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Clock,
   FileText,
-  GraduationCap,
   Headphones,
   Layers,
   Library,
@@ -34,39 +33,35 @@ export const IeltsOverviewPage: React.FC = () => {
   const skillCards = [
     {
       title: 'Listening (Nghe)',
-      time: '30 phút (+2 phút rà soát trên máy)',
-      detail: '4 Parts • 40 câu hỏi • Nghe duy nhất 1 lần (Anh–Anh, Anh–Úc, Anh–Mỹ)',
+      time: '30 phút',
+      detail: '4 Parts · 40 câu hỏi · Nghe 1 lần với giọng Anh, Úc, Mỹ.',
       icon: Headphones,
-      color: 'from-cyan-50 via-white to-blue-50/70 border-cyan-200 text-cyan-700 dark:from-cyan-500/20 dark:via-slate-900/80 dark:to-blue-500/15 dark:border-cyan-500/35 dark:text-cyan-300',
       to: '/ielts/listening',
-      cta: 'Vào luyện Listening',
+      cta: 'Luyện Listening',
     },
     {
       title: 'Reading (Đọc hiểu)',
       time: '60 phút',
-      detail: '3 Passages học thuật dài • 40 câu hỏi (TFNG, Matching, Fill-in, MCQ)',
+      detail: '3 bài đọc học thuật · 40 câu (TFNG, Matching, Fill-in, MCQ).',
       icon: FileText,
-      color: 'from-indigo-50 via-white to-violet-50/70 border-indigo-200 text-indigo-700 dark:from-indigo-500/20 dark:via-slate-900/80 dark:to-violet-500/15 dark:border-indigo-500/35 dark:text-indigo-300',
       to: '/ielts/reading',
-      cta: 'Vào luyện Reading',
+      cta: 'Luyện Reading',
     },
     {
       title: 'Writing (Viết học thuật)',
       time: '60 phút',
-      detail: 'Task 1 (150+ từ • 20p) & Task 2 Essay (250+ từ • 40p) • AI Chấm Band 9.0',
+      detail: 'Task 1 (150+ từ) & Task 2 Essay (250+ từ) · Chấm Band 9.0.',
       icon: PenTool,
-      color: 'from-violet-50 via-white to-fuchsia-50/70 border-violet-200 text-violet-700 dark:from-violet-500/20 dark:via-slate-900/80 dark:to-fuchsia-500/15 dark:border-violet-500/35 dark:text-violet-300',
       to: '/writing/ielts',
-      cta: 'Mở IELTS Writing AI',
+      cta: 'Luyện Writing',
     },
     {
       title: 'Speaking (Nói trực tiếp)',
       time: '11–14 phút',
-      detail: 'Part 1 (Giới thiệu) • Part 2 (Cue Card 2p) • Part 3 (Thảo luận sâu)',
+      detail: 'Part 1 (Giới thiệu) · Part 2 (Cue Card) · Part 3 (Thảo luận).',
       icon: Mic,
-      color: 'from-emerald-50 via-white to-teal-50/70 border-emerald-200 text-emerald-700 dark:from-emerald-500/20 dark:via-slate-900/80 dark:to-teal-500/15 dark:border-emerald-500/35 dark:text-emerald-300',
       to: '/ielts/speaking',
-      cta: 'Mở phòng thi Speaking AI',
+      cta: 'Luyện Speaking',
     },
   ];
 
@@ -101,61 +96,55 @@ export const IeltsOverviewPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Hero Banner */}
-      <div className="rounded-3xl border border-violet-200 dark:border-violet-500/35 bg-gradient-to-br from-violet-50 via-white to-indigo-50/70 dark:from-[#1C163A] dark:via-[#111827] dark:to-[#0F172A] p-5 sm:p-7 shadow-sm dark:shadow-card">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2.5 max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 border border-violet-300 px-3 py-1 text-xs font-extrabold text-violet-800 dark:bg-violet-500/20 dark:border-violet-400/35 dark:text-violet-200">
-              <GraduationCap className="h-3.5 w-3.5" />
-              IELTS Academic &amp; Computer-Delivered Hub
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Tổng quan &amp; Cấu trúc Kỳ thi IELTS (Band 1.0 – 9.0)
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Luyện thi IELTS chuẩn giao diện máy tính (Computer-Delivered IELTS): chia đôi màn hình Reading, highlight vàng &amp; tra từ trực tiếp, trình phát Listening kèm Audio Script bôi sáng bẫy Distractor và chấm Writing 4 tiêu chí Band 9.0 bằng Gemini AI.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <Link
-              to="/ielts/tests"
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:brightness-110 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm transition"
-            >
-              <Library className="h-4 w-4" />
-              Mở kho đề Cambridge &amp; Actual
-            </Link>
-            <Link
-              to="/ielts/practice"
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900/90 dark:hover:bg-slate-800 dark:text-slate-100 transition"
-            >
-              <Layers className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
-              Học dạng bài nền tảng
-            </Link>
-          </div>
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      {/* Editorial Header */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2">
+        <div className="space-y-1.5 max-w-2xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Tổng quan IELTS (Band 1.0 – 9.0)
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Luyện thi IELTS Academic 4 kỹ năng trên giao diện máy tính kèm lời thoại, highlight dẫn chứng và chấm Band 9.0.
+          </p>
         </div>
-      </div>
+
+        <div className="flex flex-wrap gap-2 shrink-0">
+          <Link
+            to="/ielts/tests"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white dark:text-white transition-colors"
+          >
+            <Library className="h-4 w-4" />
+            Mở kho đề IELTS
+          </Link>
+          <Link
+            to="/ielts/practice"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--g-surface)] hover:border-[var(--border-strong)] px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
+          >
+            <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            Luyện dạng bài
+          </Link>
+        </div>
+      </header>
 
       {/* 4 Skills Breakdown */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
         {skillCards.map((card) => {
           const Icon = card.icon;
           return (
             <div
               key={card.title}
-              className={`rounded-2xl border bg-gradient-to-br p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-sm dark:shadow-none ${card.color}`}
+              className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] hover:border-blue-500/60 p-4 flex flex-col justify-between gap-4 transition-colors"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <Icon className="h-5 w-5 shrink-0" />
-                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 dark:border-transparent dark:bg-slate-950/60 dark:text-slate-200">
+                  <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span className="inline-flex items-center gap-1 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
                     <Clock className="h-3 w-3" />
                     {card.time}
                   </span>
                 </div>
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">{card.title}</h2>
-                <p className="text-xs text-slate-600 dark:text-slate-200/90 leading-relaxed">{card.detail}</p>
+                <h2 className="text-[15px] font-semibold text-zinc-950 dark:text-zinc-50">{card.title}</h2>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">{card.detail}</p>
               </div>
               <Link
                 to={card.to}
@@ -174,7 +163,7 @@ export const IeltsOverviewPage: React.FC = () => {
         {/* Calculator */}
         <div className="xl:col-span-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5 sm:p-6 space-y-4 shadow-sm dark:shadow-none">
           <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
-            <Calculator className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+            <Calculator className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             Máy tính quy đổi Band Score (0–40 câu đúng)
           </div>
 
@@ -191,7 +180,7 @@ export const IeltsOverviewPage: React.FC = () => {
                 onClick={() => setSimSkill(opt.id)}
                 className={`rounded-xl border py-2 text-xs font-extrabold transition ${
                   simSkill === opt.id
-                    ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm'
+                    ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -203,7 +192,7 @@ export const IeltsOverviewPage: React.FC = () => {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/75 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Số câu đúng (0 – 40):</span>
-              <span className="text-lg font-black text-cyan-700 dark:text-cyan-300">{simScore} / 40</span>
+              <span className="text-lg font-black text-blue-700 dark:text-blue-400 tabular-nums">{simScore} / 40</span>
             </div>
             <input
               type="range"
@@ -211,7 +200,7 @@ export const IeltsOverviewPage: React.FC = () => {
               max={40}
               value={simScore}
               onChange={(e) => setSimScore(Number(e.target.value))}
-              className="w-full accent-indigo-600 dark:accent-indigo-500 cursor-pointer"
+              className="w-full accent-blue-600 dark:accent-blue-500 cursor-pointer"
             />
             <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
               <div>

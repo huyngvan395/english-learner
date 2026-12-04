@@ -41,9 +41,7 @@ export const ReadingHub: React.FC = () => {
       .then((m) => {
         if (mounted) setMeta(m);
       })
-      .catch(() => {
-        // Handled per-view if needed
-      });
+      .catch(() => {});
     return () => {
       mounted = false;
     };
@@ -58,116 +56,101 @@ export const ReadingHub: React.FC = () => {
   const partMeta = [
     {
       id: 5 as const,
-      label: 'Part 5: Incomplete Sentences',
+      label: 'Part 5 · Hoàn thành câu',
       sub: meta?.part5
-        ? `${meta.part5.totalQuestions ?? 0} câu • ${meta.part5.topics?.length ?? 9} chuyên đề • Phân trang 10 câu/trang`
-        : 'Đang tải kho câu hỏi Part 5...',
+        ? `${meta.part5.totalQuestions ?? 0} câu · ${meta.part5.topics?.length ?? 9} chủ điểm`
+        : 'Đang tải...',
+      icon: BookOpen,
     },
     {
       id: 6 as const,
-      label: 'Part 6: Text Completion',
+      label: 'Part 6 · Điền đoạn văn',
       sub: meta?.part6
-        ? `${meta.part6.totalPassages ?? 0} đoạn văn (${meta.part6.totalQuestions ?? 0} câu) • Đủ dạng Điền câu`
-        : 'Đang tải kho đoạn văn Part 6...',
+        ? `${meta.part6.totalPassages ?? 0} đoạn (${meta.part6.totalQuestions ?? 0} câu)`
+        : 'Đang tải...',
+      icon: Layers,
     },
     {
       id: 7 as const,
-      label: 'Part 7: Reading Comprehension',
+      label: 'Part 7 · Đọc hiểu',
       sub: meta?.part7
-        ? `${meta.part7.totalSets ?? 0} bộ (${meta.part7.singleCount ?? 0} Single, ${meta.part7.doubleCount ?? 0} Double, ${meta.part7.tripleCount ?? 0} Triple • ${meta.part7.totalQuestions ?? 0} câu)`
-        : 'Đang tải kho bài đọc Part 7...',
+        ? `${meta.part7.totalSets ?? 0} bộ bài đọc (${meta.part7.totalQuestions ?? 0} câu)`
+        : 'Đang tải...',
+      icon: FileText,
     },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#16203A] via-[#111827] to-[#0F172A] p-6 shadow-card">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 px-3 py-1 text-xs font-bold text-indigo-300">
-              <FileText className="h-3.5 w-3.5" />
-              TOEIC Reading Mastery — Hiểu bản chất &amp; Áp dụng thực chiến
-            </div>
-            <h2 className="mt-2.5 text-2xl font-extrabold text-white">
-              Luyện Thi TOEIC Reading (Part 5, 6, 7)
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-400">
-              Tải lười theo lô siêu mượt, khung công thức bản chất chuyên đề 5 giây, giải thích 5 bước kèm phân tích khung câu, cầu nối ngữ cảnh &amp; liên kết chéo Double/Triple Passage.
-            </p>
-          </div>
-
-          {/* Mode Toggle: Practice vs Exam */}
-          <div className="flex items-center rounded-2xl bg-slate-900/90 p-1.5 border border-slate-700/70 shrink-0 self-start lg:self-center">
-            <button
-              type="button"
-              onClick={() => setMode('practice')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition ${
-                mode === 'practice'
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <GraduationCap className="h-4 w-4" />
-              Chế độ Luyện tập
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('exam')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition ${
-                mode === 'exam'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Timer className="h-4 w-4" />
-              Chế độ Thi thử
-            </button>
-          </div>
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="space-y-1.5 max-w-2xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Luyện đọc TOEIC (Part 5–7)
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Thực hành ngữ pháp, từ vựng và đọc hiểu đa văn bản kèm dẫn chứng và giải thích chi tiết.
+          </p>
         </div>
 
-        {/* Part Switcher Cards */}
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3">
-          {partMeta.map((p) => {
-            const active = part === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => navigate(`/reading/part-${p.id}${mode === 'exam' ? '?mode=exam' : ''}`)}
-                className={`rounded-2xl border p-4 text-left transition ${
-                  active
-                    ? 'border-indigo-400 bg-indigo-50 shadow-sm dark:border-indigo-400/50 dark:bg-indigo-500/15 dark:shadow-glow'
-                    : 'border-slate-200 bg-white/90 hover:border-slate-300 dark:border-slate-800/90 dark:bg-[#1E293B]/60 dark:hover:border-slate-700'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  {p.id === 5 ? (
-                    <BookOpen className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
-                  ) : p.id === 6 ? (
-                    <Layers className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                  ) : (
-                    <FileText className="h-4 w-4 text-violet-600 dark:text-violet-400" />
-                  )}
-                  <span
-                    className={`text-sm font-extrabold ${
-                      active ? 'text-indigo-900 dark:text-white' : 'text-slate-800 dark:text-white'
-                    }`}
-                  >
-                    {p.label}
-                  </span>
-                </div>
-                <p
-                  className={`mt-1 text-xs ${
-                    active ? 'text-indigo-700/80 dark:text-slate-300' : 'text-slate-500 dark:text-slate-400'
+        <div className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--g-surface)] p-1 self-start lg:self-auto shrink-0">
+          <button
+            type="button"
+            onClick={() => setMode('practice')}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              mode === 'practice'
+                ? 'bg-blue-600 text-white dark:text-white'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
+            }`}
+          >
+            <GraduationCap className="h-3.5 w-3.5" />
+            Luyện tập
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('exam')}
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              mode === 'exam'
+                ? 'bg-blue-600 text-white dark:text-white'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
+            }`}
+          >
+            <Timer className="h-3.5 w-3.5" />
+            Thi thử tính giờ
+          </button>
+        </div>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {partMeta.map((p) => {
+          const Icon = p.icon;
+          const active = part === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() =>
+                navigate(`/reading/part-${p.id}${mode === 'exam' ? '?mode=exam' : ''}`)
+              }
+              className={`rounded-xl border p-4 text-left transition-colors ${
+                active
+                  ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-500/10'
+                  : 'border-[var(--border)] bg-[var(--g-surface)] hover:border-[var(--border-strong)]'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Icon
+                  className={`h-4 w-4 ${
+                    active ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-400 dark:text-zinc-500'
                   }`}
-                >
-                  {p.sub}
-                </p>
-              </button>
-            );
-          })}
-        </div>
+                />
+                <span className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                  {p.label}
+                </span>
+              </div>
+              <p className="mt-1 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{p.sub}</p>
+            </button>
+          );
+        })}
       </div>
 
       {part === 5 && <ReadingPart5View mode={mode} meta={meta} />}

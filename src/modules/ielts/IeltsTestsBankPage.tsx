@@ -4,10 +4,8 @@ import {
   ArrowRight,
   Clock,
   FileText,
-  Filter,
   GraduationCap,
   Headphones,
-  Library,
   Loader2,
   Mic,
   PenTool,
@@ -148,42 +146,40 @@ export const IeltsTestsBankPage: React.FC = () => {
   }, [ieltsHistory]);
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-3xl border border-violet-200 dark:border-slate-800 bg-gradient-to-br from-violet-50 via-white to-indigo-50/70 dark:from-[#1B183B] dark:via-[#111827] dark:to-[#0F172A] p-5 sm:p-6 shadow-sm dark:shadow-card space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 border border-violet-300 px-3 py-1 text-xs font-extrabold text-violet-800 dark:bg-violet-500/20 dark:border-violet-400/35 dark:text-violet-200">
-              <Library className="h-3.5 w-3.5" />
-              Cambridge IELTS 10–21 &amp; Recent Actual Tests
-            </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-              Kho đề thi IELTS (Cambridge &amp; Actual)
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-              Tuyển tập bộ đề IELTS Academic 4 kỹ năng (Listening 40 câu, Reading 40 câu, Writing Task 1 &amp; 2 chấm AI Band 9.0, Speaking Part 1–3 thu âm &amp; chấm AI), hỗ trợ cả Luyện tập lẫn Thi thử bấm giờ.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0 text-xs font-bold flex-wrap">
-            <span className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-200">
-              {fullTestCount} Full Test • {singleSkillCount} đề chuyên sâu (
-              {readyUnified.reduce((s, u) => s + u.questionCount, 0)} câu)
-            </span>
-          </div>
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      {/* Editorial Header */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2">
+        <div className="space-y-1.5 max-w-2xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Kho đề thi IELTS
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Bộ đề Cambridge 10–21 và Recent Actual 4 kỹ năng, hỗ trợ luyện tập và thi thử bấm giờ.
+          </p>
         </div>
+        <div className="flex items-center gap-4 text-xs tabular-nums text-zinc-500 dark:text-zinc-400 shrink-0">
+          <span>
+            <b className="text-base font-bold text-zinc-950 dark:text-zinc-50">{fullTestCount}</b> Full Test
+          </span>
+          <span className="h-4 w-px bg-[var(--border)]" />
+          <span>
+            <b className="text-base font-bold text-zinc-950 dark:text-zinc-50">{singleSkillCount}</b> đề chuyên sâu
+          </span>
+        </div>
+      </header>
 
-        {/* Filter Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-200/90 dark:border-slate-800/90">
+      {/* Filter Bar */}
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-              <Filter className="h-3 w-3 text-violet-600 dark:text-violet-400" />
-              Bộ đề (Series)
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 block">
+              Bộ đề
             </span>
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
                   { id: 'all', label: 'Tất cả' },
-                  { id: 'Cambridge', label: 'Cambridge 10–21' },
+                  { id: 'Cambridge', label: 'Cambridge' },
                   { id: 'Recent Actual', label: 'Recent Actual' },
                 ] as const
               ).map((s) => (
@@ -191,10 +187,10 @@ export const IeltsTestsBankPage: React.FC = () => {
                   key={s.id}
                   type="button"
                   onClick={() => setSeriesFilter(s.id)}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     seriesFilter === s.id
-                      ? 'bg-violet-600 text-white shadow-sm'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      ? 'bg-blue-600 text-white dark:text-white'
+                      : 'border border-[var(--border)] bg-[var(--g-alt)] text-zinc-700 dark:text-zinc-300 hover:border-[var(--border-strong)]'
                   }`}
                 >
                   {s.label}

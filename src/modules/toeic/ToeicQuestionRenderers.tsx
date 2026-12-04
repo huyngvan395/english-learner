@@ -218,7 +218,7 @@ export const Part1QuestionBlock: React.FC<{
           />
         )}
 
-        {/* Standalone drill fallback ONLY when the test does NOT have fullAudioUrl on R2 */}
+        {/* Standalone drill fallback ONLY when no test-level fullAudioUrl is provided */}
         {!hasR2Audio && (
           <SmartAudioPlayer
             lines={audioLines}
@@ -426,7 +426,7 @@ export const Part2QuestionBlock: React.FC<{
           />
         )}
 
-        {/* Standalone drill fallback ONLY when no R2 fullAudioUrl */}
+        {/* Standalone drill fallback ONLY when no fullAudioUrl is provided */}
         {!hasR2Audio && (
           <SmartAudioPlayer
             lines={audioLines}
@@ -616,7 +616,7 @@ export const Part34SetBlock: React.FC<{
           />
         )}
 
-        {/* Standalone drill fallback ONLY when no R2 fullAudioUrl */}
+        {/* Standalone drill fallback ONLY when no fullAudioUrl is provided */}
         {!hasR2Audio && (
           <SmartAudioPlayer
             lines={audioLines}

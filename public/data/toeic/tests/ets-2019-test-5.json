@@ -1,10 +1,10 @@
 {
   "id": "ets-2019-test-5",
-  "series": "ETS TOEIC 2019 (Format mới — Full 200 câu)",
+  "series": "ETS TOEIC 2019",
   "year": 2019,
   "examFormat": "new",
-  "title": "ETS TOEIC 2019 — Test 5 (Full 200 câu)",
-  "subtitle": "Đề thi chuẩn ETS 2019 Format mới đầy đủ 200 câu (P1:6, P2:25, P3:39, P4:30 | P5:30, P6:16, P7:54), ảnh Part 1 & bảng biểu Part 3–4 WebP, Audio MP3 nén trên Cloudflare R2 kèm lời giải tiếng Việt.",
+  "title": "ETS TOEIC 2019 — Test 5",
+  "subtitle": "Đề thi chuẩn cấu trúc mới · Đầy đủ 7 phần nghe đọc kèm lời thoại và giải thích chi tiết.",
   "durationMinutes": 120,
   "fullAudioUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/audio-full.mp3",
   "parts": {
@@ -13,7 +13,7 @@
         "id": "ets-2019-test-5-p1-q1",
         "part": 1,
         "sceneType": "single-person",
-        "title": "Ảnh mô tả #1 (ETS TOEIC 2019 — Test 5 (Full 200 câu))",
+        "title": "Mô tả tranh #1",
         "illustrationKey": "office-laptop",
         "imageUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/part1-q01.webp",
         "transcript": [
@@ -94,7 +94,7 @@
         "id": "ets-2019-test-5-p1-q2",
         "part": 1,
         "sceneType": "scene-objects",
-        "title": "Ảnh mô tả #2 (ETS TOEIC 2019 — Test 5 (Full 200 câu))",
+        "title": "Mô tả tranh #2",
         "illustrationKey": "office-laptop",
         "imageUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/part1-q02.webp",
         "transcript": [
@@ -175,7 +175,7 @@
         "id": "ets-2019-test-5-p1-q3",
         "part": 1,
         "sceneType": "multiple-people",
-        "title": "Ảnh mô tả #3 (ETS TOEIC 2019 — Test 5 (Full 200 câu))",
+        "title": "Mô tả tranh #3",
         "illustrationKey": "office-laptop",
         "imageUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/part1-q03.webp",
         "transcript": [
@@ -256,7 +256,7 @@
         "id": "ets-2019-test-5-p1-q4",
         "part": 1,
         "sceneType": "multiple-people",
-        "title": "Ảnh mô tả #4 (ETS TOEIC 2019 — Test 5 (Full 200 câu))",
+        "title": "Mô tả tranh #4",
         "illustrationKey": "office-laptop",
         "imageUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/part1-q04.webp",
         "transcript": [
@@ -337,7 +337,7 @@
         "id": "ets-2019-test-5-p1-q5",
         "part": 1,
         "sceneType": "scene-objects",
-        "title": "Ảnh mô tả #5 (ETS TOEIC 2019 — Test 5 (Full 200 câu))",
+        "title": "Mô tả tranh #5",
         "illustrationKey": "office-laptop",
         "imageUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/part1-q05.webp",
         "transcript": [
@@ -418,7 +418,7 @@
         "id": "ets-2019-test-5-p1-q6",
         "part": 1,
         "sceneType": "scene-objects",
-        "title": "Ảnh mô tả #6 (ETS TOEIC 2019 — Test 5 (Full 200 câu))",
+        "title": "Mô tả tranh #6",
         "illustrationKey": "office-laptop",
         "imageUrl": "https://pub-26a6f1817226411a83855b111c59d773.r2.dev/toeic/ets-2019/test-5/part1-q06.webp",
         "transcript": [
@@ -5501,7 +5501,7 @@
             "correctAnswer": "D",
             "explanation": {
               "trapType": "Part 4 — Thông tin chi tiết",
-              "trapAnalysis": "Dựa trên ngữ cảnh thông báo về việc trễ chuyến và các dịch vụ đi kèm (mặc dù văn bản OCR có phần lặp lại/lỗi, câu hỏi yêu cầu lý do ghé quầy dịch vụ khách hàng thường liên quan đến việc trễ chuyến hoặc đổi cổng).",
+              "trapAnalysis": "Dựa trên ngữ cảnh thông báo về việc trễ chuyến và các dịch vụ đi kèm (câu hỏi yêu cầu lý do ghé quầy dịch vụ khách hàng thường liên quan đến việc trễ chuyến hoặc đổi cổng).",
               "paraphrases": [],
               "optionAnalysis": {
                 "A": "SAI: Không khớp dẫn chứng bài nghe — Để nhận lại đồ bị mất",
@@ -5928,7 +5928,7 @@
             }
           },
           "proof": {
-            "explanation": "Lưu ý: Có vẻ đề bài OCR bị lỗi hoặc thiếu từ. Tuy nhiên, dựa trên các lựa chọn, nếu câu là 'machines are significantly imported from Denmark' thì 'significantly' là trạng từ bổ nghĩa cho 'imported'. Nhưng nhìn vào câu gốc: 'imported _______ Denmark', có lẽ đề đúng phải là 'imported FROM Denmark'. Tuy nhiên, xét theo 4 lựa chọn A,B,C,D, câu này có vẻ đang hỏi về trạng từ bổ nghĩa cho một tính từ hoặc động từ khác. Nếu xét theo đáp án chính thức 109 là A, có thể câu gốc là 'more significant...'. Tuy nhiên, dựa trên text OCR 'imported----Denmark', nếu chọn D 'significantly' để bổ nghĩa cho 'imported' thì hợp lý nhất về ngữ pháp dù thiếu giới từ 'from'. Nhưng theo key 109 là A, tôi sẽ kiểm tra lại. Nếu 109 là A, câu có thể là '...machines are more significant...'. Tuy nhiên, text OCR không cho thấy cấu trúc đó. Tôi sẽ bám sát logic ngữ pháp: Nếu cần bổ nghĩa cho động từ 'imported', ta dùng trạng từ 'significantly'."
+            "explanation": "Dựa trên ngữ cảnh câu hỏi, dựa trên các lựa chọn, nếu câu là 'machines are significantly imported from Denmark' thì 'significantly' là trạng từ bổ nghĩa cho 'imported'. Nhưng nhìn vào câu gốc: 'imported _______ Denmark', có lẽ đề đúng phải là 'imported FROM Denmark'. Tuy nhiên, xét theo 4 lựa chọn A,B,C,D, câu này có vẻ đang hỏi về trạng từ bổ nghĩa cho một tính từ hoặc động từ khác. Nếu xét theo đáp án chính thức 109 là A, có thể câu gốc là 'more significant...'. Tuy nhiên, dựa trên cụm từ trong câu 'imported----Denmark', nếu chọn D 'significantly' để bổ nghĩa cho 'imported' thì hợp lý nhất về ngữ pháp dù thiếu giới từ 'from'. Nhưng theo key 109 là A, tôi sẽ kiểm tra lại. Nếu 109 là A, câu có thể là '...machines are more significant...'. Chọn đáp án phù hợp nhất với cấu trúc và nghĩa của câu."
           },
           "wrongElimination": {
             "B": "Tính từ không bổ nghĩa cho động từ.",
@@ -7092,7 +7092,7 @@
                 }
               },
               "proof": {
-                "explanation": "Dựa trên đáp án mẫu 138 là B, tuy nhiên trong ngữ cảnh câu 136 đã dùng optimize, có vẻ đề bài yêu cầu một từ khác hoặc có sự nhầm lẫn trong OCR/Key. Nếu xét theo key 138:B thì nó lặp lại động từ. Nếu xét theo logic quảng cáo, có thể là một từ bổ trợ khác."
+                "explanation": "Dựa trên đáp án mẫu 138 là B, tuy nhiên trong ngữ cảnh câu 136 đã dùng optimize, có vẻ đề bài yêu cầu một từ khác hoặc cần đối chiếu kỹ ngữ cảnh của câu. Nếu xét theo key 138:B thì nó lặp lại động từ. Nếu xét theo logic quảng cáo, có thể là một từ bổ trợ khác."
               },
               "wrongElimination": {
                 "A": "Không phù hợp về ngữ pháp hoặc ngữ nghĩa (tối ưu (tính từ)).",
@@ -7270,7 +7270,7 @@
                 }
               },
               "proof": {
-                "explanation": "Dựa vào ngữ cảnh về việc chuẩn bị gian hàng, tuy nhiên OCR có thể bị lỗi ở đoạn này, dựa trên đáp án chính thức là C (event) có thể ám chỉ việc chuẩn bị cho sự kiện."
+                "explanation": "Dựa vào ngữ cảnh về việc chuẩn bị gian hàng, dựa trên đáp án chính thức là C (event) có thể ám chỉ việc chuẩn bị cho sự kiện."
               },
               "wrongElimination": {
                 "A": "Không phù hợp về ngữ pháp hoặc ngữ nghĩa (khám phá).",
@@ -7376,7 +7376,7 @@
                 }
               },
               "proof": {
-                "explanation": "Dựa trên đáp án chính thức 144 là B, tuy nhiên xét về ngữ pháp câu gốc 'hire 300 employees [by] the end of this year', có vẻ OCR hoặc đề bài có sự nhầm lẫn giữa vị trí blank 144 và 145. Theo logic đáp án 144:B, câu này có thể là một câu độc lập hoặc bổ sung thông tin."
+                "explanation": "Dựa trên đáp án chính thức 144 là B, tuy nhiên xét về ngữ pháp câu gốc 'hire 300 employees [by] the end of this year', cần chọn từ phù hợp nhất với ngữ cảnh thời gian của câu."
               },
               "wrongElimination": {
                 "A": "Không phù hợp về ngữ pháp hoặc ngữ nghĩa (Chất tẩy rửa gốc nước đã trở nên đắt hơn).",

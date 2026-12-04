@@ -80,11 +80,11 @@ const TOPIC_FILTERS = [
 ];
 
 export const CEFR_BADGE_STYLES: Record<VideoCefrLevel, string> = {
-  A1: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-400/40',
-  A2: 'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-500/20 dark:text-teal-300 dark:border-teal-400/40',
-  B1: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-400/40',
-  B2: 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-400/40',
-  C1: 'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-400/40',
+  A1: 'bg-zinc-900/80 text-emerald-300 border-white/15',
+  A2: 'bg-zinc-900/80 text-sky-300 border-white/15',
+  B1: 'bg-zinc-900/80 text-blue-300 border-white/15',
+  B2: 'bg-zinc-900/80 text-amber-300 border-white/15',
+  C1: 'bg-zinc-900/80 text-zinc-100 border-white/15',
 };
 
 const MODE_INTRO_CARDS: {
@@ -576,54 +576,48 @@ const VideoCatalogHome: React.FC = () => {
   );
 
   return (
-    <div className="space-y-5 sm:space-y-6 min-w-0">
-      {/* ================= TOP SEARCH, COMPACT MOBILE FILTERS & ACTION BAR ================= */}
-      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-gradient-to-br dark:from-[#16203A] dark:via-[#111827] dark:to-[#0F172A] p-3.5 sm:p-6 shadow-card space-y-3 sm:space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/35 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-bold text-indigo-700 dark:text-indigo-300">
-              <Film className="h-3.5 w-3.5 shrink-0" />
-              <span>
-                {allVideos.length} video · {channels.length} kênh CEFR A1–C1
-              </span>
-            </div>
-            <h2 className="mt-1.5 sm:mt-2 text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Kho Video Luyện Tập YouTube
-            </h2>
-            <p className="hidden sm:block mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Đủ 4 giọng Anh – Mỹ – Úc – Canada chuẩn TOEIC Listening: Dictation từng câu, Shadowing, Quiz &amp; Phụ đề song ngữ.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setOnlyMyVideos((v) => !v)}
-              className={`min-h-[40px] sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 sm:px-3.5 py-2 text-xs font-bold transition active:scale-95 ${
-                onlyMyVideos
-                  ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
-                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
-              }`}
-            >
-              <Bookmark className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Video của tôi</span>
-              {myVideoIds.size > 0 && (
-                <span className="rounded-full bg-indigo-600 text-white px-1.5 py-0.5 text-[10px] font-extrabold shrink-0">
-                  {myVideoIds.size}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPasteModalOpen(true)}
-              className="min-h-[40px] sm:min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-3 sm:px-4 py-2 text-xs font-extrabold text-white shadow-glow hover:brightness-110 transition active:scale-95"
-            >
-              <Link2 className="h-4 w-4 shrink-0" />
-              <span className="truncate">Dán link YouTube</span>
-            </button>
-          </div>
+    <div className="mx-auto max-w-[1320px] space-y-6 min-w-0">
+      {/* ================= EDITORIAL HEADER ================= */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-1">
+        <div className="space-y-1.5 min-w-0 max-w-2xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Video luyện nghe
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            {allVideos.length} video từ {channels.length} kênh (A1–C1) hỗ trợ Dictation, Shadowing, Quiz và phụ đề song ngữ.
+          </p>
         </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setOnlyMyVideos((v) => !v)}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+              onlyMyVideos
+                ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                : 'border-[var(--border)] bg-[var(--g-surface)] text-zinc-700 dark:text-zinc-300 hover:border-[var(--border-strong)]'
+            }`}
+          >
+            <Bookmark className="h-3.5 w-3.5 shrink-0" />
+            <span>Video của tôi</span>
+            {myVideoIds.size > 0 && (
+              <span className="tabular-nums opacity-75">({myVideoIds.size})</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPasteModalOpen(true)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white dark:text-white transition-colors"
+          >
+            <Link2 className="h-3.5 w-3.5 shrink-0" />
+            <span>Dán link YouTube</span>
+          </button>
+        </div>
+      </header>
+
+      {/* ================= FILTER BAR ================= */}
+      <section className="space-y-3 border-b border-[var(--border)] pb-4">
 
         {/* Search + Mobile Collapsible Filter Trigger + Desktop Sort */}
         <div className="space-y-2.5 sm:space-y-3">

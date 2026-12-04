@@ -381,36 +381,34 @@ export const MyVocabView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Banner */}
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#16203A] via-[#111827] to-[#0F172A] p-4 sm:p-6 shadow-card flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-bold text-amber-300">
-            <BookmarkCheck className="h-3.5 w-3.5" />
-            Hệ thống lặp lại ngắt quãng SRS
-          </div>
-          <h2 className="mt-2 text-xl sm:text-2xl font-extrabold text-white">Từ Vựng Của Tôi</h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-400">
-            Quản lý từ đã đánh dấu sao, từ lưu từ bài nghe Listening / Writing và ôn tập chủ động theo SRS.
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      {/* Editorial Header */}
+      <header className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-2">
+        <div className="space-y-1.5 max-w-2xl">
+          <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Từ vựng của tôi
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            Quản lý từ đã lưu và ôn tập chủ động theo lịch lặp lại ngắt quãng SRS.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:items-center gap-2.5 shrink-0 w-full xl:w-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:items-center gap-2 shrink-0 w-full xl:w-auto">
           <button
             type="button"
             disabled={filteredEntries.length === 0 || loadingMode !== null}
             onClick={() => handleStartReview(filteredEntries, 'active-recall')}
-            className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 disabled:opacity-40 px-4 sm:px-5 py-3 text-sm font-extrabold text-white shadow-glow hover:brightness-110 transition active:scale-[0.99]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-40 px-4 py-2 text-xs sm:text-sm font-semibold text-white dark:text-white transition-colors"
           >
             {loadingMode === 'active-recall' ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin shrink-0" />
-                Đang nạp dữ liệu gõ từ...
+                Đang tải...
               </>
             ) : (
               <>
                 <Keyboard className="h-4 w-4 shrink-0" />
-                <span>Ôn gõ từ chủ động ({filteredEntries.length} từ)</span>
+                <span>Ôn gõ từ ({filteredEntries.length})</span>
               </>
             )}
           </button>
@@ -419,22 +417,22 @@ export const MyVocabView: React.FC = () => {
             type="button"
             disabled={filteredEntries.length === 0 || loadingMode !== null}
             onClick={() => handleStartReview(filteredEntries, 'flashcard')}
-            className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 px-4 sm:px-5 py-3 text-sm font-bold text-white shadow-glow hover:from-blue-500 hover:to-violet-500 transition active:scale-[0.99]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--g-surface)] hover:border-[var(--border-strong)] disabled:opacity-40 px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-colors"
           >
             {loadingMode === 'flashcard' ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin shrink-0" />
-                Đang tải thẻ ôn tập...
+                Đang tải...
               </>
             ) : (
               <>
-                <Layers className="h-4 w-4 shrink-0" />
-                <span>Ôn Flashcard ngay ({filteredEntries.length} từ)</span>
+                <Layers className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                <span>Ôn Flashcard ({filteredEntries.length})</span>
               </>
             )}
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Filter Tabs */}
       <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-0.5">

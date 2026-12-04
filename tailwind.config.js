@@ -6,21 +6,27 @@ export default {
     extend: {
       colors: {
         navy: {
-          950: '#070B14',
-          900: '#0B1120',
-          850: '#0F172A',
-          800: '#111827',
-          700: '#1E293B',
-          600: '#273549',
+          950: '#090A0D',
+          900: '#090A0D',
+          850: '#111318',
+          800: '#111318',
+          700: '#171A21',
+          600: '#222630',
+        },
+        surface: {
+          ground: 'var(--g-main)',
+          card: 'var(--g-surface)',
+          alt: 'var(--g-alt)',
+          border: 'var(--border)',
         },
       },
       fontFamily: {
-        sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 24px -4px rgba(99, 102, 241, 0.35)',
-        card: '0 8px 30px rgba(0, 0, 0, 0.28)',
+        glow: 'none',
+        card: '0 1px 2px rgba(0, 0, 0, 0.04)',
       },
     },
   },
