@@ -10,7 +10,6 @@ import {
   ChevronDown,
   ChevronUp,
   AlertTriangle,
-  Sparkles,
   Play,
   Pause,
   RotateCcw,
@@ -768,8 +767,8 @@ export const IeltsPracticePage: React.FC = () => {
             >
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                    <Sparkles className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 border border-blue-200/80 dark:border-blue-500/25 text-blue-700 dark:text-blue-300">
+                    <Compass size={14} strokeWidth={1.75} />
                     Khung chiến thuật 3 bước (5 giây nắm bản chất)
                   </span>
                   <span
@@ -806,8 +805,12 @@ export const IeltsPracticePage: React.FC = () => {
 
             {strategyOpen && (
               <div className="px-5 pb-5 pt-1 border-t border-indigo-100 dark:border-slate-800 space-y-4">
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                  📌 <strong>Quy luật thứ tự:</strong> {topicDetail.strategy.orderNoteVi}
+                <p className="flex items-start gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  <Compass size={14} strokeWidth={1.75} className="shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
+                  <span>
+                    <strong className="text-zinc-800 dark:text-zinc-200">Quy luật thứ tự:</strong>{' '}
+                    {topicDetail.strategy.orderNoteVi}
+                  </span>
                 </p>
 
                 {/* 3 Steps */}
@@ -942,8 +945,9 @@ export const IeltsPracticePage: React.FC = () => {
                     <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
                       {currentPassage.title}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      💡 Bôi đen bất kỳ từ hoặc cụm từ tiếng Anh nào trong bài đọc để tra từ điển tức thì.
+                    <p className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                      <Lightbulb size={14} strokeWidth={1.75} className="shrink-0 text-zinc-400" />
+                      <span>Bôi đen bất kỳ từ hoặc cụm từ tiếng Anh nào trong bài đọc để tra từ điển tức thì.</span>
                     </p>
                   </div>
 
@@ -992,9 +996,10 @@ export const IeltsPracticePage: React.FC = () => {
                 {/* Questions Column */}
                 <div className="lg:col-span-5 space-y-3.5">
                   {/* Instruction & Shared Options Reference */}
-                  <div className="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-3.5 space-y-2.5">
-                    <div className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
-                      📋 Yêu cầu: {currentPassage.instruction}
+                  <div className="rounded-xl border border-blue-200/80 dark:border-blue-500/25 bg-blue-50/60 dark:bg-blue-500/10 p-3.5 space-y-2.5">
+                    <div className="flex items-start gap-1.5 text-xs font-semibold text-blue-900 dark:text-blue-200">
+                      <FileText size={14} strokeWidth={1.75} className="shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
+                      <span>Yêu cầu: {currentPassage.instruction}</span>
                     </div>
                     {currentPassage.sharedOptions && currentPassage.sharedOptions.length > 0 && (
                       <div className="rounded-lg bg-white dark:bg-slate-900/90 border border-indigo-100 dark:border-slate-800 p-3 space-y-1.5">
@@ -1246,9 +1251,10 @@ export const IeltsPracticePage: React.FC = () => {
               {/* Listening Questions + Optional Script Side-by-Side */}
               <div className={`grid grid-cols-1 ${showScript ? 'lg:grid-cols-12' : ''} gap-5 items-start`}>
                 <div className={`${showScript ? 'lg:col-span-6' : 'max-w-4xl mx-auto w-full'} space-y-3.5`}>
-                  <div className="rounded-xl border border-cyan-200 dark:border-cyan-900/60 bg-cyan-50/70 dark:bg-cyan-950/30 p-3.5 space-y-2">
-                    <div className="text-xs font-bold text-cyan-900 dark:text-cyan-200">
-                      🎧 Yêu cầu: {currentListeningDrill.instruction}
+                  <div className="rounded-xl border border-blue-200/80 dark:border-blue-500/25 bg-blue-50/60 dark:bg-blue-500/10 p-3.5 space-y-2">
+                    <div className="flex items-start gap-1.5 text-xs font-semibold text-blue-900 dark:text-blue-200">
+                      <Headphones size={14} strokeWidth={1.75} className="shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
+                      <span>Yêu cầu: {currentListeningDrill.instruction}</span>
                     </div>
                     {currentListeningDrill.sharedOptions && currentListeningDrill.sharedOptions.length > 0 && (
                       <div className="rounded-lg bg-white dark:bg-slate-900/90 border border-cyan-100 dark:border-slate-800 p-3 space-y-1">

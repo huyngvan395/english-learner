@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import {
   AlertCircle,
   ArrowLeft,
+  BarChart3,
   BookOpen,
   CheckCircle2,
   Clock,
@@ -801,8 +802,8 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
                       {p.ieltsTask ? (p.ieltsTask === 'task1' ? 'Task 1' : 'Task 2') : p.difficulty}
                     </span>
                     {best !== undefined && (
-                      <span className="rounded-md bg-emerald-500/25 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-200">
-                        {p.mode === 'ielts' ? `Band ${best.toFixed(1)}` : `★ ${best.toFixed(1)}`}
+                      <span className="rounded-md bg-emerald-500/25 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-emerald-200">
+                        {p.mode === 'ielts' ? `Band ${best.toFixed(1)}` : `${best.toFixed(1)}/10`}
                       </span>
                     )}
                   </button>
@@ -993,8 +994,9 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
               {/* IELTS Academic Data Table (Charts / Tables / Process / Maps) */}
               {currentPrompt.dataTable && (
                 <div className="rounded-2xl border border-indigo-500/30 bg-slate-950/80 overflow-hidden">
-                  <div className="border-b border-slate-800 bg-indigo-950/35 px-4 py-2.5 text-xs font-extrabold text-indigo-200">
-                    📊 {currentPrompt.dataTable.title}
+                  <div className="flex items-center gap-1.5 border-b border-slate-800 bg-indigo-950/35 px-4 py-2.5 text-xs font-bold text-indigo-200">
+                    <BarChart3 size={14} strokeWidth={1.75} className="shrink-0" />
+                    <span>{currentPrompt.dataTable.title}</span>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs border-collapse">
@@ -1281,7 +1283,7 @@ export const WritingHub: React.FC<{ forcedMode?: WritingMode }> = ({ forcedMode 
             </div>
 
             <span className="text-[11px] text-slate-400">
-              {userText.trim() ? '✓ Đã tự động lưu bản nháp' : 'Sẵn sàng soạn thảo'}
+              {userText.trim() ? 'Đã tự động lưu bản nháp' : 'Sẵn sàng soạn thảo'}
             </span>
           </div>
 

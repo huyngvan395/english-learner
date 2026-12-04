@@ -404,7 +404,7 @@ export const WritingEvaluationPanel: React.FC<WritingEvaluationPanelProps> = ({
             5. Từ vựng &amp; Cấu trúc ăn điểm từ bài sửa ({ev.vocabTakeaways.length})
           </div>
           <span className="text-[11px] text-slate-400">
-            Bấm ★ để lưu thẳng vào kho <strong>Từ vựng của tôi</strong> ôn theo SRS
+            Bấm nút <strong>Lưu</strong> để thêm thẳng vào kho <strong>Từ vựng của tôi</strong> ôn theo SRS
           </span>
         </div>
 

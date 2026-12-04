@@ -502,8 +502,8 @@ export const ReadingExplanationCard: React.FC<ReadingExplanationCardProps> = ({
             }`}
           >
             {isCorrect
-              ? `✓ Chính xác! Đáp án đúng là (${correctAnswer})`
-              : `✗ Chưa đúng — Đáp án đúng là (${correctAnswer})${userAnswer ? ` (bạn chọn ${userAnswer})` : ''}`}
+              ? `Chính xác! Đáp án đúng là (${correctAnswer})`
+              : `Chưa đúng — Đáp án đúng là (${correctAnswer})${userAnswer ? ` (bạn chọn ${userAnswer})` : ''}`}
           </span>
         </div>
 

@@ -48,7 +48,7 @@ import {
   MatchedPhrase,
   matchPhrasesInSentence,
 } from '../../utils/phraseMatcher';
-import { CEFR_BADGE_STYLES } from './VideoHub';
+import { CefrBadge } from '../../components/CefrBadge';
 import {
   readSavedVideoSyncOffset,
   saveVideoSyncOffset,
@@ -1044,13 +1044,7 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
               <span>Video</span>
             </button>
 
-            <span
-              className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${
-                CEFR_BADGE_STYLES[video.level]
-              }`}
-            >
-              {video.level}
-            </span>
+            <CefrBadge label={video.level} className="shrink-0" />
 
             <h2
               title={`${video.titleEn} · ${video.channel} (${video.wpm} WPM)`}

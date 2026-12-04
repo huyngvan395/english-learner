@@ -254,17 +254,16 @@ export const VocabHub: React.FC = () => {
                     return (
                       <article
                         key={deck.id}
+                        data-vocab-deck-card="true"
                         onClick={() => !loadingDeckId && handleOpenDeck(deck)}
-                        className="group cursor-pointer flex flex-col rounded-xl border border-[var(--border)] bg-[var(--g-surface)] hover:border-blue-500/60 overflow-hidden transition-colors"
+                        className="group cursor-pointer relative isolate flex flex-col rounded-xl bg-[var(--g-surface)] ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 hover:ring-blue-500/70 overflow-hidden transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5"
                       >
-                        <div className="relative">
-                          <DeckCoverArt
-                            theme={deck.coverTheme}
-                            gradient={deck.accentGradient}
-                            badgeText={deck.badgeText}
-                            levelLabel={deck.levelLabel}
-                          />
-                        </div>
+                        <DeckCoverArt
+                          theme={deck.coverTheme}
+                          gradient={deck.accentGradient}
+                          badgeText={deck.badgeText}
+                          levelLabel={deck.levelLabel}
+                        />
 
                         <div className="flex flex-1 flex-col p-4 space-y-3">
                           <div className="space-y-1">

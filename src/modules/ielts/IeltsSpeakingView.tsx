@@ -11,6 +11,7 @@ import {
   Copy,
   Eye,
   EyeOff,
+  Lightbulb,
   Loader2,
   Mic,
   MicOff,
@@ -737,8 +738,11 @@ export const IeltsSpeakingView: React.FC = () => {
                       </div>
 
                       {q.followUpHintVi && (
-                        <p className="text-xs text-slate-600 dark:text-slate-400 pl-8">
-                          💡 <strong>Gợi ý ý tưởng:</strong> {q.followUpHintVi}
+                        <p className="flex items-start gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 pl-8">
+                          <Lightbulb size={14} strokeWidth={1.75} className="shrink-0 mt-0.5 text-zinc-400" />
+                          <span>
+                            <strong>Gợi ý ý tưởng:</strong> {q.followUpHintVi}
+                          </span>
                         </p>
                       )}
 

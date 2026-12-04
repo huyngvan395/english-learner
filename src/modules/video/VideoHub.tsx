@@ -17,7 +17,6 @@ import {
   Play,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Star,
   Subtitles,
   Trash2,
@@ -39,6 +38,7 @@ import {
 } from '../../utils/videoLoader';
 import { AddCustomVideoModal } from './AddCustomVideoModal';
 import { VideoPracticeView } from './VideoPracticeView';
+import { CefrBadge, getCefrBadgeClass } from '../../components/CefrBadge';
 
 const PAGE_SIZE = 24;
 
@@ -80,11 +80,11 @@ const TOPIC_FILTERS = [
 ];
 
 export const CEFR_BADGE_STYLES: Record<VideoCefrLevel, string> = {
-  A1: 'bg-zinc-900/80 text-emerald-300 border-white/15',
-  A2: 'bg-zinc-900/80 text-sky-300 border-white/15',
-  B1: 'bg-zinc-900/80 text-blue-300 border-white/15',
-  B2: 'bg-zinc-900/80 text-amber-300 border-white/15',
-  C1: 'bg-zinc-900/80 text-zinc-100 border-white/15',
+  A1: getCefrBadgeClass('A1', 'surface'),
+  A2: getCefrBadgeClass('A2', 'surface'),
+  B1: getCefrBadgeClass('B1', 'surface'),
+  B2: getCefrBadgeClass('B2', 'surface'),
+  C1: getCefrBadgeClass('C1', 'surface'),
 };
 
 const MODE_INTRO_CARDS: {
@@ -522,15 +522,9 @@ const VideoCatalogHome: React.FC = () => {
 
           {/* Top Left CEFR + Accent Badges */}
           <div className="absolute top-2 left-2 flex items-center gap-1.5">
-            <span
-              className={`rounded-lg border px-2 py-0.5 text-[11px] font-extrabold backdrop-blur-sm ${
-                CEFR_BADGE_STYLES[v.level]
-              }`}
-            >
-              {v.level}
-            </span>
+            <CefrBadge label={v.level} variant="overlay" className="backdrop-blur-sm" />
             {chMeta?.accentCode && (
-              <span className="rounded-md bg-slate-950/70 border border-white/15 px-1.5 py-0.5 text-[10px] font-bold text-slate-100 backdrop-blur-sm">
+              <span className="rounded-md bg-white/90 dark:bg-zinc-900/85 border border-slate-200/80 dark:border-white/15 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 dark:text-slate-200 backdrop-blur-sm">
                 {chMeta.accentCode}
               </span>
             )}
@@ -900,20 +894,18 @@ const VideoCatalogHome: React.FC = () => {
                       <Play className="h-5 w-5 ml-0.5 fill-blue-600" />
                     </span>
                   </div>
-                  <span
-                    className={`absolute top-2 left-2 rounded-lg border px-2 py-0.5 text-[10px] font-extrabold ${
-                      CEFR_BADGE_STYLES[continueWatching.video.level]
-                    }`}
-                  >
-                    {continueWatching.video.level}
-                  </span>
+                  <CefrBadge
+                    label={continueWatching.video.level}
+                    variant="overlay"
+                    className="absolute top-2 left-2 backdrop-blur-sm"
+                  />
                 </div>
 
                 <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5 sm:gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-sky-400">
-                        <Sparkles className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                        <Clock className="h-3.5 w-3.5" />
                         {continueWatching.isStarted ? 'Đang học gần đây' : 'Đề xuất bắt đầu ngay'}
                       </span>
                       <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
@@ -998,23 +990,20 @@ const VideoCatalogHome: React.FC = () => {
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {activeChannelMeta.tier === 'famous' && (
-                          <span className="rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-400/40 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
-                            ★ Nổi tiếng
+                          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                            <Star className="h-3 w-3 text-amber-500" />
+                            Nổi tiếng
                           </span>
                         )}
                         {activeChannelMeta.accent && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
-                            <Globe className="h-3 w-3 text-indigo-500" />
+                          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                            <Globe className="h-3 w-3 text-slate-400" />
                             {activeChannelMeta.accent}
                           </span>
                         )}
-                        <span
-                          className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${
-                            CEFR_BADGE_STYLES[activeChannelMeta.dominantLevel]
-                          }`}
-                        >
-                          {activeChannelMeta.levelRange || activeChannelMeta.dominantLevel}
-                        </span>
+                        <CefrBadge
+                          label={activeChannelMeta.levelRange || activeChannelMeta.dominantLevel}
+                        />
                       </div>
                       <h3 className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
                         {activeChannelMeta.name}
@@ -1124,8 +1113,8 @@ const VideoCatalogHome: React.FC = () => {
               {featuredVideos.length > 0 && (
                 <section className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-amber-500" />
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                    <Film className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
                       Video nổi bật
                     </h3>
                   </div>
@@ -1265,20 +1254,19 @@ const VideoCatalogHome: React.FC = () => {
 
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <h4 className="truncate text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition">
+                            <h4 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
                               {ch.name}
                             </h4>
-                            <span
-                              className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${
-                                CEFR_BADGE_STYLES[ch.dominantLevel]
-                              }`}
-                            >
-                              {ch.levelRange || ch.dominantLevel}
-                            </span>
+                            <CefrBadge
+                              label={ch.levelRange || ch.dominantLevel}
+                              className="shrink-0"
+                            />
                           </div>
 
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
-                            <b className="text-slate-800 dark:text-slate-200">{ch.videoCount} video</b>
+                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate tabular-nums">
+                            <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                              {ch.videoCount} video
+                            </span>
                             {ch.avgDurationSec > 0
                               ? ` · TB ${formatVideoDuration(ch.avgDurationSec)}`
                               : ch.targetCount
@@ -1286,14 +1274,14 @@ const VideoCatalogHome: React.FC = () => {
                               : ''}
                           </p>
 
-                          <div className="flex flex-wrap items-center gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             {ch.tier === 'famous' && (
-                              <span className="rounded bg-amber-100 dark:bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800 dark:text-amber-300">
-                                ★ Nổi tiếng
+                              <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300">
+                                Phổ biến
                               </span>
                             )}
                             {ch.accent && (
-                              <span className="rounded bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300">
+                              <span className="inline-flex items-center rounded-md border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
                                 {ch.accent}
                               </span>
                             )}

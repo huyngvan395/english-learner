@@ -438,8 +438,8 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                       </div>
 
                       {activeModalEx.type === 'error-correction' && activeModalEx.correctionText && (
-                        <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 pt-0.5">
-                          ✓ Sửa lỗi sai [{activeModalEx.correctAnswer}] thành:{' '}
+                        <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 pt-0.5">
+                          Sửa lỗi sai [{activeModalEx.correctAnswer}] thành:{' '}
                           <span className="rounded bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 font-mono">
                             {activeModalEx.correctionText}
                           </span>
@@ -750,11 +750,11 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/80 dark:bg-rose-950/25 px-3 py-2 text-rose-800 dark:text-rose-200">
-                      <span className="font-extrabold">✗ Sai: </span>
+                      <span className="font-bold">Sai: </span>
                       <span className="line-through opacity-85">{trap.wrongExample}</span>
                     </div>
                     <div className="rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-950/25 px-3 py-2 text-emerald-800 dark:text-emerald-200">
-                      <span className="font-extrabold">✓ Đúng: </span>
+                      <span className="font-bold">Đúng: </span>
                       <span>{trap.correctExample}</span>
                     </div>
                   </div>
@@ -791,8 +791,9 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                     {ex.vi}
                   </p>
                   {ex.noteVi && (
-                    <p className="text-[11px] font-semibold text-indigo-700 dark:text-cyan-300 pt-1">
-                      💡 {ex.noteVi}
+                    <p className="flex items-start gap-1.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300 pt-1">
+                      <Lightbulb size={14} strokeWidth={1.75} className="shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
+                      <span>{ex.noteVi}</span>
                     </p>
                   )}
                 </div>
@@ -1086,8 +1087,8 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-200/90 dark:border-indigo-500/30 bg-indigo-50/60 dark:bg-[#0B1120]/85 px-3.5 py-2.5">
                         <div className="min-w-0 flex-1 space-y-0.5">
                           {ex.type === 'error-correction' && ex.correctionText && (
-                            <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
-                              ✓ Sửa [{ex.correctAnswer}] →{' '}
+                            <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                              Sửa [{ex.correctAnswer}] →{' '}
                               <span className="rounded bg-emerald-100 dark:bg-emerald-500/20 px-1.5 py-0.5 font-mono">
                                 {ex.correctionText}
                               </span>

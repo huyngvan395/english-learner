@@ -1,69 +1,80 @@
 import React from 'react';
+import { CefrBadge, resolveCefrTone } from './CefrBadge';
 
 interface DeckCoverArtProps {
   theme: string;
-  gradient: string;
+  gradient?: string;
   badgeText: string;
   levelLabel: string;
 }
 
+const TOP_BAR_BY_TONE: Record<ReturnType<typeof resolveCefrTone>, string> = {
+  basic: 'bg-emerald-500/80 dark:bg-emerald-400/70',
+  intermediate: 'bg-blue-600 dark:bg-blue-500',
+  advanced: 'bg-slate-600 dark:bg-slate-400',
+  range: 'bg-blue-600/85 dark:bg-blue-500/85',
+};
+
 export const DeckCoverArt: React.FC<DeckCoverArtProps> = ({
   theme,
-  gradient,
   badgeText,
   levelLabel,
 }) => {
+  const tone = resolveCefrTone(levelLabel);
+  const topAccentBar = TOP_BAR_BY_TONE[tone];
+
   const renderIconSvg = () => {
     switch (theme) {
       case 'toeic-600':
         return (
-          <svg viewBox="0 0 120 80" className="w-28 h-20 opacity-90 drop-shadow-lg">
-            <rect x="14" y="18" width="54" height="44" rx="7" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
-            <path d="M24 34h34M24 44h24M24 52h18" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="84" cy="40" r="22" fill="rgba(255,255,255,0.2)" stroke="white" strokeWidth="2" />
-            <text x="84" y="45" textAnchor="middle" fill="white" fontSize="13" fontWeight="800">600</text>
+          <svg viewBox="0 0 96 64" className="w-20 h-14 text-zinc-400/75 dark:text-zinc-600 group-hover:text-blue-600/80 dark:group-hover:text-blue-400/80 transition-colors">
+            <rect x="8" y="14" width="42" height="36" rx="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M16 26h26M16 34h18M16 42h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="68" cy="32" r="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <text x="68" y="36" textAnchor="middle" fill="currentColor" fontSize="11" fontWeight="700">600</text>
           </svg>
         );
       case 'toeic-ets':
         return (
-          <svg viewBox="0 0 120 80" className="w-28 h-20 opacity-90 drop-shadow-lg">
-            <polygon points="60,8 73,30 98,35 80,53 84,76 60,64 36,76 40,53 22,35 47,30" fill="rgba(255,255,255,0.22)" stroke="white" strokeWidth="2" />
-            <text x="60" y="48" textAnchor="middle" fill="white" fontSize="14" fontWeight="800">ETS</text>
+          <svg viewBox="0 0 96 64" className="w-20 h-14 text-zinc-400/75 dark:text-zinc-600 group-hover:text-blue-600/80 dark:group-hover:text-blue-400/80 transition-colors">
+            <rect x="18" y="10" width="60" height="44" rx="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M18 22h60" stroke="currentColor" strokeWidth="1.4" />
+            <text x="48" y="42" textAnchor="middle" fill="currentColor" fontSize="13" fontWeight="700" letterSpacing="1">ETS</text>
           </svg>
         );
       case 'toeic-idioms':
         return (
-          <svg viewBox="0 0 120 80" className="w-28 h-20 opacity-90 drop-shadow-lg">
-            <rect x="16" y="16" width="56" height="34" rx="10" fill="rgba(255,255,255,0.2)" stroke="white" strokeWidth="1.8" />
-            <path d="M28 30h32M28 39h20" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
-            <rect x="50" y="34" width="54" height="32" rx="10" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.75)" strokeWidth="1.8" />
-            <path d="M62 47h30M62 56h18" stroke="#67E8F9" strokeWidth="2.2" strokeLinecap="round" />
+          <svg viewBox="0 0 96 64" className="w-20 h-14 text-zinc-400/75 dark:text-zinc-600 group-hover:text-blue-600/80 dark:group-hover:text-blue-400/80 transition-colors">
+            <rect x="10" y="12" width="46" height="28" rx="7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M20 23h26M20 31h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <rect x="40" y="26" width="46" height="26" rx="7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M50 37h26M50 44h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         );
       case 'oxford-3000':
       case 'oxford-5000':
         return (
-          <svg viewBox="0 0 120 80" className="w-28 h-20 opacity-90 drop-shadow-lg">
-            <path d="M22 22 C40 16, 55 20, 60 26 C65 20, 80 16, 98 22 L98 62 C80 56, 65 60, 60 66 C55 60, 40 56, 22 62 Z" fill="rgba(255,255,255,0.2)" stroke="white" strokeWidth="2" />
-            <line x1="60" y1="26" x2="60" y2="66" stroke="white" strokeWidth="1.8" />
-            <path d="M32 34h18M32 44h16M70 34h18M70 44h16" stroke="white" strokeWidth="2" strokeLinecap="round" />
+          <svg viewBox="0 0 96 64" className="w-20 h-14 text-zinc-400/75 dark:text-zinc-600 group-hover:text-blue-600/80 dark:group-hover:text-blue-400/80 transition-colors">
+            <path d="M14 16 C30 12, 42 15, 48 20 C54 15, 66 12, 82 16 L82 50 C66 46, 54 49, 48 54 C42 49, 30 46, 14 50 Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="48" y1="20" x2="48" y2="54" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M22 27h16M22 35h14M58 27h16M58 35h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         );
       case 'common-1000':
       case 'communication':
         return (
-          <svg viewBox="0 0 120 80" className="w-28 h-20 opacity-90 drop-shadow-lg">
-            <circle cx="44" cy="40" r="22" fill="rgba(255,255,255,0.2)" stroke="white" strokeWidth="2" />
-            <circle cx="76" cy="40" r="22" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.8)" strokeWidth="2" />
-            <path d="M35 40h18M67 40h18M44 31v18" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+          <svg viewBox="0 0 96 64" className="w-20 h-14 text-zinc-400/75 dark:text-zinc-600 group-hover:text-blue-600/80 dark:group-hover:text-blue-400/80 transition-colors">
+            <circle cx="36" cy="32" r="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <circle cx="60" cy="32" r="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M29 32h14M53 32h14M36 25v14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
         );
       default:
         return (
-          <svg viewBox="0 0 120 80" className="w-28 h-20 opacity-90 drop-shadow-lg">
-            <path d="M60 14 L102 32 L60 50 L18 32 Z" fill="rgba(255,255,255,0.24)" stroke="white" strokeWidth="2" />
-            <path d="M34 40 V58 C34 64, 86 64, 86 58 V40" fill="none" stroke="white" strokeWidth="2" />
-            <line x1="96" y1="35" x2="96" y2="56" stroke="white" strokeWidth="2" />
+          <svg viewBox="0 0 96 64" className="w-20 h-14 text-zinc-400/75 dark:text-zinc-600 group-hover:text-blue-600/80 dark:group-hover:text-blue-400/80 transition-colors">
+            <path d="M48 12 L82 26 L48 40 L14 26 Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M28 33 V47 C28 52, 68 52, 68 47 V33" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <line x1="78" y1="28" x2="78" y2="46" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         );
     }
@@ -71,25 +82,22 @@ export const DeckCoverArt: React.FC<DeckCoverArtProps> = ({
 
   return (
     <div
-      data-preserve-dark="true"
-      className={`relative h-36 w-full overflow-hidden rounded-t-2xl bg-gradient-to-br ${gradient} dark:brightness-[0.86] dark:saturate-[0.88] p-4 flex flex-col justify-between`}
+      data-deck-cover="true"
+      className="relative h-28 w-full bg-zinc-50/90 dark:bg-[#151821] border-b border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between overflow-hidden"
     >
-      {/* Subtle dark-mode softening veil so vibrant emerald/amber gradients blend calmly with #0B1120 */}
-      <div className="pointer-events-none absolute inset-0 hidden dark:block bg-slate-950/20" />
-      {/* Decorative translucent mesh circles */}
-      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/15 blur-xl" />
-      <div className="pointer-events-none absolute -bottom-10 -left-6 h-28 w-28 rounded-full bg-slate-950/25 blur-lg" />
+      {/* Crisp 2px top accent hairline — flush to parent rounded clip, zero corner gap */}
+      <div className={`h-0.5 w-full shrink-0 ${topAccentBar}`} />
 
-      <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded-full bg-slate-950/50 backdrop-blur-md px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-white border border-white/20">
-          {badgeText}
-        </span>
-        <span className="inline-flex items-center rounded-md bg-slate-950/45 backdrop-blur-md px-2 py-0.5 text-[11px] font-semibold text-white border border-white/20">
-          {levelLabel}
-        </span>
+      <div className="flex-1 px-4 py-3 flex flex-col justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-md border border-zinc-200/90 dark:border-zinc-700/80 bg-white dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-medium tracking-wide text-zinc-600 dark:text-zinc-300">
+            {badgeText}
+          </span>
+          <CefrBadge label={levelLabel} />
+        </div>
+
+        <div className="flex items-end justify-end">{renderIconSvg()}</div>
       </div>
-
-      <div className="relative z-10 flex items-end justify-end">{renderIconSvg()}</div>
     </div>
   );
 };

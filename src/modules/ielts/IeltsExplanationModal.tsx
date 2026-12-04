@@ -258,8 +258,8 @@ export const IeltsExplanationModal: React.FC<IeltsExplanationModalProps> = ({
             }`}
           >
             {isCorrect
-              ? `✓ Chính xác! (${formattedCorrect})`
-              : `✗ Chưa đúng — Đáp án đúng: ${formattedCorrect}`}
+              ? `Chính xác! (${formattedCorrect})`
+              : `Chưa đúng — Đáp án đúng: ${formattedCorrect}`}
           </span>
         </div>
 

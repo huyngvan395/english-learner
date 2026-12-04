@@ -468,7 +468,7 @@ export const ReadingPart7View: React.FC<ReadingPart7ViewProps> = ({ mode, meta }
                         : 'bg-black/25 text-slate-400'
                     }`}
                   >
-                    {doneQ === totalQ ? `✓ ${rightQ}/${totalQ}` : `${doneQ}/${totalQ}`}
+                    {doneQ === totalQ ? `${rightQ}/${totalQ}` : `${doneQ}/${totalQ}`}
                   </span>
                 </button>
               );
