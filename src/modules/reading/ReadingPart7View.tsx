@@ -16,7 +16,8 @@ import {
 } from 'lucide-react';
 import { OptionKey, ReadingMeta, ReadingPart7Set } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { loadPart7ByType } from '../../utils/readingLoader';
+import { loadPart7Batch, loadReadingMeta } from '../../utils/readingLoader';
+import { PracticeBatchBar } from '../../components/PracticeBatchBar';
 import { playCorrect, playSuccess, playWrong } from '../../lib/soundEffects';
 import { PART7_STRATEGY_CHEAT_SHEET } from '../../data/readingCheatSheets';
 import { ReadingCheatSheetBox } from './ReadingCheatSheetBox';
@@ -80,6 +81,8 @@ export const ReadingPart7View: React.FC<ReadingPart7ViewProps> = ({ mode, meta }
   } = useApp();
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const [resolvedMeta, setResolvedMeta] = useState<ReadingMeta | null>(meta || null);
+  const [activeBatchId, setActiveBatchId] = useState<string>('');
   const [countFilter, setCountFilter] = useState<PassageCountFilter>('all');
   const [genreFilter, setGenreFilter] = useState<Part7GenreFilter>('all');
   const [sets, setSets] = useState<ReadingPart7Set[]>([]);
@@ -112,22 +115,59 @@ export const ReadingPart7View: React.FC<ReadingPart7ViewProps> = ({ mode, meta }
   const [mobileTab, setMobileTab] = useState<'passage' | 'questions'>('passage');
   const [timeLeft, setTimeLeft] = useState(12 * 60);
 
-  // Lazy-load only the requested passageCountType file(s) from public/data/reading/
   useEffect(() => {
+    if (meta) {
+      setResolvedMeta(meta);
+      return;
+    }
+    let mounted = true;
+    loadReadingMeta()
+      .then((m) => {
+        if (mounted) setResolvedMeta(m);
+      })
+      .catch((err) => {
+        if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải danh mục Part 7');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [meta]);
+
+  const visibleBatches = useMemo(() => {
+    const all = (resolvedMeta?.part7.batches || []).filter((b) => b.setCount > 0);
+    if (countFilter === 'all') return all;
+    return all.filter((b) => b.passageCountType === countFilter);
+  }, [resolvedMeta, countFilter]);
+
+  useEffect(() => {
+    if (
+      visibleBatches.length > 0 &&
+      (!activeBatchId || !visibleBatches.some((b) => b.id === activeBatchId))
+    ) {
+      setActiveBatchId(visibleBatches[0].id);
+    }
+  }, [visibleBatches, activeBatchId]);
+
+  const activeBatch = useMemo(
+    () => visibleBatches.find((b) => b.id === activeBatchId) || visibleBatches[0] || null,
+    [visibleBatches, activeBatchId]
+  );
+
+  // Lazy-load only the active Part 7 batch file from public/data/reading/
+  useEffect(() => {
+    if (!activeBatch) return;
     let mounted = true;
     setLoading(true);
     setLoadError(null);
-    loadPart7ByType(countFilter, meta || undefined)
+    loadPart7Batch(activeBatch.file)
       .then((data) => {
         if (mounted) {
           setSets(data);
           if (data.length > 0) {
             const fromUrl = searchParams.get('item');
-            setSelectedSetIdState((prev) => {
-              if (prev && data.some((s) => s.id === prev)) return prev;
-              if (fromUrl && data.some((s) => s.id === fromUrl)) return fromUrl;
-              return data[0].id;
-            });
+            setSelectedSetIdState(
+              fromUrl && data.some((s) => s.id === fromUrl) ? fromUrl : data[0].id
+            );
           }
         }
       })
@@ -140,7 +180,7 @@ export const ReadingPart7View: React.FC<ReadingPart7ViewProps> = ({ mode, meta }
     return () => {
       mounted = false;
     };
-  }, [countFilter, meta]);
+  }, [activeBatch?.file]);
 
   const filteredSets = useMemo(
     () => sets.filter((s) => matchesPart7Genre(s, genreFilter)),
@@ -234,6 +274,36 @@ export const ReadingPart7View: React.FC<ReadingPart7ViewProps> = ({ mode, meta }
 
   return (
     <div className="space-y-5">
+      {/* Practice Batch Selector */}
+      <PracticeBatchBar
+        title="Bộ bài đọc Part 7"
+        summaryText={
+          resolvedMeta
+            ? `Tổng ${resolvedMeta.part7.totalSets} bài (${resolvedMeta.part7.totalQuestions} câu)`
+            : undefined
+        }
+        batches={visibleBatches.map((b) => {
+          const shortType =
+            b.passageCountType === 'single'
+              ? 'Đơn'
+              : b.passageCountType === 'double'
+              ? 'Kép'
+              : 'Ba';
+          const numMatch = b.id.match(/_(\d+)$/);
+          const setNum = numMatch ? numMatch[1] : '1';
+          return {
+            id: b.id,
+            label: `${shortType} · Bộ ${setNum}`,
+            countText: `${b.setCount} bài`,
+          };
+        })}
+        activeBatchId={activeBatch?.id || ''}
+        onSelectBatch={(id) => {
+          setActiveBatchId(id);
+          setGenreFilter('all');
+        }}
+      />
+
       {/* Collapsible Part 7 Strategy Cheat Sheet */}
       <ReadingCheatSheetBox sheet={PART7_STRATEGY_CHEAT_SHEET} defaultOpen={false} />
 

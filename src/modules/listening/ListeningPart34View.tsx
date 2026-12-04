@@ -19,7 +19,12 @@ import {
   OptionKey,
 } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { loadListeningPart3All, loadListeningPart4All } from '../../utils/listeningLoader';
+import {
+  loadListeningMeta,
+  loadListeningPart3Batch,
+  loadListeningPart4Batch,
+} from '../../utils/listeningLoader';
+import { PracticeBatchBar } from '../../components/PracticeBatchBar';
 import { playCorrect, playSuccess, playWrong } from '../../lib/soundEffects';
 import { LISTENING_CHEAT_SHEETS } from '../../data/listeningCheatSheets';
 import { SmartAudioPlayer } from '../../components/SmartAudioPlayer';
@@ -53,6 +58,8 @@ export const ListeningPart34View: React.FC<ListeningPart34ViewProps> = ({ part, 
   const [searchParams, setSearchParams] = useSearchParams();
   const hydratedItemRef = useRef(false);
 
+  const [resolvedMeta, setResolvedMeta] = useState<ListeningMeta | null>(meta || null);
+  const [activeBatchId, setActiveBatchId] = useState<string>('');
   const [sets, setSets] = useState<(ListeningPart3Set | ListeningPart4Set)[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -68,13 +75,53 @@ export const ListeningPart34View: React.FC<ListeningPart34ViewProps> = ({ part, 
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
 
   useEffect(() => {
+    if (meta) {
+      setResolvedMeta(meta);
+      return;
+    }
+    let mounted = true;
+    loadListeningMeta()
+      .then((m) => {
+        if (mounted) setResolvedMeta(m);
+      })
+      .catch((err) => {
+        if (mounted) setLoadError(err instanceof Error ? err.message : `Lỗi tải danh mục Part ${part}`);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [meta, part]);
+
+  const batches = useMemo(() => {
+    const partMeta = part === 3 ? resolvedMeta?.part3 : resolvedMeta?.part4;
+    return (partMeta?.batches || []).filter((b) => b.setCount > 0);
+  }, [resolvedMeta, part]);
+
+  useEffect(() => {
+    if (batches.length > 0 && (!activeBatchId || !batches.some((b) => b.id === activeBatchId))) {
+      setActiveBatchId(batches[0].id);
+    }
+  }, [batches, activeBatchId]);
+
+  const activeBatch = useMemo(
+    () => batches.find((b) => b.id === activeBatchId) || batches[0] || null,
+    [batches, activeBatchId]
+  );
+
+  useEffect(() => {
+    if (!activeBatch) return;
     let mounted = true;
     setLoading(true);
     setLoadError(null);
-    const loader = part === 3 ? loadListeningPart3All : loadListeningPart4All;
-    loader(meta || undefined)
+    const loader = part === 3 ? loadListeningPart3Batch : loadListeningPart4Batch;
+    loader(activeBatch.file)
       .then((data) => {
-        if (mounted) setSets(data);
+        if (mounted) {
+          setSets(data);
+          setSetIdx(0);
+          setActiveLineId(null);
+          setHighlightedLineId(null);
+        }
       })
       .catch((err) => {
         if (mounted) {
@@ -87,7 +134,7 @@ export const ListeningPart34View: React.FC<ListeningPart34ViewProps> = ({ part, 
     return () => {
       mounted = false;
     };
-  }, [part, meta]);
+  }, [part, activeBatch?.file]);
 
   const getSetStatus = (s: ListeningPart3Set | ListeningPart4Set): ListeningItemStatus => {
     if (submittedSets[s.id]) {
@@ -320,6 +367,29 @@ export const ListeningPart34View: React.FC<ListeningPart34ViewProps> = ({ part, 
 
   return (
     <div className="space-y-5">
+      {/* Practice Batch Selector */}
+      <PracticeBatchBar
+        title={`Bộ luyện tập Part ${part}`}
+        summaryText={
+          resolvedMeta
+            ? part === 3
+              ? `Tổng ${resolvedMeta.part3.totalSets} bài (${resolvedMeta.part3.totalQuestions} câu)`
+              : `Tổng ${resolvedMeta.part4.totalSets} bài (${resolvedMeta.part4.totalQuestions} câu)`
+            : undefined
+        }
+        batches={batches.map((b, i) => ({
+          id: b.id,
+          label: `Bộ ${i + 1}`,
+          countText: `${b.setCount} bài`,
+        }))}
+        activeBatchId={activeBatch?.id || ''}
+        onSelectBatch={(id) => {
+          setActiveBatchId(id);
+          setCategoryFilter('all');
+          setStatusFilter('all');
+        }}
+      />
+
       {/* Collapsible Strategy Cheat Sheet (Collapsed by default) */}
       <ListeningCheatSheetBox sheet={LISTENING_CHEAT_SHEETS[part]} defaultOpen={false} />
 

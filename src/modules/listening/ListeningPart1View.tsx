@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, EyeOff, Loader2, RotateCcw } from 'lucide-react';
 import { ListeningMeta, ListeningPart1Question, OptionKey } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { loadListeningPart1All } from '../../utils/listeningLoader';
+import { loadListeningMeta, loadListeningPart1Batch } from '../../utils/listeningLoader';
+import { PracticeBatchBar } from '../../components/PracticeBatchBar';
 import { playCorrect, playWrong } from '../../lib/soundEffects';
 import { LISTENING_CHEAT_SHEETS } from '../../data/listeningCheatSheets';
 import { Part1Illustration } from '../../components/Part1Illustrations';
@@ -36,6 +37,8 @@ export const ListeningPart1View: React.FC<ListeningPart1ViewProps> = ({ meta }) 
   const [searchParams, setSearchParams] = useSearchParams();
   const hydratedItemRef = useRef(false);
 
+  const [resolvedMeta, setResolvedMeta] = useState<ListeningMeta | null>(meta || null);
+  const [activeBatchId, setActiveBatchId] = useState<string>('');
   const [questions, setQuestions] = useState<ListeningPart1Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -50,12 +53,51 @@ export const ListeningPart1View: React.FC<ListeningPart1ViewProps> = ({ meta }) 
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
 
   useEffect(() => {
+    if (meta) {
+      setResolvedMeta(meta);
+      return;
+    }
+    let mounted = true;
+    loadListeningMeta()
+      .then((m) => {
+        if (mounted) setResolvedMeta(m);
+      })
+      .catch((err) => {
+        if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải danh mục Part 1');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [meta]);
+
+  const batches = useMemo(
+    () => (resolvedMeta?.part1.batches || []).filter((b) => b.count > 0),
+    [resolvedMeta]
+  );
+
+  useEffect(() => {
+    if (batches.length > 0 && (!activeBatchId || !batches.some((b) => b.id === activeBatchId))) {
+      setActiveBatchId(batches[0].id);
+    }
+  }, [batches, activeBatchId]);
+
+  const activeBatch = useMemo(
+    () => batches.find((b) => b.id === activeBatchId) || batches[0] || null,
+    [batches, activeBatchId]
+  );
+
+  useEffect(() => {
+    if (!activeBatch) return;
     let mounted = true;
     setLoading(true);
     setLoadError(null);
-    loadListeningPart1All(meta || undefined)
+    loadListeningPart1Batch(activeBatch.file)
       .then((data) => {
-        if (mounted) setQuestions(data);
+        if (mounted) {
+          setQuestions(data);
+          setIdx(0);
+          setActiveLineId(null);
+        }
       })
       .catch((err) => {
         if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải dữ liệu Part 1');
@@ -66,7 +108,7 @@ export const ListeningPart1View: React.FC<ListeningPart1ViewProps> = ({ meta }) 
     return () => {
       mounted = false;
     };
-  }, [meta]);
+  }, [activeBatch?.file]);
 
   const getItemStatus = (item: ListeningPart1Question): ListeningItemStatus => {
     if (submitted[item.id]) {
@@ -227,6 +269,25 @@ export const ListeningPart1View: React.FC<ListeningPart1ViewProps> = ({ meta }) 
 
   return (
     <div className="space-y-5">
+      {/* Practice Batch Selector */}
+      <PracticeBatchBar
+        title="Bộ luyện tập Part 1"
+        summaryText={
+          resolvedMeta ? `Tổng ${resolvedMeta.part1.totalQuestions} câu hỏi` : undefined
+        }
+        batches={batches.map((b, i) => ({
+          id: b.id,
+          label: i === 0 ? 'Bộ nền tảng' : `Bộ ${i}`,
+          countText: `${b.count}`,
+        }))}
+        activeBatchId={activeBatch?.id || ''}
+        onSelectBatch={(id) => {
+          setActiveBatchId(id);
+          setSceneFilter('all');
+          setStatusFilter('all');
+        }}
+      />
+
       {/* Collapsible Strategy Cheat Sheet (Collapsed by default) */}
       <ListeningCheatSheetBox sheet={LISTENING_CHEAT_SHEETS[1]} defaultOpen={false} />
 

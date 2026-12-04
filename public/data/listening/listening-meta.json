@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-04",
   "part1": {
-    "totalQuestions": 56,
+    "totalQuestions": 194,
     "batches": [
       {
         "id": "part1_core",
@@ -11,20 +11,38 @@
       },
       {
         "id": "part1_batch1",
-        "label": "Lô mở rộng 1 — ETS Photographs (25 tranh)",
+        "label": "Bộ luyện tập 1 — ETS Photographs (25 tranh)",
         "file": "part1_batch1.json",
         "count": 25
       },
       {
         "id": "part1_batch2",
-        "label": "Lô mở rộng 2 — ETS Photographs (25 tranh)",
+        "label": "Bộ luyện tập 2 — ETS Photographs (25 tranh)",
         "file": "part1_batch2.json",
         "count": 25
+      },
+      {
+        "id": "part1_batch3",
+        "label": "Bộ luyện tập 3 — Mô tả tranh (46 câu)",
+        "file": "part1_batch3.json",
+        "count": 46
+      },
+      {
+        "id": "part1_batch4",
+        "label": "Bộ luyện tập 4 — Mô tả tranh (46 câu)",
+        "file": "part1_batch4.json",
+        "count": 46
+      },
+      {
+        "id": "part1_batch5",
+        "label": "Bộ luyện tập 5 — Mô tả tranh (46 câu)",
+        "file": "part1_batch5.json",
+        "count": 46
       }
     ]
   },
   "part2": {
-    "totalQuestions": 40,
+    "totalQuestions": 749,
     "batches": [
       {
         "id": "part2_core",
@@ -34,15 +52,57 @@
       },
       {
         "id": "part2_batch1",
-        "label": "Lô mở rộng 1 — ETS Question–Response (30 câu)",
+        "label": "Bộ luyện tập 1 — ETS Question–Response (30 câu)",
         "file": "part2_batch1.json",
         "count": 30
+      },
+      {
+        "id": "part2_batch2",
+        "label": "Bộ luyện tập 2 — Hỏi–Đáp (102 câu)",
+        "file": "part2_batch2.json",
+        "count": 102
+      },
+      {
+        "id": "part2_batch3",
+        "label": "Bộ luyện tập 3 — Hỏi–Đáp (102 câu)",
+        "file": "part2_batch3.json",
+        "count": 102
+      },
+      {
+        "id": "part2_batch4",
+        "label": "Bộ luyện tập 4 — Hỏi–Đáp (102 câu)",
+        "file": "part2_batch4.json",
+        "count": 102
+      },
+      {
+        "id": "part2_batch5",
+        "label": "Bộ luyện tập 5 — Hỏi–Đáp (102 câu)",
+        "file": "part2_batch5.json",
+        "count": 102
+      },
+      {
+        "id": "part2_batch6",
+        "label": "Bộ luyện tập 6 — Hỏi–Đáp (102 câu)",
+        "file": "part2_batch6.json",
+        "count": 102
+      },
+      {
+        "id": "part2_batch7",
+        "label": "Bộ luyện tập 7 — Hỏi–Đáp (102 câu)",
+        "file": "part2_batch7.json",
+        "count": 102
+      },
+      {
+        "id": "part2_batch8",
+        "label": "Bộ luyện tập 8 — Hỏi–Đáp (97 câu)",
+        "file": "part2_batch8.json",
+        "count": 97
       }
     ]
   },
   "part3": {
-    "totalSets": 13,
-    "totalQuestions": 39,
+    "totalSets": 378,
+    "totalQuestions": 1134,
     "batches": [
       {
         "id": "part3_set1",
@@ -57,12 +117,54 @@
         "file": "part3_set2.json",
         "setCount": 7,
         "questionCount": 21
+      },
+      {
+        "id": "part3_set3",
+        "label": "Bộ hội thoại 3 (61 bài · 183 câu)",
+        "file": "part3_set3.json",
+        "setCount": 61,
+        "questionCount": 183
+      },
+      {
+        "id": "part3_set4",
+        "label": "Bộ hội thoại 4 (61 bài · 183 câu)",
+        "file": "part3_set4.json",
+        "setCount": 61,
+        "questionCount": 183
+      },
+      {
+        "id": "part3_set5",
+        "label": "Bộ hội thoại 5 (61 bài · 183 câu)",
+        "file": "part3_set5.json",
+        "setCount": 61,
+        "questionCount": 183
+      },
+      {
+        "id": "part3_set6",
+        "label": "Bộ hội thoại 6 (61 bài · 183 câu)",
+        "file": "part3_set6.json",
+        "setCount": 61,
+        "questionCount": 183
+      },
+      {
+        "id": "part3_set7",
+        "label": "Bộ hội thoại 7 (61 bài · 183 câu)",
+        "file": "part3_set7.json",
+        "setCount": 61,
+        "questionCount": 183
+      },
+      {
+        "id": "part3_set8",
+        "label": "Bộ hội thoại 8 (60 bài · 180 câu)",
+        "file": "part3_set8.json",
+        "setCount": 60,
+        "questionCount": 180
       }
     ]
   },
   "part4": {
-    "totalSets": 13,
-    "totalQuestions": 39,
+    "totalSets": 295,
+    "totalQuestions": 885,
     "batches": [
       {
         "id": "part4_set1",
@@ -77,6 +179,41 @@
         "file": "part4_set2.json",
         "setCount": 7,
         "questionCount": 21
+      },
+      {
+        "id": "part4_set3",
+        "label": "Bộ bài nói 3 (57 bài · 171 câu)",
+        "file": "part4_set3.json",
+        "setCount": 57,
+        "questionCount": 171
+      },
+      {
+        "id": "part4_set4",
+        "label": "Bộ bài nói 4 (57 bài · 171 câu)",
+        "file": "part4_set4.json",
+        "setCount": 57,
+        "questionCount": 171
+      },
+      {
+        "id": "part4_set5",
+        "label": "Bộ bài nói 5 (57 bài · 171 câu)",
+        "file": "part4_set5.json",
+        "setCount": 57,
+        "questionCount": 171
+      },
+      {
+        "id": "part4_set6",
+        "label": "Bộ bài nói 6 (57 bài · 171 câu)",
+        "file": "part4_set6.json",
+        "setCount": 57,
+        "questionCount": 171
+      },
+      {
+        "id": "part4_set7",
+        "label": "Bộ bài nói 7 (54 bài · 162 câu)",
+        "file": "part4_set7.json",
+        "setCount": 54,
+        "questionCount": 162
       }
     ]
   }

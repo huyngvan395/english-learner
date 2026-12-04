@@ -15,7 +15,8 @@ import {
 } from 'lucide-react';
 import { OptionKey, ReadingMeta, ReadingPart6Passage } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { loadPart6All } from '../../utils/readingLoader';
+import { loadPart6Batch, loadReadingMeta } from '../../utils/readingLoader';
+import { PracticeBatchBar } from '../../components/PracticeBatchBar';
 import { playCorrect, playSuccess, playWrong } from '../../lib/soundEffects';
 import { PART6_STRATEGY_CHEAT_SHEET } from '../../data/readingCheatSheets';
 import { ReadingCheatSheetBox } from './ReadingCheatSheetBox';
@@ -57,6 +58,8 @@ export const ReadingPart6View: React.FC<ReadingPart6ViewProps> = ({ mode, meta }
   } = useApp();
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const [resolvedMeta, setResolvedMeta] = useState<ReadingMeta | null>(meta || null);
+  const [activeBatchId, setActiveBatchId] = useState<string>('');
   const [passages, setPassages] = useState<ReadingPart6Passage[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -88,17 +91,52 @@ export const ReadingPart6View: React.FC<ReadingPart6ViewProps> = ({ mode, meta }
   const [timeLeft, setTimeLeft] = useState(8 * 60);
 
   useEffect(() => {
+    if (meta) {
+      setResolvedMeta(meta);
+      return;
+    }
+    let mounted = true;
+    loadReadingMeta()
+      .then((m) => {
+        if (mounted) setResolvedMeta(m);
+      })
+      .catch((err) => {
+        if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải danh mục Part 6');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [meta]);
+
+  const batches = useMemo(
+    () => (resolvedMeta?.part6.batches || []).filter((b) => b.passageCount > 0),
+    [resolvedMeta]
+  );
+
+  useEffect(() => {
+    if (batches.length > 0 && (!activeBatchId || !batches.some((b) => b.id === activeBatchId))) {
+      setActiveBatchId(batches[0].id);
+    }
+  }, [batches, activeBatchId]);
+
+  const activeBatch = useMemo(
+    () => batches.find((b) => b.id === activeBatchId) || batches[0] || null,
+    [batches, activeBatchId]
+  );
+
+  useEffect(() => {
+    if (!activeBatch) return;
     let mounted = true;
     setLoading(true);
     setLoadError(null);
-    loadPart6All(meta || undefined)
+    loadPart6Batch(activeBatch.file)
       .then((data) => {
         if (mounted) {
           setPassages(data);
           if (data.length > 0) {
             const fromUrl = searchParams.get('item');
             const initial = fromUrl && data.some((p) => p.id === fromUrl) ? fromUrl : data[0].id;
-            setSelectedPassageIdState((prev) => (prev && data.some((p) => p.id === prev) ? prev : initial));
+            setSelectedPassageIdState(initial);
           }
         }
       })
@@ -111,7 +149,7 @@ export const ReadingPart6View: React.FC<ReadingPart6ViewProps> = ({ mode, meta }
     return () => {
       mounted = false;
     };
-  }, [meta]);
+  }, [activeBatch?.file]);
 
   const filteredPassages = useMemo(
     () => passages.filter((p) => matchesPart6Genre(p.genre, genreFilter)),
@@ -219,6 +257,26 @@ export const ReadingPart6View: React.FC<ReadingPart6ViewProps> = ({ mode, meta }
 
   return (
     <div className="space-y-5">
+      {/* Practice Batch Selector */}
+      <PracticeBatchBar
+        title="Bộ luyện tập Part 6"
+        summaryText={
+          resolvedMeta
+            ? `Tổng ${resolvedMeta.part6.totalPassages} đoạn (${resolvedMeta.part6.totalQuestions} câu)`
+            : undefined
+        }
+        batches={batches.map((b, i) => ({
+          id: b.id,
+          label: i === 0 ? 'Bộ cốt lõi' : `Bộ ${i}`,
+          countText: `${b.passageCount} đoạn`,
+        }))}
+        activeBatchId={activeBatch?.id || ''}
+        onSelectBatch={(id) => {
+          setActiveBatchId(id);
+          setGenreFilter('all');
+        }}
+      />
+
       {/* Collapsible Strategy Cheat Sheet */}
       <ReadingCheatSheetBox sheet={PART6_STRATEGY_CHEAT_SHEET} defaultOpen={false} />
 

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-04",
   "part5": {
-    "totalQuestions": 200,
+    "totalQuestions": 1086,
     "topics": [
       "Từ loại (Word Form)",
       "Thì & Hòa hợp chủ vị",
@@ -37,12 +37,66 @@
         "label": "Bộ mở rộng 3 — Tổng hợp 9 chuyên đề ETS (70 câu)",
         "file": "part5_batch3.json",
         "count": 70
+      },
+      {
+        "id": "part5_batch4",
+        "label": "Bộ luyện tập 4 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch4.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch5",
+        "label": "Bộ luyện tập 5 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch5.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch6",
+        "label": "Bộ luyện tập 6 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch6.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch7",
+        "label": "Bộ luyện tập 7 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch7.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch8",
+        "label": "Bộ luyện tập 8 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch8.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch9",
+        "label": "Bộ luyện tập 9 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch9.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch10",
+        "label": "Bộ luyện tập 10 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch10.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch11",
+        "label": "Bộ luyện tập 11 — Ngữ pháp & Từ vựng (99 câu)",
+        "file": "part5_batch11.json",
+        "count": 99
+      },
+      {
+        "id": "part5_batch12",
+        "label": "Bộ luyện tập 12 — Ngữ pháp & Từ vựng (94 câu)",
+        "file": "part5_batch12.json",
+        "count": 94
       }
     ]
   },
   "part6": {
-    "totalPassages": 36,
-    "totalQuestions": 144,
+    "totalPassages": 156,
+    "totalQuestions": 624,
     "batches": [
       {
         "id": "part6_core",
@@ -71,15 +125,43 @@
         "file": "part6_set3.json",
         "passageCount": 12,
         "questionCount": 48
+      },
+      {
+        "id": "part6_set4",
+        "label": "Bộ luyện tập 4 — Điền đoạn văn (30 đoạn / 120 câu)",
+        "file": "part6_set4.json",
+        "passageCount": 30,
+        "questionCount": 120
+      },
+      {
+        "id": "part6_set5",
+        "label": "Bộ luyện tập 5 — Điền đoạn văn (30 đoạn / 120 câu)",
+        "file": "part6_set5.json",
+        "passageCount": 30,
+        "questionCount": 120
+      },
+      {
+        "id": "part6_set6",
+        "label": "Bộ luyện tập 6 — Điền đoạn văn (30 đoạn / 120 câu)",
+        "file": "part6_set6.json",
+        "passageCount": 30,
+        "questionCount": 120
+      },
+      {
+        "id": "part6_set7",
+        "label": "Bộ luyện tập 7 — Điền đoạn văn (30 đoạn / 120 câu)",
+        "file": "part6_set7.json",
+        "passageCount": 30,
+        "questionCount": 120
       }
     ]
   },
   "part7": {
-    "totalSets": 36,
-    "totalQuestions": 162,
-    "singleCount": 16,
-    "doubleCount": 11,
-    "tripleCount": 9,
+    "totalSets": 467,
+    "totalQuestions": 1720,
+    "singleCount": 305,
+    "doubleCount": 72,
+    "tripleCount": 90,
     "batches": [
       {
         "id": "part7_single",
@@ -104,6 +186,78 @@
         "file": "part7_triple.json",
         "setCount": 9,
         "questionCount": 45
+      },
+      {
+        "id": "part7_single_2",
+        "label": "Đoạn đơn — Bộ 2 (58 bài · 184 câu)",
+        "passageCountType": "single",
+        "file": "part7_single_2.json",
+        "setCount": 58,
+        "questionCount": 184
+      },
+      {
+        "id": "part7_single_3",
+        "label": "Đoạn đơn — Bộ 3 (58 bài · 172 câu)",
+        "passageCountType": "single",
+        "file": "part7_single_3.json",
+        "setCount": 58,
+        "questionCount": 172
+      },
+      {
+        "id": "part7_single_4",
+        "label": "Đoạn đơn — Bộ 4 (58 bài · 166 câu)",
+        "passageCountType": "single",
+        "file": "part7_single_4.json",
+        "setCount": 58,
+        "questionCount": 166
+      },
+      {
+        "id": "part7_single_5",
+        "label": "Đoạn đơn — Bộ 5 (58 bài · 168 câu)",
+        "passageCountType": "single",
+        "file": "part7_single_5.json",
+        "setCount": 58,
+        "questionCount": 168
+      },
+      {
+        "id": "part7_single_6",
+        "label": "Đoạn đơn — Bộ 6 (57 bài · 168 câu)",
+        "passageCountType": "single",
+        "file": "part7_single_6.json",
+        "setCount": 57,
+        "questionCount": 168
+      },
+      {
+        "id": "part7_double_2",
+        "label": "Đoạn kép — Bộ 2 (31 bài · 145 câu)",
+        "passageCountType": "double",
+        "file": "part7_double_2.json",
+        "setCount": 31,
+        "questionCount": 145
+      },
+      {
+        "id": "part7_double_3",
+        "label": "Đoạn kép — Bộ 3 (30 bài · 150 câu)",
+        "passageCountType": "double",
+        "file": "part7_double_3.json",
+        "setCount": 30,
+        "questionCount": 150
+      },
+      {
+        "id": "part7_triple_2",
+        "label": "Đoạn ba — Bộ 2 (41 bài · 205 câu)",
+        "passageCountType": "triple",
+        "file": "part7_triple_2.json",
+        "setCount": 41,
+        "questionCount": 205
+      },
+      {
+        "id": "part7_triple_3",
+        "label": "Đoạn ba — Bộ 3 (40 bài · 200 câu)",
+        "passageCountType": "triple",
+        "file": "part7_triple_3.json",
+        "setCount": 40,
+        "questionCount": 200
       }
     ]
   }

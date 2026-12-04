@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import { OptionKey, ReadingMeta, ReadingPart5Question } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { loadPart5All } from '../../utils/readingLoader';
+import { loadPart5Batch, loadReadingMeta } from '../../utils/readingLoader';
+import { PracticeBatchBar } from '../../components/PracticeBatchBar';
 import { playCorrect, playSuccess, playWrong } from '../../lib/soundEffects';
 import { findPart5CheatSheet } from '../../data/readingCheatSheets';
 import { ReadingCheatSheetBox } from './ReadingCheatSheetBox';
@@ -40,6 +41,8 @@ export const ReadingPart5View: React.FC<ReadingPart5ViewProps> = ({ mode, meta }
   const { recordAttempt, readingProgress, recordReadingResult } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const [resolvedMeta, setResolvedMeta] = useState<ReadingMeta | null>(meta || null);
+  const [activeBatchId, setActiveBatchId] = useState<string>('');
   const [questions, setQuestions] = useState<ReadingPart5Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -90,12 +93,50 @@ export const ReadingPart5View: React.FC<ReadingPart5ViewProps> = ({ mode, meta }
   const [timeLeft, setTimeLeft] = useState(12 * 60);
 
   useEffect(() => {
+    if (meta) {
+      setResolvedMeta(meta);
+      return;
+    }
+    let mounted = true;
+    loadReadingMeta()
+      .then((m) => {
+        if (mounted) setResolvedMeta(m);
+      })
+      .catch((err) => {
+        if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải danh mục Part 5');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [meta]);
+
+  const batches = useMemo(
+    () => (resolvedMeta?.part5.batches || []).filter((b) => b.count > 0),
+    [resolvedMeta]
+  );
+
+  useEffect(() => {
+    if (batches.length > 0 && (!activeBatchId || !batches.some((b) => b.id === activeBatchId))) {
+      setActiveBatchId(batches[0].id);
+    }
+  }, [batches, activeBatchId]);
+
+  const activeBatch = useMemo(
+    () => batches.find((b) => b.id === activeBatchId) || batches[0] || null,
+    [batches, activeBatchId]
+  );
+
+  useEffect(() => {
+    if (!activeBatch) return;
     let mounted = true;
     setLoading(true);
     setLoadError(null);
-    loadPart5All(meta || undefined)
+    loadPart5Batch(activeBatch.file)
       .then((data) => {
-        if (mounted) setQuestions(data);
+        if (mounted) {
+          setQuestions(data);
+          setCurrentPage(1);
+        }
       })
       .catch((err) => {
         if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải dữ liệu Part 5');
@@ -106,7 +147,7 @@ export const ReadingPart5View: React.FC<ReadingPart5ViewProps> = ({ mode, meta }
     return () => {
       mounted = false;
     };
-  }, [meta]);
+  }, [activeBatch?.file]);
 
   const topicStats = useMemo(() => {
     const counts = new Map<string, number>();
@@ -299,6 +340,27 @@ export const ReadingPart5View: React.FC<ReadingPart5ViewProps> = ({ mode, meta }
 
   return (
     <div className="space-y-5">
+      {/* Practice Batch Selector */}
+      <PracticeBatchBar
+        title="Bộ luyện tập Part 5"
+        summaryText={
+          resolvedMeta ? `Tổng ${resolvedMeta.part5.totalQuestions} câu hỏi` : undefined
+        }
+        batches={batches.map((b, i) => ({
+          id: b.id,
+          label: i === 0 ? 'Bộ cốt lõi' : `Bộ ${i}`,
+          countText: `${b.count}`,
+        }))}
+        activeBatchId={activeBatch?.id || ''}
+        onSelectBatch={(id) => {
+          setActiveBatchId(id);
+          setSelectedTopic('Tất cả');
+          setDifficultyFilter('all');
+          setStatusFilter('all');
+          setCurrentPage(1);
+        }}
+      />
+
       {/* Multi-Filter Toolbar: Topic + Difficulty + Status + Exam Controls */}
       <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-3.5">
         {/* Row 1: Topic Chips */}

@@ -8,7 +8,8 @@ import {
   TranscriptLine,
 } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { loadListeningPart2All } from '../../utils/listeningLoader';
+import { loadListeningMeta, loadListeningPart2Batch } from '../../utils/listeningLoader';
+import { PracticeBatchBar } from '../../components/PracticeBatchBar';
 import { playCorrect, playWrong } from '../../lib/soundEffects';
 import { LISTENING_CHEAT_SHEETS } from '../../data/listeningCheatSheets';
 import { SmartAudioPlayer } from '../../components/SmartAudioPlayer';
@@ -33,6 +34,8 @@ export const ListeningPart2View: React.FC<ListeningPart2ViewProps> = ({ meta }) 
   const [searchParams, setSearchParams] = useSearchParams();
   const hydratedItemRef = useRef(false);
 
+  const [resolvedMeta, setResolvedMeta] = useState<ListeningMeta | null>(meta || null);
+  const [activeBatchId, setActiveBatchId] = useState<string>('');
   const [questions, setQuestions] = useState<ListeningPart2Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -47,12 +50,51 @@ export const ListeningPart2View: React.FC<ListeningPart2ViewProps> = ({ meta }) 
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
 
   useEffect(() => {
+    if (meta) {
+      setResolvedMeta(meta);
+      return;
+    }
+    let mounted = true;
+    loadListeningMeta()
+      .then((m) => {
+        if (mounted) setResolvedMeta(m);
+      })
+      .catch((err) => {
+        if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải danh mục Part 2');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [meta]);
+
+  const batches = useMemo(
+    () => (resolvedMeta?.part2.batches || []).filter((b) => b.count > 0),
+    [resolvedMeta]
+  );
+
+  useEffect(() => {
+    if (batches.length > 0 && (!activeBatchId || !batches.some((b) => b.id === activeBatchId))) {
+      setActiveBatchId(batches[0].id);
+    }
+  }, [batches, activeBatchId]);
+
+  const activeBatch = useMemo(
+    () => batches.find((b) => b.id === activeBatchId) || batches[0] || null,
+    [batches, activeBatchId]
+  );
+
+  useEffect(() => {
+    if (!activeBatch) return;
     let mounted = true;
     setLoading(true);
     setLoadError(null);
-    loadListeningPart2All(meta || undefined)
+    loadListeningPart2Batch(activeBatch.file)
       .then((data) => {
-        if (mounted) setQuestions(data);
+        if (mounted) {
+          setQuestions(data);
+          setIdx(0);
+          setActiveLineId(null);
+        }
       })
       .catch((err) => {
         if (mounted) setLoadError(err instanceof Error ? err.message : 'Lỗi tải dữ liệu Part 2');
@@ -63,7 +105,7 @@ export const ListeningPart2View: React.FC<ListeningPart2ViewProps> = ({ meta }) 
     return () => {
       mounted = false;
     };
-  }, [meta]);
+  }, [activeBatch?.file]);
 
   const getItemStatus = (item: ListeningPart2Question): ListeningItemStatus => {
     if (submitted[item.id]) {
@@ -243,6 +285,25 @@ export const ListeningPart2View: React.FC<ListeningPart2ViewProps> = ({ meta }) 
 
   return (
     <div className="space-y-5">
+      {/* Practice Batch Selector */}
+      <PracticeBatchBar
+        title="Bộ luyện tập Part 2"
+        summaryText={
+          resolvedMeta ? `Tổng ${resolvedMeta.part2.totalQuestions} câu hỏi` : undefined
+        }
+        batches={batches.map((b, i) => ({
+          id: b.id,
+          label: i === 0 ? 'Bộ nền tảng' : `Bộ ${i}`,
+          countText: `${b.count}`,
+        }))}
+        activeBatchId={activeBatch?.id || ''}
+        onSelectBatch={(id) => {
+          setActiveBatchId(id);
+          setTypeFilter('all');
+          setStatusFilter('all');
+        }}
+      />
+
       {/* Collapsible Strategy Cheat Sheet (Collapsed by default) */}
       <ListeningCheatSheetBox sheet={LISTENING_CHEAT_SHEETS[2]} defaultOpen={false} />
 
