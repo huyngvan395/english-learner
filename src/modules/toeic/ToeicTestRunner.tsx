@@ -1,13 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle,
   ArrowLeft,
-  Award,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Filter,
   Headphones,
   ListChecks,
   Pause,
@@ -41,6 +38,8 @@ import {
   Part6PassageBlock,
   Part7SetBlock,
 } from './ToeicQuestionRenderers';
+import { stopAllSegmentAudioPlayers } from './SegmentAudioPlayer';
+import { ToeicExplanationModal, ToeicExplanationTarget } from './ToeicExplanationModal';
 
 export interface ToeicExamLaunchConfig {
   mode: 'full' | 'mini' | 'custom';
@@ -106,109 +105,44 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'correct'>('all');
-  const [showPalette, setShowPalette] = useState(false);
-  const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [explanationTarget, setExplanationTarget] = useState<ToeicExplanationTarget | null>(null);
 
-  // Full-test single MP3 player state (used for ETS 2016–2018 & any test with fullAudioUrl)
+  // Strict Audio Mode Split:
+  // - Full Test (`config.mode === 'full'`): 1 continuous 46-min master audio bar at top, ZERO inline per-question audio controls.
+  // - Practice / Mini (`config.mode !== 'full'`): Master 46-min top bar is COMPLETELY HIDDEN; every P1/P2 question & P3/P4 set has its own bounded [audioStart, audioEnd] mini player.
+  const isFullTestMode = config.mode === 'full';
+  const showMasterAudioBar = isFullTestMode && Boolean(test.fullAudioUrl);
+  const showInlinePracticeAudio = !isFullTestMode && !submitted && Boolean(test.fullAudioUrl);
+
+  // Full-test continuous master MP3 player state (mounted ONLY in Full Test mode)
   const fullAudioRef = useRef<HTMLAudioElement | null>(null);
   const [fullAudioPlaying, setFullAudioPlaying] = useState(false);
   const [fullAudioTime, setFullAudioTime] = useState(0);
   const [fullAudioDuration, setFullAudioDuration] = useState(0);
   const [fullAudioRate, setFullAudioRate] = useState(1);
-  const [activeAudioSegment, setActiveAudioSegment] = useState<{
-    id: string;
-    start: number;
-    end: number;
-    label: string;
-  } | null>(null);
-  const activeAudioSegmentRef = useRef<{
-    id: string;
-    start: number;
-    end: number;
-    label: string;
-  } | null>(null);
-  activeAudioSegmentRef.current = activeAudioSegment;
 
-  const selectedListeningParts = useMemo(
-    () => orderedParts.filter((p): p is 1 | 2 | 3 | 4 => p <= 4),
-    [orderedParts]
-  );
-  const isPartPracticeMode = config.mode === 'custom' || selectedListeningParts.length < 4;
-
-  const getPartAudioRange = useCallback(
-    (part: ToeicPartNumber) => {
-      if (!test.partAudioRanges || part > 4) return null;
-      const map = test.partAudioRanges as Record<string | number, { start: number; end: number } | undefined>;
-      const r = map[part] || map[String(part)];
-      if (!r || typeof r.start !== 'number' || typeof r.end !== 'number' || r.end <= r.start) {
-        return null;
+  // Cleanup all audio cleanly on unmount (e.g. clicking "← Thoát đề")
+  useEffect(() => {
+    return () => {
+      if (fullAudioRef.current) {
+        fullAudioRef.current.pause();
       }
-      return r;
-    },
-    [test.partAudioRanges]
-  );
+      stopAllSegmentAudioPlayers();
+    };
+  }, []);
 
-  const seekAndPlayFullAudio = useCallback(
-    (start: number, segment: { id: string; start: number; end: number; label: string } | null) => {
-      const el = fullAudioRef.current;
-      if (!el) return;
-      setActiveAudioSegment(segment);
-      activeAudioSegmentRef.current = segment;
-      const targetTime = Math.max(0, start);
-      const startPlayback = () => {
-        try {
-          el.currentTime = targetTime;
-          setFullAudioTime(targetTime);
-          el.playbackRate = fullAudioRate;
-          el.play()
-            .then(() => setFullAudioPlaying(true))
-            .catch(() => setFullAudioPlaying(false));
-        } catch {
-          setFullAudioPlaying(false);
-        }
-      };
-
-      if (el.readyState >= 1) {
-        startPlayback();
-      } else {
-        const onMeta = () => {
-          el.removeEventListener('loadedmetadata', onMeta);
-          startPlayback();
-        };
-        el.addEventListener('loadedmetadata', onMeta);
-        el.load();
-      }
-    },
-    [fullAudioRate]
-  );
-
-  const handlePlayAudioSegment = useCallback(
-    (start: number, end: number, segmentId: string, label: string) => {
-      const el = fullAudioRef.current;
-      if (!el) return;
-      if (fullAudioPlaying && activeAudioSegmentRef.current?.id === segmentId) {
-        el.pause();
+  // Pause master audio if any segment player (e.g. inside Explanation Modal) begins playing
+  useEffect(() => {
+    const onSegmentPlay = () => {
+      if (fullAudioRef.current && !fullAudioRef.current.paused) {
+        fullAudioRef.current.pause();
         setFullAudioPlaying(false);
-        return;
       }
-      seekAndPlayFullAudio(start, { id: segmentId, start, end, label });
-    },
-    [fullAudioPlaying, seekAndPlayFullAudio]
-  );
-
-  const handleJumpAudioToPart = useCallback(
-    (part: 1 | 2 | 3 | 4) => {
-      setActivePart(part);
-      const range = getPartAudioRange(part);
-      if (!range) return;
-      const shouldAutoStop = isPartPracticeMode;
-      seekAndPlayFullAudio(
-        range.start,
-        shouldAutoStop ? { id: `part-${part}`, start: range.start, end: range.end, label: `Part ${part}` } : null
-      );
-    },
-    [getPartAudioRange, isPartPracticeMode, seekAndPlayFullAudio]
-  );
+    };
+    window.addEventListener('toeic-segment-audio-play', onSegmentPlay);
+    return () => window.removeEventListener('toeic-segment-audio-play', onSegmentPlay);
+  }, []);
 
   const examFormat = useMemo(
     () =>
@@ -236,26 +170,7 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       setFullAudioPlaying(false);
       return;
     }
-
-    // In Part practice mode, automatically jump to active Part's start & auto-stop at its end
-    if (isPartPracticeMode && activePart <= 4) {
-      const partRange = getPartAudioRange(activePart);
-      if (partRange) {
-        const cur = el.currentTime || 0;
-        const outsidePart = cur < partRange.start - 0.4 || cur >= partRange.end - 0.3;
-        const seg = {
-          id: `part-${activePart}`,
-          start: partRange.start,
-          end: partRange.end,
-          label: `Part ${activePart}`,
-        };
-        if (outsidePart || activeAudioSegmentRef.current?.id !== seg.id) {
-          seekAndPlayFullAudio(outsidePart ? partRange.start : cur, seg);
-          return;
-        }
-      }
-    }
-
+    stopAllSegmentAudioPlayers();
     el.playbackRate = fullAudioRate;
     el.play()
       .then(() => setFullAudioPlaying(true))
@@ -277,20 +192,24 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
     }
   };
 
-  // Lock background scroll while mobile Question Palette Bottom Sheet is open
+  // Lock background scroll while Question Palette Drawer is open & allow Esc to close
   useEffect(() => {
-    if (!mobilePaletteOpen) return;
+    if (!paletteOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPaletteOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [mobilePaletteOpen]);
+  }, [paletteOpen]);
 
   const jumpToQuestion = useCallback((part: ToeicPartNumber, qId: string) => {
     setActivePart(part);
-    setShowPalette(false);
-    setMobilePaletteOpen(false);
+    setPaletteOpen(false);
     window.setTimeout(() => {
       const el = document.getElementById(`exam-q-${qId}`);
       if (el) {
@@ -337,13 +256,17 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   const handleSubmit = useCallback(() => {
     if (submittedRef.current) return;
     submittedRef.current = true;
+    if (fullAudioRef.current) {
+      fullAudioRef.current.pause();
+      setFullAudioPlaying(false);
+    }
+    stopAllSegmentAudioPlayers();
     playSuccess();
     setSubmitted(true);
 
     const summary = computeScoreSummary(answers);
     const elapsedSeconds = Math.max(1, initialSeconds - timeLeft);
 
-    // Record analytics attempts per section
     if (summary.listeningTotal > 0) {
       const lItems = flatItems.filter((x) => x.part <= 4);
       recordAttempt({
@@ -365,7 +288,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       });
     }
 
-    // Record full exam history with 990 scaled score
     recordExamHistory({
       testId: test.id,
       testTitle: test.title,
@@ -375,7 +297,6 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       ...summary,
     });
 
-    // Save EVERY wrong answer into "Sổ tay câu sai"
     activeData.part1.forEach((item) => {
       if (answers[item.id] !== item.correctAnswer) {
         recordWrongQuestion({
@@ -530,16 +451,43 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
     setAnswers({});
     setSubmitted(false);
     setReviewFilter('all');
+    setExplanationTarget(null);
     setTimeLeft(initialSeconds);
     setActivePart(orderedParts[0] || 1);
+    stopAllSegmentAudioPlayers();
+    if (fullAudioRef.current) {
+      fullAudioRef.current.pause();
+      fullAudioRef.current.currentTime = 0;
+      setFullAudioTime(0);
+      setFullAudioPlaying(false);
+    }
   };
+
+  const handleExitClean = () => {
+    if (fullAudioRef.current) {
+      fullAudioRef.current.pause();
+    }
+    stopAllSegmentAudioPlayers();
+    onExit();
+  };
+
+  const openExplanationModal = useCallback((target: ToeicExplanationTarget) => {
+    if (fullAudioRef.current && !fullAudioRef.current.paused) {
+      fullAudioRef.current.pause();
+      setFullAudioPlaying(false);
+    }
+    stopAllSegmentAudioPlayers();
+    setExplanationTarget(target);
+  }, []);
 
   const matchesReviewFilter = (qIds: string[]) => {
     if (!submitted || reviewFilter === 'all') return true;
-    if (reviewFilter === 'wrong') return qIds.some((id) => {
-      const item = flatItems.find((f) => f.id === id);
-      return item ? answers[id] !== item.correct : false;
-    });
+    if (reviewFilter === 'wrong') {
+      return qIds.some((id) => {
+        const item = flatItems.find((f) => f.id === id);
+        return item ? answers[id] !== item.correct : false;
+      });
+    }
     return qIds.some((id) => {
       const item = flatItems.find((f) => f.id === id);
       return item ? answers[id] === item.correct : false;
@@ -549,81 +497,75 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   const activePartIdx = orderedParts.indexOf(activePart);
   const canGoPrevPart = activePartIdx > 0;
   const canGoNextPart = activePartIdx >= 0 && activePartIdx < orderedParts.length - 1;
+  const modeLabel =
+    config.mode === 'full'
+      ? 'Thi thật (Full Test)'
+      : config.mode === 'mini'
+      ? 'Mini Test (50%)'
+      : 'Luyện tập (Chọn Part)';
 
   return (
-    <div className="space-y-4 sm:space-y-5 pb-24 lg:pb-0">
-      {/* Sticky Exam Top Bar */}
-      <div className="sticky top-14 md:top-16 z-20 rounded-2xl border border-slate-700/80 bg-[#0F172A]/95 backdrop-blur-md p-3 sm:p-4 shadow-card space-y-2.5 sm:space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+    <div className="mx-auto max-w-[1360px] space-y-5 pb-24 lg:pb-8">
+      {/* Sticky Minimal Exam Top Bar */}
+      <div className="sticky top-14 md:top-16 z-20 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0F141D]/95 backdrop-blur-sm px-4 py-3 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <button
               type="button"
-              onClick={onExit}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-2.5 sm:px-3 py-2 text-xs font-bold text-slate-200 transition shrink-0"
+              onClick={handleExitClean}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition shrink-0"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Thoát đề</span>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Thoát đề</span>
             </button>
+
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-extrabold text-indigo-300 uppercase">
-                  {config.mode === 'full' ? 'Full Test' : config.mode === 'mini' ? 'Mini Test (50%)' : 'Chọn Part'}
-                </span>
-                <span
-                  className={`rounded border px-2 py-0.5 text-[10px] font-extrabold ${
-                    examFormat === 'old'
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-                      : 'bg-sky-500/15 text-sky-300 border-sky-400/35'
-                  }`}
-                >
-                  {getToeicFormatLabel(examFormat)}
-                </span>
-                <span className="text-[11px] font-semibold text-slate-400">
-                  {answeredCount}/{flatItems.length} câu đã làm
-                </span>
-              </div>
-              <h3 className="truncate text-xs sm:text-base font-extrabold text-white">{test.title}</h3>
+              <h2 className="truncate text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+                {test.title}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                {modeLabel} · {getToeicFormatLabel(examFormat)} · {answeredCount}/{flatItems.length} câu đã làm
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {!submitted && (
               <div
-                className={`hidden lg:inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs sm:text-sm font-extrabold ${
+                className={`hidden lg:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono tabular-nums text-xs sm:text-sm font-semibold ${
                   timeLeft < 180
-                    ? 'border-rose-500/60 bg-rose-950/50 text-rose-300 animate-pulse'
-                    : 'border-slate-700 bg-slate-900 text-sky-300'
+                    ? 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200'
                 }`}
               >
-                <Clock className="h-4 w-4" />
+                <Clock className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                 {formatTime(timeLeft)}
               </div>
             )}
 
             <button
               type="button"
-              onClick={() => setShowPalette((v) => !v)}
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold text-slate-200 transition"
+              onClick={() => setPaletteOpen(true)}
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
             >
-              <ListChecks className="h-4 w-4 text-sky-400" />
-              Bảng câu hỏi
+              <ListChecks className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <span>Bảng câu hỏi</span>
             </button>
 
             {!submitted ? (
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-glow transition"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white dark:text-white transition active:scale-[0.99]"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span className="sm:hidden">Nộp bài</span>
-                <span className="hidden sm:inline">Nộp bài &amp; Chấm điểm 990</span>
+                <span>Nộp bài</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleRetake}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 px-3 sm:px-4 py-2 text-xs font-bold text-indigo-200 transition"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-3.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Làm lại
@@ -632,8 +574,8 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
           </div>
         </div>
 
-        {/* Part Switcher Pills (horizontal swipe on mobile, wrap on sm+) */}
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-800/80">
+        {/* Part Switcher Strip */}
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
           {orderedParts.map((part) => {
             const items = flatItems.filter((x) => x.part === part);
             const done = items.filter((x) => Boolean(answers[x.id])).length;
@@ -644,14 +586,14 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 key={part}
                 type="button"
                 onClick={() => setActivePart(part)}
-                className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
                   active
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/60'
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 Part {part}{' '}
-                <span className="opacity-80">
+                <span className={active ? 'opacity-90' : 'text-slate-500 dark:text-slate-400'}>
                   ({submitted ? `${correct}/${items.length}` : `${done}/${items.length}`})
                 </span>
               </button>
@@ -659,9 +601,12 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
           })}
         </div>
 
-        {/* Full-Test Listening MP3 Bar (kept mounted across Parts 1-4 for continuous / segmented playback) */}
-        {test.fullAudioUrl && (
-          <div className={activePart <= 4 ? 'pt-2 border-t border-slate-800/80 space-y-2' : 'hidden'}>
+        {/* FULL TEST ONLY: Single Continuous Master Audio Bar (NEVER shown in Practice / Mini mode) */}
+        {showMasterAudioBar && test.fullAudioUrl && (
+          <div
+            data-master-audio-bar="true"
+            className={activePart <= 4 ? 'pt-2 border-t border-slate-200/80 dark:border-slate-800/80' : 'hidden'}
+          >
             <audio
               ref={fullAudioRef}
               src={test.fullAudioUrl}
@@ -671,24 +616,19 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 e.currentTarget.playbackRate = fullAudioRate;
               }}
               onTimeUpdate={(e) => {
-                const now = e.currentTarget.currentTime || 0;
-                setFullAudioTime(now);
-                const seg = activeAudioSegmentRef.current;
-                if (seg && now >= seg.end) {
-                  e.currentTarget.pause();
-                  setFullAudioPlaying(false);
-                }
+                setFullAudioTime(e.currentTarget.currentTime || 0);
               }}
               onEnded={() => setFullAudioPlaying(false)}
             />
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 rounded-xl border border-indigo-500/30 bg-slate-900/90 px-3 py-2">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-3 py-2">
               <div className="flex items-center gap-1.5 shrink-0">
-                <Headphones className="h-4 w-4 text-cyan-400 hidden sm:block" />
+                <Headphones className="h-4 w-4 text-blue-600 dark:text-blue-400 hidden sm:block" />
                 <button
                   type="button"
                   onClick={() => handleStepFullAudio(-10)}
                   title="Tua lại 10 giây"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+                  aria-label="Tua lại 10 giây"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -696,22 +636,26 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   type="button"
                   onClick={handleToggleFullAudio}
                   aria-label={fullAudioPlaying ? 'Tạm dừng Audio Listening' : 'Phát Audio Listening'}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-glow hover:brightness-110 transition"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-white dark:text-white transition"
                 >
-                  {fullAudioPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                  {fullAudioPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5 fill-current" />}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleStepFullAudio(10)}
                   title="Tua tới 10 giây"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+                  aria-label="Tua tới 10 giây"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   <RotateCw className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              <div className="flex-1 min-w-[120px] flex items-center gap-2">
-                <span className="font-mono text-[11px] font-bold text-slate-300 shrink-0">
+              <div className="flex-1 min-w-[140px] flex items-center gap-2">
+                <span className="hidden md:inline text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
+                  Audio toàn bài
+                </span>
+                <span className="font-mono tabular-nums text-xs font-semibold text-slate-700 dark:text-slate-200 shrink-0">
                   {formatTime(Math.floor(fullAudioTime))}
                 </span>
                 <input
@@ -724,28 +668,25 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                     const next = Number(e.target.value);
                     setFullAudioTime(next);
                     if (fullAudioRef.current) fullAudioRef.current.currentTime = next;
-                    if (activeAudioSegmentRef.current && (next < activeAudioSegmentRef.current.start || next > activeAudioSegmentRef.current.end)) {
-                      setActiveAudioSegment(null);
-                    }
                   }}
                   aria-label="Thanh tiến trình audio Listening toàn bài"
-                  className="w-full h-1.5 accent-indigo-400 cursor-pointer rounded-full bg-slate-700"
+                  className="w-full h-1.5 accent-blue-600 cursor-pointer rounded-full bg-slate-200 dark:bg-slate-700"
                 />
-                <span className="font-mono text-[11px] font-bold text-slate-400 shrink-0">
+                <span className="font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400 shrink-0">
                   {formatTime(Math.floor(fullAudioDuration))}
                 </span>
               </div>
 
-              <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950/70 p-0.5 shrink-0">
+              <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 shrink-0">
                 {[0.8, 1, 1.2].map((r) => (
                   <button
                     key={r}
                     type="button"
                     onClick={() => handleChangeFullAudioRate(r)}
-                    className={`px-2 py-1 rounded-md text-[11px] font-bold transition ${
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold tabular-nums transition ${
                       fullAudioRate === r
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-blue-600 text-white dark:text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                     }`}
                   >
                     {r}x
@@ -753,160 +694,78 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 ))}
               </div>
             </div>
-
-            {/* Quick Part Audio Jump Pills & Active Segment Badge */}
-            {(test.partAudioRanges || activeAudioSegment) && (
-              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {selectedListeningParts.length > 1 &&
-                    selectedListeningParts.map((lp) => {
-                      const pr = getPartAudioRange(lp);
-                      if (!pr) return null;
-                      const isCur = activePart === lp;
-                      return (
-                        <button
-                          key={lp}
-                          type="button"
-                          onClick={() => handleJumpAudioToPart(lp)}
-                          title={`Nhảy audio tới Part ${lp} (${formatTime(Math.floor(pr.start))}–${formatTime(Math.floor(pr.end))})`}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold transition ${
-                            isCur
-                              ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200'
-                              : 'border-slate-700 bg-slate-800/80 text-slate-300 hover:border-indigo-400 hover:text-white'
-                          }`}
-                        >
-                          <span>Part {lp}</span>
-                          <span className="font-mono text-[10px] opacity-80">
-                            {formatTime(Math.floor(pr.start))}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  {selectedListeningParts.length === 1 && (() => {
-                    const pr = getPartAudioRange(selectedListeningParts[0]);
-                    if (!pr) return null;
-                    return (
-                      <span className="text-[11px] font-semibold text-cyan-300">
-                        Chế độ luyện Part {selectedListeningParts[0]}: tự phát từ{' '}
-                        <b className="font-mono">{formatTime(Math.floor(pr.start))}</b> → dừng tại{' '}
-                        <b className="font-mono">{formatTime(Math.floor(pr.end))}</b>
-                      </span>
-                    );
-                  })()}
-                </div>
-
-                {activeAudioSegment && (
-                  <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
-                    <span>
-                      Đoạn: {activeAudioSegment.label} ({formatTime(Math.floor(activeAudioSegment.start))}–
-                      {formatTime(Math.floor(activeAudioSegment.end))})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveAudioSegment(null)}
-                      title="Phát tự do toàn bài"
-                      className="hover:text-white"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Desktop Collapsible Question Navigator Grid */}
-        {showPalette && (
-          <div className="hidden lg:flex rounded-xl border border-slate-800 bg-slate-950/80 p-3 flex-wrap gap-1.5 max-h-56 overflow-y-auto">
-            {flatItems.map((item) => {
-              const answered = Boolean(answers[item.id]);
-              const ok = submitted && answers[item.id] === item.correct;
-              let cls = 'bg-slate-800 text-slate-400 border-slate-700';
-              if (submitted) {
-                cls = ok
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
-                  : 'bg-rose-500/20 text-rose-300 border-rose-500/50';
-              } else if (answered) {
-                cls = 'bg-sky-500/25 text-sky-200 border-sky-400/50';
-              }
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => jumpToQuestion(item.part, item.id)}
-                  title={`Câu ${item.num} (Part ${item.part})`}
-                  className={`h-8 w-8 rounded-lg border text-xs font-extrabold transition ${cls}`}
-                >
-                  {item.num}
-                </button>
-              );
-            })}
           </div>
         )}
       </div>
 
-      {/* ================= POST-SUBMISSION TOEIC 990 SCORE DASHBOARD ================= */}
+      {/* ================= POST-SUBMISSION TOEIC 990 SCORE SUMMARY ================= */}
       {submitted && (
-        <div className="rounded-3xl border border-indigo-500/40 bg-gradient-to-br from-[#16223D] via-[#131C30] to-[#0F172A] p-6 shadow-card space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 px-3 py-1 text-xs font-extrabold text-amber-300">
-                  <Trophy className="h-3.5 w-3.5" />
-                  KẾT QUẢ QUY ĐỔI THANG ĐIỂM TOEIC 990
-                </span>
-                <span className={`rounded-full border px-3 py-1 text-xs font-bold ${levelBadge.colorClass}`}>
-                  {levelBadge.label} ({levelBadge.cefr})
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white">{test.title}</h2>
-              <p className="text-xs sm:text-sm text-slate-300">
-                Tổng câu đúng:{' '}
-                <b className="text-emerald-300">
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+                Kết quả chấm điểm TOEIC · {levelBadge.label} ({levelBadge.cefr})
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                {test.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Đúng{' '}
+                <b className="text-emerald-700 dark:text-emerald-400 tabular-nums">
                   {summary.listeningCorrect + summary.readingCorrect}/{flatItems.length}
                 </b>{' '}
-                • Thời gian làm bài: <b className="text-white">{formatTime(Math.max(1, initialSeconds - timeLeft))}</b>
+                câu · Thời gian:{' '}
+                <b className="text-slate-900 dark:text-slate-100 tabular-nums">
+                  {formatTime(Math.max(1, initialSeconds - timeLeft))}
+                </b>
                 {wrongItems.length > 0 && (
                   <>
-                    {' '}• Đã tự động lưu <b className="text-rose-300">{wrongItems.length} câu sai</b> vào <b>Sổ tay câu sai</b>!
+                    {' '}
+                    · Đã lưu{' '}
+                    <b className="text-rose-700 dark:text-rose-400 tabular-nums">
+                      {wrongItems.length} câu sai
+                    </b>{' '}
+                    vào Sổ tay câu sai.
                   </>
                 )}
               </p>
             </div>
 
-            {/* 3 Score Cards: Total /990, Listening /495, Reading /495 */}
-            <div className="grid grid-cols-3 gap-3 shrink-0">
-              <div className="rounded-2xl border border-indigo-500/40 bg-slate-900/90 px-4 py-3 text-center">
-                <p className="text-[10px] font-bold uppercase text-indigo-300">Tổng điểm</p>
-                <p className="mt-1 text-2xl sm:text-3xl font-black bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+            <div className="grid grid-cols-3 gap-2.5 shrink-0">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-4 py-3 text-center">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Tổng điểm</p>
+                <p className="mt-0.5 text-2xl sm:text-3xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
                   {summary.totalScore !== null ? summary.totalScore : '—'}
                 </p>
-                <p className="text-[11px] text-slate-400">/ 990</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">/ 990</p>
               </div>
-              <div className="rounded-2xl border border-cyan-500/35 bg-slate-900/90 px-4 py-3 text-center">
-                <p className="text-[10px] font-bold uppercase text-cyan-300">Listening</p>
-                <p className="mt-1 text-2xl sm:text-3xl font-black text-cyan-300">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-4 py-3 text-center">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Listening</p>
+                <p className="mt-0.5 text-2xl sm:text-3xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                   {summary.listeningScore !== null ? summary.listeningScore : '—'}
                 </p>
-                <p className="text-[11px] text-slate-400">
-                  {summary.listeningTotal > 0 ? `${summary.listeningCorrect}/${summary.listeningTotal} câu` : 'Không chọn'}
+                <p className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+                  {summary.listeningTotal > 0
+                    ? `${summary.listeningCorrect}/${summary.listeningTotal}`
+                    : 'Không chọn'}
                 </p>
               </div>
-              <div className="rounded-2xl border border-emerald-500/35 bg-slate-900/90 px-4 py-3 text-center">
-                <p className="text-[10px] font-bold uppercase text-emerald-300">Reading</p>
-                <p className="mt-1 text-2xl sm:text-3xl font-black text-emerald-300">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-4 py-3 text-center">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Reading</p>
+                <p className="mt-0.5 text-2xl sm:text-3xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                   {summary.readingScore !== null ? summary.readingScore : '—'}
                 </p>
-                <p className="text-[11px] text-slate-400">
-                  {summary.readingTotal > 0 ? `${summary.readingCorrect}/${summary.readingTotal} câu` : 'Không chọn'}
+                <p className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+                  {summary.readingTotal > 0
+                    ? `${summary.readingCorrect}/${summary.readingTotal}`
+                    : 'Không chọn'}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Per-Part Accuracy Bars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-800/80">
+          {/* Per-Part Accuracy Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 border-t border-slate-200 dark:border-slate-800">
             {summary.partBreakdown.map((pb) => {
               const pct = Math.round((pb.correct / Math.max(1, pb.total)) * 100);
               return (
@@ -914,19 +773,30 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   key={pb.part}
                   type="button"
                   onClick={() => setActivePart(pb.part)}
-                  className="rounded-xl border border-slate-800 bg-slate-900/75 hover:border-indigo-500/50 p-3 text-left transition"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1117] hover:border-blue-500/60 p-3 text-left transition"
                 >
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-white">Part {pb.part}</span>
-                    <span className={pct >= 80 ? 'text-emerald-400' : pct >= 50 ? 'text-amber-400' : 'text-rose-400'}>
+                  <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
+                    <span className="text-slate-900 dark:text-slate-100">Part {pb.part}</span>
+                    <span
+                      className={
+                        pct >= 80
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : pct >= 50
+                          ? 'text-slate-700 dark:text-slate-300'
+                          : 'text-rose-700 dark:text-rose-400'
+                      }
+                    >
                       {pb.correct}/{pb.total} ({pct}%)
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-0.5">{TOEIC_PART_LABELS[pb.part].shortDesc}</p>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                     <div
                       className={`h-full rounded-full ${
-                        pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                        pct >= 80
+                          ? 'bg-emerald-600'
+                          : pct >= 50
+                          ? 'bg-blue-600'
+                          : 'bg-rose-600'
                       }`}
                       style={{ width: `${pct}%` }}
                     />
@@ -936,59 +806,38 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
             })}
           </div>
 
-          {/* Quick Jump to Wrong Questions + Review Filter */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
-            <div className="flex items-center gap-2 flex-wrap">
-              <Filter className="h-4 w-4 text-slate-400" />
-              <span className="text-xs font-bold text-slate-300">Lọc xem giải thích:</span>
+          {/* Review Filter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-1.5 flex-wrap">
               {[
                 { id: 'all' as const, label: `Tất cả (${flatItems.length})` },
-                { id: 'wrong' as const, label: `Chỉ câu sai (${wrongItems.length})` },
+                { id: 'wrong' as const, label: `Câu sai (${wrongItems.length})` },
                 { id: 'correct' as const, label: `Câu đúng (${flatItems.length - wrongItems.length})` },
               ].map((f) => (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => setReviewFilter(f.id)}
-                  className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
                     reviewFilter === f.id
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-slate-800 text-slate-300 hover:text-white'
+                      ? 'bg-blue-600 text-white dark:text-white'
+                      : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
                   {f.label}
                 </button>
               ))}
             </div>
-
-            {wrongItems.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-300">
-                  <AlertTriangle className="h-3.5 w-3.5" />
-                  Nhảy tới câu sai:
-                </span>
-                {wrongItems.slice(0, 12).map((w) => (
-                  <button
-                    key={w.id}
-                    type="button"
-                    onClick={() => {
-                      setActivePart(w.part);
-                      setReviewFilter('wrong');
-                    }}
-                    className="rounded-md border border-rose-500/40 bg-rose-500/15 hover:bg-rose-500/30 px-2 py-0.5 text-[11px] font-bold text-rose-200 transition"
-                  >
-                    #{w.num} (P{w.part})
-                  </button>
-                ))}
-              </div>
-            )}
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Bấm <b className="text-slate-700 dark:text-slate-200">Xem giải thích chi tiết</b> dưới mỗi câu để mở transcript &amp; lời giải.
+            </p>
           </div>
-        </div>
+        </section>
       )}
 
       {/* ================= ACTIVE PART QUESTION LIST ================= */}
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             {(() => {
               const partItems = flatItems.filter((x) => x.part === activePart);
@@ -1000,10 +849,10 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   : '';
               return (
                 <>
-                  <h4 className="text-lg font-extrabold text-white">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                     {TOEIC_PART_LABELS[activePart].name}
-                  </h4>
-                  <p className="text-xs text-slate-400">
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {TOEIC_PART_LABELS[activePart].shortDesc}
                     {rangeLabel}
                   </p>
@@ -1011,13 +860,17 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
               );
             })()}
           </div>
-          {orderedParts.indexOf(activePart) < orderedParts.length - 1 && (
+
+          {canGoNextPart && (
             <button
               type="button"
-              onClick={() => setActivePart(orderedParts[orderedParts.indexOf(activePart) + 1])}
-              className="rounded-xl border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 px-3.5 py-2 text-xs font-bold text-indigo-200 transition"
+              onClick={() => {
+                setActivePart(orderedParts[activePartIdx + 1]);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
             >
-              Sang Part {orderedParts[orderedParts.indexOf(activePart) + 1]} →
+              Sang Part {orderedParts[activePartIdx + 1]} →
             </button>
           )}
         </div>
@@ -1025,48 +878,64 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
         {activePart === 1 &&
           activeData.part1
             .filter((item) => matchesReviewFilter([item.id]))
-            .map((item) => (
-              <div key={item.id} id={`exam-q-${item.id}`} className="scroll-mt-36">
-                <Part1QuestionBlock
-                  item={item}
-                  displayNumber={questionNumById.get(item.id) || 1}
-                  selected={answers[item.id] as OptionKey | undefined}
-                  onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
-                  showExplanation={submitted}
-                  onPlayAudioSegment={
-                    test.fullAudioUrl && (submitted || isPartPracticeMode)
-                      ? handlePlayAudioSegment
-                      : undefined
-                  }
-                  activeAudioSegmentId={activeAudioSegment?.id}
-                  isAudioSegmentPlaying={fullAudioPlaying}
-                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
-                />
-              </div>
-            ))}
+            .map((item) => {
+              const displayNumber = questionNumById.get(item.id) || 1;
+              return (
+                <div key={item.id} id={`exam-q-${item.id}`} className="scroll-mt-36">
+                  <Part1QuestionBlock
+                    item={item}
+                    displayNumber={displayNumber}
+                    selected={answers[item.id] as OptionKey | undefined}
+                    onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
+                    showExplanation={submitted}
+                    fullAudioUrl={test.fullAudioUrl}
+                    showInlineAudio={showInlinePracticeAudio}
+                    onOpenExplanation={
+                      submitted
+                        ? () =>
+                            openExplanationModal({
+                              kind: 'part1',
+                              item,
+                              displayNumber,
+                              selected: answers[item.id] as OptionKey | undefined,
+                            })
+                        : undefined
+                    }
+                  />
+                </div>
+              );
+            })}
 
         {activePart === 2 &&
           activeData.part2
             .filter((item) => matchesReviewFilter([item.id]))
-            .map((item) => (
-              <div key={item.id} id={`exam-q-${item.id}`} className="scroll-mt-36">
-                <Part2QuestionBlock
-                  item={item}
-                  displayNumber={questionNumById.get(item.id) || 1}
-                  selected={answers[item.id] as Part2OptionKey | undefined}
-                  onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
-                  showExplanation={submitted}
-                  onPlayAudioSegment={
-                    test.fullAudioUrl && (submitted || isPartPracticeMode)
-                      ? handlePlayAudioSegment
-                      : undefined
-                  }
-                  activeAudioSegmentId={activeAudioSegment?.id}
-                  isAudioSegmentPlaying={fullAudioPlaying}
-                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
-                />
-              </div>
-            ))}
+            .map((item) => {
+              const displayNumber = questionNumById.get(item.id) || 1;
+              return (
+                <div key={item.id} id={`exam-q-${item.id}`} className="scroll-mt-36">
+                  <Part2QuestionBlock
+                    item={item}
+                    displayNumber={displayNumber}
+                    selected={answers[item.id] as Part2OptionKey | undefined}
+                    onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
+                    showExplanation={submitted}
+                    fullAudioUrl={test.fullAudioUrl}
+                    showInlineAudio={showInlinePracticeAudio}
+                    onOpenExplanation={
+                      submitted
+                        ? () =>
+                            openExplanationModal({
+                              kind: 'part2',
+                              item,
+                              displayNumber,
+                              selected: answers[item.id] as Part2OptionKey | undefined,
+                            })
+                        : undefined
+                    }
+                  />
+                </div>
+              );
+            })}
 
         {activePart === 3 &&
           activeData.part3
@@ -1079,14 +948,20 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   answers={answers as Record<string, OptionKey>}
                   onSelect={(qId, opt) => setAnswers((p) => ({ ...p, [qId]: opt }))}
                   showExplanation={submitted}
-                  onPlayAudioSegment={
-                    test.fullAudioUrl && (submitted || isPartPracticeMode)
-                      ? handlePlayAudioSegment
+                  fullAudioUrl={test.fullAudioUrl}
+                  showInlineAudio={showInlinePracticeAudio}
+                  onOpenExplanation={
+                    submitted
+                      ? (question, displayNumber) =>
+                          openExplanationModal({
+                            kind: 'part34',
+                            set,
+                            question,
+                            displayNumber,
+                            selected: answers[question.id] as OptionKey | undefined,
+                          })
                       : undefined
                   }
-                  activeAudioSegmentId={activeAudioSegment?.id}
-                  isAudioSegmentPlaying={fullAudioPlaying}
-                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
                 />
               </div>
             ))}
@@ -1102,14 +977,20 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   answers={answers as Record<string, OptionKey>}
                   onSelect={(qId, opt) => setAnswers((p) => ({ ...p, [qId]: opt }))}
                   showExplanation={submitted}
-                  onPlayAudioSegment={
-                    test.fullAudioUrl && (submitted || isPartPracticeMode)
-                      ? handlePlayAudioSegment
+                  fullAudioUrl={test.fullAudioUrl}
+                  showInlineAudio={showInlinePracticeAudio}
+                  onOpenExplanation={
+                    submitted
+                      ? (question, displayNumber) =>
+                          openExplanationModal({
+                            kind: 'part34',
+                            set,
+                            question,
+                            displayNumber,
+                            selected: answers[question.id] as OptionKey | undefined,
+                          })
                       : undefined
                   }
-                  activeAudioSegmentId={activeAudioSegment?.id}
-                  isAudioSegmentPlaying={fullAudioPlaying}
-                  hideFallbackAudioPlayer={Boolean(test.fullAudioUrl) && !submitted}
                 />
               </div>
             ))}
@@ -1117,17 +998,31 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
         {activePart === 5 &&
           activeData.part5
             .filter((item) => matchesReviewFilter([item.id]))
-            .map((item) => (
-              <div key={item.id} id={`exam-q-${item.id}`} className="scroll-mt-36">
-                <Part5QuestionBlock
-                  item={item}
-                  displayNumber={questionNumById.get(item.id) || 1}
-                  selected={answers[item.id] as OptionKey | undefined}
-                  onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
-                  showExplanation={submitted}
-                />
-              </div>
-            ))}
+            .map((item) => {
+              const displayNumber = questionNumById.get(item.id) || 1;
+              return (
+                <div key={item.id} id={`exam-q-${item.id}`} className="scroll-mt-36">
+                  <Part5QuestionBlock
+                    item={item}
+                    displayNumber={displayNumber}
+                    selected={answers[item.id] as OptionKey | undefined}
+                    onSelect={(opt) => setAnswers((p) => ({ ...p, [item.id]: opt }))}
+                    showExplanation={submitted}
+                    onOpenExplanation={
+                      submitted
+                        ? () =>
+                            openExplanationModal({
+                              kind: 'part5',
+                              item,
+                              displayNumber,
+                              selected: answers[item.id] as OptionKey | undefined,
+                            })
+                        : undefined
+                    }
+                  />
+                </div>
+              );
+            })}
 
         {activePart === 6 &&
           activeData.part6
@@ -1140,6 +1035,19 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   answers={answers as Record<string, OptionKey>}
                   onSelect={(qId, opt) => setAnswers((p) => ({ ...p, [qId]: opt }))}
                   showExplanation={submitted}
+                  onOpenExplanation={
+                    submitted
+                      ? (question, displayNumber, onLocateEvidence) =>
+                          openExplanationModal({
+                            kind: 'part6',
+                            passage,
+                            question,
+                            displayNumber,
+                            selected: answers[question.id] as OptionKey | undefined,
+                            onLocateEvidence,
+                          })
+                      : undefined
+                  }
                 />
               </div>
             ))}
@@ -1155,59 +1063,72 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                   answers={answers as Record<string, OptionKey>}
                   onSelect={(qId, opt) => setAnswers((p) => ({ ...p, [qId]: opt }))}
                   showExplanation={submitted}
+                  onOpenExplanation={
+                    submitted
+                      ? (question, displayNumber, onLocateEvidence) =>
+                          openExplanationModal({
+                            kind: 'part7',
+                            set,
+                            question,
+                            displayNumber,
+                            selected: answers[question.id] as OptionKey | undefined,
+                            onLocateEvidence,
+                          })
+                      : undefined
+                  }
                 />
               </div>
             ))}
       </div>
 
-      {/* Bottom Submit CTA */}
+      {/* Bottom Submit Strip */}
       {!submitted && (
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-            <Award className="h-5 w-5 text-indigo-400 shrink-0" />
-            <span>
-              Đã hoàn thành <b className="text-white">{answeredCount}/{flatItems.length}</b> câu hỏi.
-            </span>
-          </div>
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Đã hoàn thành{' '}
+            <b className="text-slate-900 dark:text-slate-100 tabular-nums">
+              {answeredCount}/{flatItems.length}
+            </b>{' '}
+            câu hỏi.
+          </p>
           <button
             type="button"
             onClick={handleSubmit}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 px-6 py-3 text-sm font-extrabold text-white shadow-glow transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white dark:text-white transition active:scale-[0.99]"
           >
             <CheckCircle2 className="h-4 w-4" />
-            Nộp bài &amp; Quy đổi điểm TOEIC 990
+            Nộp bài &amp; Chấm điểm 990
           </button>
         </div>
       )}
 
       {/* ================= STICKY MOBILE BOTTOM BAR (< lg) ================= */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-700/90 bg-[#0F172A]/95 backdrop-blur-md px-3 pt-2.5 pb-safe shadow-2xl">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0F141D]/95 backdrop-blur-sm px-3 pt-2.5 pb-safe">
         <div className="flex items-center justify-between gap-2 max-w-xl mx-auto">
-          {/* Progress + Countdown */}
           <div className="flex items-center gap-2 min-w-0">
             {!submitted ? (
               <span
-                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 font-mono text-xs font-extrabold shrink-0 ${
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono tabular-nums text-xs font-semibold shrink-0 ${
                   timeLeft < 180
-                    ? 'border-rose-500/60 bg-rose-950/60 text-rose-300 animate-pulse'
-                    : 'border-slate-700 bg-slate-900 text-sky-300'
+                    ? 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200'
                 }`}
               >
                 <Clock className="h-3.5 w-3.5" />
                 {formatTime(timeLeft)}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-2 text-xs font-extrabold text-emerald-300 shrink-0">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1.5 text-xs font-bold tabular-nums text-emerald-700 dark:text-emerald-300 shrink-0">
                 <Trophy className="h-3.5 w-3.5" />
-                {summary.totalScore ?? `${summary.listeningCorrect + summary.readingCorrect}/${flatItems.length}`}
+                {summary.totalScore ??
+                  `${summary.listeningCorrect + summary.readingCorrect}/${flatItems.length}`}
               </span>
             )}
-            <span className="text-[11px] font-bold text-slate-300 truncate">
+            <span className="text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-400 truncate">
               {answeredCount}/{flatItems.length}
             </span>
           </div>
 
-          {/* Prev / Next Part + Palette Bottom Sheet Trigger */}
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
@@ -1219,17 +1140,17 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 }
               }}
               aria-label="Part trước"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-200 disabled:opacity-35 active:scale-95 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 disabled:opacity-35 transition"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
 
             <button
               type="button"
-              onClick={() => setMobilePaletteOpen(true)}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-indigo-500/50 bg-indigo-600/25 px-3 text-xs font-extrabold text-indigo-100 active:scale-95 transition"
+              onClick={() => setPaletteOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-xs font-semibold text-slate-800 dark:text-slate-200 transition"
             >
-              <ListChecks className="h-4 w-4 text-sky-300" />
+              <ListChecks className="h-4 w-4 text-blue-600 dark:text-blue-400" />
               <span>Bảng câu</span>
             </button>
 
@@ -1243,7 +1164,7 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
                 }
               }}
               aria-label="Part tiếp theo"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-200 disabled:opacity-35 active:scale-95 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 disabled:opacity-35 transition"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -1251,61 +1172,70 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
         </div>
       </div>
 
-      {/* ================= MOBILE QUESTION PALETTE BOTTOM SHEET (< lg) ================= */}
-      {mobilePaletteOpen && (
+      {/* ================= COLLAPSIBLE QUESTION NAVIGATOR DRAWER (Desktop + Mobile) ================= */}
+      {paletteOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex flex-col justify-end bg-slate-950/80 backdrop-blur-sm"
-          onClick={() => setMobilePaletteOpen(false)}
+          className="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-[2px]"
+          onClick={() => setPaletteOpen(false)}
         >
           <div
-            className="w-full max-h-[78dvh] flex flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#0F172A] shadow-2xl overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Bảng câu hỏi"
+            className="w-full max-w-md h-full flex flex-col border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3.5 shrink-0">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-4 shrink-0">
               <div>
-                <h4 className="text-sm font-extrabold text-white">
-                  Bảng câu hỏi ({answeredCount}/{flatItems.length} đã làm)
+                <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Bảng câu hỏi ({answeredCount}/{flatItems.length})
                 </h4>
-                <p className="text-[11px] text-slate-400">
-                  Bấm số câu để nhảy nhanh đến đúng Part và câu hỏi
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Chọn số câu để nhảy nhanh đến đúng vị trí
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setMobilePaletteOpen(false)}
+                onClick={() => setPaletteOpen(false)}
                 aria-label="Đóng bảng câu hỏi"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-300"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="p-4 pb-safe overflow-y-auto flex-1 space-y-4">
+            <div className="p-5 overflow-y-auto flex-1 space-y-5">
               {orderedParts.map((part) => {
                 const pItems = flatItems.filter((x) => x.part === part);
+                const doneCnt = pItems.filter((x) => Boolean(answers[x.id])).length;
                 return (
                   <div key={part} className="space-y-2">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-indigo-300">
-                      Part {part} ({pItems.filter((x) => Boolean(answers[x.id])).length}/{pItems.length})
-                    </p>
-                    <div className="grid grid-cols-6 sm:grid-cols-8 gap-2">
+                    <div className="flex items-center justify-between text-xs font-semibold">
+                      <span className="text-slate-900 dark:text-slate-100">Part {part}</span>
+                      <span className="tabular-nums text-slate-500 dark:text-slate-400">
+                        {doneCnt}/{pItems.length}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-6 sm:grid-cols-8 gap-1.5">
                       {pItems.map((item) => {
                         const answered = Boolean(answers[item.id]);
                         const ok = submitted && answers[item.id] === item.correct;
-                        let cls = 'bg-slate-800 text-slate-300 border-slate-700';
+                        let cls =
+                          'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400';
                         if (submitted) {
                           cls = ok
-                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
-                            : 'bg-rose-500/20 text-rose-300 border-rose-500/50';
+                            ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                            : 'border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
                         } else if (answered) {
-                          cls = 'bg-sky-500/25 text-sky-200 border-sky-400/50';
+                          cls =
+                            'border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300';
                         }
                         return (
                           <button
                             key={item.id}
                             type="button"
                             onClick={() => jumpToQuestion(item.part, item.id)}
-                            className={`h-10 rounded-xl border text-xs font-extrabold transition active:scale-95 ${cls}`}
+                            className={`h-9 rounded-lg border text-xs font-semibold tabular-nums transition ${cls}`}
                           >
                             {item.num}
                           </button>
@@ -1319,6 +1249,13 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
           </div>
         </div>
       )}
+
+      {/* ================= ON-DEMAND EXPLANATION POPUP MODAL ================= */}
+      <ToeicExplanationModal
+        target={explanationTarget}
+        fullAudioUrl={test.fullAudioUrl}
+        onClose={() => setExplanationTarget(null)}
+      />
     </div>
   );
 };

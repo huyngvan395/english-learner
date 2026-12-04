@@ -12,6 +12,8 @@ cookies*.txt
 
 # Internal scripts, caches, reports & local media
 scripts/
+.agents/skills/*/assets/
+.agents/skills/*/library/
 *.pdf
 crawl_report.json
 *_crawl_report.json

@@ -80,6 +80,22 @@ const AppShell: React.FC = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const prevSidebarRef = React.useRef<boolean | null>(null);
+
+  // Auto-collapse sidebar inside TOEIC exam runner (/tests/:testId) for distraction-free width
+  useEffect(() => {
+    const isExamRoute = /^\/tests\/[^/]+/.test(pathname);
+    if (isExamRoute) {
+      if (prevSidebarRef.current === null) {
+        prevSidebarRef.current = sidebarCollapsed;
+      }
+      setSidebarCollapsed(true);
+    } else if (prevSidebarRef.current !== null) {
+      setSidebarCollapsed(prevSidebarRef.current);
+      prevSidebarRef.current = null;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   // Always start cleanly at the top when switching routes/decks/topics so sticky Header never clips top banners
   useEffect(() => {

@@ -1,19 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
   BookOpenCheck,
   Check,
-  Clock,
   FileCheck2,
   Headphones,
-  Layers,
   Loader2,
   Play,
-  Sparkles,
   Target,
-  Trophy,
   X,
 } from 'lucide-react';
 import {
@@ -88,6 +84,8 @@ export const ToeicExamHub: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
+  const searchKey = searchParams.toString();
+
   const rawTab = searchParams.get('tab') as HubTab | null;
   const activeTab: HubTab =
     rawTab === 'drills' || rawTab === 'history' || rawTab === 'tests' ? rawTab : 'tests';
@@ -110,7 +108,6 @@ export const ToeicExamHub: React.FC = () => {
   const [loadingMeta, setLoadingMeta] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Drill Part selector (Part 1..7) synced with ?part=
   const rawPartParam = Number(searchParams.get('part') || '1');
   const selectedDrillPart: ToeicPartNumber =
     rawPartParam >= 1 && rawPartParam <= 7 ? (rawPartParam as ToeicPartNumber) : 1;
@@ -129,32 +126,51 @@ export const ToeicExamHub: React.FC = () => {
   const routeDrillId = searchParams.get('drill');
 
   // Active exam or drill session
-  const [activeTest, setActiveTest] = useState<{ data: ToeicTestData; config: ToeicExamLaunchConfig } | null>(null);
+  const [activeTest, setActiveTest] = useState<{
+    sessionKey: string;
+    data: ToeicTestData;
+    config: ToeicExamLaunchConfig;
+  } | null>(null);
   const [activeDrill, setActiveDrill] = useState<ToeicDrillData | null>(null);
   const [loadingPayload, setLoadingPayload] = useState<string | null>(null);
 
-  // Study4-style Test Launch Config Modal
+  // Refs to prevent stale effect cleanups from ever locking `loadingPayload`
+  const loadedTestSessionRef = useRef<string | null>(null);
+  const loadedDrillIdRef = useRef<string | null>(null);
+
+  // Test Launch Config Modal
   const [configModalTest, setConfigModalTest] = useState<ToeicTestMeta | null>(null);
   const [launchMode, setLaunchMode] = useState<'full' | 'mini' | 'custom'>('full');
   const [customParts, setCustomParts] = useState<ToeicPartNumber[]>([1, 2, 3, 4, 5, 6, 7]);
   const [customMinutes, setCustomMinutes] = useState<number>(30);
 
-  // Deep-link / F5 auto-loader for /tests/:testId(?mode=...&parts=...&duration=...)
+  // Deep-link / F5 / Navigation loader for /tests/:testId(?mode=...&parts=...&duration=...)
+  // IMPORTANT: Do NOT include `activeTest` in deps — changing state inside `.then` would trigger cleanup
+  // (`cancelled = true`) before `.finally` resets `loadingPayload`, causing the start button to lock up on re-entry.
   useEffect(() => {
     if (!routeTestId) {
+      loadedTestSessionRef.current = null;
       setActiveTest(null);
+      setLoadingPayload(null);
+      setLoadError(null);
       return;
     }
-    if (activeTest?.data.id === routeTestId) return;
+
+    const sessionKey = `${routeTestId}?${searchKey}`;
+    if (loadedTestSessionRef.current === sessionKey) {
+      setLoadingPayload(null);
+      return;
+    }
 
     let cancelled = false;
     setLoadError(null);
     setLoadingPayload(routeTestId);
 
-    const modeParam = searchParams.get('mode');
+    const params = new URLSearchParams(searchKey);
+    const modeParam = params.get('mode');
     const resolvedMode: 'full' | 'mini' | 'custom' =
       modeParam === 'mini' || modeParam === 'custom' ? modeParam : 'full';
-    const partsParam = searchParams.get('parts') || searchParams.get('part');
+    const partsParam = params.get('parts') || params.get('part');
     let parsedParts: ToeicPartNumber[] = ALL_PARTS;
     if (partsParam) {
       const nums = partsParam
@@ -165,7 +181,7 @@ export const ToeicExamHub: React.FC = () => {
         parsedParts = Array.from(new Set(nums)).sort((a, b) => a - b);
       }
     }
-    const durParam = Number(searchParams.get('duration') || '0');
+    const durParam = Number(params.get('duration') || '0');
 
     loadToeicTest(routeTestId)
       .then((data) => {
@@ -176,59 +192,83 @@ export const ToeicExamHub: React.FC = () => {
             : resolvedMode === 'mini'
             ? Math.max(15, Math.round((data.durationMinutes || 120) / 2))
             : data.durationMinutes || 120;
+        const finalMode: 'full' | 'mini' | 'custom' =
+          parsedParts.length < 7 && resolvedMode === 'full' ? 'custom' : resolvedMode;
+        loadedTestSessionRef.current = sessionKey;
         setActiveTest({
+          sessionKey,
           data,
           config: {
-            mode: parsedParts.length < 7 && resolvedMode === 'full' ? 'custom' : resolvedMode,
+            mode: finalMode,
             selectedParts: parsedParts,
             durationMinutes,
           },
         });
+        setLoadingPayload(null);
       })
       .catch((err) => {
-        if (!cancelled) {
-          setActiveTest(null);
-          setLoadError(err instanceof Error ? err.message : 'Không thể tải đề thi ETS này');
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingPayload(null);
+        if (cancelled) return;
+        loadedTestSessionRef.current = null;
+        setActiveTest(null);
+        setLoadError(err instanceof Error ? err.message : 'Không thể tải đề thi ETS này');
+        setLoadingPayload(null);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [routeTestId, activeTest?.data.id, searchParams]);
+  }, [routeTestId, searchKey]);
 
-  // Deep-link / F5 auto-loader for /tests?tab=drills&drill=<drillId>
+  // Deep-link / F5 loader for /tests?tab=drills&drill=<drillId>
   useEffect(() => {
     if (!routeDrillId || routeTestId) {
+      loadedDrillIdRef.current = null;
       setActiveDrill(null);
+      if (!routeTestId) setLoadingPayload(null);
       return;
     }
-    if (activeDrill?.id === routeDrillId) return;
+    if (loadedDrillIdRef.current === routeDrillId) {
+      setLoadingPayload(null);
+      return;
+    }
 
     let cancelled = false;
     setLoadError(null);
     setLoadingPayload(routeDrillId);
     loadToeicDrill(routeDrillId)
       .then((data) => {
-        if (!cancelled) setActiveDrill(data);
+        if (cancelled) return;
+        loadedDrillIdRef.current = routeDrillId;
+        setActiveDrill(data);
+        setLoadingPayload(null);
       })
       .catch((err) => {
-        if (!cancelled) {
-          setActiveDrill(null);
-          setLoadError(err instanceof Error ? err.message : 'Không thể tải chuyên đề luyện tập');
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingPayload(null);
+        if (cancelled) return;
+        loadedDrillIdRef.current = null;
+        setActiveDrill(null);
+        setLoadError(err instanceof Error ? err.message : 'Không thể tải chuyên đề luyện tập');
+        setLoadingPayload(null);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [routeDrillId, routeTestId, activeDrill?.id]);
+  }, [routeDrillId, routeTestId]);
+
+  // Close Config Modal cleanly on Esc & lock body scroll while open
+  useEffect(() => {
+    if (!configModalTest) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setConfigModalTest(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [configModalTest]);
 
   useEffect(() => {
     let mounted = true;
@@ -295,7 +335,7 @@ export const ToeicExamHub: React.FC = () => {
       '2018',
       '2017',
       '2016',
-      'other',
+      otherKey(),
     ];
     const bucketLabels: Record<Exclude<YearFilterKey, 'all'>, string> = {
       '2026': 'ETS TOEIC 2026',
@@ -339,15 +379,19 @@ export const ToeicExamHub: React.FC = () => {
   );
 
   const openTestModal = (meta: ToeicTestMeta) => {
+    setLoadError(null);
+    if (!routeTestId) setLoadingPayload(null);
     setConfigModalTest(meta);
     setLaunchMode('full');
     setCustomParts([1, 2, 3, 4, 5, 6, 7]);
     setCustomMinutes(meta.durationMinutes);
   };
 
-  const handleStartTest = async () => {
+  const handleStartTest = () => {
     if (!configModalTest) return;
-    const chosenParts = [...(launchMode === 'custom' ? customParts : ALL_PARTS)].sort((a, b) => a - b);
+    const chosenParts = [...(launchMode === 'custom' ? customParts : ALL_PARTS)].sort(
+      (a, b) => a - b
+    );
     if (chosenParts.length === 0) return;
 
     const duration =
@@ -358,10 +402,12 @@ export const ToeicExamHub: React.FC = () => {
         : customMinutes;
 
     const targetId = configModalTest.id;
+    loadedTestSessionRef.current = null;
     setConfigModalTest(null);
+
     const qs = new URLSearchParams();
     if (launchMode !== 'full') qs.set('mode', launchMode);
-    if (chosenParts.length < 7) qs.set('parts', chosenParts.join(','));
+    if (launchMode === 'custom') qs.set('parts', chosenParts.join(','));
     if (duration !== configModalTest.durationMinutes) qs.set('duration', String(duration));
     const qstr = qs.toString();
     navigate(`/tests/${encodeURIComponent(targetId)}${qstr ? `?${qstr}` : ''}`);
@@ -385,17 +431,27 @@ export const ToeicExamHub: React.FC = () => {
     }
   };
 
-  // Loading state on deep link / F5 of /tests/:testId or /tests?drill=...
-  if ((routeTestId && (!activeTest || activeTest.data.id !== routeTestId)) || (routeDrillId && !routeTestId && (!activeDrill || activeDrill.id !== routeDrillId))) {
+  const currentSessionKey = routeTestId ? `${routeTestId}?${searchKey}` : '';
+
+  // Loading state on deep link / F5 / navigation of /tests/:testId or /tests?drill=...
+  if (
+    (routeTestId && (!activeTest || activeTest.sessionKey !== currentSessionKey)) ||
+    (routeDrillId && !routeTestId && (!activeDrill || activeDrill.id !== routeDrillId))
+  ) {
     if (loadError) {
       return (
-        <div className="rounded-3xl border border-rose-500/40 bg-[#1E293B] p-8 text-center space-y-4">
-          <AlertTriangle className="mx-auto h-10 w-10 text-rose-400" />
-          <p className="text-base font-bold text-white">{loadError}</p>
+        <div className="mx-auto max-w-xl rounded-2xl border border-rose-200 dark:border-rose-800 bg-white dark:bg-[#141923] p-8 text-center space-y-4">
+          <AlertTriangle className="mx-auto h-9 w-9 text-rose-600 dark:text-rose-400" />
+          <p className="text-base font-bold text-slate-900 dark:text-slate-100">{loadError}</p>
           <button
             type="button"
-            onClick={() => navigate('/tests', { replace: true })}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-bold text-white transition"
+            onClick={() => {
+              loadedTestSessionRef.current = null;
+              setLoadingPayload(null);
+              setLoadError(null);
+              navigate('/tests', { replace: true });
+            }}
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white dark:text-white transition"
           >
             <ArrowLeft className="h-4 w-4" />
             Quay lại kho đề thi TOEIC
@@ -404,8 +460,8 @@ export const ToeicExamHub: React.FC = () => {
       );
     }
     return (
-      <div className="rounded-3xl border border-slate-800 bg-[#1E293B] p-12 flex flex-col items-center justify-center gap-3 text-slate-300 shadow-card">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
+      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-12 flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
+        <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-blue-400" />
         <p className="text-sm font-semibold">
           {routeTestId ? 'Đang tải đề thi TOEIC ETS...' : 'Đang tải chuyên đề luyện tập...'}
         </p>
@@ -413,27 +469,33 @@ export const ToeicExamHub: React.FC = () => {
     );
   }
 
-  // Active Exam Runner View (strictly bound to routeTestId so Back never flashes stale state)
-  if (routeTestId && activeTest && activeTest.data.id === routeTestId) {
+  // Active Exam Runner View
+  if (routeTestId && activeTest && activeTest.sessionKey === currentSessionKey) {
     return (
       <ToeicTestRunner
+        key={activeTest.sessionKey}
         test={activeTest.data}
         config={activeTest.config}
         onExit={() => {
+          loadedTestSessionRef.current = null;
           setActiveTest(null);
+          setLoadingPayload(null);
+          setConfigModalTest(null);
           navigate('/tests');
         }}
       />
     );
   }
 
-  // Active Drill Runner View (strictly bound to routeDrillId)
+  // Active Drill Runner View
   if (routeDrillId && !routeTestId && activeDrill && activeDrill.id === routeDrillId) {
     return (
       <ToeicDrillRunner
         drill={activeDrill}
         onBack={() => {
+          loadedDrillIdRef.current = null;
           setActiveDrill(null);
+          setLoadingPayload(null);
           setSearchParams((prev) => {
             const next = new URLSearchParams(prev);
             next.delete('drill');
@@ -444,110 +506,115 @@ export const ToeicExamHub: React.FC = () => {
     );
   }
 
-  const readyTestsCount = testsMeta.filter((t) => t.status === 'ready').length;
+  const readyTestsCount = readyTests.length;
   const totalDrillQuestions = drillsMeta.reduce((acc, d) => acc + d.questionCount, 0);
-  const totalTestQuestions = testsMeta
-    .filter((t) => t.status === 'ready')
-    .reduce((acc, t) => acc + t.questionCount, 0);
+  const totalTestQuestions = readyTests.reduce((acc, t) => acc + t.questionCount, 0);
 
   return (
-    <div className="space-y-6">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-[#172542] via-[#131C31] to-[#0F172A] p-6 sm:p-8 shadow-card">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-2xl space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-300">
-              <Trophy className="h-3.5 w-3.5" />
-              TRUNG TÂM LUYỆN THI TOEIC CHUẨN ETS 2016–2026
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Phòng thi thử 990 &amp; Kho chuyên đề 7 Part toàn diện
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Hỗ trợ Full Test / Mini Test / Chọn từng Part theo kiểu Study4, chấm điểm quy đổi thang <b>990</b>,
-              giải thích <b>5 lớp Reading</b> kèm highlight dẫn chứng và <b>Interactive Transcript MP3 đa giọng US/UK/AU</b>.
+    <div className="mx-auto max-w-[1360px] space-y-6">
+      {/* Clean Editorial Header */}
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] px-5 py-6 sm:px-7 sm:py-7">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+              Trung tâm luyện thi TOEIC chuẩn ETS 2016–2026
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              Phòng thi thử 990 &amp; Luyện chuyên sâu 7 Part
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Thi thật Full Test với audio xuyên suốt, hoặc chọn từng Part để luyện riêng từng câu/nhóm câu. Chấm điểm quy đổi 990 kèm giải thích chi tiết theo yêu cầu.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 shrink-0">
-            <div className="rounded-2xl border border-slate-700/80 bg-slate-900/80 px-4 py-3 text-center">
-              <p className="text-xl sm:text-2xl font-black text-sky-400">{readyTestsCount} đề</p>
-              <p className="text-[11px] text-slate-400">ETS ({totalTestQuestions} câu)</p>
+          <div className="grid grid-cols-3 gap-3 shrink-0">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-4 py-3">
+              <p className="text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                {readyTestsCount}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                Đề ETS ({totalTestQuestions.toLocaleString()} câu)
+              </p>
             </div>
-            <div className="rounded-2xl border border-slate-700/80 bg-slate-900/80 px-4 py-3 text-center">
-              <p className="text-xl sm:text-2xl font-black text-emerald-400">{drillsMeta.length}</p>
-              <p className="text-[11px] text-slate-400">Chuyên đề ({totalDrillQuestions} câu)</p>
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-4 py-3">
+              <p className="text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                {drillsMeta.length}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                Chuyên đề ({totalDrillQuestions} câu)
+              </p>
             </div>
-            <div className="rounded-2xl border border-slate-700/80 bg-slate-900/80 px-4 py-3 text-center">
-              <p className="text-xl sm:text-2xl font-black text-rose-400">{wrongQuestions.length}</p>
-              <p className="text-[11px] text-slate-400">Câu cần ôn lại</p>
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-4 py-3">
+              <p className="text-xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
+                {wrongQuestions.length}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Câu cần ôn lại</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3 Main Tabs */}
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-[#111827] p-2">
+      {/* Clean 3-Tab Switcher */}
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F141D] p-1.5">
         <button
           type="button"
           onClick={() => setActiveTab('tests')}
-          className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition ${
+          className={`flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs sm:text-sm font-semibold transition ${
             activeTab === 'tests'
-              ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-glow'
-              : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
+              ? 'bg-white dark:bg-[#18202E] text-slate-900 dark:text-slate-100 shadow-sm border border-slate-200/80 dark:border-slate-700/80'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
-          <FileCheck2 className="h-4 w-4" />
-          1. Bộ đề thi chuẩn ETS 2016–2026 ({readyTestsCount} đề)
+          <FileCheck2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+          <span>Bộ đề ETS ({readyTestsCount})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('drills')}
-          className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition ${
+          className={`flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs sm:text-sm font-semibold transition ${
             activeTab === 'drills'
-              ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-glow'
-              : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
+              ? 'bg-white dark:bg-[#18202E] text-slate-900 dark:text-slate-100 shadow-sm border border-slate-200/80 dark:border-slate-700/80'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
-          <Target className="h-4 w-4" />
-          2. Luyện chuyên sâu 7 Part ({drillsMeta.length} chuyên đề)
+          <Target className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+          <span>Luyện 7 Part ({drillsMeta.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('history')}
-          className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition ${
+          className={`flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs sm:text-sm font-semibold transition ${
             activeTab === 'history'
-              ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-glow'
-              : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
+              ? 'bg-white dark:bg-[#18202E] text-slate-900 dark:text-slate-100 shadow-sm border border-slate-200/80 dark:border-slate-700/80'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
-          <AlertTriangle className="h-4 w-4" />
-          3. Lịch sử &amp; Sổ tay câu sai ({wrongQuestions.length})
+          <AlertTriangle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+          <span>Lịch sử &amp; Sổ tay ({wrongQuestions.length})</span>
         </button>
       </div>
 
       {loadError && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 text-sm text-rose-200">
+        <div className="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-sm text-rose-700 dark:text-rose-200">
           {loadError}
         </div>
       )}
 
       {loadingMeta ? (
-        <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-12 flex items-center justify-center gap-3 text-slate-300">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-400" />
-          Đang tải kho đề ETS &amp; chuyên đề 7 Part...
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-12 flex items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
+          <Loader2 className="h-5 w-5 animate-spin text-blue-600 dark:text-blue-400" />
+          <span className="text-sm font-medium">Đang tải kho đề ETS...</span>
         </div>
       ) : (
         <>
-          {/* ================= TAB 1: ETS TESTS GRID WITH YEAR FILTER (2021–2026) ================= */}
+          {/* ================= TAB 1: ETS TESTS GRID ================= */}
           {activeTab === 'tests' && (
             <div className="space-y-6">
-              {/* Year Filter Tabs */}
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-800 bg-[#111827] p-2.5">
-                {YEAR_TABS.map((yt) => {
+              {/* Year Filter Strip */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {YEAR_TABS.filter((yt) => yt.key === 'all' || yearCounts[yt.key] > 0).map((yt) => {
                   const cnt = yearCounts[yt.key];
                   const active = selectedYear === yt.key;
                   return (
@@ -555,20 +622,14 @@ export const ToeicExamHub: React.FC = () => {
                       key={yt.key}
                       type="button"
                       onClick={() => setSelectedYear(yt.key)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
                         active
-                          ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                          : cnt > 0
-                          ? 'bg-slate-800/90 text-slate-200 hover:bg-slate-700/80 hover:text-white border border-slate-700/60'
-                          : 'bg-slate-900/70 text-slate-500 hover:text-slate-300 border border-slate-800'
+                          ? 'bg-blue-600 text-white dark:text-white'
+                          : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
                       <span>{yt.label}</span>
-                      <span
-                        className={`rounded-md px-1.5 py-0.5 text-[10px] ${
-                          active ? 'bg-black/25 text-white' : cnt > 0 ? 'bg-slate-950/70 text-sky-300' : 'bg-slate-950/50 text-slate-500'
-                        }`}
-                      >
+                      <span className={active ? 'opacity-85' : 'text-slate-400 dark:text-slate-500'}>
                         {cnt}
                       </span>
                     </button>
@@ -577,22 +638,23 @@ export const ToeicExamHub: React.FC = () => {
               </div>
 
               {testsByYearGroup.length === 0 ? (
-                <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-10 text-center space-y-2">
-                  <p className="text-base font-bold text-white">Chưa có bộ đề READY cho mục này</p>
-                  <p className="text-xs text-slate-400">
-                    Tiến trình cào tự động đang cập nhật dần các bộ đề ETS 2021–2026 — bạn có thể nhấn F5 sau vài phút để xem đề mới.
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-10 text-center space-y-1.5">
+                  <p className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    Chưa có bộ đề cho mục này
+                  </p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    Hãy chọn bộ năm khác ở thanh lọc phía trên.
                   </p>
                 </div>
               ) : (
                 testsByYearGroup.map((group) => (
-                  <div key={group.key} className="space-y-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-sky-400 to-indigo-600" />
-                        <h3 className="text-lg font-extrabold text-white">{group.label}</h3>
-                      </div>
-                      <span className="rounded-full bg-slate-900 border border-slate-800 px-3 py-1 text-[11px] font-bold text-slate-400">
-                        {group.items.length} bộ đề READY
+                  <section key={group.key} className="space-y-3.5">
+                    <div className="flex items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+                        {group.label}
+                      </h2>
+                      <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                        {group.items.length} đề thi
                       </span>
                     </div>
 
@@ -604,67 +666,48 @@ export const ToeicExamHub: React.FC = () => {
                           .sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0))[0];
 
                         return (
-                          <div
+                          <article
                             key={t.id}
-                            className="rounded-2xl border border-slate-700/80 bg-[#1E293B] hover:border-indigo-500/60 p-5 shadow-card flex flex-col justify-between gap-4 transition"
+                            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] hover:border-slate-300 dark:hover:border-slate-700 p-5 flex flex-col justify-between gap-4 transition"
                           >
-                            <div className="space-y-3">
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="rounded-lg px-2.5 py-1 text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
-                                    {t.badge}
-                                  </span>
-                                  <span
-                                    className={`rounded-lg px-2 py-1 text-[10px] font-extrabold border ${
-                                      fmt === 'old'
-                                        ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-                                        : 'bg-sky-500/15 text-sky-300 border-sky-400/35'
-                                    }`}
-                                  >
-                                    {getToeicFormatLabel(fmt)}
-                                  </span>
-                                </div>
+                            <div className="space-y-2">
+                              <div className="flex items-baseline justify-between gap-2">
+                                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                  {getToeicFormatLabel(fmt)}
+                                </span>
                                 {bestAttempt && (
-                                  <span className="rounded-lg bg-amber-500/15 border border-amber-400/40 px-2 py-0.5 text-[11px] font-extrabold text-amber-300">
-                                    Cao nhất: {bestAttempt.totalScore}/990
+                                  <span className="text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+                                    Cao nhất {bestAttempt.totalScore}/990
                                   </span>
                                 )}
                               </div>
 
-                              <div>
-                                <h4 className="text-base font-extrabold text-white">{t.title}</h4>
-                                <p className="mt-1 text-xs text-slate-400 leading-relaxed">{t.subtitle}</p>
-                              </div>
+                              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                                {t.title}
+                              </h3>
 
-                              <div className="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300">
-                                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-2.5 py-1">
-                                  <Layers className="h-3.5 w-3.5 text-sky-400" />
-                                  Đủ 7 Part ({t.questionCount} câu)
-                                </span>
-                                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-2.5 py-1">
-                                  <Clock className="h-3.5 w-3.5 text-amber-400" />
-                                  {t.durationMinutes} phút
-                                </span>
-                                <span className="inline-flex items-center gap-1 rounded-lg bg-slate-900/90 px-2.5 py-1">
-                                  <Headphones className="h-3.5 w-3.5 text-cyan-400" />
-                                  L: {t.listeningCount} • R: {t.readingCount}
-                                </span>
-                              </div>
+                              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                                {t.subtitle}
+                              </p>
+
+                              <p className="pt-1 text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                                {t.questionCount} câu · {t.durationMinutes} phút · L {t.listeningCount} / R {t.readingCount}
+                              </p>
                             </div>
 
                             <button
                               type="button"
                               onClick={() => openTestModal(t)}
-                              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-glow transition active:scale-[0.98]"
+                              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:border-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 dark:hover:text-white py-2.5 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition active:scale-[0.99]"
                             >
-                              <Play className="h-4 w-4 fill-white" />
-                              Vào phòng thi / Chọn Part
+                              <Play className="h-3.5 w-3.5 fill-current" />
+                              <span>Vào phòng thi / Chọn Part</span>
                             </button>
-                          </div>
+                          </article>
                         );
                       })}
                     </div>
-                  </div>
+                  </section>
                 ))
               )}
             </div>
@@ -673,79 +716,72 @@ export const ToeicExamHub: React.FC = () => {
           {/* ================= TAB 2: 7-PART TOPIC DRILLS ================= */}
           {activeTab === 'drills' && (
             <div className="space-y-5">
-              {/* Part 1..7 Selector Tabs */}
-              <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-[#111827] p-3">
+              <div className="flex flex-wrap gap-1.5">
                 {ALL_PARTS.map((p) => {
                   const count = drillsMeta.filter((d) => d.part === p).length;
-                  const qTotal = drillsMeta.filter((d) => d.part === p).reduce((s, d) => s + d.questionCount, 0);
                   const active = selectedDrillPart === p;
                   return (
                     <button
                       key={p}
                       type="button"
                       onClick={() => setSelectedDrillPart(p)}
-                      className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition flex items-center gap-1.5 ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition ${
                         active
-                          ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                          : 'bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/60'
+                          ? 'bg-blue-600 text-white dark:text-white'
+                          : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                     >
-                      {p <= 4 ? <Headphones className="h-3.5 w-3.5" /> : <BookOpenCheck className="h-3.5 w-3.5" />}
+                      {p <= 4 ? (
+                        <Headphones className="h-3.5 w-3.5" />
+                      ) : (
+                        <BookOpenCheck className="h-3.5 w-3.5" />
+                      )}
                       <span>Part {p}</span>
-                      <span className="rounded-md bg-black/25 px-1.5 py-0.5 text-[10px]">
-                        {count} bài • {qTotal} câu
+                      <span className={active ? 'opacity-85' : 'text-slate-400 dark:text-slate-500'}>
+                        {count}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Active Part Heading */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-lg font-extrabold text-white">
-                    {TOEIC_PART_LABELS[selectedDrillPart].name}
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    {TOEIC_PART_LABELS[selectedDrillPart].shortDesc} — {drillsForActivePart.length} chuyên đề chuyên sâu
-                  </p>
-                </div>
+              <div>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                  {TOEIC_PART_LABELS[selectedDrillPart].name}
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {TOEIC_PART_LABELS[selectedDrillPart].shortDesc} · {drillsForActivePart.length} chuyên đề
+                </p>
               </div>
 
-              {/* Drills Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {drillsForActivePart.map((d) => {
                   const isLoading = loadingPayload === d.id;
                   return (
-                    <div
+                    <article
                       key={d.id}
-                      className="rounded-2xl border border-slate-700/80 bg-[#1E293B] hover:border-indigo-500/60 p-5 shadow-card flex flex-col justify-between gap-4 transition"
+                      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] hover:border-slate-300 dark:hover:border-slate-700 p-5 flex flex-col justify-between gap-4 transition"
                     >
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-lg bg-indigo-500/20 border border-indigo-500/30 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
-                            {d.focusTag}
-                          </span>
-                          <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">
-                            {d.difficulty}
-                          </span>
-                        </div>
-                        <h4 className="text-sm sm:text-base font-extrabold text-white leading-snug">
+                      <div className="space-y-2">
+                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          {d.focusTag} · {d.difficulty}
+                        </p>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
                           {d.title}
-                        </h4>
-                        <p className="text-xs text-slate-400 leading-relaxed">{d.subtitle}</p>
-                        <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-300 pt-1">
-                          <span>{d.questionCount} câu luyện tập</span>
-                          <span>•</span>
-                          <span>~{d.estimatedMinutes} phút</span>
-                        </div>
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                          {d.subtitle}
+                        </p>
+                        <p className="pt-1 text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                          {d.questionCount} câu · ~{d.estimatedMinutes} phút
+                        </p>
                       </div>
 
                       <button
                         type="button"
                         disabled={Boolean(loadingPayload)}
                         onClick={() => handleStartDrill(d)}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 hover:bg-gradient-to-r hover:from-blue-600 hover:to-indigo-600 border border-slate-700 hover:border-indigo-400/50 py-2.5 text-xs font-extrabold text-white transition"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-blue-600 hover:border-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 dark:hover:text-white py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 transition"
                       >
                         {isLoading ? (
                           <>
@@ -753,13 +789,10 @@ export const ToeicExamHub: React.FC = () => {
                             Đang tải bài tập...
                           </>
                         ) : (
-                          <>
-                            <Sparkles className="h-3.5 w-3.5 text-sky-400" />
-                            Luyện chuyên đề ngay
-                          </>
+                          <span>Luyện chuyên đề ngay</span>
                         )}
                       </button>
-                    </div>
+                    </article>
                   );
                 })}
               </div>
@@ -773,163 +806,202 @@ export const ToeicExamHub: React.FC = () => {
         </>
       )}
 
-      {/* ================= STUDY4-STYLE EXAM LAUNCH MODAL ================= */}
+      {/* ================= EXAM LAUNCH CONFIG MODAL ================= */}
       {configModalTest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xl rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-2xl space-y-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-md bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-indigo-300">
-                    CẤU HÌNH PHÒNG THI
-                  </span>
-                  {(() => {
-                    const fmt = resolveToeicExamFormat(configModalTest);
-                    return (
-                      <span
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-extrabold ${
-                          fmt === 'old'
-                            ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-                            : 'bg-sky-500/15 text-sky-300 border-sky-400/35'
-                        }`}
-                      >
-                        {getToeicFormatLabel(fmt)}
-                      </span>
-                    );
-                  })()}
-                </div>
-                <h3 className="mt-1.5 text-xl font-extrabold text-white">{configModalTest.title}</h3>
-                <p className="text-xs text-slate-400 mt-0.5">{configModalTest.subtitle}</p>
+        <div
+          data-config-modal-backdrop="true"
+          onClick={() => setConfigModalTest(null)}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Cấu hình phòng thi — ${configModalTest.title}`}
+            data-config-modal="true"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full sm:max-w-xl max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] shadow-2xl overflow-hidden"
+          >
+            {/* Header */}
+            <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4 shrink-0">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Cấu hình phòng thi · {getToeicFormatLabel(resolveToeicExamFormat(configModalTest))}
+                </p>
+                <h3 className="mt-0.5 text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
+                  {configModalTest.title}
+                </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setConfigModalTest(null)}
-                className="rounded-xl bg-slate-800 p-2 text-slate-400 hover:text-white"
+                aria-label="Đóng cấu hình phòng thi"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Mode Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {[
-                {
-                  id: 'full' as const,
-                  title: 'Full Test',
-                  desc: `Đủ 7 Part (${configModalTest.questionCount} câu • ${configModalTest.durationMinutes}p)`,
-                },
-                {
-                  id: 'mini' as const,
-                  title: 'Mini Test (50%)',
-                  desc: `Rút gọn 50% thời gian (${configModalTest.miniDurationMinutes}p)`,
-                },
-                {
-                  id: 'custom' as const,
-                  title: 'Chọn từng Part',
-                  desc: 'Tùy chọn Part 1–7 như Study4',
-                },
-              ].map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setLaunchMode(m.id)}
-                  className={`rounded-2xl border p-3.5 text-left transition ${
-                    launchMode === m.id
-                      ? 'border-indigo-400 bg-indigo-500/20 text-white'
-                      : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700'
-                  }`}
-                >
-                  <p className="text-sm font-extrabold">{m.title}</p>
-                  <p className="mt-1 text-[11px] text-slate-400">{m.desc}</p>
-                </button>
-              ))}
+            {/* Body */}
+            <div className="p-5 overflow-y-auto space-y-5">
+              {/* Mode Selection */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {[
+                  {
+                    id: 'full' as const,
+                    title: 'Thi thật (Full Test)',
+                    desc: `${configModalTest.questionCount} câu · ${configModalTest.durationMinutes}p. 1 thanh Audio xuyên suốt 46 phút.`,
+                  },
+                  {
+                    id: 'custom' as const,
+                    title: 'Luyện tập (Chọn Part)',
+                    desc: 'Chọn từng Part 1–7. Audio cắt riêng từng câu/nhóm câu.',
+                  },
+                  {
+                    id: 'mini' as const,
+                    title: 'Mini Test (50%)',
+                    desc: `Rút gọn 50% (${configModalTest.miniDurationMinutes}p). Audio riêng từng câu/nhóm câu.`,
+                  },
+                ].map((m) => {
+                  const selected = launchMode === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      data-launch-mode={m.id}
+                      onClick={() => setLaunchMode(m.id)}
+                      className={`rounded-xl border p-3.5 text-left transition ${
+                        selected
+                          ? 'border-blue-600 dark:border-blue-500 bg-blue-50/70 dark:bg-blue-950/30 ring-1 ring-blue-600/20'
+                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1117] hover:border-slate-300 dark:hover:border-slate-700'
+                      }`}
+                    >
+                      <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                        {m.title}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {m.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Custom Part Selection */}
+              {launchMode === 'custom' && (
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1117] p-4 space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Chọn các Part muốn luyện
+                    </p>
+                    <div className="flex items-center gap-2 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setCustomParts([1, 2, 3, 4])}
+                        className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                      >
+                        Listening
+                      </button>
+                      <span className="text-slate-300 dark:text-slate-700">·</span>
+                      <button
+                        type="button"
+                        onClick={() => setCustomParts([5, 6, 7])}
+                        className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                      >
+                        Reading
+                      </button>
+                      <span className="text-slate-300 dark:text-slate-700">·</span>
+                      <button
+                        type="button"
+                        onClick={() => setCustomParts([])}
+                        className="font-medium text-slate-500 dark:text-slate-400 hover:underline"
+                      >
+                        Bỏ chọn
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {(() => {
+                      const fmt = resolveToeicExamFormat(configModalTest);
+                      const ranges = getToeicPartRanges(configModalTest.partCounts, fmt);
+                      return ALL_PARTS.map((p) => {
+                        const checked = customParts.includes(p);
+                        const r = ranges[p];
+                        return (
+                          <button
+                            key={p}
+                            type="button"
+                            data-custom-part={p}
+                            onClick={() =>
+                              setCustomParts((prev) =>
+                                prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
+                              )
+                            }
+                            className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs font-semibold tabular-nums transition ${
+                              checked
+                                ? 'border-blue-600 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
+                            }`}
+                          >
+                            <div className="text-left">
+                              <div>
+                                Part {p} ({r.count})
+                              </div>
+                              {r.count > 0 && (
+                                <div className="text-[11px] font-normal opacity-75">
+                                  Q{r.start}–{r.end}
+                                </div>
+                              )}
+                            </div>
+                            {checked && <Check className="h-3.5 w-3.5 shrink-0" />}
+                          </button>
+                        );
+                      });
+                    })()}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <label
+                      htmlFor="toeic-custom-minutes"
+                      className="text-xs font-semibold text-slate-700 dark:text-slate-300"
+                    >
+                      Thời gian làm bài
+                    </label>
+                    <select
+                      id="toeic-custom-minutes"
+                      value={customMinutes}
+                      onChange={(e) => setCustomMinutes(Number(e.target.value))}
+                      className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100"
+                    >
+                      {[10, 15, 20, 30, 45, 60, 90, 120].map((m) => (
+                        <option key={m} value={m}>
+                          {m} phút
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Custom Part Selection Checkboxes */}
-            {launchMode === 'custom' && (
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
-                <p className="text-xs font-bold text-slate-300">Chọn các Part muốn luyện:</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {(() => {
-                    const fmt = resolveToeicExamFormat(configModalTest);
-                    const ranges = getToeicPartRanges(configModalTest.partCounts, fmt);
-                    return ALL_PARTS.map((p) => {
-                      const checked = customParts.includes(p);
-                      const r = ranges[p];
-                      return (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() =>
-                            setCustomParts((prev) =>
-                              prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
-                            )
-                          }
-                          className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition ${
-                            checked
-                              ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                              : 'border-slate-800 bg-slate-950/70 text-slate-400'
-                          }`}
-                        >
-                          <div className="text-left">
-                            <div>
-                              Part {p} ({r.count})
-                            </div>
-                            {r.count > 0 && (
-                              <div className="text-[10px] font-semibold opacity-75">
-                                Q{r.start}–{r.end}
-                              </div>
-                            )}
-                          </div>
-                          {checked && <Check className="h-3.5 w-3.5 text-sky-300 shrink-0" />}
-                        </button>
-                      );
-                    });
-                  })()}
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
-                  <label className="text-xs font-bold text-slate-300">Thời gian làm bài (phút):</label>
-                  <select
-                    value={customMinutes}
-                    onChange={(e) => setCustomMinutes(Number(e.target.value))}
-                    className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-bold text-white"
-                  >
-                    {[10, 15, 20, 30, 45, 60, 90, 120].map((m) => (
-                      <option key={m} value={m}>
-                        {m} phút
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            )}
-
-            <div className="flex items-center justify-end gap-2.5 pt-1">
+            {/* Footer */}
+            <div className="flex items-center justify-end gap-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0F141D] px-5 py-3.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setConfigModalTest(null)}
-                className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-300 hover:text-white"
+                className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
               >
                 Hủy
               </button>
               <button
                 type="button"
-                disabled={Boolean(loadingPayload) || (launchMode === 'custom' && customParts.length === 0)}
+                data-start-exam-btn="true"
+                disabled={launchMode === 'custom' && customParts.length === 0}
                 onClick={handleStartTest}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 disabled:opacity-40 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-glow transition"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-40 px-5 py-2 text-xs sm:text-sm font-semibold text-white dark:text-white transition active:scale-[0.99]"
               >
-                {loadingPayload === configModalTest.id ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Đang tải bộ đề...
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-4 w-4 fill-white" />
-                    Bắt đầu làm bài ngay
-                  </>
-                )}
+                <Play className="h-4 w-4 fill-current" />
+                <span>Bắt đầu làm bài ngay</span>
               </button>
             </div>
           </div>
@@ -938,3 +1010,7 @@ export const ToeicExamHub: React.FC = () => {
     </div>
   );
 };
+
+function otherKey(): Exclude<YearFilterKey, 'all'> {
+  return 'other';
+}

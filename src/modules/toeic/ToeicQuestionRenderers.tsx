@@ -6,25 +6,27 @@ import {
   CheckCircle2,
   Eraser,
   EyeOff,
+  FileText,
   HelpCircle,
   Highlighter,
   Languages,
+  MapPin,
   MessageSquareText,
-  Pause,
-  Sparkles,
-  Table2,
-  Users,
   Volume2,
+  XCircle,
 } from 'lucide-react';
 import {
   ListeningPart1Question,
   ListeningPart2Question,
   ListeningPart3Set,
   ListeningPart4Set,
+  ListeningSubQuestion,
   OptionKey,
   Part2OptionKey,
   ReadingPart5Question,
   ReadingPart6Passage,
+  ReadingPart6Question,
+  ReadingPart7Question,
   ReadingPart7Set,
   TranscriptLine,
 } from '../../types';
@@ -35,55 +37,104 @@ import { SmartAudioPlayer } from '../../components/SmartAudioPlayer';
 import { ListeningAnalysisPanel } from '../listening/ListeningAnalysisPanel';
 import { ReadingExplanationCard } from '../reading/ReadingExplanationCard';
 import { speakText } from '../../utils/speech';
+import { SegmentAudioPlayer } from './SegmentAudioPlayer';
 
 const OPT4: OptionKey[] = ['A', 'B', 'C', 'D'];
 const OPT3: Part2OptionKey[] = ['A', 'B', 'C'];
 
-function formatAudioStamp(sec: number): string {
-  if (!Number.isFinite(sec) || sec < 0) return '00:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-const ReplaySegmentButton: React.FC<{
-  start?: number;
-  end?: number;
-  segmentId: string;
-  label: string;
-  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
-  activeAudioSegmentId?: string | null;
-  isAudioSegmentPlaying?: boolean;
-}> = ({
-  start,
-  end,
-  segmentId,
-  label,
-  onPlayAudioSegment,
-  activeAudioSegmentId,
-  isAudioSegmentPlaying,
-}) => {
-  if (!onPlayAudioSegment || start === undefined || end === undefined || end <= start) return null;
-  const isPlayingThis = Boolean(isAudioSegmentPlaying && activeAudioSegmentId === segmentId);
+/** Compact post-submit review bar: Correct/Incorrect + chosen vs correct + on-demand Popup button */
+const CompactReviewBar: React.FC<{
+  correctAnswer: string;
+  userAnswer?: string;
+  onOpenExplanation: () => void;
+  onLocateEvidence?: () => void;
+}> = ({ correctAnswer, userAnswer, onOpenExplanation, onLocateEvidence }) => {
+  const isCorrect = userAnswer === correctAnswer;
   return (
-    <button
-      type="button"
-      onClick={() => onPlayAudioSegment(start, end, segmentId, label)}
-      title={`Nghe đoạn ${label} (${formatAudioStamp(start)}–${formatAudioStamp(end)})`}
-      className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold transition active:scale-95 ${
-        isPlayingThis
-          ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-          : 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200 hover:bg-indigo-500/25'
-      }`}
+    <div
+      data-review-strip="true"
+      className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200 dark:border-slate-800 pt-3"
     >
-      {isPlayingThis ? <Pause className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-      <span>{isPlayingThis ? 'Đang phát' : 'Nghe đoạn này'}</span>
-      <span className="font-mono text-[10px] opacity-80">
-        {formatAudioStamp(start)}–{formatAudioStamp(end)}
-      </span>
-    </button>
+      <div className="flex items-center gap-2 min-w-0">
+        {isCorrect ? (
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+        ) : (
+          <XCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+        )}
+        <span
+          className={`text-xs sm:text-sm font-semibold ${
+            isCorrect
+              ? 'text-emerald-700 dark:text-emerald-400'
+              : 'text-rose-700 dark:text-rose-400'
+          }`}
+        >
+          {isCorrect
+            ? `Đúng · Đáp án ${correctAnswer}`
+            : userAnswer
+            ? `Sai · Bạn chọn ${userAnswer} · Đáp án đúng ${correctAnswer}`
+            : `Chưa chọn · Đáp án đúng ${correctAnswer}`}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-2 shrink-0">
+        {onLocateEvidence && (
+          <button
+            type="button"
+            onClick={onLocateEvidence}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 transition"
+          >
+            <MapPin className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <span>Dẫn chứng</span>
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onOpenExplanation}
+          data-open-explanation="true"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-950/70 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 transition active:scale-[0.99]"
+        >
+          <FileText className="h-3.5 w-3.5" />
+          <span>Xem giải thích chi tiết</span>
+        </button>
+      </div>
+    </div>
   );
 };
+
+function getOptionStyle(
+  isReview: boolean,
+  isCorrect: boolean,
+  isChosen: boolean
+): { card: string; badge: string } {
+  if (isReview) {
+    if (isCorrect) {
+      return {
+        card: 'border-emerald-400 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/25 text-slate-900 dark:text-slate-100',
+        badge: 'bg-emerald-600 text-white dark:text-white',
+      };
+    }
+    if (isChosen) {
+      return {
+        card: 'border-rose-400 dark:border-rose-700 bg-rose-50/70 dark:bg-rose-950/25 text-slate-900 dark:text-slate-100',
+        badge: 'bg-rose-600 text-white dark:text-white',
+      };
+    }
+    return {
+      card: 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0D1117]/60 text-slate-500 dark:text-slate-500',
+      badge: 'bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
+    };
+  }
+  if (isChosen) {
+    return {
+      card: 'border-blue-600 dark:border-blue-500 bg-blue-50/80 dark:bg-blue-950/30 text-slate-900 dark:text-slate-100 ring-1 ring-blue-600/20',
+      badge: 'bg-blue-600 text-white dark:text-white',
+    };
+  }
+  return {
+    card: 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1117] text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900/70',
+    badge: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
+  };
+}
 
 // ============================================================================
 // PART 1 PHOTOGRAPH BLOCK
@@ -95,10 +146,9 @@ export const Part1QuestionBlock: React.FC<{
   onSelect: (opt: OptionKey) => void;
   showExplanation: boolean;
   onCheckSingle?: () => void;
-  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
-  activeAudioSegmentId?: string | null;
-  isAudioSegmentPlaying?: boolean;
-  hideFallbackAudioPlayer?: boolean;
+  fullAudioUrl?: string;
+  showInlineAudio?: boolean;
+  onOpenExplanation?: () => void;
 }> = ({
   item,
   displayNumber,
@@ -106,13 +156,20 @@ export const Part1QuestionBlock: React.FC<{
   onSelect,
   showExplanation,
   onCheckSingle,
-  onPlayAudioSegment,
-  activeAudioSegmentId,
-  isAudioSegmentPlaying,
-  hideFallbackAudioPlayer = false,
+  fullAudioUrl,
+  showInlineAudio = false,
+  onOpenExplanation,
 }) => {
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
+
+  const hasR2Audio = Boolean(fullAudioUrl);
+  const hasValidSegment =
+    hasR2Audio &&
+    item.audioStart !== undefined &&
+    item.audioEnd !== undefined &&
+    item.audioEnd > item.audioStart;
+  const useModalReview = Boolean(onOpenExplanation);
 
   const audioLines = useMemo(
     () =>
@@ -127,38 +184,54 @@ export const Part1QuestionBlock: React.FC<{
     [item]
   );
 
+  const sceneLabel =
+    item.sceneType === 'single-person'
+      ? 'Tả 1 người'
+      : item.sceneType === 'multiple-people'
+      ? 'Tả nhiều người'
+      : 'Tả vật / Không người';
+
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-7 space-y-3.5">
-          <div className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 shadow-card">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
-                  Câu {displayNumber} • Part 1
-                </span>
-                <h4 className="text-sm sm:text-base font-bold text-white">{item.title}</h4>
-              </div>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <ReplaySegmentButton
-                  start={item.audioStart}
-                  end={item.audioEnd}
-                  segmentId={item.id}
-                  label={`Câu ${displayNumber}`}
-                  onPlayAudioSegment={onPlayAudioSegment}
-                  activeAudioSegmentId={activeAudioSegmentId}
-                  isAudioSegmentPlaying={isAudioSegmentPlaying}
-                />
-                <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
-                  {item.sceneType === 'single-person'
-                    ? 'Tả 1 người'
-                    : item.sceneType === 'multiple-people'
-                    ? 'Tả nhiều người'
-                    : 'Tả vật / Không người'}
-                </span>
-              </div>
-            </div>
-            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-700/70 bg-slate-950 flex items-center justify-center">
+      <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="text-xs font-bold tabular-nums text-blue-600 dark:text-blue-400">
+              Câu {displayNumber}
+            </span>
+            <span className="text-xs text-slate-400 dark:text-slate-600">·</span>
+            <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+              {item.title}
+            </h4>
+          </div>
+          <span className="text-xs text-slate-500 dark:text-slate-400">{sceneLabel}</span>
+        </div>
+
+        {/* Practice Mode: Per-question bounded mini audio player (hidden in Full Test) */}
+        {showInlineAudio && hasValidSegment && fullAudioUrl && item.audioStart !== undefined && item.audioEnd !== undefined && (
+          <SegmentAudioPlayer
+            audioUrl={fullAudioUrl}
+            start={item.audioStart}
+            end={item.audioEnd}
+            label={`Câu ${displayNumber}`}
+            compact
+          />
+        )}
+
+        {/* Standalone drill fallback ONLY when the test does NOT have fullAudioUrl on R2 */}
+        {!hasR2Audio && (
+          <SmartAudioPlayer
+            lines={audioLines}
+            audioUrl={item.audioUrl}
+            label={`Audio Part 1 — Câu ${displayNumber}`}
+            onActiveLineChange={(lid) => setActiveLineId(lid)}
+            externalPlayLineIndex={externalPlay}
+          />
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-7">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 flex items-center justify-center">
               {item.imageUrl ? (
                 <ZoomableImage
                   src={item.imageUrl}
@@ -172,82 +245,80 @@ export const Part1QuestionBlock: React.FC<{
             </div>
           </div>
 
-          {(!hideFallbackAudioPlayer || Boolean(item.audioUrl)) && (
-            <SmartAudioPlayer
-              lines={audioLines}
-              audioUrl={item.audioUrl}
-              label={`Audio Part 1 — Câu ${displayNumber}`}
-              onActiveLineChange={(lid) => setActiveLineId(lid)}
-              externalPlayLineIndex={externalPlay}
-            />
-          )}
-        </div>
+          <div className="lg:col-span-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Chọn đáp án đúng nhất
+              </p>
+              {!showExplanation && (
+                <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                  <EyeOff className="h-3.5 w-3.5" />
+                  Ẩn chữ chuẩn thi
+                </span>
+              )}
+            </div>
 
-        <div className="lg:col-span-5 rounded-2xl border border-slate-700/80 bg-[#1E293B] p-5 shadow-card space-y-4">
-          <div className="flex items-center justify-between">
-            <h4 className="text-sm font-extrabold uppercase tracking-wider text-white">Chọn đáp án A / B / C / D</h4>
-            {!showExplanation && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-                <EyeOff className="h-3.5 w-3.5" />
-                Ẩn chữ chuẩn thi thật
-              </span>
+            <div className="space-y-2">
+              {OPT4.map((k) => {
+                const chosen = selected === k;
+                const isCorrect = k === item.correctAnswer;
+                const st = getOptionStyle(showExplanation, isCorrect, chosen);
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    disabled={showExplanation}
+                    onClick={() => onSelect(k)}
+                    className={`flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${st.card}`}
+                  >
+                    <span
+                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${st.badge}`}
+                    >
+                      {k}
+                    </span>
+                    <div className="flex-1 text-sm leading-snug">
+                      {showExplanation && !useModalReview ? (
+                        <>
+                          <p className="font-medium">{item.options[k].en}</p>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            {item.options[k].vi}
+                          </p>
+                        </>
+                      ) : (
+                        <span className="text-slate-600 dark:text-slate-400">
+                          {showExplanation ? `Phương án (${k})` : `Nghe mô tả (${k})`}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {!showExplanation && onCheckSingle && (
+              <button
+                type="button"
+                disabled={!selected}
+                onClick={onCheckSingle}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 py-2.5 text-sm font-semibold text-white dark:text-white transition"
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                Kiểm tra đáp án
+              </button>
             )}
           </div>
-
-          <div className="space-y-2.5">
-            {OPT4.map((k) => {
-              const chosen = selected === k;
-              const isCorrect = k === item.correctAnswer;
-              let cls = 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-indigo-500/60';
-              if (showExplanation) {
-                if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100';
-                else if (chosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-100';
-                else cls = 'border-slate-800 bg-slate-900/40 text-slate-400';
-              } else if (chosen) {
-                cls = 'border-indigo-500 bg-indigo-500/20 text-white ring-1 ring-indigo-500/40';
-              }
-
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  disabled={showExplanation}
-                  onClick={() => onSelect(k)}
-                  className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition ${cls}`}
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-extrabold">
-                    {k}
-                  </span>
-                  <div className="flex-1 text-sm">
-                    {showExplanation ? (
-                      <>
-                        <p className="font-semibold">{item.options[k].en}</p>
-                        <p className="text-xs text-slate-400 mt-0.5">{item.options[k].vi}</p>
-                      </>
-                    ) : (
-                      <span className="text-slate-400 italic">Nghe câu mô tả ({k})...</span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {!showExplanation && onCheckSingle && (
-            <button
-              type="button"
-              disabled={!selected}
-              onClick={onCheckSingle}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 py-3 text-sm font-bold text-white shadow-glow transition"
-            >
-              <CheckCircle2 className="h-4 w-4" />
-              Kiểm tra &amp; Mở Transcript
-            </button>
-          )}
         </div>
-      </div>
 
-      {showExplanation && (
+        {showExplanation && useModalReview && onOpenExplanation && (
+          <CompactReviewBar
+            correctAnswer={item.correctAnswer}
+            userAnswer={selected}
+            onOpenExplanation={onOpenExplanation}
+          />
+        )}
+      </article>
+
+      {showExplanation && !useModalReview && (
         <ListeningAnalysisPanel
           questionId={item.id}
           questionLabel={`Part 1 Câu ${displayNumber}: ${item.title}`}
@@ -274,10 +345,9 @@ export const Part2QuestionBlock: React.FC<{
   onSelect: (opt: Part2OptionKey) => void;
   showExplanation: boolean;
   onCheckSingle?: () => void;
-  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
-  activeAudioSegmentId?: string | null;
-  isAudioSegmentPlaying?: boolean;
-  hideFallbackAudioPlayer?: boolean;
+  fullAudioUrl?: string;
+  showInlineAudio?: boolean;
+  onOpenExplanation?: () => void;
 }> = ({
   item,
   displayNumber,
@@ -285,13 +355,20 @@ export const Part2QuestionBlock: React.FC<{
   onSelect,
   showExplanation,
   onCheckSingle,
-  onPlayAudioSegment,
-  activeAudioSegmentId,
-  isAudioSegmentPlaying,
-  hideFallbackAudioPlayer = false,
+  fullAudioUrl,
+  showInlineAudio = false,
+  onOpenExplanation,
 }) => {
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
+
+  const hasR2Audio = Boolean(fullAudioUrl);
+  const hasValidSegment =
+    hasR2Audio &&
+    item.audioStart !== undefined &&
+    item.audioEnd !== undefined &&
+    item.audioEnd > item.audioStart;
+  const useModalReview = Boolean(onOpenExplanation);
 
   const transcriptLines: TranscriptLine[] = useMemo(() => {
     const qLine: TranscriptLine = { ...item.questionLine, evidenceForQuestionIds: [item.id] };
@@ -324,31 +401,33 @@ export const Part2QuestionBlock: React.FC<{
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-5 shadow-card space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
-              Câu {displayNumber} • Part 2
+      <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="text-xs font-bold tabular-nums text-blue-600 dark:text-blue-400">
+              Câu {displayNumber}
             </span>
-            <h4 className="text-sm sm:text-base font-bold text-white">{item.title}</h4>
+            <span className="text-xs text-slate-400 dark:text-slate-600">·</span>
+            <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+              {item.title}
+            </h4>
           </div>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <ReplaySegmentButton
-              start={item.audioStart}
-              end={item.audioEnd}
-              segmentId={item.id}
-              label={`Câu ${displayNumber}`}
-              onPlayAudioSegment={onPlayAudioSegment}
-              activeAudioSegmentId={activeAudioSegmentId}
-              isAudioSegmentPlaying={isAudioSegmentPlaying}
-            />
-            <span className="rounded-lg bg-violet-500/20 border border-violet-500/30 px-2.5 py-1 text-[11px] font-bold text-violet-300">
-              {item.questionType}
-            </span>
-          </div>
+          <span className="text-xs text-slate-500 dark:text-slate-400">{item.questionType}</span>
         </div>
 
-        {(!hideFallbackAudioPlayer || Boolean(item.audioUrl)) && (
+        {/* Practice Mode: Per-question bounded mini audio player */}
+        {showInlineAudio && hasValidSegment && fullAudioUrl && item.audioStart !== undefined && item.audioEnd !== undefined && (
+          <SegmentAudioPlayer
+            audioUrl={fullAudioUrl}
+            start={item.audioStart}
+            end={item.audioEnd}
+            label={`Câu ${displayNumber}`}
+            compact
+          />
+        )}
+
+        {/* Standalone drill fallback ONLY when no R2 fullAudioUrl */}
+        {!hasR2Audio && (
           <SmartAudioPlayer
             lines={audioLines}
             audioUrl={item.audioUrl}
@@ -358,46 +437,48 @@ export const Part2QuestionBlock: React.FC<{
           />
         )}
 
-        {showExplanation && (
-          <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/30 p-3.5">
-            <p className="text-[11px] font-bold uppercase text-indigo-300">Câu hỏi (Question)</p>
-            <p className="mt-1 text-sm font-bold text-white">{item.questionLine.en}</p>
-            <p className="text-xs text-slate-300 mt-0.5">{item.questionLine.vi}</p>
+        {showExplanation && !useModalReview && (
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-3.5 py-2.5">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Câu hỏi</p>
+            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {item.questionLine.en}
+            </p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+              {item.questionLine.vi}
+            </p>
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {OPT3.map((k) => {
             const chosen = selected === k;
             const isCorrect = k === item.correctAnswer;
-            let cls = 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-indigo-500/60';
-            if (showExplanation) {
-              if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100';
-              else if (chosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-100';
-              else cls = 'border-slate-800 bg-slate-900/40 text-slate-400';
-            } else if (chosen) {
-              cls = 'border-indigo-500 bg-indigo-500/20 text-white ring-1 ring-indigo-500/40';
-            }
-
+            const st = getOptionStyle(showExplanation, isCorrect, chosen);
             return (
               <button
                 key={k}
                 type="button"
                 disabled={showExplanation}
                 onClick={() => onSelect(k)}
-                className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition ${cls}`}
+                className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition ${st.card}`}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-extrabold">
+                <span
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${st.badge}`}
+                >
                   {k}
                 </span>
-                <div className="text-sm">
-                  {showExplanation ? (
+                <div className="text-sm leading-snug">
+                  {showExplanation && !useModalReview ? (
                     <>
-                      <p className="font-semibold">{item.options[k].en}</p>
-                      <p className="text-xs text-slate-400 mt-0.5">{item.options[k].vi}</p>
+                      <p className="font-medium">{item.options[k].en}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        {item.options[k].vi}
+                      </p>
                     </>
                   ) : (
-                    <span className="text-slate-400 italic">Đáp án ({k})...</span>
+                    <span className="text-slate-600 dark:text-slate-400">
+                      {showExplanation ? `Phương án (${k})` : `Đáp án (${k})`}
+                    </span>
                   )}
                 </div>
               </button>
@@ -410,15 +491,23 @@ export const Part2QuestionBlock: React.FC<{
             type="button"
             disabled={!selected}
             onClick={onCheckSingle}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 px-5 py-2.5 text-sm font-bold text-white shadow-glow transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 px-4 py-2 text-sm font-semibold text-white dark:text-white transition"
           >
             <CheckCircle2 className="h-4 w-4" />
-            Kiểm tra &amp; Xem phân tích bẫy
+            Kiểm tra đáp án
           </button>
         )}
-      </div>
 
-      {showExplanation && (
+        {showExplanation && useModalReview && onOpenExplanation && (
+          <CompactReviewBar
+            correctAnswer={item.correctAnswer}
+            userAnswer={selected}
+            onOpenExplanation={onOpenExplanation}
+          />
+        )}
+      </article>
+
+      {showExplanation && !useModalReview && (
         <ListeningAnalysisPanel
           questionId={item.id}
           questionLabel={`Part 2 Câu ${displayNumber}: ${item.title}`}
@@ -446,10 +535,9 @@ export const Part34SetBlock: React.FC<{
   showExplanation: boolean;
   onCheckSet?: () => void;
   onlyQuestionId?: string;
-  onPlayAudioSegment?: (start: number, end: number, segmentId: string, label: string) => void;
-  activeAudioSegmentId?: string | null;
-  isAudioSegmentPlaying?: boolean;
-  hideFallbackAudioPlayer?: boolean;
+  fullAudioUrl?: string;
+  showInlineAudio?: boolean;
+  onOpenExplanation?: (question: ListeningSubQuestion, displayNumber: number) => void;
 }> = ({
   set,
   startQuestionNumber,
@@ -458,14 +546,21 @@ export const Part34SetBlock: React.FC<{
   showExplanation,
   onCheckSet,
   onlyQuestionId,
-  onPlayAudioSegment,
-  activeAudioSegmentId,
-  isAudioSegmentPlaying,
-  hideFallbackAudioPlayer = false,
+  fullAudioUrl,
+  showInlineAudio = false,
+  onOpenExplanation,
 }) => {
   const { saveListeningVocab, isWordSaved } = useApp();
   const [activeLineId, setActiveLineId] = useState<string | null>(null);
   const [externalPlay, setExternalPlay] = useState<{ index: number; token: number } | null>(null);
+
+  const hasR2Audio = Boolean(fullAudioUrl);
+  const hasValidSegment =
+    hasR2Audio &&
+    set.audioStart !== undefined &&
+    set.audioEnd !== undefined &&
+    set.audioEnd > set.audioStart;
+  const useModalReview = Boolean(onOpenExplanation);
 
   const audioLines = useMemo(
     () =>
@@ -487,45 +582,42 @@ export const Part34SetBlock: React.FC<{
 
   const allAnswered = displayedQuestions.every((q) => Boolean(answers[q.id]));
 
+  const metaParts: string[] = [`Part ${set.part}`];
+  if ('speakerCount' in set && set.speakerCount) metaParts.push(`${set.speakerCount} người nói`);
+  if ('talkType' in set && set.talkType) metaParts.push(set.talkType);
+  if (set.hasGraphic) metaParts.push('Có bảng biểu');
+
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-5 shadow-card space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
-              Part {set.part}
-            </span>
-            <h4 className="text-base font-extrabold text-white">{set.title}</h4>
-            {'speakerCount' in set && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-cyan-500/15 px-2 py-0.5 text-[11px] font-bold text-cyan-300">
-                <Users className="h-3 w-3" />
-                {set.speakerCount} người nói
-              </span>
-            )}
-            {'talkType' in set && (
-              <span className="rounded-md bg-violet-500/15 px-2 py-0.5 text-[11px] font-bold text-violet-300">
-                {set.talkType}
-              </span>
-            )}
-            {set.hasGraphic && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-300">
-                <Table2 className="h-3 w-3" />
-                Có bảng biểu (Graphic)
-              </span>
-            )}
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-4 sm:p-5 space-y-5">
+      {/* Set Header + Graphic + Optional Practice Mini Audio Player */}
+      <div className="space-y-3.5 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              {metaParts.join(' · ')}
+            </p>
+            <h4 className="mt-0.5 text-base font-bold text-slate-900 dark:text-slate-100">
+              {set.title}
+            </h4>
           </div>
-          <ReplaySegmentButton
-            start={set.audioStart}
-            end={set.audioEnd}
-            segmentId={set.id}
-            label={set.title}
-            onPlayAudioSegment={onPlayAudioSegment}
-            activeAudioSegmentId={activeAudioSegmentId}
-            isAudioSegmentPlaying={isAudioSegmentPlaying}
-          />
+          <span className="text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+            Câu {startQuestionNumber}–{startQuestionNumber + displayedQuestions.length - 1}
+          </span>
         </div>
 
-        {(!hideFallbackAudioPlayer || Boolean(set.audioUrl)) && (
+        {/* Practice Mode: Per-set bounded mini audio player */}
+        {showInlineAudio && hasValidSegment && fullAudioUrl && set.audioStart !== undefined && set.audioEnd !== undefined && (
+          <SegmentAudioPlayer
+            audioUrl={fullAudioUrl}
+            start={set.audioStart}
+            end={set.audioEnd}
+            label={`Câu ${startQuestionNumber}–${startQuestionNumber + displayedQuestions.length - 1}`}
+            compact
+          />
+        )}
+
+        {/* Standalone drill fallback ONLY when no R2 fullAudioUrl */}
+        {!hasR2Audio && (
           <SmartAudioPlayer
             lines={audioLines}
             audioUrl={set.audioUrl}
@@ -536,21 +628,21 @@ export const Part34SetBlock: React.FC<{
         )}
 
         {set.graphic && (
-          <div className="rounded-xl border border-amber-500/35 bg-slate-950/75 p-4 overflow-x-auto">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-4 overflow-x-auto">
+            <p className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">
               {set.graphic.title}
             </p>
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-700 text-slate-300">
+                <tr className="border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
                   {set.graphic.headers.map((h, i) => (
-                    <th key={i} className="py-2 pr-4 font-bold">
+                    <th key={i} className="py-2 pr-4 font-semibold">
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 text-slate-200">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
                 {set.graphic.rows.map((r, ri) => (
                   <tr key={ri}>
                     {r.map((cell, ci) => (
@@ -563,15 +655,17 @@ export const Part34SetBlock: React.FC<{
               </tbody>
             </table>
             {set.graphic.footnote && (
-              <p className="mt-2 text-[11px] italic text-slate-400">{set.graphic.footnote}</p>
+              <p className="mt-2 text-xs italic text-slate-500 dark:text-slate-400">
+                {set.graphic.footnote}
+              </p>
             )}
           </div>
         )}
 
         {set.graphicImageUrl && !set.graphic && (
-          <div className="rounded-xl border border-amber-500/35 bg-slate-950/75 p-3">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
-              Biểu đồ / Bảng biểu đính kèm (Graphic)
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3">
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">
+              Biểu đồ / Bảng biểu đính kèm
             </p>
             <ZoomableImage
               src={set.graphicImageUrl}
@@ -582,80 +676,88 @@ export const Part34SetBlock: React.FC<{
         )}
       </div>
 
-      {/* Sub-questions */}
-      <div className="space-y-4">
+      {/* Sub-questions (flat inside the set card — max 2 levels!) */}
+      <div className="divide-y divide-slate-200 dark:divide-slate-800">
         {displayedQuestions.map((q, idx) => {
           const chosen = answers[q.id];
+          const displayNum = startQuestionNumber + idx;
           return (
-            <div key={q.id} className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-5 shadow-card space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-extrabold text-sky-300">
-                  Câu {startQuestionNumber + idx}
+            <div key={q.id} className={idx === 0 ? 'pb-5' : 'py-5 first:pt-0 last:pb-0'}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <span className="text-xs font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                  Câu {displayNum}
                 </span>
-                <span className="rounded-md bg-indigo-500/15 px-2 py-0.5 text-[11px] font-bold text-indigo-300">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   {q.questionType}
                 </span>
               </div>
 
-              <div>
-                <p className="text-sm sm:text-base font-bold text-white">{q.prompt}</p>
-                {showExplanation && <p className="text-xs text-slate-400 mt-0.5">{q.promptVi}</p>}
+              <div className="mb-3">
+                <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                  {q.prompt}
+                </p>
+                {showExplanation && !useModalReview && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{q.promptVi}</p>
+                )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {OPT4.map((k) => {
                   const isChosen = chosen === k;
                   const isCorrect = k === q.correctAnswer;
-                  let cls = 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-indigo-500/60';
-                  if (showExplanation) {
-                    if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100';
-                    else if (isChosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-100';
-                    else cls = 'border-slate-800 bg-slate-900/40 text-slate-400';
-                  } else if (isChosen) {
-                    cls = 'border-indigo-500 bg-indigo-500/20 text-white ring-1 ring-indigo-500/40';
-                  }
-
+                  const st = getOptionStyle(showExplanation, isCorrect, isChosen);
                   return (
                     <button
                       key={k}
                       type="button"
                       disabled={showExplanation}
                       onClick={() => onSelect(q.id, k)}
-                      className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition ${cls}`}
+                      className={`flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${st.card}`}
                     >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-800 text-xs font-extrabold">
+                      <span
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${st.badge}`}
+                      >
                         {k}
                       </span>
-                      <div className="text-xs sm:text-sm">
+                      <div className="text-sm leading-snug">
                         <p className="font-medium">{q.options[k].en}</p>
-                        {showExplanation && <p className="text-[11px] text-slate-400 mt-0.5">{q.options[k].vi}</p>}
+                        {showExplanation && !useModalReview && (
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            {q.options[k].vi}
+                          </p>
+                        )}
                       </div>
                     </button>
                   );
                 })}
               </div>
 
-              {showExplanation && (
-                <div className="rounded-xl border border-slate-700/70 bg-slate-950/60 p-3.5 space-y-2 text-xs">
-                  <p className="font-bold text-amber-300">
-                    Bẫy &amp; Phân tích ({q.explanation.trapType}):{' '}
-                    <span className="font-normal text-slate-200">{q.explanation.trapAnalysis}</span>
+              {showExplanation && useModalReview && onOpenExplanation && (
+                <CompactReviewBar
+                  correctAnswer={q.correctAnswer}
+                  userAnswer={chosen}
+                  onOpenExplanation={() => onOpenExplanation(q, displayNum)}
+                />
+              )}
+
+              {showExplanation && !useModalReview && (
+                <div className="mt-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3.5 space-y-2 text-xs">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
+                    Phân tích ({q.explanation.trapType}):{' '}
+                    <span className="font-normal text-slate-700 dark:text-slate-300">
+                      {q.explanation.trapAnalysis}
+                    </span>
                   </p>
-                  {q.explanation.paraphrases.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {q.explanation.paraphrases.map((p, pi) => (
-                        <span
-                          key={pi}
-                          className="rounded-lg border border-cyan-500/30 bg-cyan-950/30 px-2.5 py-1 text-[11px] text-cyan-200"
-                        >
-                          <b className="text-white">{p.audioPhrase}</b> → <b className="text-cyan-300">{p.answerPhrase}</b> ({p.meaningVi})
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[11px] text-slate-300">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-slate-700 dark:text-slate-300">
                     {OPT4.map((k) => (
-                      <p key={k} className={k === q.correctAnswer ? 'text-emerald-300 font-semibold' : ''}>
+                      <p
+                        key={k}
+                        className={
+                          k === q.correctAnswer
+                            ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                            : ''
+                        }
+                      >
                         <b>({k})</b> {q.explanation.optionAnalysis[k]}
                       </p>
                     ))}
@@ -665,31 +767,31 @@ export const Part34SetBlock: React.FC<{
             </div>
           );
         })}
-
-        {!showExplanation && onCheckSet && (
-          <button
-            type="button"
-            disabled={!allAnswered}
-            onClick={onCheckSet}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 py-3 text-sm font-bold text-white shadow-glow transition"
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            Chấm đoạn này &amp; Mở Interactive Transcript
-          </button>
-        )}
       </div>
 
-      {/* Interactive Transcript + Saveable Key Vocab after submitting */}
-      {showExplanation && (
-        <div className="rounded-2xl border border-indigo-500/30 bg-[#111827] p-5 space-y-4">
+      {!showExplanation && onCheckSet && (
+        <button
+          type="button"
+          disabled={!allAnswered}
+          onClick={onCheckSet}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 py-2.5 text-sm font-semibold text-white dark:text-white transition"
+        >
+          <CheckCircle2 className="h-4 w-4" />
+          Chấm đoạn này &amp; Xem Transcript
+        </button>
+      )}
+
+      {/* Standalone drill transcript ONLY when NOT using on-demand modal review */}
+      {showExplanation && !useModalReview && (
+        <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-4">
           <div className="flex items-center gap-2">
-            <MessageSquareText className="h-4 w-4 text-indigo-400" />
-            <h5 className="text-sm font-extrabold text-white">
-              Interactive Transcript song ngữ (Bấm vào từng câu để nghe ngay dòng đó)
+            <MessageSquareText className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <h5 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              Transcript song ngữ
             </h5>
           </div>
 
-          <div className="space-y-2">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50/50 dark:bg-[#0D1117]">
             {set.transcript.map((line, lIdx) => {
               const isActive = activeLineId === line.id;
               const isEvidence = (line.evidenceForQuestionIds?.length ?? 0) > 0;
@@ -698,74 +800,80 @@ export const Part34SetBlock: React.FC<{
                   key={line.id}
                   type="button"
                   onClick={() => setExternalPlay({ index: lIdx, token: Date.now() })}
-                  className={`w-full rounded-xl border p-3 text-left transition ${
+                  className={`w-full px-3.5 py-2.5 text-left transition hover:bg-slate-100/70 dark:hover:bg-slate-800/50 ${
                     isActive
-                      ? 'border-sky-400 bg-sky-500/15'
+                      ? 'bg-blue-50 dark:bg-blue-950/40'
                       : isEvidence
-                      ? 'transcript-evidence border-indigo-500/40'
-                      : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
+                      ? 'border-l-[3px] border-l-blue-600 bg-blue-50/60 dark:bg-blue-950/20'
+                      : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                    <span className="text-indigo-300 flex items-center gap-1.5">
-                      <Volume2 className="h-3.5 w-3.5 text-cyan-400" />
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                    <span className="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <Volume2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                       {line.speaker}
                     </span>
                     {isEvidence && (
-                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] text-amber-300">
-                        Dẫn chứng đáp án
+                      <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-400">
+                        Dẫn chứng
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-sm text-slate-100">{line.en}</p>
-                  <p className="mt-0.5 text-xs italic text-slate-400">{line.vi}</p>
+                  <p className="mt-1 text-sm text-slate-900 dark:text-slate-100">{line.en}</p>
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{line.vi}</p>
                 </button>
               );
             })}
           </div>
 
           {set.keyVocab.length > 0 && (
-            <div className="border-t border-slate-800 pt-4 space-y-2.5">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-amber-400" />
-                <h6 className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                  Từ vựng trọng tâm trong bài nghe
-                </h6>
-              </div>
+            <div className="space-y-2">
+              <h6 className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Từ vựng trọng tâm
+              </h6>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {set.keyVocab.map((v) => {
                   const saved = isWordSaved(v.id);
                   return (
-                    <div key={v.id} className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 flex items-start justify-between gap-2">
+                    <div
+                      key={v.id}
+                      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3 flex items-start justify-between gap-2"
+                    >
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-extrabold text-white">{v.word}</span>
-                          <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">
-                            {v.pos}
+                          <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                            {v.word}
                           </span>
-                          <span className="font-mono text-[11px] text-slate-400">{v.ipaUS}</span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400">
+                            ({v.pos}) {v.ipaUS}
+                          </span>
                           <button
                             type="button"
                             onClick={() => speakText(v.word, { accent: 'en-US' })}
-                            className="text-cyan-400 hover:text-cyan-300"
+                            className="text-slate-500 hover:text-blue-600"
                           >
                             <Volume2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <p className="text-xs font-semibold text-sky-300 mt-0.5">{v.meaning}</p>
-                        <p className="text-[11px] text-slate-400 italic mt-0.5">{v.exampleEn}</p>
+                        <p className="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                          {v.meaning}
+                        </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => saveListeningVocab(v)}
-                        className={`shrink-0 inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
+                        className={`shrink-0 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
                           saved
-                            ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                            : 'border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200'
+                            ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300'
+                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-500'
                         }`}
                       >
-                        {saved ? <BookmarkCheck className="h-3.5 w-3.5" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
-                        {saved ? 'Đã lưu' : 'Lưu vào Từ vựng của tôi'}
+                        {saved ? (
+                          <BookmarkCheck className="h-3.5 w-3.5" />
+                        ) : (
+                          <BookmarkPlus className="h-3.5 w-3.5" />
+                        )}
+                        {saved ? 'Đã lưu' : 'Lưu'}
                       </button>
                     </div>
                   );
@@ -775,7 +883,7 @@ export const Part34SetBlock: React.FC<{
           )}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 
@@ -789,47 +897,51 @@ export const Part5QuestionBlock: React.FC<{
   onSelect: (opt: OptionKey) => void;
   showExplanation: boolean;
   onCheckSingle?: () => void;
-}> = ({ item, displayNumber, selected, onSelect, showExplanation, onCheckSingle }) => {
+  onOpenExplanation?: () => void;
+}> = ({
+  item,
+  displayNumber,
+  selected,
+  onSelect,
+  showExplanation,
+  onCheckSingle,
+  onOpenExplanation,
+}) => {
+  const useModalReview = Boolean(onOpenExplanation);
+
   return (
-    <div className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-5 shadow-card space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
-            Câu {displayNumber} • Part 5
+    <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex items-baseline gap-2">
+          <span className="text-xs font-bold tabular-nums text-blue-600 dark:text-blue-400">
+            Câu {displayNumber}
           </span>
-          <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-300">
-            {item.topic}
-          </span>
+          <span className="text-xs text-slate-400 dark:text-slate-600">·</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">{item.topic}</span>
         </div>
-        <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-bold text-amber-300">
-          {item.difficulty}
-        </span>
+        <span className="text-xs text-slate-500 dark:text-slate-400">{item.difficulty}</span>
       </div>
 
-      <p className="text-base sm:text-lg font-bold text-white leading-relaxed">{item.sentence}</p>
+      <p className="text-base sm:text-[17px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+        {item.sentence}
+      </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {OPT4.map((k) => {
           const chosen = selected === k;
           const isCorrect = k === item.correctAnswer;
-          let cls = 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-indigo-500/60';
-          if (showExplanation) {
-            if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100';
-            else if (chosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-100';
-            else cls = 'border-slate-800 bg-slate-900/40 text-slate-400';
-          } else if (chosen) {
-            cls = 'border-indigo-500 bg-indigo-500/20 text-white ring-1 ring-indigo-500/40';
-          }
-
+          const st = getOptionStyle(showExplanation, isCorrect, chosen);
           return (
             <button
               key={k}
               type="button"
               disabled={showExplanation}
               onClick={() => onSelect(k)}
-              className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition ${cls}`}
+              className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition ${st.card}`}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-extrabold">
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${st.badge}`}
+              >
                 {k}
               </span>
               <span>{item.options[k]}</span>
@@ -843,14 +955,22 @@ export const Part5QuestionBlock: React.FC<{
           type="button"
           disabled={!selected}
           onClick={onCheckSingle}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 px-5 py-2.5 text-sm font-bold text-white shadow-glow transition"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 px-4 py-2 text-sm font-semibold text-white dark:text-white transition"
         >
           <CheckCircle2 className="h-4 w-4" />
-          Kiểm tra &amp; Xem giải thích 5 lớp
+          Kiểm tra đáp án
         </button>
       )}
 
-      {showExplanation && (
+      {showExplanation && useModalReview && onOpenExplanation && (
+        <CompactReviewBar
+          correctAnswer={item.correctAnswer}
+          userAnswer={selected}
+          onOpenExplanation={onOpenExplanation}
+        />
+      )}
+
+      {showExplanation && !useModalReview && (
         <ReadingExplanationCard
           questionId={item.id}
           questionLabel={`Part 5 Câu ${displayNumber} (${item.topic})`}
@@ -859,7 +979,7 @@ export const Part5QuestionBlock: React.FC<{
           explanation={item.explanation}
         />
       )}
-    </div>
+    </article>
   );
 };
 
@@ -874,7 +994,21 @@ export const Part6PassageBlock: React.FC<{
   showExplanation: boolean;
   onCheckPassage?: () => void;
   onlyQuestionId?: string;
-}> = ({ passage, startQuestionNumber, answers, onSelect, showExplanation, onCheckPassage, onlyQuestionId }) => {
+  onOpenExplanation?: (
+    question: ReadingPart6Question,
+    displayNumber: number,
+    onLocateEvidence: (passageIndex: number, sentenceId: string) => void
+  ) => void;
+}> = ({
+  passage,
+  startQuestionNumber,
+  answers,
+  onSelect,
+  showExplanation,
+  onCheckPassage,
+  onlyQuestionId,
+  onOpenExplanation,
+}) => {
   const { readingHighlights, toggleReadingHighlight, clearReadingHighlights } = useApp();
   const [showTranslation, setShowTranslation] = useState(false);
   const [highlightMode, setHighlightMode] = useState(false);
@@ -897,17 +1031,19 @@ export const Part6PassageBlock: React.FC<{
     }, 60);
   };
 
+  const useModalReview = Boolean(onOpenExplanation);
+
   return (
     <div className="space-y-3">
       {/* Mobile Split-Screen Tab Switcher (< lg) */}
-      <div className="lg:hidden grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-700/80 bg-[#0F172A]/95 p-1">
+      <div className="lg:hidden grid grid-cols-2 gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0D1117] p-1">
         <button
           type="button"
           onClick={() => setMobilePane('passage')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
             mobilePane === 'passage'
-              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
+              : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <BookOpen className="h-3.5 w-3.5" />
@@ -916,10 +1052,10 @@ export const Part6PassageBlock: React.FC<{
         <button
           type="button"
           onClick={() => setMobilePane('questions')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
             mobilePane === 'questions'
-              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
+              : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <HelpCircle className="h-3.5 w-3.5" />
@@ -932,164 +1068,212 @@ export const Part6PassageBlock: React.FC<{
         <div
           className={`${
             mobilePane === 'passage' ? 'block' : 'hidden lg:block'
-          } lg:col-span-6 lg:sticky lg:top-20 rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 sm:p-5 shadow-card space-y-4`}
+          } lg:col-span-6 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-5 space-y-4`}
         >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-3">
-          <div>
-            <span className="rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] font-extrabold text-indigo-300 uppercase">
-              Part 6 • {passage.genre}
-            </span>
-            <h4 className="mt-1 text-base font-extrabold text-white">{passage.title}</h4>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setHighlightMode((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
-                highlightMode
-                  ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                  : 'border-slate-700 bg-slate-900 text-slate-300'
-              }`}
-            >
-              <Highlighter className="h-3.5 w-3.5" />
-              Highlight
-            </button>
-            {userMarks.length > 0 && (
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Part 6 · {passage.genre}
+              </p>
+              <h4 className="mt-0.5 text-base font-bold text-slate-900 dark:text-slate-100">
+                {passage.title}
+              </h4>
+            </div>
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => clearReadingHighlights(passage.id)}
-                className="rounded-lg border border-slate-700 bg-slate-900 p-1 text-slate-400 hover:text-white"
-                title="Xóa highlight"
+                onClick={() => setHighlightMode((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  highlightMode
+                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                }`}
               >
-                <Eraser className="h-3.5 w-3.5" />
+                <Highlighter className="h-3.5 w-3.5" />
+                Highlight
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowTranslation((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
-                showTranslation
-                  ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                  : 'border-slate-700 bg-slate-900 text-slate-300'
-              }`}
-            >
-              <Languages className="h-3.5 w-3.5" />
-              Song ngữ
-            </button>
+              {userMarks.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => clearReadingHighlights(passage.id)}
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+                  title="Xóa highlight"
+                >
+                  <Eraser className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowTranslation((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  showTranslation
+                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                <Languages className="h-3.5 w-3.5" />
+                Song ngữ
+              </button>
+            </div>
           </div>
-        </div>
 
-        {passage.headerMeta && (
-          <div className="rounded-xl bg-slate-900/70 border border-slate-800 p-3 text-xs space-y-1 text-slate-300">
-            {passage.headerMeta.from && <p><b className="text-slate-400">From:</b> {passage.headerMeta.from}</p>}
-            {passage.headerMeta.to && <p><b className="text-slate-400">To:</b> {passage.headerMeta.to}</p>}
-            {passage.headerMeta.date && <p><b className="text-slate-400">Date:</b> {passage.headerMeta.date}</p>}
-            {passage.headerMeta.subject && <p><b className="text-slate-400">Subject:</b> {passage.headerMeta.subject}</p>}
-          </div>
-        )}
-
-        <div className="space-y-3 text-sm leading-relaxed text-slate-100">
-          {passage.paragraphs.map((para) => (
-            <div key={para.id} className="space-y-1.5">
-              <p>
-                {para.sentences.map((s) => {
-                  const isEv = activeEvidenceId === s.id;
-                  const isMarked = userMarks.includes(s.id);
-                  return (
-                    <span
-                      key={s.id}
-                      id={`ev-${s.id}`}
-                      onClick={() => highlightMode && toggleReadingHighlight(passage.id, s.id)}
-                      className={`mr-1 transition ${highlightMode ? 'cursor-pointer hover:bg-amber-500/20' : ''} ${
-                        isEv ? 'evidence-highlight-active' : isMarked ? 'user-highlight-mark' : ''
-                      }`}
-                    >
-                      {s.en}
-                    </span>
-                  );
-                })}
-              </p>
-              {showTranslation && (
-                <p className="text-xs italic text-cyan-200/85 border-l-2 border-cyan-500/40 pl-2.5">
-                  {para.sentences.map((s) => s.vi).join(' ')}
+          {passage.headerMeta && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3 text-xs space-y-1 text-slate-700 dark:text-slate-300">
+              {passage.headerMeta.from && (
+                <p>
+                  <b className="text-slate-500 dark:text-slate-400">From:</b> {passage.headerMeta.from}
+                </p>
+              )}
+              {passage.headerMeta.to && (
+                <p>
+                  <b className="text-slate-500 dark:text-slate-400">To:</b> {passage.headerMeta.to}
+                </p>
+              )}
+              {passage.headerMeta.date && (
+                <p>
+                  <b className="text-slate-500 dark:text-slate-400">Date:</b> {passage.headerMeta.date}
+                </p>
+              )}
+              {passage.headerMeta.subject && (
+                <p>
+                  <b className="text-slate-500 dark:text-slate-400">Subject:</b>{' '}
+                  {passage.headerMeta.subject}
                 </p>
               )}
             </div>
-          ))}
+          )}
+
+          <div className="space-y-3.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
+            {passage.paragraphs.map((para) => (
+              <div key={para.id} className="space-y-1.5">
+                <p>
+                  {para.sentences.map((s) => {
+                    const isEv = activeEvidenceId === s.id;
+                    const isMarked = userMarks.includes(s.id);
+                    return (
+                      <span
+                        key={s.id}
+                        id={`ev-${s.id}`}
+                        onClick={() => highlightMode && toggleReadingHighlight(passage.id, s.id)}
+                        className={`mr-1 transition ${
+                          highlightMode ? 'cursor-pointer hover:bg-amber-200/40 dark:hover:bg-amber-500/20' : ''
+                        } ${
+                          isEv
+                            ? 'evidence-highlight-active'
+                            : isMarked
+                            ? 'user-highlight-mark'
+                            : ''
+                        }`}
+                      >
+                        {s.en}
+                      </span>
+                    );
+                  })}
+                </p>
+                {showTranslation && (
+                  <p className="text-xs italic text-slate-600 dark:text-slate-400 border-l-2 border-blue-500/50 pl-3">
+                    {para.sentences.map((s) => s.vi).join(' ')}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Questions */}
+        <div
+          className={`${
+            mobilePane === 'questions' ? 'block' : 'hidden lg:block'
+          } lg:col-span-6 space-y-4`}
+        >
+          {displayedQuestions.map((q, idx) => {
+            const chosen = answers[q.id];
+            const displayNum = startQuestionNumber + idx;
+            const evidenceId = q.explanation?.proof?.evidenceSentenceId;
+            return (
+              <article
+                key={q.id}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-4 space-y-3"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                    Câu {displayNum} · Chỗ trống [{q.blankNumber}]
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {q.questionType}
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {OPT4.map((k) => {
+                    const isChosen = chosen === k;
+                    const isCorrect = k === q.correctAnswer;
+                    const st = getOptionStyle(showExplanation, isCorrect, isChosen);
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        disabled={showExplanation}
+                        onClick={() => onSelect(q.id, k)}
+                        className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition ${st.card}`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${st.badge}`}
+                        >
+                          {k}
+                        </span>
+                        <span>{q.options[k]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {showExplanation && useModalReview && onOpenExplanation && (
+                  <CompactReviewBar
+                    correctAnswer={q.correctAnswer}
+                    userAnswer={chosen}
+                    onOpenExplanation={() =>
+                      onOpenExplanation(q, displayNum, handleLocateEvidence)
+                    }
+                    onLocateEvidence={
+                      evidenceId
+                        ? () =>
+                            handleLocateEvidence(
+                              q.explanation?.proof?.evidencePassageIndex ?? 0,
+                              evidenceId
+                            )
+                        : undefined
+                    }
+                  />
+                )}
+
+                {showExplanation && !useModalReview && (
+                  <ReadingExplanationCard
+                    questionId={q.id}
+                    questionLabel={`Part 6 Câu ${displayNum} [${q.blankNumber}]`}
+                    correctAnswer={q.correctAnswer}
+                    userAnswer={chosen}
+                    explanation={q.explanation}
+                    onLocateEvidence={handleLocateEvidence}
+                  />
+                )}
+              </article>
+            );
+          })}
+
+          {!showExplanation && onCheckPassage && (
+            <button
+              type="button"
+              disabled={!displayedQuestions.every((q) => Boolean(answers[q.id]))}
+              onClick={onCheckPassage}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 py-2.5 text-sm font-semibold text-white dark:text-white transition"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              Chấm đoạn Part 6
+            </button>
+          )}
         </div>
       </div>
-
-      {/* Right: Questions */}
-      <div className={`${mobilePane === 'questions' ? 'block' : 'hidden lg:block'} lg:col-span-6 space-y-4`}>
-        {displayedQuestions.map((q, idx) => {
-          const chosen = answers[q.id];
-          return (
-            <div key={q.id} className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 shadow-card space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
-                  Câu {startQuestionNumber + idx} (Chỗ trống [{q.blankNumber}])
-                </span>
-                <span className="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-sky-300">
-                  {q.questionType}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                {OPT4.map((k) => {
-                  const isChosen = chosen === k;
-                  const isCorrect = k === q.correctAnswer;
-                  let cls = 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-indigo-500/60';
-                  if (showExplanation) {
-                    if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100';
-                    else if (isChosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-100';
-                    else cls = 'border-slate-800 bg-slate-900/40 text-slate-400';
-                  } else if (isChosen) {
-                    cls = 'border-indigo-500 bg-indigo-500/20 text-white ring-1 ring-indigo-500/40';
-                  }
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      disabled={showExplanation}
-                      onClick={() => onSelect(q.id, k)}
-                      className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-medium transition ${cls}`}
-                    >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-800 text-xs font-extrabold">
-                        {k}
-                      </span>
-                      <span>{q.options[k]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {showExplanation && (
-                <ReadingExplanationCard
-                  questionId={q.id}
-                  questionLabel={`Part 6 Câu ${startQuestionNumber + idx} [${q.blankNumber}]`}
-                  correctAnswer={q.correctAnswer}
-                  userAnswer={chosen}
-                  explanation={q.explanation}
-                  onLocateEvidence={handleLocateEvidence}
-                />
-              )}
-            </div>
-          );
-        })}
-
-        {!showExplanation && onCheckPassage && (
-          <button
-            type="button"
-            disabled={!displayedQuestions.every((q) => Boolean(answers[q.id]))}
-            onClick={onCheckPassage}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 py-3 text-sm font-bold text-white shadow-glow transition"
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            Chấm đoạn Part 6 &amp; Xem giải thích 5 lớp
-          </button>
-        )}
-      </div>
-    </div>
     </div>
   );
 };
@@ -1105,7 +1289,21 @@ export const Part7SetBlock: React.FC<{
   showExplanation: boolean;
   onCheckSet?: () => void;
   onlyQuestionId?: string;
-}> = ({ set, startQuestionNumber, answers, onSelect, showExplanation, onCheckSet, onlyQuestionId }) => {
+  onOpenExplanation?: (
+    question: ReadingPart7Question,
+    displayNumber: number,
+    onLocateEvidence: (passageIndex: number, sentenceId: string) => void
+  ) => void;
+}> = ({
+  set,
+  startQuestionNumber,
+  answers,
+  onSelect,
+  showExplanation,
+  onCheckSet,
+  onlyQuestionId,
+  onOpenExplanation,
+}) => {
   const { readingHighlights, toggleReadingHighlight, clearReadingHighlights } = useApp();
   const [activeDocIdx, setActiveDocIdx] = useState(0);
   const [showTranslation, setShowTranslation] = useState(false);
@@ -1131,17 +1329,19 @@ export const Part7SetBlock: React.FC<{
     }, 90);
   };
 
+  const useModalReview = Boolean(onOpenExplanation);
+
   return (
     <div className="space-y-3">
       {/* Mobile Split-Screen Tab Switcher (< lg) */}
-      <div className="lg:hidden grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-700/80 bg-[#0F172A]/95 p-1">
+      <div className="lg:hidden grid grid-cols-2 gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0D1117] p-1">
         <button
           type="button"
           onClick={() => setMobilePane('passage')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
             mobilePane === 'passage'
-              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
+              : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <BookOpen className="h-3.5 w-3.5" />
@@ -1150,10 +1350,10 @@ export const Part7SetBlock: React.FC<{
         <button
           type="button"
           onClick={() => setMobilePane('questions')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${
             mobilePane === 'questions'
-              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm'
+              : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <HelpCircle className="h-3.5 w-3.5" />
@@ -1166,254 +1366,296 @@ export const Part7SetBlock: React.FC<{
         <div
           className={`${
             mobilePane === 'passage' ? 'block' : 'hidden lg:block'
-          } lg:col-span-6 lg:sticky lg:top-20 rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 sm:p-5 shadow-card space-y-4`}
+          } lg:col-span-6 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-5 space-y-4`}
         >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-3">
-          <div className="flex flex-wrap gap-1.5">
-            {set.passages.map((doc, idx) => (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex flex-wrap gap-1.5">
+              {set.passages.map((doc, idx) => (
+                <button
+                  key={doc.id}
+                  type="button"
+                  onClick={() => setActiveDocIdx(idx)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    activeDocIdx === idx
+                      ? 'bg-blue-600 text-white dark:text-white'
+                      : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {doc.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1.5">
               <button
-                key={doc.id}
                 type="button"
-                onClick={() => setActiveDocIdx(idx)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  activeDocIdx === idx
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'
-                    : 'bg-slate-800 text-slate-300 hover:text-white'
+                onClick={() => setHighlightMode((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  highlightMode
+                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                {doc.tabLabel}
+                <Highlighter className="h-3.5 w-3.5" />
+                Highlight
               </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setHighlightMode((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
-                highlightMode
-                  ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                  : 'border-slate-700 bg-slate-900 text-slate-300'
-              }`}
-            >
-              <Highlighter className="h-3.5 w-3.5" />
-              Highlight
-            </button>
-            {userMarks.length > 0 && (
+              {userMarks.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => clearReadingHighlights(currentDoc.id)}
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+                  title="Xóa highlight"
+                >
+                  <Eraser className="h-3.5 w-3.5" />
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => clearReadingHighlights(currentDoc.id)}
-                className="rounded-lg border border-slate-700 bg-slate-900 p-1 text-slate-400 hover:text-white"
+                onClick={() => setShowTranslation((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  showTranslation
+                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                }`}
               >
-                <Eraser className="h-3.5 w-3.5" />
+                <Languages className="h-3.5 w-3.5" />
+                Song ngữ
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowTranslation((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
-                showTranslation
-                  ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                  : 'border-slate-700 bg-slate-900 text-slate-300'
-              }`}
-            >
-              <Languages className="h-3.5 w-3.5" />
-              Song ngữ
-            </button>
+            </div>
           </div>
-        </div>
 
-        <div>
-          <span className="rounded bg-violet-500/20 px-2 py-0.5 text-[10px] font-extrabold text-violet-300 uppercase">
-            {currentDoc.genre}
-          </span>
-          <h4 className="mt-1 text-base font-extrabold text-white">{currentDoc.title}</h4>
-        </div>
-
-        {currentDoc.headerMeta && currentDoc.headerMeta.length > 0 && (
-          <div className="rounded-xl bg-slate-900/70 border border-slate-800 p-3 text-xs space-y-1 text-slate-300">
-            {currentDoc.headerMeta.map((m, i) => (
-              <p key={i}>
-                <b className="text-slate-400">{m.label}:</b> {m.value}
-              </p>
-            ))}
-          </div>
-        )}
-
-        {currentDoc.imageUrl && (
-          <div className="rounded-xl border border-amber-500/35 bg-slate-950/75 p-3">
-            <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">
-              Biểu đồ / Hình ảnh đính kèm
+          <div>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              {currentDoc.genre}
             </p>
-            <ZoomableImage
-              src={currentDoc.imageUrl}
-              alt={currentDoc.title || 'Part 7 visual'}
-              className="mx-auto max-h-96 max-w-full w-auto h-auto rounded-lg bg-white p-1 object-contain"
-            />
+            <h4 className="mt-0.5 text-base font-bold text-slate-900 dark:text-slate-100">
+              {currentDoc.title}
+            </h4>
           </div>
-        )}
 
-        {currentDoc.tableData && (
-          <div className="rounded-xl border border-slate-700 bg-slate-950/70 p-3 overflow-x-auto">
-            <table className="w-full text-xs text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-700 text-sky-300">
-                  {currentDoc.tableData.headers.map((h, i) => (
-                    <th key={i} className="py-1.5 pr-3 font-bold">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-200">
-                {currentDoc.tableData.rows.map((r) => (
-                  <tr key={r.id}>
-                    {r.cells.map((c, ci) => (
-                      <td key={ci} className="py-1.5 pr-3">
-                        {c}
-                      </td>
+          {currentDoc.headerMeta && currentDoc.headerMeta.length > 0 && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3 text-xs space-y-1 text-slate-700 dark:text-slate-300">
+              {currentDoc.headerMeta.map((m, i) => (
+                <p key={i}>
+                  <b className="text-slate-500 dark:text-slate-400">{m.label}:</b> {m.value}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {currentDoc.imageUrl && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3">
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">
+                Biểu đồ / Hình ảnh đính kèm
+              </p>
+              <ZoomableImage
+                src={currentDoc.imageUrl}
+                alt={currentDoc.title || 'Part 7 visual'}
+                className="mx-auto max-h-96 max-w-full w-auto h-auto rounded-lg bg-white p-1 object-contain"
+              />
+            </div>
+          )}
+
+          {currentDoc.tableData && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] p-3 overflow-x-auto">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                    {currentDoc.tableData.headers.map((h, i) => (
+                      <th key={i} className="py-1.5 pr-3 font-semibold">
+                        {h}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
+                  {currentDoc.tableData.rows.map((r) => (
+                    <tr key={r.id}>
+                      {r.cells.map((c, ci) => (
+                        <td key={ci} className="py-1.5 pr-3">
+                          {c}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
-        {currentDoc.chatMessages && currentDoc.chatMessages.length > 0 && (
-          <div className="space-y-2.5">
-            {currentDoc.chatMessages.map((msg) => {
-              const isEv = activeEvidenceId === msg.id;
-              const isMarked = userMarks.includes(msg.id);
-              return (
-                <div
-                  key={msg.id}
-                  id={`ev-${msg.id}`}
-                  onClick={() => highlightMode && toggleReadingHighlight(currentDoc.id, msg.id)}
-                  className={`rounded-xl border p-3 text-sm transition ${
-                    msg.align === 'right'
-                      ? 'ml-6 border-indigo-500/35 bg-indigo-950/35'
-                      : 'mr-6 border-slate-700 bg-slate-900/75'
-                  } ${isEv ? 'evidence-highlight-active' : isMarked ? 'user-highlight-mark' : ''}`}
-                >
-                  <div className="flex items-center justify-between text-[11px] font-bold mb-1">
-                    <span className="text-sky-300">{msg.sender}</span>
-                    <span className="text-slate-500">{msg.time}</span>
+          {currentDoc.chatMessages && currentDoc.chatMessages.length > 0 && (
+            <div className="space-y-2.5">
+              {currentDoc.chatMessages.map((msg) => {
+                const isEv = activeEvidenceId === msg.id;
+                const isMarked = userMarks.includes(msg.id);
+                return (
+                  <div
+                    key={msg.id}
+                    id={`ev-${msg.id}`}
+                    onClick={() => highlightMode && toggleReadingHighlight(currentDoc.id, msg.id)}
+                    className={`rounded-xl border p-3 text-sm transition ${
+                      msg.align === 'right'
+                        ? 'ml-6 border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30'
+                        : 'mr-6 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117]'
+                    } ${
+                      isEv ? 'evidence-highlight-active' : isMarked ? 'user-highlight-mark' : ''
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-xs font-semibold mb-1">
+                      <span className="text-slate-800 dark:text-slate-200">{msg.sender}</span>
+                      <span className="text-slate-500 dark:text-slate-400">{msg.time}</span>
+                    </div>
+                    <p className="text-slate-800 dark:text-slate-200">{msg.en}</p>
+                    {showTranslation && (
+                      <p className="text-xs italic text-slate-600 dark:text-slate-400 mt-1">
+                        {msg.vi}
+                      </p>
+                    )}
                   </div>
-                  <p className="text-slate-100">{msg.en}</p>
-                  {showTranslation && <p className="text-xs italic text-cyan-200/85 mt-1">{msg.vi}</p>}
-                </div>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </div>
+          )}
 
-        {currentDoc.paragraphs.length > 0 && (
-          <div className="space-y-3 text-sm leading-relaxed text-slate-100">
-            {currentDoc.paragraphs.map((para) => (
-              <div key={para.id} className="space-y-1.5">
-                <p>
-                  {para.sentences.map((s) => {
-                    const isEv = activeEvidenceId === s.id;
-                    const isMarked = userMarks.includes(s.id);
+          {currentDoc.paragraphs.length > 0 && (
+            <div className="space-y-3.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
+              {currentDoc.paragraphs.map((para) => (
+                <div key={para.id} className="space-y-1.5">
+                  <p>
+                    {para.sentences.map((s) => {
+                      const isEv = activeEvidenceId === s.id;
+                      const isMarked = userMarks.includes(s.id);
+                      return (
+                        <span
+                          key={s.id}
+                          id={`ev-${s.id}`}
+                          onClick={() =>
+                            highlightMode && toggleReadingHighlight(currentDoc.id, s.id)
+                          }
+                          className={`mr-1 transition ${
+                            highlightMode ? 'cursor-pointer hover:bg-amber-200/40 dark:hover:bg-amber-500/20' : ''
+                          } ${
+                            isEv
+                              ? 'evidence-highlight-active'
+                              : isMarked
+                              ? 'user-highlight-mark'
+                              : ''
+                          }`}
+                        >
+                          {s.en}
+                        </span>
+                      );
+                    })}
+                  </p>
+                  {showTranslation && (
+                    <p className="text-xs italic text-slate-600 dark:text-slate-400 border-l-2 border-blue-500/50 pl-3">
+                      {para.sentences.map((s) => s.vi).join(' ')}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Right: Questions */}
+        <div
+          className={`${
+            mobilePane === 'questions' ? 'block' : 'hidden lg:block'
+          } lg:col-span-6 space-y-4`}
+        >
+          {displayedQuestions.map((q, idx) => {
+            const chosen = answers[q.id];
+            const displayNum = startQuestionNumber + idx;
+            const evidenceId = q.explanation?.proof?.evidenceSentenceId;
+            return (
+              <article
+                key={q.id}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141923] p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-xs font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                    Câu {displayNum}
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {q.questionType}
+                  </span>
+                </div>
+
+                <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                  {q.prompt}
+                </p>
+
+                <div className="space-y-2">
+                  {OPT4.map((k) => {
+                    const isChosen = chosen === k;
+                    const isCorrect = k === q.correctAnswer;
+                    const st = getOptionStyle(showExplanation, isCorrect, isChosen);
                     return (
-                      <span
-                        key={s.id}
-                        id={`ev-${s.id}`}
-                        onClick={() => highlightMode && toggleReadingHighlight(currentDoc.id, s.id)}
-                        className={`mr-1 transition ${highlightMode ? 'cursor-pointer hover:bg-amber-500/20' : ''} ${
-                          isEv ? 'evidence-highlight-active' : isMarked ? 'user-highlight-mark' : ''
-                        }`}
+                      <button
+                        key={k}
+                        type="button"
+                        disabled={showExplanation}
+                        onClick={() => onSelect(q.id, k)}
+                        className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition ${st.card}`}
                       >
-                        {s.en}
-                      </span>
+                        <span
+                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${st.badge}`}
+                        >
+                          {k}
+                        </span>
+                        <span>{q.options[k]}</span>
+                      </button>
                     );
                   })}
-                </p>
-                {showTranslation && (
-                  <p className="text-xs italic text-cyan-200/85 border-l-2 border-cyan-500/40 pl-2.5">
-                    {para.sentences.map((s) => s.vi).join(' ')}
-                  </p>
+                </div>
+
+                {showExplanation && useModalReview && onOpenExplanation && (
+                  <CompactReviewBar
+                    correctAnswer={q.correctAnswer}
+                    userAnswer={chosen}
+                    onOpenExplanation={() =>
+                      onOpenExplanation(q, displayNum, handleLocateEvidence)
+                    }
+                    onLocateEvidence={
+                      evidenceId
+                        ? () =>
+                            handleLocateEvidence(
+                              q.explanation?.proof?.evidencePassageIndex ?? 0,
+                              evidenceId
+                            )
+                        : undefined
+                    }
+                  />
                 )}
-              </div>
-            ))}
-          </div>
-        )}
+
+                {showExplanation && !useModalReview && (
+                  <ReadingExplanationCard
+                    questionId={q.id}
+                    questionLabel={`Part 7 Câu ${displayNum}`}
+                    correctAnswer={q.correctAnswer}
+                    userAnswer={chosen}
+                    explanation={q.explanation}
+                    onLocateEvidence={handleLocateEvidence}
+                  />
+                )}
+              </article>
+            );
+          })}
+
+          {!showExplanation && onCheckSet && (
+            <button
+              type="button"
+              disabled={!displayedQuestions.every((q) => Boolean(answers[q.id]))}
+              onClick={onCheckSet}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 py-2.5 text-sm font-semibold text-white dark:text-white transition"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              Chấm bài đọc Part 7
+            </button>
+          )}
+        </div>
       </div>
-
-      {/* Right: Questions */}
-      <div className={`${mobilePane === 'questions' ? 'block' : 'hidden lg:block'} lg:col-span-6 space-y-4`}>
-        {displayedQuestions.map((q, idx) => {
-          const chosen = answers[q.id];
-          return (
-            <div key={q.id} className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 shadow-card space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 text-xs font-extrabold text-indigo-300">
-                  Câu {startQuestionNumber + idx}
-                </span>
-                <span className="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-amber-300">
-                  {q.questionType}
-                </span>
-              </div>
-
-              <p className="text-sm sm:text-base font-bold text-white leading-snug">{q.prompt}</p>
-
-              <div className="space-y-2">
-                {OPT4.map((k) => {
-                  const isChosen = chosen === k;
-                  const isCorrect = k === q.correctAnswer;
-                  let cls = 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-indigo-500/60';
-                  if (showExplanation) {
-                    if (isCorrect) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100';
-                    else if (isChosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-100';
-                    else cls = 'border-slate-800 bg-slate-900/40 text-slate-400';
-                  } else if (isChosen) {
-                    cls = 'border-indigo-500 bg-indigo-500/20 text-white ring-1 ring-indigo-500/40';
-                  }
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      disabled={showExplanation}
-                      onClick={() => onSelect(q.id, k)}
-                      className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs sm:text-sm font-medium transition ${cls}`}
-                    >
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-800 text-xs font-extrabold">
-                        {k}
-                      </span>
-                      <span>{q.options[k]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {showExplanation && (
-                <ReadingExplanationCard
-                  questionId={q.id}
-                  questionLabel={`Part 7 Câu ${startQuestionNumber + idx}`}
-                  correctAnswer={q.correctAnswer}
-                  userAnswer={chosen}
-                  explanation={q.explanation}
-                  onLocateEvidence={handleLocateEvidence}
-                />
-              )}
-            </div>
-          );
-        })}
-
-        {!showExplanation && onCheckSet && (
-          <button
-            type="button"
-            disabled={!displayedQuestions.every((q) => Boolean(answers[q.id]))}
-            onClick={onCheckSet}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-40 py-3 text-sm font-bold text-white shadow-glow transition"
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            Chấm bài đọc Part 7 &amp; Mở dẫn chứng 5 lớp
-          </button>
-        )}
-      </div>
-    </div>
     </div>
   );
 };
