@@ -92,37 +92,102 @@ const MODE_INTRO_CARDS: {
   title: string;
   desc: string;
   icon: React.FC<{ className?: string }>;
-  accent: string;
 }[] = [
   {
     id: 'dictation',
     title: 'Dictation',
     desc: 'Nghe chép từng câu, tự dừng cuối câu & chấm xanh/đỏ',
     icon: Keyboard,
-    accent: 'from-blue-500 to-indigo-600',
   },
   {
     id: 'shadowing',
     title: 'Shadowing',
     desc: 'Lặp câu + khoảng nghỉ & chấm phát âm bằng giọng nói',
     icon: Mic,
-    accent: 'from-emerald-500 to-teal-600',
   },
   {
     id: 'quiz',
     title: 'Quiz',
     desc: 'Nghe đoạn video & điền khuyết từ khóa B1–C1/TOEIC',
     icon: HelpCircle,
-    accent: 'from-amber-500 to-orange-600',
   },
   {
     id: 'subtitles',
     title: 'Subtitles',
     desc: 'Phụ đề song ngữ cuộn tự động, bôi đen tra & lưu SRS',
     icon: Subtitles,
-    accent: 'from-violet-500 to-fuchsia-600',
   },
 ];
+
+function extractYoutubeIdFromUrl(url?: string): string | null {
+  if (!url) return null;
+  const m = url.match(/\/vi\/([a-zA-Z0-9_-]{6,15})\//);
+  return m ? m[1] : null;
+}
+
+function buildThumbnailCandidates(primary?: string, youtubeId?: string): string[] {
+  const urls: string[] = [];
+  const pushUnique = (u?: string | null) => {
+    if (u && !urls.includes(u)) urls.push(u);
+  };
+  pushUnique(primary);
+  const ytId = youtubeId || extractYoutubeIdFromUrl(primary);
+  if (ytId) {
+    pushUnique(`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`);
+    pushUnique(`https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`);
+    pushUnique(`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`);
+  }
+  return urls;
+}
+
+const VideoThumbnail: React.FC<{
+  src?: string;
+  youtubeId?: string;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+}> = ({ src, youtubeId, alt, className = '', eager = false }) => {
+  const candidates = useMemo(() => buildThumbnailCandidates(src, youtubeId), [src, youtubeId]);
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    setIdx(0);
+  }, [src, youtubeId]);
+
+  const activeSrc = candidates[idx];
+  if (!activeSrc) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-zinc-900 text-zinc-400">
+        <Film className="h-6 w-6 opacity-75" />
+        <span className="text-[11px] font-medium">Video luyện nghe</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={activeSrc}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      referrerPolicy="no-referrer"
+      onLoad={(e) => {
+        // YouTube returns a 120x90 grey placeholder when maxresdefault doesn't exist
+        const img = e.currentTarget;
+        if (
+          activeSrc.includes('maxresdefault.jpg') &&
+          img.naturalWidth <= 120 &&
+          idx < candidates.length - 1
+        ) {
+          setIdx((prev) => prev + 1);
+        }
+      }}
+      onError={() => {
+        setIdx((prev) => prev + 1);
+      }}
+      className={className}
+    />
+  );
+};
 
 export const VideoHub: React.FC = () => {
   const { videoId } = useParams<{ videoId?: string }>();
@@ -446,14 +511,14 @@ const VideoCatalogHome: React.FC = () => {
         }`}
       >
         {/* 16:9 Thumbnail */}
-        <div className="relative aspect-video w-full bg-slate-900 overflow-hidden" data-preserve-dark="true">
-          <img
+        <div className="relative aspect-video w-full bg-zinc-900 overflow-hidden" data-preserve-dark="true">
+          <VideoThumbnail
             src={v.thumbnail}
+            youtubeId={v.youtubeId}
             alt={v.titleEn}
-            loading="lazy"
-            className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
           {/* Top Left CEFR + Accent Badges */}
           <div className="absolute top-2 left-2 flex items-center gap-1.5">
@@ -821,16 +886,18 @@ const VideoCatalogHome: React.FC = () => {
                 <div
                   onClick={() => openVideo(continueWatching.video.id, continueWatching.lastMode)}
                   data-preserve-dark="true"
-                  className="relative sm:w-52 shrink-0 aspect-video sm:aspect-auto rounded-xl sm:rounded-2xl overflow-hidden bg-slate-900 cursor-pointer group"
+                  className="relative sm:w-52 shrink-0 aspect-video sm:aspect-auto rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-900 cursor-pointer group"
                 >
-                  <img
+                  <VideoThumbnail
                     src={continueWatching.video.thumbnail}
+                    youtubeId={continueWatching.video.youtubeId}
                     alt={continueWatching.video.titleEn}
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    eager
+                    className="h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
-                  <div className="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-indigo-600 shadow-lg group-hover:scale-110 transition">
-                      <Play className="h-5 w-5 ml-0.5 fill-indigo-600" />
+                  <div className="pointer-events-none absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-blue-600 shadow-lg group-hover:scale-105 transition">
+                      <Play className="h-5 w-5 ml-0.5 fill-blue-600" />
                     </span>
                   </div>
                   <span
@@ -872,7 +939,7 @@ const VideoCatalogHome: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openVideo(continueWatching.video.id, continueWatching.lastMode)}
-                      className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-glow hover:brightness-110 transition active:scale-95"
+                      className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white dark:text-white transition active:scale-[0.99]"
                     >
                       <Play className="h-4 w-4 fill-white" />
                       {continueWatching.isStarted ? 'Nghe tiếp' : 'Bắt đầu học ngay'}
@@ -890,19 +957,17 @@ const VideoCatalogHome: React.FC = () => {
                       key={m.id}
                       type="button"
                       onClick={() => openVideo(continueWatching.video.id, m.id)}
-                      className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-indigo-400 dark:hover:border-indigo-500/60 p-3 sm:p-4 text-left shadow-card transition flex flex-col justify-between gap-1.5 sm:gap-2 active:scale-[0.98]"
+                      className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] hover:border-blue-500/60 p-3 sm:p-4 text-left transition flex flex-col justify-between gap-1.5 sm:gap-2 active:scale-[0.99]"
                     >
                       <div className="flex items-center gap-2">
-                        <span
-                          className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${m.accent} text-white shadow-sm`}
-                        >
+                        <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400">
                           <Icon className="h-4 w-4" />
                         </span>
-                        <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-sky-300 transition truncate">
+                        <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition truncate">
                           {m.title}
                         </span>
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-snug line-clamp-2">
+                      <p className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 leading-snug line-clamp-2">
                         {m.desc}
                       </p>
                     </button>
@@ -1182,12 +1247,13 @@ const VideoCatalogHome: React.FC = () => {
                         className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0B1120]/70 hover:bg-white dark:hover:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500/60 p-3 text-left transition flex items-center gap-3 active:scale-[0.99] min-w-0"
                       >
                         {ch.sampleThumbnail ? (
-                          <img
-                            src={ch.sampleThumbnail}
-                            alt={ch.name}
-                            loading="lazy"
-                            className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover shrink-0 bg-slate-900"
-                          />
+                          <div className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl overflow-hidden shrink-0 bg-zinc-900" data-preserve-dark="true">
+                            <VideoThumbnail
+                              src={ch.sampleThumbnail}
+                              alt={ch.name}
+                              className="h-full w-full object-cover"
+                            />
+                          </div>
                         ) : (
                           <div className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl shrink-0 bg-gradient-to-br from-indigo-100 to-slate-200 dark:from-slate-800 dark:to-indigo-950 flex flex-col items-center justify-center text-slate-700 dark:text-slate-300 gap-1">
                             <Tv className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />

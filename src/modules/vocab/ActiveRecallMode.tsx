@@ -322,15 +322,17 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
 
   const current = queue[0] || null;
 
-  // Keep ?card=<1-based index> synced in URL so F5 restores the exact card
+  // Keep ?card=<1-based index> synced in URL so F5 restores the exact card (never write card after exit)
   useEffect(() => {
     if (!current) return;
+    if (window.location.pathname === '/my-vocabulary' && !searchParams.get('mode')) return;
     const posInTopic = topic.words.findIndex((w) => w.id === current.id);
     if (posInTopic < 0) return;
     const desired = String(posInTopic + 1);
     if (searchParams.get('card') !== desired) {
       setSearchParams(
         (prev) => {
+          if (window.location.pathname === '/my-vocabulary' && !prev.get('mode')) return prev;
           const next = new URLSearchParams(prev);
           next.set('card', desired);
           return next;
@@ -632,7 +634,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
               <button
                 type="button"
                 onClick={onSwitchToFlashcard}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 px-3 py-1.5 text-xs font-bold text-indigo-200 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 dark:border-blue-500/35 bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/20 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 transition"
               >
                 <Layers className="h-3.5 w-3.5" />
                 Chuyển Flashcard
@@ -642,7 +644,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
               <button
                 type="button"
                 onClick={onExitSession}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 hover:text-white transition"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Thoát phiên ôn
@@ -651,9 +653,9 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
           </div>
         </div>
 
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 transition-all duration-300"
+            className="h-full rounded-full bg-blue-600 transition-all duration-300"
             style={{ width: `${sessionProgressPct}%` }}
           />
         </div>

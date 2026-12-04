@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   BookmarkCheck,
@@ -50,8 +50,9 @@ function parseModeParam(raw: string | null): StudySessionMode | null {
 export const MyVocabView: React.FC = () => {
   const { searchIndex, searchIndexLoading, customWords, vocabProgress, toggleSaveWord, markWordStatus } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
 
-  const filter = parseFilterParam(searchParams.get('tab'));
+  const filter = parseFilterParam(searchParams.get('tab') ?? searchParams.get('filter'));
   const urlMode = parseModeParam(searchParams.get('mode'));
 
   const [studyWords, setStudyWords] = useState<VocabWord[] | null>(null);
@@ -59,13 +60,20 @@ export const MyVocabView: React.FC = () => {
   const [sessionTitle, setSessionTitle] = useState<string>('Từ vựng của tôi');
   const [loadingMode, setLoadingMode] = useState<StudySessionMode | null>(null);
   const autoRestoredKeyRef = useRef<string | null>(null);
+  const exitingRef = useRef<boolean>(false);
+  const sessionRequestIdRef = useRef<number>(0);
 
   const setFilter = (nextFilter: FilterKey) => {
+    exitingRef.current = true;
+    sessionRequestIdRef.current += 1;
+    setStudyWords(null);
+    autoRestoredKeyRef.current = null;
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
         if (nextFilter === 'all') next.delete('tab');
         else next.set('tab', serializeFilterParam(nextFilter));
+        next.delete('filter');
         next.delete('mode');
         next.delete('card');
         return next;
@@ -238,9 +246,14 @@ export const MyVocabView: React.FC = () => {
   const handleStartReview = useCallback(
     async (entries: SearchIndexEntry[], mode: StudySessionMode, pushHistory = true) => {
       if (entries.length === 0) return;
+      if (pushHistory) {
+        exitingRef.current = false;
+      }
+      const reqId = ++sessionRequestIdRef.current;
       setLoadingMode(mode);
       try {
         const resolved = await resolveStudyWords(entries);
+        if (exitingRef.current || reqId !== sessionRequestIdRef.current) return;
         if (resolved.length > 0) {
           setStudyMode(mode);
           setSessionTitle(`Từ vựng của tôi — ${FILTER_LABELS[filter]}`);
@@ -249,6 +262,7 @@ export const MyVocabView: React.FC = () => {
           setSearchParams(
             (prev) => {
               const next = new URLSearchParams(prev);
+              next.delete('filter');
               if (filter === 'all') next.delete('tab');
               else next.set('tab', serializeFilterParam(filter));
               next.set('mode', mode === 'active-recall' ? 'typing' : 'flashcard');
@@ -258,7 +272,9 @@ export const MyVocabView: React.FC = () => {
           );
         }
       } finally {
-        setLoadingMode(null);
+        if (reqId === sessionRequestIdRef.current) {
+          setLoadingMode(null);
+        }
       }
     },
     [filter, resolveStudyWords, setSearchParams]
@@ -267,10 +283,13 @@ export const MyVocabView: React.FC = () => {
   // Restore ?mode=typing|flashcard automatically on F5 reload after searchIndex finishes loading
   useEffect(() => {
     if (!urlMode) {
+      exitingRef.current = false;
       setStudyWords(null);
       autoRestoredKeyRef.current = null;
       return;
     }
+    // Never pull user back into review while an exit navigation is committing
+    if (exitingRef.current) return;
     if (searchIndexLoading) return;
     if (urlMode && studyWords && studyWords.length > 0) {
       if (studyMode !== urlMode) setStudyMode(urlMode);
@@ -280,14 +299,17 @@ export const MyVocabView: React.FC = () => {
     if (autoRestoredKeyRef.current === restoreKey) return;
     if (filteredEntries.length === 0) return;
     autoRestoredKeyRef.current = restoreKey;
-    handleStartReview(filteredEntries, urlMode, false);
+    void handleStartReview(filteredEntries, urlMode, false);
   }, [urlMode, searchIndexLoading, filteredEntries, filter, studyWords, studyMode, handleStartReview]);
 
   const handleSwitchSessionMode = (nextMode: StudySessionMode) => {
+    exitingRef.current = false;
     setStudyMode(nextMode);
+    autoRestoredKeyRef.current = `${filter}:${nextMode}`;
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
+        next.delete('filter');
         next.set('mode', nextMode === 'active-recall' ? 'typing' : 'flashcard');
         next.delete('card');
         return next;
@@ -296,16 +318,18 @@ export const MyVocabView: React.FC = () => {
     );
   };
 
-  const handleExitSession = () => {
-    setStudyWords(null);
+  const handleExitSession = useCallback(() => {
+    exitingRef.current = true;
+    sessionRequestIdRef.current += 1;
     autoRestoredKeyRef.current = null;
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
-      next.delete('mode');
-      next.delete('card');
-      return next;
-    });
-  };
+    setLoadingMode(null);
+    setStudyWords(null);
+    const targetUrl =
+      filter === 'all'
+        ? '/my-vocabulary'
+        : `/my-vocabulary?tab=${encodeURIComponent(serializeFilterParam(filter))}`;
+    navigate(targetUrl, { replace: true });
+  }, [filter, navigate]);
 
   const activeRecallTopic: VocabTopic | null = useMemo(() => {
     if (!studyWords || studyWords.length === 0) return null;
@@ -318,10 +342,15 @@ export const MyVocabView: React.FC = () => {
   }, [studyWords, filter, sessionTitle]);
 
   // Smooth restoring spinner when F5 on /my-vocabulary?mode=typing|flashcard
-  if (urlMode && (!studyWords || studyWords.length === 0) && (searchIndexLoading || loadingMode !== null)) {
+  if (
+    !exitingRef.current &&
+    urlMode &&
+    (!studyWords || studyWords.length === 0) &&
+    (searchIndexLoading || loadingMode !== null)
+  ) {
     return (
-      <div className="rounded-3xl border border-slate-800 bg-[#1E293B] p-12 flex flex-col items-center justify-center gap-3 text-slate-300 shadow-card">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
+      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-12 flex flex-col items-center justify-center gap-3 text-zinc-600 dark:text-zinc-300">
+        <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-blue-400" />
         <p className="text-sm font-semibold">
           Đang khôi phục phiên ôn {urlMode === 'active-recall' ? 'Gõ từ chủ động' : 'Flashcard'}...
         </p>
@@ -329,7 +358,7 @@ export const MyVocabView: React.FC = () => {
     );
   }
 
-  if (urlMode && studyWords && studyWords.length > 0) {
+  if (!exitingRef.current && urlMode && studyWords && studyWords.length > 0) {
     if (studyMode === 'active-recall' && activeRecallTopic) {
       return (
         <div className="space-y-4">
@@ -353,14 +382,14 @@ export const MyVocabView: React.FC = () => {
     return (
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <h2 className="text-lg sm:text-xl font-extrabold text-white">
+          <h2 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">
             Ôn tập Flashcard SRS ({studyWords.length} từ)
           </h2>
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onClick={() => handleSwitchSessionMode('active-recall')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 px-3.5 py-2 text-xs font-bold text-emerald-300 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 dark:border-blue-500/35 bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/20 px-3.5 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300 transition"
             >
               <Keyboard className="h-3.5 w-3.5" />
               Chuyển sang Gõ từ chủ động
@@ -368,7 +397,7 @@ export const MyVocabView: React.FC = () => {
             <button
               type="button"
               onClick={handleExitSession}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-200 hover:text-white transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Quay lại danh sách
@@ -452,10 +481,10 @@ export const MyVocabView: React.FC = () => {
             key={t.id}
             type="button"
             onClick={() => setFilter(t.id)}
-            className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition ${
+            className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition ${
               filter === t.id
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
-                : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white'
+                ? 'bg-blue-600 text-white dark:text-white'
+                : 'bg-white dark:bg-[#111318] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
             }`}
           >
             {t.label}
@@ -465,10 +494,10 @@ export const MyVocabView: React.FC = () => {
 
       {/* Word Grid */}
       {filteredEntries.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-[#1E293B] p-12 text-center space-y-2">
-          <BookmarkCheck className="mx-auto h-10 w-10 text-slate-500" />
-          <p className="text-base font-bold text-slate-200">Chưa có từ vựng nào trong mục này</p>
-          <p className="text-sm text-slate-400 max-w-md mx-auto">
+        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-12 text-center space-y-2">
+          <BookmarkCheck className="mx-auto h-10 w-10 text-zinc-400" />
+          <p className="text-base font-bold text-zinc-900 dark:text-zinc-100">Chưa có từ vựng nào trong mục này</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto">
             Hãy học các bộ thẻ ở mục <b>Từ vựng</b>, gắn sao từ khó hoặc bấm{' '}
             <b>&ldquo;Lưu vào Từ vựng của tôi&rdquo;</b> trong phần giải thích <b>TOEIC Listening / Writing</b>!
           </p>
@@ -481,25 +510,25 @@ export const MyVocabView: React.FC = () => {
             return (
               <div
                 key={w.id}
-                className="rounded-2xl border border-slate-700/80 bg-[#1E293B] p-4 sm:p-5 shadow-card flex flex-col justify-between gap-3"
+                className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-4 sm:p-5 flex flex-col justify-between gap-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-lg font-extrabold text-white">{w.word}</h3>
-                      <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">
+                      <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{w.word}</h3>
+                      <span className="rounded bg-blue-50 dark:bg-blue-500/15 border border-blue-200/80 dark:border-blue-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-300">
                         {w.partOfSpeech}
                       </span>
-                      <span className="font-mono text-xs text-slate-400">{w.ipaUS}</span>
+                      <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{w.ipaUS}</span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-sky-300">{w.meaningVi}</p>
+                    <p className="mt-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">{w.meaningVi}</p>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => speakText(w.word, { accent: 'en-US' })}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-cyan-400 hover:bg-indigo-600 hover:text-white transition"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition"
                     >
                       <Volume2 className="h-4 w-4" />
                     </button>
@@ -508,32 +537,32 @@ export const MyVocabView: React.FC = () => {
                       onClick={() => toggleSaveWord(w.id, w.deckId)}
                       className={`flex h-8 w-8 items-center justify-center rounded-lg border transition ${
                         p?.saved
-                          ? 'border-amber-400/50 bg-amber-500/20 text-amber-300'
-                          : 'border-slate-700 bg-slate-800 text-slate-400'
+                          ? 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300'
+                          : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-400'
                       }`}
                     >
-                      <Star className={`h-4 w-4 ${p?.saved ? 'fill-amber-400' : ''}`} />
+                      <Star className={`h-4 w-4 ${p?.saved ? 'fill-amber-400 text-amber-500' : ''}`} />
                     </button>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-700/60 pt-3">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 dark:border-zinc-800/80 pt-3">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
                     <Clock className="h-3.5 w-3.5" />
                     Đã ôn {p?.reviewCount || 0} lần
                     {p?.permanentlyMastered ? (
-                      <span className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                      <span className="rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
                         Thành thạo
                       </span>
                     ) : p?.nextReviewAt && p.nextReviewAt > Date.now() ? (
-                      <span className="rounded-md bg-sky-500/15 border border-sky-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">
+                      <span className="rounded-md bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-300">
                         Ôn sau{' '}
                         {p.nextReviewAt - Date.now() < 1000 * 60 * 60
                           ? `${Math.max(1, Math.round((p.nextReviewAt - Date.now()) / 60000))} phút`
                           : `${Math.max(1, Math.round((p.nextReviewAt - Date.now()) / (1000 * 60 * 60 * 24)))} ngày`}
                       </span>
                     ) : p && p.status !== 'new' ? (
-                      <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="rounded-md bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                         Đến hạn ôn
                       </span>
                     ) : null}
@@ -543,10 +572,10 @@ export const MyVocabView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => markWordStatus(w.id, 'forgotten', w.deckId)}
-                      className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                      className={`rounded-lg px-2 py-1 text-[11px] font-semibold border transition ${
                         status === 'forgotten'
-                          ? 'bg-rose-500/25 text-rose-200 border border-rose-500/50'
-                          : 'bg-slate-800 text-slate-400 hover:text-rose-300'
+                          ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-200 border-rose-300 dark:border-rose-500/50'
+                          : 'border-transparent bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-300'
                       }`}
                     >
                       Chưa nhớ
@@ -554,10 +583,10 @@ export const MyVocabView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => markWordStatus(w.id, 'vague', w.deckId)}
-                      className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                      className={`rounded-lg px-2 py-1 text-[11px] font-semibold border transition ${
                         status === 'vague'
-                          ? 'bg-amber-500/25 text-amber-200 border border-amber-500/50'
-                          : 'bg-slate-800 text-slate-400 hover:text-amber-300'
+                          ? 'bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-200 border-amber-300 dark:border-amber-500/50'
+                          : 'border-transparent bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300'
                       }`}
                     >
                       Mơ hồ
@@ -565,10 +594,10 @@ export const MyVocabView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => markWordStatus(w.id, 'mastered', w.deckId)}
-                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold border transition ${
                         status === 'mastered'
-                          ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-500/50'
-                          : 'bg-slate-800 text-slate-400 hover:text-emerald-300'
+                          ? 'bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 border-emerald-300 dark:border-emerald-500/50'
+                          : 'border-transparent bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-300'
                       }`}
                     >
                       <CheckCircle2 className="h-3 w-3" />

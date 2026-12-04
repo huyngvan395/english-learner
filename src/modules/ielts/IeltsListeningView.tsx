@@ -341,18 +341,18 @@ export const IeltsListeningView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Top Bar */}
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-cyan-50/40 to-sky-50/40 dark:from-[#10243C] dark:via-[#111827] dark:to-[#0F172A] p-4 sm:p-5 shadow-card space-y-3.5">
+      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-cyan-100 dark:bg-cyan-500/20 border border-cyan-300 dark:border-cyan-400/35 px-2 py-0.5 text-[11px] font-extrabold text-cyan-800 dark:text-cyan-200">
-                Computer-Delivered IELTS Listening
+              <span className="rounded-md bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                IELTS Listening
               </span>
-              <span className="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-300">
-                {test.bookLabel} • {test.year} • {test.difficulty}
+              <span className="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+                {test.bookLabel} · {test.year} · {test.difficulty}
               </span>
             </div>
-            <h1 className="mt-1.5 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
+            <h1 className="mt-1.5 text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 truncate">
               {test.title}
             </h1>
           </div>
@@ -363,7 +363,7 @@ export const IeltsListeningView: React.FC = () => {
                 value={test.id}
                 onChange={(e) => navigate(`/ielts/listening/${e.target.value}${mode === 'exam' ? '?mode=exam' : ''}`)}
                 aria-label="Chọn đề IELTS Listening"
-                className="max-w-[250px] sm:max-w-[290px] truncate rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:border-cyan-500 focus:outline-none"
+                className="max-w-[250px] sm:max-w-[290px] truncate rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 focus:border-blue-500 focus:outline-none"
               >
                 {listeningCatalog.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -373,14 +373,14 @@ export const IeltsListeningView: React.FC = () => {
               </select>
             )}
 
-            <div className="flex items-center rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700/80">
+            <div className="flex items-center rounded-xl bg-zinc-100 dark:bg-zinc-900 p-1 border border-zinc-200 dark:border-zinc-800">
               <button
                 type="button"
                 onClick={() => setMode('practice')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   mode === 'practice'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
                 <GraduationCap className="h-3.5 w-3.5" />
@@ -389,10 +389,10 @@ export const IeltsListeningView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMode('exam')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   mode === 'exam'
-                    ? 'bg-amber-500 text-slate-950 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
                 <Timer className="h-3.5 w-3.5" />
@@ -401,7 +401,7 @@ export const IeltsListeningView: React.FC = () => {
             </div>
 
             {mode === 'exam' && (
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-xs font-mono font-extrabold text-amber-800 dark:text-amber-300">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-xs font-mono font-bold tabular-nums text-amber-800 dark:text-amber-300">
                 <Clock className="h-3.5 w-3.5" />
                 {formatTimer(secondsLeft)}
               </span>
@@ -411,7 +411,7 @@ export const IeltsListeningView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSubmitAll}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white dark:text-white transition"
               >
                 <Send className="h-3.5 w-3.5" />
                 Nộp bài &amp; Quy đổi Band ({answeredCount}/{allQuestions.length})
@@ -428,7 +428,7 @@ export const IeltsListeningView: React.FC = () => {
                   setSecondsLeft((test.durationMinutes || 30) * 60);
                   startTimeRef.current = Date.now();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-white transition"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Làm lại đề
@@ -476,19 +476,22 @@ export const IeltsListeningView: React.FC = () => {
                 <button
                   key={part.id}
                   type="button"
+                  data-ielts-part-tab="true"
+                  data-active={isActive ? 'true' : 'false'}
+                  data-preserve-dark={isActive ? 'true' : undefined}
                   onClick={() => setActivePartIdx(idx)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     isActive
-                      ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-sm'
-                      : 'border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-cyan-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-blue-600 text-white dark:text-white shadow-sm'
+                      : 'border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
                   <span>Part {part.partNumber}</span>
                   <span
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
                       isActive
-                        ? 'bg-black/25 text-white'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        ? 'bg-white/20 text-white dark:text-white'
+                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
                     }`}
                   >
                     {pDone}/{pQs.length}
@@ -502,12 +505,12 @@ export const IeltsListeningView: React.FC = () => {
             type="button"
             disabled={!canViewScript}
             onClick={() => setShowScript((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
               !canViewScript
-                ? 'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/50 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                ? 'border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50 text-zinc-400 dark:text-zinc-500 cursor-not-allowed'
                 : showScript
-                ? 'border-cyan-400 dark:border-cyan-400/50 bg-cyan-50 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-200'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-cyan-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:border-blue-400'
             }`}
           >
             <FileText className="h-3.5 w-3.5" />
@@ -521,38 +524,38 @@ export const IeltsListeningView: React.FC = () => {
       </div>
 
       {/* Sticky Audio Player */}
-      <div className="sticky top-14 md:top-16 z-20 rounded-2xl border border-cyan-200 dark:border-cyan-500/35 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-xl space-y-3">
+      <div className="sticky top-14 md:top-16 z-20 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#111318]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={handleTogglePlay}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md hover:brightness-110 active:scale-95 transition"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white dark:text-white active:scale-95 transition"
               aria-label={isPlaying ? 'Tạm dừng audio' : 'Phát audio'}
             >
               {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
             </button>
             <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate flex items-center gap-1.5">
-                <Headphones className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
+              <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-1.5">
+                <Headphones className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 {currentPart.title}
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{currentPart.context}</p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">{currentPart.context}</p>
             </div>
           </div>
 
           {/* Speed Control (0.8x / 1x / 1.2x) */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">Tốc độ:</span>
+            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mr-1">Tốc độ:</span>
             {SPEED_OPTIONS.map((sp) => (
               <button
                 key={sp}
                 type="button"
                 onClick={() => setSpeed(sp)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-extrabold transition ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                   speed === sp
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-cyan-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-400'
                 }`}
               >
                 {sp}x

@@ -651,25 +651,25 @@ export const IeltsPracticePage: React.FC = () => {
           onClick={() => handleSelectSkill('reading')}
           className={`p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center gap-3 ${
             activeSkill === 'reading'
-              ? 'border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/40 shadow-sm ring-1 ring-indigo-500/30'
-              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-slate-700'
+              ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-500/15 ring-1 ring-blue-600/20'
+              : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] hover:border-zinc-300 dark:hover:border-zinc-700'
           }`}
         >
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
               activeSkill === 'reading'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-blue-600 text-white dark:text-white'
+                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
             }`}
           >
             <BookOpen className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+            <div className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
               IELTS Reading
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-              7 dạng bài cốt lõi • {readingTotalQs} câu Academic
+            <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+              7 dạng bài cốt lõi · {readingTotalQs} câu Academic
             </div>
           </div>
         </button>
@@ -679,21 +679,21 @@ export const IeltsPracticePage: React.FC = () => {
           onClick={() => handleSelectSkill('listening')}
           className={`p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex items-center gap-3 ${
             activeSkill === 'listening'
-              ? 'border-cyan-500 bg-cyan-50/80 dark:bg-cyan-950/40 shadow-sm ring-1 ring-cyan-500/30'
-              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-cyan-300 dark:hover:border-slate-700'
+              ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-500/15 ring-1 ring-blue-600/20'
+              : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] hover:border-zinc-300 dark:hover:border-zinc-700'
           }`}
         >
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
               activeSkill === 'listening'
-                ? 'bg-cyan-600 text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-blue-600 text-white dark:text-white'
+                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
             }`}
           >
             <Headphones className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+            <div className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
               IELTS Listening
             </div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
@@ -711,30 +711,29 @@ export const IeltsPracticePage: React.FC = () => {
             <button
               key={topic.id}
               type="button"
+              data-ielts-topic-card="true"
+              data-active={active ? 'true' : 'false'}
+              data-preserve-dark={active ? 'true' : undefined}
               onClick={() => setSelectedTopicId(topic.id)}
               className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-2 ${
                 active
-                  ? activeSkill === 'reading'
-                    ? 'border-indigo-500 bg-indigo-600 text-white shadow-md'
-                    : 'border-cyan-700 bg-cyan-700 text-white shadow-md'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-slate-700'
+                  ? 'border-blue-600 bg-blue-600 text-white dark:text-white shadow-sm'
+                  : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] hover:border-blue-400 dark:hover:border-zinc-700'
               }`}
             >
               <div className="flex items-center justify-between gap-2 w-full">
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                     active
-                      ? activeSkill === 'reading'
-                        ? 'bg-indigo-800/80 dark:bg-indigo-950/60 text-white'
-                        : 'bg-cyan-900/80 dark:bg-cyan-950/60 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      ? 'bg-white/20 text-white dark:text-white'
+                      : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300'
                   }`}
                 >
                   {topic.badge}
                 </span>
                 <span
-                  className={`text-[11px] font-semibold ${
-                    active ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'
+                  className={`text-[11px] font-semibold tabular-nums ${
+                    active ? 'text-white/90 dark:text-white/90' : 'text-zinc-500 dark:text-zinc-400'
                   }`}
                 >
                   {topic.questionCount} câu
@@ -742,7 +741,7 @@ export const IeltsPracticePage: React.FC = () => {
               </div>
               <div
                 className={`text-sm font-bold leading-snug ${
-                  active ? 'text-white' : 'text-slate-900 dark:text-white'
+                  active ? 'text-white dark:text-white' : 'text-zinc-900 dark:text-zinc-100'
                 }`}
               >
                 {topic.shortTitle}
@@ -906,8 +905,8 @@ export const IeltsPracticePage: React.FC = () => {
                     onClick={() => setShowBilingual((v) => !v)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                       showBilingual
-                        ? 'bg-violet-600 text-white border-violet-600'
-                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-violet-400'
+                        ? 'bg-blue-600 text-white dark:text-white border-blue-600'
+                        : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700 hover:border-blue-400'
                     }`}
                   >
                     <Languages className="w-3.5 h-3.5" />
@@ -916,7 +915,7 @@ export const IeltsPracticePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCheckAllInDrill}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white dark:text-white transition-colors"
                   >
                     <CheckCheck className="w-3.5 h-3.5" />
                     Chấm tất cả ({drillStats.correct}/{drillStats.total})
@@ -1057,14 +1056,16 @@ export const IeltsPracticePage: React.FC = () => {
                         }}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                           active
-                            ? 'bg-cyan-700 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                            ? 'bg-blue-600 text-white dark:text-white'
+                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                         }`}
                       >
                         <span>Bài nghe {idx + 1}</span>
                         <span
-                          className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                            active ? 'bg-cyan-900/80 dark:bg-cyan-950/60 text-white' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] tabular-nums ${
+                            active
+                              ? 'bg-white/20 text-white dark:text-white'
+                              : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300'
                           }`}
                         >
                           {dCorrect}/{d.questions.length}
@@ -1080,8 +1081,8 @@ export const IeltsPracticePage: React.FC = () => {
                     onClick={() => setShowScript((v) => !v)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                       showScript
-                        ? 'bg-cyan-600 text-white border-cyan-600'
-                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-cyan-400'
+                        ? 'bg-blue-600 text-white dark:text-white border-blue-600'
+                        : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-zinc-700 hover:border-blue-400'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5" />
@@ -1090,7 +1091,7 @@ export const IeltsPracticePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCheckAllInDrill}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white dark:text-white transition-colors"
                   >
                     <CheckCheck className="w-3.5 h-3.5" />
                     Chấm tất cả ({drillStats.correct}/{drillStats.total})
@@ -1098,7 +1099,7 @@ export const IeltsPracticePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleResetDrill}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Làm lại
@@ -1107,21 +1108,21 @@ export const IeltsPracticePage: React.FC = () => {
               </div>
 
               {/* Sticky TTS Audio Player */}
-              <div className="rounded-2xl border border-cyan-200 dark:border-cyan-900/60 bg-gradient-to-r from-cyan-50 via-white to-sky-50 dark:from-slate-900 dark:via-slate-900 dark:to-cyan-950 text-slate-900 dark:text-white p-4 sm:p-5 shadow-sm dark:shadow-md space-y-3">
+              <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] text-zinc-900 dark:text-zinc-100 p-4 sm:p-5 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+                    <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                       <Volume2 className="w-3.5 h-3.5" />
-                      Web Speech TTS Studio • {currentListeningDrill.accentLabel}
+                      Audio luyện nghe · {currentListeningDrill.accentLabel}
                     </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
+                    <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 truncate">
                       {currentListeningDrill.title}
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">{currentListeningDrill.context}</p>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400">{currentListeningDrill.context}</p>
                   </div>
 
                   {/* Playback Rate */}
-                  <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-transparent rounded-xl p-1 self-start sm:self-center shrink-0">
+                  <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-1 self-start sm:self-center shrink-0">
                     {PLAYBACK_RATES.map((r) => (
                       <button
                         key={r}
@@ -1129,8 +1130,8 @@ export const IeltsPracticePage: React.FC = () => {
                         onClick={() => handleRateChange(r)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                           playbackRate === r
-                            ? 'bg-cyan-600 text-white dark:bg-cyan-500 dark:text-slate-950 shadow-sm'
-                            : 'text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-white/10'
+                            ? 'bg-blue-600 text-white dark:text-white'
+                            : 'text-zinc-700 hover:bg-white dark:text-zinc-300 dark:hover:bg-zinc-800'
                         }`}
                       >
                         {r}x
@@ -1145,7 +1146,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.step(-1)}
-                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 dark:border-transparent dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition-colors"
+                      className="p-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 transition-colors"
                       title="Lùi 1 lượt thoại"
                     >
                       <SkipBack className="w-4 h-4" />
@@ -1153,7 +1154,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.togglePlay()}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white dark:bg-cyan-500 dark:hover:bg-cyan-400 dark:text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white dark:text-white font-semibold text-xs sm:text-sm transition-colors"
                     >
                       {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                       {isPlaying ? 'Tạm dừng' : 'Phát bài nghe'}
@@ -1161,7 +1162,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.step(1)}
-                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 dark:border-transparent dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition-colors"
+                      className="p-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 transition-colors"
                       title="Tiến 1 lượt thoại"
                     >
                       <SkipForward className="w-4 h-4" />
@@ -1169,7 +1170,7 @@ export const IeltsPracticePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => controllerRef.current?.playFrom(0)}
-                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 dark:border-transparent dark:bg-white/10 dark:hover:bg-white/20 dark:text-white transition-colors"
+                      className="p-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 transition-colors"
                       title="Phát lại từ đầu"
                     >
                       <RotateCcw className="w-4 h-4" />
@@ -1188,9 +1189,9 @@ export const IeltsPracticePage: React.FC = () => {
                         setCurrentLineIdx(idx);
                         controllerRef.current?.playFrom(idx);
                       }}
-                      className="flex-1 accent-cyan-600 dark:accent-cyan-400 cursor-pointer"
+                      className="flex-1 accent-blue-600 cursor-pointer"
                     />
-                    <span className="text-xs font-mono font-semibold text-cyan-800 dark:text-cyan-200 shrink-0">
+                    <span className="text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 shrink-0 tabular-nums">
                       Câu {Math.min(currentLineIdx + 1, currentListeningDrill.script.length)} /{' '}
                       {currentListeningDrill.script.length}
                       {currentListeningDrill.script[currentLineIdx]

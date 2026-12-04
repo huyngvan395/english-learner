@@ -86,13 +86,15 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
     };
   }, []);
 
-  // Sync ?card=<1-based> in URL so F5 keeps the exact flashcard
+  // Sync ?card=<1-based> in URL so F5 keeps the exact flashcard (never write card after exit)
   useEffect(() => {
     if (queue.length === 0) return;
+    if (window.location.pathname === '/my-vocabulary' && !searchParams.get('mode')) return;
     const desired = String(Math.min(index, queue.length - 1) + 1);
     if (searchParams.get('card') !== desired) {
       setSearchParams(
         (prev) => {
+          if (window.location.pathname === '/my-vocabulary' && !prev.get('mode')) return prev;
           const next = new URLSearchParams(prev);
           next.set('card', desired);
           return next;
