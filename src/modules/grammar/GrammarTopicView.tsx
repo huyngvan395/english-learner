@@ -33,6 +33,7 @@ import {
   GRAMMAR_LEVEL_STYLES,
   GRAMMAR_TRACK_META,
 } from './GrammarHub';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface GrammarTopicViewProps {
   topicId: string;
@@ -144,6 +145,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
 
   // Explanation Popup & compact inline toggle state
   const [modalExerciseIdx, setModalExerciseIdx] = useState<number | null>(null);
+  useBodyScrollLock(modalExerciseIdx !== null);
   const [inlineOpenMap, setInlineOpenMap] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -357,7 +359,7 @@ export const GrammarTopicView: React.FC<GrammarTopicViewProps> = ({ topicId, cat
             const ok = isExerciseCorrect(activeModalEx, uVal);
             return (
               <div
-                className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-sm p-0 sm:p-4 animate-fade-up"
+                className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-sm p-0 sm:p-4 animate-fade-up overscroll-none"
                 onClick={() => setModalExerciseIdx(null)}
               >
                 <div

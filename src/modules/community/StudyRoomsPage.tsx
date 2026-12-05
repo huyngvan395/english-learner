@@ -39,6 +39,7 @@ import {
 } from '../../services/communityPhase2Service';
 import { CommunityAvatar } from './CommunityAvatar';
 import { CommunitySubNav } from './CommunitySubNav';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 function formatClock(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
@@ -103,6 +104,7 @@ export const StudyRoomsPage: React.FC = () => {
 
   // Create room modal
   const [createOpen, setCreateOpen] = useState(false);
+  useBodyScrollLock(createOpen);
   const [newName, setNewName] = useState('');
   const [newTopic, setNewTopic] = useState('');
   const [newCadence, setNewCadence] = useState<'25-5' | '50-10'>('25-5');
@@ -847,7 +849,7 @@ export const StudyRoomsPage: React.FC = () => {
       {createOpen &&
         createPortal(
           <div
-            className="fixed inset-0 z-[75] flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4"
+            className="fixed inset-0 z-[75] flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4 overscroll-none"
             onClick={() => setCreateOpen(false)}
           >
             <div

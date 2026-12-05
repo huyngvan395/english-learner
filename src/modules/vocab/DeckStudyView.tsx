@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   BookOpenCheck,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Headphones,
@@ -33,7 +34,7 @@ type StudyTab = 'active-recall' | 'flashcard' | QuizModeType | 'list';
 const VALID_TABS: StudyTab[] = ['active-recall', 'flashcard', 'meaning', 'listening', 'cloze', 'matching', 'list'];
 
 export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopicId, onBack }) => {
-  const { vocabProgress, toggleSaveWord, isWordSaved } = useApp();
+  const { vocabProgress, vocabDeckResume, recordDeckResume, toggleSaveWord, isWordSaved } = useApp();
   const { deckId: routeDeckId } = useParams<{ deckId?: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -44,34 +45,89 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
     return [{ id: `${deck.id}-all`, name: deck.title, icon: 'education', words: deck.words }];
   }, [deck]);
 
-  const resolvedTopicId = useMemo(() => {
-    if (initialTopicId && topics.some((t) => t.id === initialTopicId)) {
-      return initialTopicId;
+  const savedDeckResume = vocabDeckResume[deck.id];
+
+  // Smart resume priority when opening deck without an explicit topicId:
+  // 1. lastStudiedTopicId if it still exists and is NOT 100% mastered
+  // 2. Otherwise the first topic in the deck that is NOT 100% mastered
+  // 3. Only if ALL topics are 100% mastered -> reopen lastStudiedTopicId (or topic 1) with completion state
+  const { smartResumeTopicId, allTopicsMastered } = useMemo(() => {
+    const isTopicDone = (t: (typeof topics)[number]) =>
+      t.words.length > 0 && t.words.every((w) => vocabProgress[w.id]?.status === 'mastered');
+
+    const lastId = savedDeckResume?.lastStudiedTopicId;
+    const lastTopic = lastId ? topics.find((t) => t.id === lastId) : undefined;
+
+    if (lastTopic && !isTopicDone(lastTopic)) {
+      return { smartResumeTopicId: lastTopic.id, allTopicsMastered: false };
     }
-    return topics[0].id;
-  }, [initialTopicId, topics]);
+
+    const firstIncomplete = topics.find((t) => !isTopicDone(t));
+    if (firstIncomplete) {
+      return { smartResumeTopicId: firstIncomplete.id, allTopicsMastered: false };
+    }
+
+    return {
+      smartResumeTopicId: lastTopic ? lastTopic.id : topics[0].id,
+      allTopicsMastered: topics.length > 0 && topics.every(isTopicDone),
+    };
+  }, [topics, vocabProgress, savedDeckResume?.lastStudiedTopicId]);
+
+  const hasExplicitValidTopic = Boolean(
+    initialTopicId && topics.some((t) => t.id === initialTopicId)
+  );
+
+  const resolvedTopicId = hasExplicitValidTopic ? initialTopicId! : smartResumeTopicId;
 
   const rawTab = searchParams.get('tab') as StudyTab | null;
-  const activeTab: StudyTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : 'active-recall';
+  const savedTab =
+    savedDeckResume?.lastTab && VALID_TABS.includes(savedDeckResume.lastTab as StudyTab)
+      ? (savedDeckResume.lastTab as StudyTab)
+      : null;
+  const activeTab: StudyTab =
+    rawTab && VALID_TABS.includes(rawTab)
+      ? rawTab
+      : !hasExplicitValidTopic && savedTab
+      ? savedTab
+      : 'active-recall';
   const [mobileTopicsOpen, setMobileTopicsOpen] = useState(false);
 
-  // Normalize /vocabulary/:deckId -> /vocabulary/:deckId/:topicId ONLY when still inside this deck route
+  // Normalize /vocabulary/:deckId -> /vocabulary/:deckId/:smartResumeTopicId ONLY when still inside this deck route
   useEffect(() => {
     if (routeDeckId !== deck.id) return;
-    if (!initialTopicId || !topics.some((t) => t.id === initialTopicId)) {
-      const qs = searchParams.toString();
+    if (!hasExplicitValidTopic) {
+      const nextParams = new URLSearchParams(searchParams);
+      if (!nextParams.get('tab') && savedTab && savedTab !== 'active-recall') {
+        nextParams.set('tab', savedTab);
+      }
+      const qs = nextParams.toString();
       navigate(
-        `/vocabulary/${encodeURIComponent(deck.id)}/${encodeURIComponent(topics[0].id)}${qs ? `?${qs}` : ''}`,
+        `/vocabulary/${encodeURIComponent(deck.id)}/${encodeURIComponent(smartResumeTopicId)}${qs ? `?${qs}` : ''}`,
         { replace: true }
       );
     }
-  }, [routeDeckId, deck.id, initialTopicId, topics, navigate, searchParams]);
+  }, [
+    routeDeckId,
+    deck.id,
+    hasExplicitValidTopic,
+    smartResumeTopicId,
+    savedTab,
+    navigate,
+    searchParams,
+  ]);
 
   const activeTopicIndex = Math.max(
     0,
     topics.findIndex((t) => t.id === resolvedTopicId)
   );
   const activeTopic = topics[activeTopicIndex] || topics[0];
+
+  // Persist lastStudiedTopicId & active study mode for smart resume across sessions
+  useEffect(() => {
+    if (routeDeckId !== deck.id) return;
+    if (!hasExplicitValidTopic) return;
+    recordDeckResume(deck.id, activeTopic.id, activeTab);
+  }, [routeDeckId, deck.id, hasExplicitValidTopic, activeTopic.id, activeTab, recordDeckResume]);
 
   const handleSelectTopic = (nextTopicId: string) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -274,6 +330,14 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
       {/* ================= RIGHT COLUMN: ACTIVE RECALL CARD + MODE TABS ================= */}
       <div className="flex-1 min-w-0 w-full space-y-4">
         {/* Compact Top Topic Bar + Mode Switcher Pills */}
+        {allTopicsMastered && (
+          <div className="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/30 px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <span>
+              Bạn đã hoàn thành 100% tất cả {topics.length} chủ đề trong bộ thẻ này. Bạn có thể chọn bất kỳ chủ đề nào để ôn tập lại.
+            </span>
+          </div>
+        )}
         <div className="scroll-mt-24 rounded-2xl border border-slate-800 bg-[#111827]/95 px-3.5 sm:px-4 py-3 flex flex-col lg:flex-row lg:flex-wrap lg:items-center justify-between gap-2.5 sm:gap-3 overflow-hidden">
           <div className="flex items-center gap-2 min-w-0">
             <span className="rounded-lg bg-sky-500/15 border border-sky-500/30 px-2.5 py-1 text-[11px] font-extrabold text-sky-300 shrink-0">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, ZoomIn } from 'lucide-react';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 interface ZoomableImageProps {
   src: string;
@@ -16,16 +17,15 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({
 }) => {
   const [open, setOpen] = useState(false);
 
+  useBodyScrollLock(open);
+
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -47,7 +47,7 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-sm p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-sm p-3 sm:p-6 overscroll-none"
           onClick={() => setOpen(false)}
         >
           <button
@@ -60,7 +60,7 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({
           </button>
 
           <div
-            className="relative max-h-[90dvh] max-w-[95vw] overflow-auto rounded-2xl bg-slate-900/60 p-1.5 border border-slate-700/80 shadow-2xl"
+            className="relative max-h-[90dvh] max-w-[95vw] overflow-auto overscroll-contain rounded-2xl bg-slate-900/60 p-1.5 border border-slate-700/80 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <img

@@ -44,6 +44,7 @@ import { stopAllSegmentAudioPlayers } from './SegmentAudioPlayer';
 import { ToeicExplanationModal, ToeicExplanationTarget } from './ToeicExplanationModal';
 import { PostComposerModal } from '../community/PostComposerModal';
 import { TestResultAttachment } from '../../types/community';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 export interface ToeicExamLaunchConfig {
   mode: 'full' | 'mini' | 'custom';
@@ -218,16 +219,15 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
   };
 
   // Lock background scroll while Question Palette Drawer is open & allow Esc to close
+  useBodyScrollLock(paletteOpen);
+
   useEffect(() => {
     if (!paletteOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setPaletteOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prev;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [paletteOpen]);
@@ -319,6 +319,7 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       mode: config.mode,
       selectedParts: orderedParts,
       elapsedSeconds,
+      answers: { ...answers },
       ...summary,
     });
 
@@ -1218,7 +1219,8 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
       {/* ================= COLLAPSIBLE QUESTION NAVIGATOR DRAWER (Desktop + Mobile) ================= */}
       {paletteOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-[2px]"
+          data-question-palette-backdrop="true"
+          className="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-[2px] overscroll-none"
           onClick={() => setPaletteOpen(false)}
         >
           <div
@@ -1247,7 +1249,7 @@ export const ToeicTestRunner: React.FC<ToeicTestRunnerProps> = ({ test, config, 
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto flex-1 space-y-5">
+            <div className="p-5 overflow-y-auto overscroll-contain touch-pan-y flex-1 space-y-5">
               {orderedParts.map((part) => {
                 const pItems = flatItems.filter((x) => x.part === part);
                 const doneCnt = pItems.filter((x) => Boolean(answers[x.id])).length;

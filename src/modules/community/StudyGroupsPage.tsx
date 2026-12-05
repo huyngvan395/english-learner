@@ -19,6 +19,7 @@ import {
   toggleJoinStudyGroup,
 } from '../../services/communityPhase2Service';
 import { CommunitySubNav } from './CommunitySubNav';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 const COVER_ACCENT_BAR: Record<GroupCoverColor, string> = {
   blue: 'bg-blue-600',
@@ -36,6 +37,7 @@ export const StudyGroupsPage: React.FC = () => {
   const [isPreviewMode, setIsPreviewMode] = useState(false);
 
   const [createOpen, setCreateOpen] = useState(false);
+  useBodyScrollLock(createOpen);
   const [name, setName] = useState('');
   const [goalTag, setGoalTag] = useState('TOEIC 750+');
   const [description, setDescription] = useState('');
@@ -243,7 +245,7 @@ export const StudyGroupsPage: React.FC = () => {
       {createOpen &&
         createPortal(
           <div
-            className="fixed inset-0 z-[75] flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4"
+            className="fixed inset-0 z-[75] flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4 overscroll-none"
             onClick={() => setCreateOpen(false)}
           >
             <div

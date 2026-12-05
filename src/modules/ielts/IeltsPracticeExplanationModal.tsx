@@ -12,6 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { IeltsPracticeQuestion } from '../../types';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface IeltsPracticeExplanationModalProps {
   question: IeltsPracticeQuestion | null;
@@ -62,6 +63,8 @@ export const IeltsPracticeExplanationModal: React.FC<IeltsPracticeExplanationMod
   onPrev,
   onNext,
 }) => {
+  useBodyScrollLock(Boolean(question));
+
   useEffect(() => {
     if (!question) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -75,7 +78,7 @@ export const IeltsPracticeExplanationModal: React.FC<IeltsPracticeExplanationMod
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4 overscroll-none"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

@@ -4,11 +4,18 @@ import {
   Award,
   CheckCircle2,
   Clock,
+  Eye,
   History,
   RotateCcw,
   Trash2,
 } from 'lucide-react';
-import { OptionKey, Part2OptionKey, ToeicPartNumber, WrongQuestionRecord } from '../../types';
+import {
+  OptionKey,
+  Part2OptionKey,
+  ToeicExamHistoryItem,
+  ToeicPartNumber,
+  WrongQuestionRecord,
+} from '../../types';
 import { useApp } from '../../context/AppContext';
 import { getToeicLevelBadge } from '../../utils/toeicScore';
 import {
@@ -19,6 +26,7 @@ import {
   Part6PassageBlock,
   Part7SetBlock,
 } from './ToeicQuestionRenderers';
+import { ExamHistoryDetailView } from './ExamHistoryDetailView';
 
 interface WrongNotebookViewProps {
   onRetakeTest?: (testId: string) => void;
@@ -30,6 +38,7 @@ export const WrongNotebookView: React.FC<WrongNotebookViewProps> = ({ onRetakeTe
   const [partFilter, setPartFilter] = useState<ToeicPartNumber | 'all'>('all');
   const [retryAnswers, setRetryAnswers] = useState<Record<string, string>>({});
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
+  const [selectedHistoryRecord, setSelectedHistoryRecord] = useState<ToeicExamHistoryItem | null>(null);
 
   const filteredWrong = useMemo(() => {
     if (partFilter === 'all') return wrongQuestions;
@@ -45,6 +54,23 @@ export const WrongNotebookView: React.FC<WrongNotebookViewProps> = ({ onRetakeTe
     const s = sec % 60;
     return `${m}p ${String(s).padStart(2, '0')}s`;
   };
+
+  if (selectedHistoryRecord) {
+    return (
+      <ExamHistoryDetailView
+        record={selectedHistoryRecord}
+        onBack={() => setSelectedHistoryRecord(null)}
+        onRetakeTest={
+          onRetakeTest
+            ? (tid) => {
+                setSelectedHistoryRecord(null);
+                onRetakeTest(tid);
+              }
+            : undefined
+        }
+      />
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -325,29 +351,41 @@ export const WrongNotebookView: React.FC<WrongNotebookViewProps> = ({ onRetakeTe
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
-                      <div className="rounded-2xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-center">
+                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                      <div className="rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-center">
                         <p className="text-[10px] font-bold uppercase text-slate-400">Quy đổi TOEIC</p>
-                        <p className="text-2xl font-black bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                        <p className="text-2xl font-black text-sky-400 tabular-nums">
                           {h.totalScore !== null ? `${h.totalScore}/990` : h.listeningScore !== null ? `L: ${h.listeningScore}` : `R: ${h.readingScore}`}
                         </p>
                         {h.totalScore !== null && (
-                          <p className="text-[10px] text-slate-400">
-                            L: {h.listeningScore} • R: {h.readingScore}
+                          <p className="text-[10px] text-slate-400 tabular-nums">
+                            L: {h.listeningScore} · R: {h.readingScore}
                           </p>
                         )}
                       </div>
 
-                      {onRetakeTest && (
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => onRetakeTest(h.testId)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 px-3.5 py-2.5 text-xs font-bold text-indigo-200 transition"
+                          data-history-detail-btn="true"
+                          onClick={() => setSelectedHistoryRecord(h)}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2.5 text-xs font-semibold text-white dark:text-white transition"
                         >
-                          <RotateCcw className="h-3.5 w-3.5" />
-                          Thi lại
+                          <Eye className="h-3.5 w-3.5" />
+                          Xem chi tiết
                         </button>
-                      )}
+
+                        {onRetakeTest && (
+                          <button
+                            type="button"
+                            onClick={() => onRetakeTest(h.testId)}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-500 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
+                          >
+                            <RotateCcw className="h-3.5 w-3.5" />
+                            Thi lại
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );

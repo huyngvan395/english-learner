@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import {
   AlertCircle,
   ArrowRight,
+  BookmarkCheck,
+  BookmarkPlus,
   BookOpen,
   Check,
   Copy,
@@ -11,14 +13,14 @@ import {
   Languages,
   Lightbulb,
   Loader2,
+  NotebookPen,
   RefreshCw,
   Sparkles,
   Square,
-  Star,
   Volume2,
   X,
 } from 'lucide-react';
-import { SearchIndexEntry, VocabWord, WordPOS } from '../types';
+import { NoteTargetType, SearchIndexEntry, VocabWord, WordPOS } from '../types';
 import { useApp } from '../context/AppContext';
 import {
   getCachedRelationDetail,
@@ -45,11 +47,13 @@ import {
   PhraseEntry,
 } from '../utils/phraseMatcher';
 import { QuickWordTarget, VocabQuickDetailModal } from './VocabQuickDetailModal';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 const CUSTOM_DECK_IDS = new Set(['listening-saved', 'writing-saved', 'reading-saved', 'vocab-saved']);
 
 const WORD_MODE_MAX_WORDS = 4;
 const WORD_MODE_MAX_CHARS = 40;
+const QUICK_SAVE_MAX_WORDS = 3;
 
 interface AnchorRect {
   top: number;
@@ -57,6 +61,17 @@ interface AnchorRect {
   left: number;
   right: number;
   width: number;
+}
+
+interface PendingSelection {
+  rawText: string;
+  normalizedText: string;
+  anchorRect: AnchorRect;
+  contextSentenceText: string;
+  isEnglish: boolean;
+  englishClassification: SelectionClassification | null;
+  canSaveWord: boolean;
+  saveWordCandidate: string;
 }
 
 interface WordLookupState {
@@ -90,6 +105,14 @@ interface TranslationLookupState {
 
 type LookupState = WordLookupState | TranslationLookupState;
 
+interface QuickNoteDraft {
+  selectedText: string;
+  title: string;
+  subtitle: string;
+  targetType: NoteTargetType;
+  content: string;
+}
+
 type SelectionClassification =
   | { mode: 'word'; text: string; wordCount: number }
   | {
@@ -104,7 +127,6 @@ const VI_CHAR_RE =
   /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const VI_CHAR_GLOBAL_RE =
   /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/gi;
-// Characters unique to Vietnamese (not appearing in English/French loanwords like "Les Misérables" or "café")
 const UNIQUE_VI_CHAR_RE =
   /[ăâđơưạảãầấậẩẫằắặẳẵẹẻẽềếệểễỉĩọỏõồốộổỗờớợởỡụủũừứựửữỳỵỷỹ]/i;
 
@@ -124,6 +146,13 @@ function isLikelyVietnamese(text: string): boolean {
   return viMatches.length / Math.max(1, latinLetters + viMatches.length) > 0.08;
 }
 
+function cleanEnglishCandidate(raw: string): string {
+  return raw
+    .replace(/^[\s.,?!;:"'()\[\]{}“”‘’«»—–\-/*•]+/, '')
+    .replace(/[\s.,?!;:"'()\[\]{}“”‘’«»—–\-/*•]+$/, '')
+    .trim();
+}
+
 function classifySelectedEnglish(raw: string): SelectionClassification | null {
   const rawTrimmed = raw.trim();
   if (!rawTrimmed) return null;
@@ -132,31 +161,22 @@ function classifySelectedEnglish(raw: string): SelectionClassification | null {
   const normalized = rawTrimmed.replace(/\s+/g, ' ').trim();
   if (normalized.length < 2) return null;
 
-  // Ignore Vietnamese UI/explanation text
   if (isLikelyVietnamese(normalized)) return null;
-
-  // Must contain at least 2 English letters
   if (!/[a-zA-Z]{2,}/.test(normalized)) return null;
 
   const words = normalized.split(' ').filter(Boolean);
   const wordCount = words.length;
   if (wordCount === 0) return null;
 
-  // Sentence-ending punctuation (., ?, !) appearing in the middle of the selection
   const hasMidSentencePunct = /[.?!](?=\s*\S)/.test(normalized);
 
-  // Mode 1: Word / Short Phrase lookup (<= 4 words AND <= 40 chars AND no mid-sentence punct/newline)
   if (
     wordCount <= WORD_MODE_MAX_WORDS &&
     normalized.length <= WORD_MODE_MAX_CHARS &&
     !hasNewline &&
     !hasMidSentencePunct
   ) {
-    const trimmed = normalized
-      .replace(/^[\s.,?!;:"'()\[\]{}“”‘’«»—–\-/*•]+/, '')
-      .replace(/[\s.,?!;:"'()\[\]{}“”‘’«»—–\-/*•]+$/, '')
-      .trim();
-
+    const trimmed = cleanEnglishCandidate(normalized);
     if (
       trimmed.length >= 2 &&
       trimmed.length <= WORD_MODE_MAX_CHARS &&
@@ -174,11 +194,9 @@ function classifySelectedEnglish(raw: string): SelectionClassification | null {
       }
     }
 
-    // Ignore single non-word tokens (e.g. URLs, symbols, numbers)
     if (wordCount <= 1) return null;
   }
 
-  // Mode 2: Sentence / Paragraph Translation
   const originalCharCount = normalized.length;
   let textToTranslate = normalized;
   let truncated = false;
@@ -205,14 +223,35 @@ function isEditableOrIgnoredTarget(node: Node | null): boolean {
   if (!node) return false;
   const el = node.nodeType === Node.ELEMENT_NODE ? (node as HTMLElement) : node.parentElement;
   if (!el) return false;
-  if (
+  return Boolean(
     el.closest(
-      'input, textarea, select, [contenteditable="true"], [contenteditable=""], [data-selection-lookup="true"], [data-selection-ignore="true"], [role="dialog"]'
+      'input, textarea, select, [contenteditable="true"], [contenteditable=""], [data-selection-lookup="true"], [data-selection-ignore="true"]'
     )
-  ) {
-    return true;
+  );
+}
+
+function inferDefaultNoteTargetType(): NoteTargetType {
+  if (typeof window === 'undefined') return 'vocab';
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes('/listening') || path.includes('/videos')) return 'listening';
+  if (path.includes('/reading') || path.includes('/tests') || path.includes('/ielts') || path.includes('/grammar')) {
+    return 'reading';
   }
-  return false;
+  return 'vocab';
+}
+
+function inferPageSubtitle(): string {
+  if (typeof window === 'undefined') return 'Trích dẫn từ bài học';
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes('/tests')) return 'Trích dẫn từ Đề thi TOEIC';
+  if (path.includes('/reading')) return 'Trích dẫn từ TOEIC Reading';
+  if (path.includes('/listening')) return 'Trích dẫn từ TOEIC Listening';
+  if (path.includes('/ielts')) return 'Trích dẫn từ IELTS';
+  if (path.includes('/videos')) return 'Trích dẫn từ Video luyện tập';
+  if (path.includes('/grammar')) return 'Trích dẫn từ Ngữ pháp';
+  if (path.includes('/vocabulary')) return 'Trích dẫn từ Kho từ vựng';
+  if (path.includes('/community')) return 'Trích dẫn từ Cộng đồng';
+  return 'Trích dẫn từ bài học';
 }
 
 async function copyTextToClipboard(text: string): Promise<boolean> {
@@ -243,8 +282,15 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 export const TextSelectionLookup: React.FC = () => {
-  const { searchIndex, customWords, phrases, saveRelatedVocab, isVocabTextSaved } = useApp();
+  const { searchIndex, customWords, phrases, saveRelatedVocab, isVocabTextSaved, upsertNote } =
+    useApp();
+
+  const [pendingSelection, setPendingSelection] = useState<PendingSelection | null>(null);
   const [lookup, setLookup] = useState<LookupState | null>(null);
+  const [noteDraft, setNoteDraft] = useState<QuickNoteDraft | null>(null);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [savingWordQuick, setSavingWordQuick] = useState(false);
+
   const [aiGenerating, setAiGenerating] = useState(false);
   const [fullModalTarget, setFullModalTarget] = useState<QuickWordTarget | null>(null);
   const [copied, setCopied] = useState(false);
@@ -253,10 +299,27 @@ export const TextSelectionLookup: React.FC = () => {
     () => typeof window !== 'undefined' && window.innerWidth < 768
   );
 
+  const actionBarRef = useRef<HTMLDivElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
+  const noteModalRef = useRef<HTMLDivElement | null>(null);
   const requestIdRef = useRef(0);
   const copiedTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const isSpeakingRef = useRef(false);
+
+  // Lock background scroll whenever Quick Note modal or Mobile Lookup Bottom Sheet is open
+  useBodyScrollLock(Boolean(noteDraft) || (isMobileViewport && Boolean(lookup)));
+
+  const showToast = useCallback((message: string) => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToastMsg(message);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMsg(null);
+      toastTimerRef.current = null;
+    }, 2200);
+  }, []);
 
   const clearCopiedState = useCallback(() => {
     if (copiedTimerRef.current) {
@@ -274,17 +337,16 @@ export const TextSelectionLookup: React.FC = () => {
     }
   }, []);
 
-  // Track responsive mobile viewport (< md = 768px) for fixed Bottom Sheet vs floating Desktop popover
   useEffect(() => {
     const onResize = () => setIsMobileViewport(window.innerWidth < 768);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Cleanup timers & speech on unmount
   useEffect(() => {
     return () => {
       if (copiedTimerRef.current) window.clearTimeout(copiedTimerRef.current);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
       if (isSpeakingRef.current) stopSpeaking();
     };
   }, []);
@@ -295,6 +357,22 @@ export const TextSelectionLookup: React.FC = () => {
     stopTranslationSpeech();
     setLookup(null);
   }, [clearCopiedState, stopTranslationSpeech]);
+
+  const closeActionBar = useCallback(() => {
+    stopTranslationSpeech();
+    setPendingSelection(null);
+  }, [stopTranslationSpeech]);
+
+  const clearBrowserSelection = useCallback(() => {
+    try {
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed) {
+        sel.removeAllRanges();
+      }
+    } catch {
+      // Ignore
+    }
+  }, []);
 
   const executePassageTranslation = useCallback((text: string, reqId: number) => {
     translatePassageEnToVi(text)
@@ -313,30 +391,378 @@ export const TextSelectionLookup: React.FC = () => {
             ? err.message
             : 'Không thể dịch lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.';
         setLookup((prev) =>
-          prev && prev.mode === 'translate'
-            ? { ...prev, loading: false, error: msg }
-            : prev
+          prev && prev.mode === 'translate' ? { ...prev, loading: false, error: msg } : prev
         );
       });
   }, []);
 
-  // Close on Escape or outside pointerdown
+  // Trigger dictionary/translation ONLY when user explicitly taps "Dịch" on the Selection Action Bar
+  const triggerTranslateFromSelection = useCallback(
+    (selData: PendingSelection) => {
+      const classified = selData.englishClassification;
+      if (!classified) return;
+
+      clearCopiedState();
+      stopTranslationSpeech();
+      setPendingSelection(null);
+
+      const reqId = ++requestIdRef.current;
+      const anchorRect = selData.anchorRect;
+
+      if (classified.mode === 'translate') {
+        const cachedTranslation = getCachedPassageTranslation(classified.text);
+        if (cachedTranslation) {
+          setLookup({
+            mode: 'translate',
+            selectedRaw: classified.text,
+            wordCount: classified.wordCount,
+            truncated: classified.truncated,
+            originalCharCount: classified.originalCharCount,
+            anchorRect,
+            loading: false,
+            translatedVi: cachedTranslation,
+            error: null,
+            fromCache: true,
+          });
+          return;
+        }
+
+        setLookup({
+          mode: 'translate',
+          selectedRaw: classified.text,
+          wordCount: classified.wordCount,
+          truncated: classified.truncated,
+          originalCharCount: classified.originalCharCount,
+          anchorRect,
+          loading: true,
+          translatedVi: '',
+          error: null,
+          fromCache: false,
+        });
+        executePassageTranslation(classified.text, reqId);
+        return;
+      }
+
+      // Word / Short Phrase lookup (4-tier pipeline)
+      const cleaned = classified.text;
+      const blockText = selData.contextSentenceText;
+
+      const directPhrase = cleaned.includes(' ')
+        ? findExactPhraseEntry(cleaned, phrases)
+        : null;
+      if (directPhrase) {
+        setLookup({
+          mode: 'word',
+          selectedRaw: cleaned,
+          anchorRect,
+          source: 'phrase',
+          loading: false,
+          phraseEntry: directPhrase,
+          contextPhrase: null,
+          contextSentenceText: blockText,
+          matchedEntry: null,
+          fullWord: null,
+          relationDetail: null,
+          onlineData: null,
+          aiExample: null,
+        });
+        return;
+      }
+
+      const contextPhrase =
+        !cleaned.includes(' ') && blockText
+          ? findContainingPhrase(blockText, cleaned, undefined, phrases)
+          : null;
+
+      const candidates = buildLemmaCandidates(cleaned);
+      const standardRows = searchIndex.filter((r) => !CUSTOM_DECK_IDS.has(r.deckId));
+      let matchedEntry: SearchIndexEntry | null = null;
+      for (const cand of candidates) {
+        const hit = standardRows.find((r) => r.word.toLowerCase() === cand);
+        if (hit) {
+          matchedEntry = hit;
+          break;
+        }
+      }
+
+      const needsHydration = (fw: VocabWord | null): boolean => {
+        if (!fw) return true;
+        const hasIpa = Boolean(fw.ipaUS && fw.ipaUS.trim() && fw.ipaUS.trim() !== '/.../');
+        const hasDef = Boolean(fw.definitionEn && fw.definitionEn.trim());
+        const hasEx = Boolean(fw.examples?.[0]?.en?.trim());
+        return !hasIpa || !hasDef || !hasEx;
+      };
+
+      if (matchedEntry) {
+        const cachedOnline = getCachedOnlineDictDetails(
+          matchedEntry.word,
+          matchedEntry.partOfSpeech
+        );
+        setLookup({
+          mode: 'word',
+          selectedRaw: cleaned,
+          anchorRect,
+          source: 'internal',
+          loading: true,
+          phraseEntry: null,
+          contextPhrase,
+          contextSentenceText: blockText,
+          matchedEntry,
+          fullWord: null,
+          relationDetail: null,
+          onlineData: cachedOnline,
+          aiExample: null,
+        });
+
+        loadFullWord(matchedEntry.deckId, matchedEntry.id)
+          .then(async (fw) => {
+            if (requestIdRef.current !== reqId) return;
+            if (needsHydration(fw)) {
+              const online = await fetchOnlineDictDetails(
+                matchedEntry!.word,
+                matchedEntry!.partOfSpeech
+              );
+              if (requestIdRef.current !== reqId) return;
+              setLookup((prev) =>
+                prev && prev.mode === 'word'
+                  ? { ...prev, fullWord: fw, onlineData: online, loading: false }
+                  : prev
+              );
+            } else {
+              setLookup((prev) =>
+                prev && prev.mode === 'word' ? { ...prev, fullWord: fw, loading: false } : prev
+              );
+            }
+          })
+          .catch(() => {
+            if (requestIdRef.current !== reqId) return;
+            setLookup((prev) =>
+              prev && prev.mode === 'word' ? { ...prev, loading: false } : prev
+            );
+          });
+        return;
+      }
+
+      const customMatch =
+        customWords.find((w) => candidates.includes(w.word.toLowerCase())) || null;
+
+      let cachedRel: RelationDetailEntry | null = null;
+      for (const cand of candidates) {
+        const hit = getCachedRelationDetail(cand);
+        if (hit) {
+          cachedRel = hit;
+          break;
+        }
+      }
+
+      if (cachedRel) {
+        setLookup({
+          mode: 'word',
+          selectedRaw: cleaned,
+          anchorRect,
+          source: 'relation',
+          loading: false,
+          phraseEntry: null,
+          contextPhrase,
+          contextSentenceText: blockText,
+          matchedEntry: null,
+          fullWord: customMatch,
+          relationDetail: cachedRel,
+          onlineData: null,
+          aiExample: null,
+        });
+        return;
+      }
+
+      const cachedOnline = getCachedOnlineDictDetails(cleaned);
+      setLookup({
+        mode: 'word',
+        selectedRaw: cleaned,
+        anchorRect,
+        source: 'online',
+        loading: true,
+        phraseEntry: null,
+        contextPhrase,
+        contextSentenceText: blockText,
+        matchedEntry: null,
+        fullWord: customMatch,
+        relationDetail: null,
+        onlineData: cachedOnline,
+        aiExample: null,
+      });
+
+      (async () => {
+        for (const cand of candidates) {
+          const relHit = await lookupRelationDetail(cand);
+          if (requestIdRef.current !== reqId) return;
+          if (relHit) {
+            setLookup((prev) =>
+              prev && prev.mode === 'word'
+                ? { ...prev, source: 'relation', relationDetail: relHit, loading: false }
+                : prev
+            );
+            return;
+          }
+        }
+
+        if (cachedOnline) {
+          setLookup((prev) =>
+            prev && prev.mode === 'word'
+              ? { ...prev, onlineData: cachedOnline, loading: false }
+              : prev
+          );
+          return;
+        }
+        const data = await fetchOnlineDictDetails(cleaned, customMatch?.pos);
+        if (requestIdRef.current !== reqId) return;
+        setLookup((prev) =>
+          prev && prev.mode === 'word' ? { ...prev, onlineData: data, loading: false } : prev
+        );
+      })();
+    },
+    [
+      searchIndex,
+      customWords,
+      phrases,
+      clearCopiedState,
+      stopTranslationSpeech,
+      executePassageTranslation,
+    ]
+  );
+
+  // Quick Save Word directly from Selection Action Bar (for 1-3 English words)
+  const handleQuickSaveWord = useCallback(
+    async (selData: PendingSelection) => {
+      const candidate = selData.saveWordCandidate;
+      if (!candidate || savingWordQuick) return;
+      if (isVocabTextSaved(candidate)) {
+        showToast(`"${candidate}" đã có trong Từ vựng của tôi`);
+        return;
+      }
+
+      setSavingWordQuick(true);
+      try {
+        const directPhrase = candidate.includes(' ')
+          ? findExactPhraseEntry(candidate, phrases)
+          : null;
+        if (directPhrase) {
+          saveRelatedVocab({
+            word: directPhrase.phrase,
+            pos: 'phrase',
+            meaning:
+              directPhrase.meanings
+                .map((m) => m.meaningVi)
+                .slice(0, 2)
+                .join('; ') || directPhrase.phrase,
+            examples: directPhrase.meanings[0]?.exampleEn
+              ? [
+                  {
+                    en: directPhrase.meanings[0].exampleEn,
+                    vi: directPhrase.meanings[0].exampleVi || '',
+                  },
+                ]
+              : [],
+          });
+          showToast(`Đã lưu "${directPhrase.phrase}" vào Từ vựng của tôi`);
+          setPendingSelection(null);
+          clearBrowserSelection();
+          return;
+        }
+
+        const candidates = buildLemmaCandidates(candidate);
+        const standardRows = searchIndex.filter((r) => !CUSTOM_DECK_IDS.has(r.deckId));
+        let hit: SearchIndexEntry | null = null;
+        for (const cand of candidates) {
+          const found = standardRows.find((r) => r.word.toLowerCase() === cand);
+          if (found) {
+            hit = found;
+            break;
+          }
+        }
+
+        if (hit) {
+          const fw = await loadFullWord(hit.deckId, hit.id).catch(() => null);
+          saveRelatedVocab({
+            id: fw?.id || hit.id,
+            deckId: fw?.deckId || hit.deckId,
+            word: fw?.word || hit.word,
+            pos: fw?.pos || hit.partOfSpeech,
+            ipaUS: fw?.ipaUS || hit.ipaUS,
+            ipaUK: fw?.ipaUK || fw?.ipaUS || hit.ipaUS,
+            meaning: fw?.meaning || hit.meaningVi || hit.word,
+            definitionEn: fw?.definitionEn,
+            definitionVi: fw?.definitionVi,
+            examples: fw?.examples?.slice(0, 2),
+          });
+          showToast(`Đã lưu "${fw?.word || hit.word}" vào Từ vựng của tôi`);
+          setPendingSelection(null);
+          clearBrowserSelection();
+          return;
+        }
+
+        const online =
+          getCachedOnlineDictDetails(candidate) ||
+          (await fetchOnlineDictDetails(candidate).catch(() => null));
+        saveRelatedVocab({
+          word: online?.word || candidate,
+          pos: online?.pos || (candidate.includes(' ') ? 'phrase' : 'n'),
+          ipaUS: online?.ipaUS || '',
+          ipaUK: online?.ipaUK || online?.ipaUS || '',
+          meaning: online?.meaningVi || candidate,
+          definitionEn: online?.definitionEn,
+          definitionVi: online?.definitionVi,
+          examples: selData.contextSentenceText
+            ? [{ en: selData.contextSentenceText.slice(0, 180), vi: online?.meaningVi || '' }]
+            : online?.exampleEn
+            ? [{ en: online.exampleEn, vi: online.exampleVi || '' }]
+            : [],
+        });
+        showToast(`Đã lưu "${online?.word || candidate}" vào Từ vựng của tôi`);
+        setPendingSelection(null);
+        clearBrowserSelection();
+      } finally {
+        setSavingWordQuick(false);
+      }
+    },
+    [
+      savingWordQuick,
+      isVocabTextSaved,
+      phrases,
+      searchIndex,
+      saveRelatedVocab,
+      showToast,
+      clearBrowserSelection,
+    ]
+  );
+
+  // Close overlays on Escape or outside pointerdown
   useEffect(() => {
-    if (!lookup) return;
+    if (!pendingSelection && !lookup && !noteDraft) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        closeLookup();
+        if (noteDraft) {
+          setNoteDraft(null);
+        } else if (lookup) {
+          closeLookup();
+        } else if (pendingSelection) {
+          closeActionBar();
+        }
       }
     };
 
     const onPointerDown = (e: MouseEvent | TouchEvent) => {
       const target = e.target as Node | null;
-      if (popoverRef.current && target && popoverRef.current.contains(target)) {
+      if (
+        (actionBarRef.current && target && actionBarRef.current.contains(target)) ||
+        (popoverRef.current && target && popoverRef.current.contains(target)) ||
+        (noteModalRef.current && target && noteModalRef.current.contains(target))
+      ) {
         return;
       }
-      closeLookup();
+      if (lookup) closeLookup();
+      if (pendingSelection) closeActionBar();
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -347,284 +773,136 @@ export const TextSelectionLookup: React.FC = () => {
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('touchstart', onPointerDown);
     };
-  }, [lookup, closeLookup]);
+  }, [pendingSelection, lookup, noteDraft, closeLookup, closeActionBar]);
 
-  // Listen globally to mouseup / touchend to detect highlighted English text (Word/Phrase OR Sentence/Paragraph)
+  // Listen to selectionchange (debounced ~200ms) + mouseup + touchend to show ONLY the Selection Action Bar
   useEffect(() => {
     let settleTimer: number | null = null;
 
-    const inspectSelection = (ev: MouseEvent | TouchEvent) => {
-      const evTarget = ev.target as Node | null;
-      if (isEditableOrIgnoredTarget(evTarget)) return;
+    const readCurrentSelection = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+        setPendingSelection(null);
+        return;
+      }
 
-      if (settleTimer) window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        const sel = window.getSelection();
-        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
-        if (isEditableOrIgnoredTarget(sel.anchorNode) || isEditableOrIgnoredTarget(sel.focusNode)) {
-          return;
-        }
+      if (isEditableOrIgnoredTarget(sel.anchorNode) || isEditableOrIgnoredTarget(sel.focusNode)) {
+        return;
+      }
 
-        const classified = classifySelectedEnglish(sel.toString());
-        if (!classified) return;
+      const rawText = sel.toString();
+      const normalizedText = rawText.replace(/\s+/g, ' ').trim();
+      if (normalizedText.length < 2) {
+        setPendingSelection(null);
+        return;
+      }
 
-        const range = sel.getRangeAt(0);
-        const rect = range.getBoundingClientRect();
-        if (rect.width === 0 && rect.height === 0) return;
+      const range = sel.getRangeAt(0);
+      const rect = range.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
 
-        clearCopiedState();
-        stopTranslationSpeech();
+      const containerEl =
+        range.startContainer.nodeType === Node.ELEMENT_NODE
+          ? (range.startContainer as HTMLElement)
+          : range.startContainer.parentElement;
+      const contextSentenceText = (
+        containerEl?.closest('p, li, blockquote, h1, h2, h3, h4, td, div')?.textContent || ''
+      )
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 260);
 
-        const reqId = ++requestIdRef.current;
-        const anchorRect: AnchorRect = {
+      const englishClassification = classifySelectedEnglish(rawText);
+      const isEnglish = Boolean(englishClassification);
+      const cleanCandidate = cleanEnglishCandidate(normalizedText);
+      const candidateWords = cleanCandidate.split(' ').filter(Boolean);
+      const canSaveWord =
+        isEnglish &&
+        englishClassification?.mode === 'word' &&
+        candidateWords.length >= 1 &&
+        candidateWords.length <= QUICK_SAVE_MAX_WORDS &&
+        cleanCandidate.length >= 2 &&
+        cleanCandidate.length <= WORD_MODE_MAX_CHARS;
+
+      setPendingSelection({
+        rawText: rawText.trim(),
+        normalizedText,
+        anchorRect: {
           top: rect.top,
           bottom: rect.bottom,
           left: rect.left,
           right: rect.right,
           width: rect.width,
-        };
-
-        // ============================================================
-        // MODE 2: SENTENCE / PARAGRAPH TRANSLATION (skip internal dict)
-        // ============================================================
-        if (classified.mode === 'translate') {
-          const cachedTranslation = getCachedPassageTranslation(classified.text);
-          if (cachedTranslation) {
-            setLookup({
-              mode: 'translate',
-              selectedRaw: classified.text,
-              wordCount: classified.wordCount,
-              truncated: classified.truncated,
-              originalCharCount: classified.originalCharCount,
-              anchorRect,
-              loading: false,
-              translatedVi: cachedTranslation,
-              error: null,
-              fromCache: true,
-            });
-            return;
-          }
-
-          setLookup({
-            mode: 'translate',
-            selectedRaw: classified.text,
-            wordCount: classified.wordCount,
-            truncated: classified.truncated,
-            originalCharCount: classified.originalCharCount,
-            anchorRect,
-            loading: true,
-            translatedVi: '',
-            error: null,
-            fromCache: false,
-          });
-          executePassageTranslation(classified.text, reqId);
-          return;
-        }
-
-        // ============================================================
-        // MODE 1: WORD / PHRASE LOOKUP (existing 4-tier pipeline)
-        // ============================================================
-        const cleaned = classified.text;
-
-        // Extract surrounding sentence/line text for contextual phrase detection
-        const containerEl =
-          range.startContainer.nodeType === Node.ELEMENT_NODE
-            ? (range.startContainer as HTMLElement)
-            : range.startContainer.parentElement;
-        const blockText = (
-          containerEl?.closest('p, li, blockquote, h1, h2, h3, h4, td, div')?.textContent || ''
-        )
-          .replace(/\s+/g, ' ')
-          .trim()
-          .slice(0, 260);
-
-        // TIER 0: Direct Phrase match (e.g. user highlighted "splash out" or "try something on")
-        const directPhrase = cleaned.includes(' ')
-          ? findExactPhraseEntry(cleaned, phrases)
-          : null;
-        if (directPhrase) {
-          setLookup({
-            mode: 'word',
-            selectedRaw: cleaned,
-            anchorRect,
-            source: 'phrase',
-            loading: false,
-            phraseEntry: directPhrase,
-            contextPhrase: null,
-            contextSentenceText: blockText,
-            matchedEntry: null,
-            fullWord: null,
-            relationDetail: null,
-            onlineData: null,
-            aiExample: null,
-          });
-          return;
-        }
-
-        // Check if highlighted single word belongs to a phrase in its surrounding sentence
-        const contextPhrase =
-          !cleaned.includes(' ') && blockText
-            ? findContainingPhrase(blockText, cleaned, undefined, phrases)
-            : null;
-
-        // TIER 1: Instant internal 16-deck bank lookup + basic lemmatization
-        const candidates = buildLemmaCandidates(cleaned);
-        const standardRows = searchIndex.filter((r) => !CUSTOM_DECK_IDS.has(r.deckId));
-        let matchedEntry: SearchIndexEntry | null = null;
-        for (const cand of candidates) {
-          const hit = standardRows.find((r) => r.word.toLowerCase() === cand);
-          if (hit) {
-            matchedEntry = hit;
-            break;
-          }
-        }
-
-        const needsHydration = (fw: VocabWord | null): boolean => {
-          if (!fw) return true;
-          const hasIpa = Boolean(fw.ipaUS && fw.ipaUS.trim() && fw.ipaUS.trim() !== '/.../');
-          const hasDef = Boolean(fw.definitionEn && fw.definitionEn.trim());
-          const hasEx = Boolean(fw.examples?.[0]?.en?.trim());
-          return !hasIpa || !hasDef || !hasEx;
-        };
-
-        if (matchedEntry) {
-          const cachedOnline = getCachedOnlineDictDetails(matchedEntry.word, matchedEntry.partOfSpeech);
-          setLookup({
-            mode: 'word',
-            selectedRaw: cleaned,
-            anchorRect,
-            source: 'internal',
-            loading: true,
-            phraseEntry: null,
-            contextPhrase,
-            contextSentenceText: blockText,
-            matchedEntry,
-            fullWord: null,
-            relationDetail: null,
-            onlineData: cachedOnline,
-            aiExample: null,
-          });
-
-          loadFullWord(matchedEntry.deckId, matchedEntry.id)
-            .then(async (fw) => {
-              if (requestIdRef.current !== reqId) return;
-              if (needsHydration(fw)) {
-                const online = await fetchOnlineDictDetails(matchedEntry!.word, matchedEntry!.partOfSpeech);
-                if (requestIdRef.current !== reqId) return;
-                setLookup((prev) =>
-                  prev && prev.mode === 'word'
-                    ? { ...prev, fullWord: fw, onlineData: online, loading: false }
-                    : prev
-                );
-              } else {
-                setLookup((prev) =>
-                  prev && prev.mode === 'word' ? { ...prev, fullWord: fw, loading: false } : prev
-                );
-              }
-            })
-            .catch(() => {
-              if (requestIdRef.current !== reqId) return;
-              setLookup((prev) =>
-                prev && prev.mode === 'word' ? { ...prev, loading: false } : prev
-              );
-            });
-          return;
-        }
-
-        // TIER 2: Lazy-loaded relation-details.json -> TIER 3: Online fallback
-        const customMatch =
-          customWords.find((w) => candidates.includes(w.word.toLowerCase())) || null;
-
-        let cachedRel: RelationDetailEntry | null = null;
-        for (const cand of candidates) {
-          const hit = getCachedRelationDetail(cand);
-          if (hit) {
-            cachedRel = hit;
-            break;
-          }
-        }
-
-        if (cachedRel) {
-          setLookup({
-            mode: 'word',
-            selectedRaw: cleaned,
-            anchorRect,
-            source: 'relation',
-            loading: false,
-            phraseEntry: null,
-            contextPhrase,
-            contextSentenceText: blockText,
-            matchedEntry: null,
-            fullWord: customMatch,
-            relationDetail: cachedRel,
-            onlineData: null,
-            aiExample: null,
-          });
-          return;
-        }
-
-        const cachedOnline = getCachedOnlineDictDetails(cleaned);
-        setLookup({
-          mode: 'word',
-          selectedRaw: cleaned,
-          anchorRect,
-          source: 'online',
-          loading: true,
-          phraseEntry: null,
-          contextPhrase,
-          contextSentenceText: blockText,
-          matchedEntry: null,
-          fullWord: customMatch,
-          relationDetail: null,
-          onlineData: cachedOnline,
-          aiExample: null,
-        });
-
-        (async () => {
-          // Try Layer 2 relation-details.json first
-          for (const cand of candidates) {
-            const relHit = await lookupRelationDetail(cand);
-            if (requestIdRef.current !== reqId) return;
-            if (relHit) {
-              setLookup((prev) =>
-                prev && prev.mode === 'word'
-                  ? { ...prev, source: 'relation', relationDetail: relHit, loading: false }
-                  : prev
-              );
-              return;
-            }
-          }
-
-          // Layer 3: Online dictionaryapi.dev + Vietnamese translation
-          if (cachedOnline) {
-            setLookup((prev) =>
-              prev && prev.mode === 'word'
-                ? { ...prev, onlineData: cachedOnline, loading: false }
-                : prev
-            );
-            return;
-          }
-          const data = await fetchOnlineDictDetails(cleaned, customMatch?.pos);
-          if (requestIdRef.current !== reqId) return;
-          setLookup((prev) =>
-            prev && prev.mode === 'word' ? { ...prev, onlineData: data, loading: false } : prev
-          );
-        })();
-      }, 110);
+        },
+        contextSentenceText,
+        isEnglish,
+        englishClassification,
+        canSaveWord,
+        saveWordCandidate: canSaveWord ? cleanCandidate : '',
+      });
     };
 
-    document.addEventListener('mouseup', inspectSelection);
-    document.addEventListener('touchend', inspectSelection, { passive: true });
+    const scheduleInspect = (delayMs: number, eventTarget?: Node | null) => {
+      if (eventTarget && isEditableOrIgnoredTarget(eventTarget)) return;
+      if (settleTimer) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(readCurrentSelection, delayMs);
+    };
+
+    const onSelectionChange = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        if (settleTimer) window.clearTimeout(settleTimer);
+        setPendingSelection(null);
+        return;
+      }
+      scheduleInspect(200);
+    };
+
+    const onMouseUp = (ev: MouseEvent) => {
+      scheduleInspect(80, ev.target as Node | null);
+    };
+
+    const onTouchEnd = (ev: TouchEvent) => {
+      scheduleInspect(210, ev.target as Node | null);
+    };
+
+    document.addEventListener('selectionchange', onSelectionChange);
+    document.addEventListener('mouseup', onMouseUp);
+    document.addEventListener('touchend', onTouchEnd, { passive: true });
     return () => {
       if (settleTimer) window.clearTimeout(settleTimer);
-      document.removeEventListener('mouseup', inspectSelection);
-      document.removeEventListener('touchend', inspectSelection);
+      document.removeEventListener('selectionchange', onSelectionChange);
+      document.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('touchend', onTouchEnd);
     };
-  }, [searchIndex, customWords, phrases, clearCopiedState, stopTranslationSpeech, executePassageTranslation]);
+  }, []);
 
-  if (!lookup && !fullModalTarget) return null;
+  // Compute Desktop floating action bar position (above selection, flips below if near top)
+  const computeDesktopActionBarStyle = (sel: PendingSelection): React.CSSProperties => {
+    const MARGIN = 14;
+    const GAP = 10;
+    const BAR_H = 44;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const estW = Math.min(440, vw - MARGIN * 2);
 
-  // Compute viewport-clamped Desktop popover position (smart flip above/below or vertical center, always >= 16px from edges)
+    const centerX = sel.anchorRect.left + sel.anchorRect.width / 2;
+    const left = Math.max(MARGIN, Math.min(vw - estW - MARGIN, centerX - estW / 2));
+
+    const canPlaceAbove = sel.anchorRect.top - BAR_H - GAP >= MARGIN;
+    const top = canPlaceAbove
+      ? sel.anchorRect.top - BAR_H - GAP
+      : Math.min(vh - BAR_H - MARGIN, sel.anchorRect.bottom + GAP);
+
+    return {
+      position: 'fixed',
+      left: `${Math.round(left)}px`,
+      top: `${Math.max(MARGIN, Math.round(top))}px`,
+      maxWidth: `calc(100vw - ${MARGIN * 2}px)`,
+    };
+  };
+
+  // Compute viewport-clamped Desktop popover position
   const computeDesktopStyle = (): React.CSSProperties => {
     if (!lookup) return {};
     const isTranslateMode = lookup.mode === 'translate';
@@ -639,7 +917,10 @@ export const TextSelectionLookup: React.FC = () => {
     const ESTIMATED_H = Math.min(isTranslateMode ? 360 : 340, MAX_ALLOWED_H);
 
     const centerX = lookup.anchorRect.left + lookup.anchorRect.width / 2;
-    const clampedLeft = Math.max(MARGIN, Math.min(vw - POPOVER_W - MARGIN, centerX - POPOVER_W / 2));
+    const clampedLeft = Math.max(
+      MARGIN,
+      Math.min(vw - POPOVER_W - MARGIN, centerX - POPOVER_W / 2)
+    );
 
     const spaceBelow = vh - lookup.anchorRect.bottom - GAP - MARGIN;
     const spaceAbove = lookup.anchorRect.top - GAP - MARGIN;
@@ -668,7 +949,6 @@ export const TextSelectionLookup: React.FC = () => {
       };
     }
 
-    // Fallback: vertically center within viewport with guaranteed 16px top/bottom margin
     const centeredTop = Math.max(MARGIN, Math.round((vh - MAX_ALLOWED_H) / 2));
     return {
       position: 'fixed',
@@ -677,6 +957,320 @@ export const TextSelectionLookup: React.FC = () => {
       width: `${POPOVER_W}px`,
       maxHeight: `${MAX_ALLOWED_H}px`,
     };
+  };
+
+  // =========================================================================
+  // RENDER: SELECTION ACTION BAR (Mobile bottom dock / Desktop floating pill)
+  // =========================================================================
+  const renderActionBar = (sel: PendingSelection) => {
+    const wordAlreadySaved = sel.canSaveWord ? isVocabTextSaved(sel.saveWordCandidate) : false;
+
+    const handleCopySelected = async () => {
+      const ok = await copyTextToClipboard(sel.normalizedText);
+      if (ok) {
+        showToast('Đã sao chép văn bản');
+      }
+      setPendingSelection(null);
+      clearBrowserSelection();
+    };
+
+    const handleOpenQuickNote = () => {
+      const previewTitle =
+        sel.normalizedText.length > 52
+          ? `${sel.normalizedText.slice(0, 52).trim()}...`
+          : sel.normalizedText;
+      setNoteDraft({
+        selectedText: sel.normalizedText,
+        title: previewTitle,
+        subtitle: inferPageSubtitle(),
+        targetType: inferDefaultNoteTargetType(),
+        content: sel.normalizedText,
+      });
+      setPendingSelection(null);
+      clearBrowserSelection();
+    };
+
+    const handleSpeakSelected = () => {
+      if (isSpeakingRef.current) {
+        stopTranslationSpeech();
+        return;
+      }
+      const textToSpeak = sel.englishClassification?.text || sel.normalizedText;
+      if (sel.englishClassification?.mode === 'word' && !textToSpeak.includes(' ')) {
+        playWordAudio(textToSpeak, { accent: 'en-US' });
+        return;
+      }
+      isSpeakingRef.current = true;
+      setIsSpeaking(true);
+      speakText(textToSpeak, {
+        accent: 'en-US',
+        rate: 0.96,
+        onStart: () => {
+          isSpeakingRef.current = true;
+          setIsSpeaking(true);
+        },
+        onEnd: () => {
+          isSpeakingRef.current = false;
+          setIsSpeaking(false);
+        },
+        onError: () => {
+          isSpeakingRef.current = false;
+          setIsSpeaking(false);
+        },
+      });
+    };
+
+    const barBtnBase =
+      'inline-flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-lg px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap';
+
+    return (
+      <div
+        ref={actionBarRef}
+        data-selection-lookup="true"
+        data-selection-action-bar="true"
+        role="toolbar"
+        aria-label="Hành động với văn bản vừa chọn"
+        style={isMobileViewport ? undefined : computeDesktopActionBarStyle(sel)}
+        onMouseDown={(e) => e.preventDefault()}
+        className={
+          isMobileViewport
+            ? 'fixed inset-x-3 bottom-3 z-[85] pb-safe flex items-center justify-center pointer-events-none'
+            : 'z-[85] pointer-events-auto'
+        }
+      >
+        <div
+          className={`pointer-events-auto flex items-center gap-1 overflow-x-auto no-scrollbar rounded-xl border border-zinc-200 dark:border-zinc-700/90 bg-white/95 dark:bg-[#141923]/95 backdrop-blur-md p-1.5 shadow-xl ${
+            isMobileViewport ? 'max-w-full' : ''
+          }`}
+        >
+          {sel.isEnglish && (
+            <button
+              type="button"
+              data-selection-action="translate"
+              onClick={() => triggerTranslateFromSelection(sel)}
+              className={`${barBtnBase} bg-blue-600 hover:bg-blue-700 text-white dark:text-white`}
+            >
+              <Languages className="h-3.5 w-3.5 stroke-[1.75]" />
+              <span>Dịch</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            data-selection-action="copy"
+            onClick={handleCopySelected}
+            className={`${barBtnBase} text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800`}
+          >
+            <Copy className="h-3.5 w-3.5 stroke-[1.75]" />
+            <span>Sao chép</span>
+          </button>
+
+          <button
+            type="button"
+            data-selection-action="note"
+            onClick={handleOpenQuickNote}
+            className={`${barBtnBase} text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800`}
+          >
+            <NotebookPen className="h-3.5 w-3.5 stroke-[1.75]" />
+            <span>Ghi chú</span>
+          </button>
+
+          {sel.canSaveWord && (
+            <button
+              type="button"
+              data-selection-action="save-word"
+              disabled={savingWordQuick}
+              onClick={() => handleQuickSaveWord(sel)}
+              className={`${barBtnBase} ${
+                wordAlreadySaved
+                  ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/35'
+                  : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+              }`}
+            >
+              {savingWordQuick ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : wordAlreadySaved ? (
+                <BookmarkCheck className="h-3.5 w-3.5 stroke-[1.75]" />
+              ) : (
+                <BookmarkPlus className="h-3.5 w-3.5 stroke-[1.75]" />
+              )}
+              <span>{wordAlreadySaved ? 'Đã lưu' : 'Lưu từ'}</span>
+            </button>
+          )}
+
+          {sel.isEnglish && (
+            <button
+              type="button"
+              data-selection-action="speak"
+              onClick={handleSpeakSelected}
+              className={`${barBtnBase} ${
+                isSpeaking
+                  ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                  : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+              }`}
+              title={isSpeaking ? 'Dừng đọc' : 'Nghe phát âm'}
+            >
+              {isSpeaking ? (
+                <Square className="h-3 w-3 fill-current" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5 stroke-[1.75]" />
+              )}
+              <span>{isSpeaking ? 'Dừng' : 'Nghe'}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              closeActionBar();
+              clearBrowserSelection();
+            }}
+            aria-label="Đóng thanh công cụ chọn văn bản"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-700 dark:hover:text-zinc-200 transition"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  // =========================================================================
+  // RENDER: QUICK NOTE MODAL (Save selection to "Ghi chú của tôi")
+  // =========================================================================
+  const renderQuickNoteModal = (draft: QuickNoteDraft) => {
+    const handleSaveNote = (e: React.FormEvent) => {
+      e.preventDefault();
+      const trimmed = draft.content.trim();
+      if (!trimmed) return;
+      upsertNote({
+        targetType: draft.targetType,
+        targetId: `selection-${Date.now()}`,
+        title: draft.title.trim() || 'Ghi chú nhanh',
+        subtitle: draft.subtitle,
+        content: trimmed,
+      });
+      setNoteDraft(null);
+      showToast('Đã lưu vào Ghi chú của tôi');
+    };
+
+    return (
+      <div
+        data-selection-lookup="true"
+        data-selection-note-backdrop="true"
+        onClick={() => setNoteDraft(null)}
+        className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-zinc-950/55 backdrop-blur-[2px] p-0 sm:p-4 overscroll-none"
+      >
+        <div
+          ref={noteModalRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Thêm ghi chú nhanh"
+          data-selection-note-modal="true"
+          onClick={(e) => e.stopPropagation()}
+          className="w-full sm:max-w-lg max-h-[86dvh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141923] shadow-2xl overflow-hidden"
+        >
+          <div className="shrink-0 flex items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 px-5 py-3.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <NotebookPen className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                Lưu vào Ghi chú của tôi
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setNoteDraft(null)}
+              aria-label="Đóng khung ghi chú"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <form onSubmit={handleSaveNote} className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 space-y-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                Danh mục ghi chú
+              </label>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    { id: 'vocab', label: 'Từ vựng' },
+                    { id: 'reading', label: 'Reading' },
+                    { id: 'listening', label: 'Listening' },
+                  ] as const
+                ).map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setNoteDraft((d) => (d ? { ...d, targetType: cat.id } : d))}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      draft.targetType === cat.id
+                        ? 'bg-blue-600 text-white dark:text-white'
+                        : 'border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="quick-note-title"
+                className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400"
+              >
+                Tiêu đề ngắn
+              </label>
+              <input
+                id="quick-note-title"
+                type="text"
+                value={draft.title}
+                onChange={(e) => setNoteDraft((d) => (d ? { ...d, title: e.target.value } : d))}
+                placeholder="Nhập tiêu đề ghi chú..."
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117] px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="quick-note-content"
+                className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400"
+              >
+                Nội dung ghi chú
+              </label>
+              <textarea
+                id="quick-note-content"
+                rows={4}
+                value={draft.content}
+                onChange={(e) => setNoteDraft((d) => (d ? { ...d, content: e.target.value } : d))}
+                placeholder="Bổ sung nghĩa, công thức hoặc cách dùng..."
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117] px-3 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 leading-relaxed focus:border-blue-600 focus:outline-none resize-none"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <button
+                type="button"
+                onClick={() => setNoteDraft(null)}
+                className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={!draft.content.trim()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-40 px-4 py-2 text-xs font-semibold text-white dark:text-white transition"
+              >
+                <Check className="h-3.5 w-3.5" />
+                <span>Lưu ghi chú</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
   };
 
   // =========================================================================
@@ -729,32 +1323,31 @@ export const TextSelectionLookup: React.FC = () => {
       executePassageTranslation(tLookup.selectedRaw, reqId);
     };
 
-    return (
+    const content = (
       <div
         ref={popoverRef}
         data-selection-lookup="true"
+        data-selection-lookup-popup="true"
         style={isMobileViewport ? undefined : computeDesktopStyle()}
         className={
           isMobileViewport
-            ? 'fixed inset-x-2 bottom-2 z-[65] max-h-[80dvh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C31] shadow-2xl overflow-hidden animate-fade-up pb-safe'
-            : 'z-[65] w-[380px] sm:w-[440px] max-w-[92vw] max-h-[min(480px,calc(100dvh-32px))] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/90 bg-white dark:bg-[#131C31] shadow-2xl overflow-hidden animate-fade-up'
+            ? 'fixed inset-x-2 bottom-2 z-[86] max-h-[80dvh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141923] shadow-2xl overflow-hidden animate-fade-up pb-safe'
+            : 'z-[86] w-[380px] sm:w-[440px] max-w-[92vw] max-h-[min(480px,calc(100dvh-32px))] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141923] shadow-2xl overflow-hidden animate-fade-up'
         }
       >
-        {/* Mobile Bottom Sheet Drag Handle */}
         {isMobileViewport && (
-          <div className="shrink-0 flex justify-center pt-2 pb-1 bg-slate-50/90 dark:bg-[#0F172A]/90">
-            <div className="h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600" />
+          <div className="shrink-0 flex justify-center pt-2 pb-1 bg-zinc-50 dark:bg-[#0F141D]">
+            <div className="h-1 w-10 rounded-full bg-zinc-300 dark:bg-zinc-600" />
           </div>
         )}
 
-        {/* Header */}
-        <div className="shrink-0 flex items-center justify-between gap-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0F172A]/90 px-4 py-2.5">
+        <div className="shrink-0 flex items-center justify-between gap-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#0F141D] px-4 py-2.5">
           <div className="flex items-center gap-2 min-w-0 flex-wrap">
-            <span className="inline-flex items-center gap-1 rounded-md border border-violet-300 dark:border-violet-400/40 bg-violet-50 dark:bg-violet-500/20 px-2 py-0.5 text-[11px] font-extrabold text-violet-700 dark:text-violet-200">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 text-[11px] font-bold text-blue-700 dark:text-blue-300">
               <Languages className="h-3 w-3" />
-              Dịch thuật nhanh
+              Dịch ngữ cảnh
             </span>
-            <span className="rounded-md bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+            <span className="rounded-md bg-zinc-200/70 dark:bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-zinc-600 dark:text-zinc-300">
               {tLookup.wordCount} từ
             </span>
           </div>
@@ -763,29 +1356,26 @@ export const TextSelectionLookup: React.FC = () => {
             type="button"
             onClick={closeLookup}
             aria-label="Đóng dịch thuật nhanh"
-            className="flex h-8 w-8 md:h-7 md:w-7 shrink-0 items-center justify-center rounded-xl md:rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white transition"
+            className="flex h-8 w-8 md:h-7 md:w-7 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition"
           >
             <X className="h-4 w-4 md:h-3.5 md:w-3.5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-2.5">
-          {/* English Original Block */}
-          <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 px-3 py-2 space-y-1">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-2.5">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0D1117] px-3 py-2 space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Bản gốc (EN)
               </span>
               <button
                 type="button"
                 onClick={handleToggleSpeak}
-                className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold transition active:scale-95 ${
+                className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-semibold transition active:scale-95 ${
                   isSpeaking
-                    ? 'bg-cyan-600 text-white'
-                    : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300'
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400'
                 }`}
-                title={isSpeaking ? 'Dừng đọc tiếng Anh' : 'Nghe đọc đoạn tiếng Anh'}
               >
                 {isSpeaking ? (
                   <Square className="h-2.5 w-2.5 fill-current" />
@@ -796,7 +1386,7 @@ export const TextSelectionLookup: React.FC = () => {
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-h-24 overflow-y-auto pr-1 whitespace-pre-wrap break-words">
+            <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed max-h-24 overflow-y-auto pr-1 whitespace-pre-wrap break-words">
               {tLookup.selectedRaw}
             </p>
 
@@ -807,14 +1397,13 @@ export const TextSelectionLookup: React.FC = () => {
             )}
           </div>
 
-          {/* Vietnamese Translation Block */}
-          <div className="rounded-xl border border-violet-200/80 dark:border-violet-500/30 bg-violet-50/60 dark:bg-[#1E293B]/80 px-3.5 py-3 space-y-1.5">
+          <div className="rounded-xl border border-blue-200/80 dark:border-blue-800/50 bg-blue-50/50 dark:bg-blue-950/20 px-3.5 py-3 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
                 Bản dịch tiếng Việt
               </span>
               {tLookup.fromCache && !tLookup.loading && !tLookup.error && (
-                <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+                <span className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
                   Tức thì
                 </span>
               )}
@@ -822,14 +1411,13 @@ export const TextSelectionLookup: React.FC = () => {
 
             {tLookup.loading ? (
               <div className="space-y-2 py-1" aria-live="polite">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-violet-700 dark:text-violet-300">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-300">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   <span>Đang dịch sang tiếng Việt...</span>
                 </div>
                 <div className="space-y-1.5 animate-pulse">
-                  <div className="h-3 w-11/12 rounded bg-violet-200/70 dark:bg-slate-700/80" />
-                  <div className="h-3 w-4/5 rounded bg-violet-200/60 dark:bg-slate-700/70" />
-                  <div className="h-3 w-3/5 rounded bg-violet-200/50 dark:bg-slate-700/60" />
+                  <div className="h-3 w-11/12 rounded bg-blue-200/60 dark:bg-zinc-700/80" />
+                  <div className="h-3 w-4/5 rounded bg-blue-200/50 dark:bg-zinc-700/70" />
                 </div>
               </div>
             ) : tLookup.error ? (
@@ -841,35 +1429,34 @@ export const TextSelectionLookup: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRetry}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 dark:border-rose-500/40 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-200 transition active:scale-95"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 dark:border-rose-500/40 bg-white dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-200 transition"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Thử lại</span>
                 </button>
               </div>
             ) : (
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100 leading-relaxed max-h-60 overflow-y-auto pr-1 whitespace-pre-wrap break-words">
+              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed max-h-60 overflow-y-auto pr-1 whitespace-pre-wrap break-words">
                 {tLookup.translatedVi}
               </p>
             )}
           </div>
         </div>
 
-        {/* Clean Footer Actions (Copy Translation + Speak English ONLY) */}
-        <div className="shrink-0 flex items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0F172A]/90 px-3.5 py-2.5">
+        <div className="shrink-0 flex items-center justify-between gap-2 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#0F141D] px-3.5 py-2.5">
           <button
             type="button"
             onClick={handleCopyTranslation}
             disabled={tLookup.loading || !tLookup.translatedVi}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed ${
               copied
-                ? 'border border-emerald-300 dark:border-emerald-500/45 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                : 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:brightness-110 text-white shadow-sm'
+                ? 'border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-300'
+                : 'bg-blue-600 hover:bg-blue-700 text-white dark:text-white'
             }`}
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 stroke-[3]" />
+                <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                 <span>Đã chép</span>
               </>
             ) : (
@@ -883,12 +1470,11 @@ export const TextSelectionLookup: React.FC = () => {
           <button
             type="button"
             onClick={handleToggleSpeak}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition shrink-0 active:scale-[0.98] ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition shrink-0 ${
               isSpeaking
-                ? 'border-cyan-400 dark:border-cyan-500/60 bg-cyan-50 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-200'
-                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+                ? 'border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-200'
+                : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200'
             }`}
-            title={isSpeaking ? 'Dừng đọc tiếng Anh' : 'Nghe phát âm đoạn tiếng Anh'}
           >
             {isSpeaking ? (
               <>
@@ -897,7 +1483,7 @@ export const TextSelectionLookup: React.FC = () => {
               </>
             ) : (
               <>
-                <Volume2 className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                <Volume2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                 <span>Đọc tiếng Anh</span>
               </>
             )}
@@ -905,10 +1491,24 @@ export const TextSelectionLookup: React.FC = () => {
         </div>
       </div>
     );
+
+    if (isMobileViewport) {
+      return (
+        <div
+          data-selection-lookup="true"
+          className="fixed inset-0 z-[85] bg-zinc-950/45 backdrop-blur-[1px] overscroll-none"
+          onClick={closeLookup}
+        >
+          <div onClick={(e) => e.stopPropagation()}>{content}</div>
+        </div>
+      );
+    }
+
+    return content;
   };
 
   // =========================================================================
-  // RENDER: WORD / PHRASE MODE POPUP (existing UI preserved)
+  // RENDER: WORD / PHRASE MODE POPUP
   // =========================================================================
   const renderWordPopup = (wLookup: WordLookupState) => {
     const displayWord =
@@ -966,7 +1566,8 @@ export const TextSelectionLookup: React.FC = () => {
         '';
     const displayMeaning = rawMeaning.replace(/^\[[^\]]+\]\s*/, '').trim();
 
-    const normCmp = (s?: string) => (s || '').trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase();
+    const normCmp = (s?: string) =>
+      (s || '').trim().replace(/\s+/g, ' ').replace(/\.+$/, '').toLowerCase();
     const displayDefEn =
       wLookup.fullWord?.definitionEn?.trim() ||
       wLookup.relationDetail?.definitionEn?.trim() ||
@@ -1045,6 +1646,7 @@ export const TextSelectionLookup: React.FC = () => {
         definitionVi: displayDefVi,
         examples: examples.slice(0, 2),
       });
+      showToast(`Đã lưu "${displayWord}" vào Từ vựng của tôi`);
     };
 
     const handleOpenFullModal = () => {
@@ -1062,77 +1664,75 @@ export const TextSelectionLookup: React.FC = () => {
       closeLookup();
     };
 
-    return (
+    const content = (
       <div
         ref={popoverRef}
         data-selection-lookup="true"
+        data-selection-lookup-popup="true"
         style={isMobileViewport ? undefined : computeDesktopStyle()}
         className={
           isMobileViewport
-            ? 'fixed inset-x-2 bottom-2 z-[65] max-h-[75dvh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131C31] shadow-2xl overflow-hidden animate-fade-up pb-safe'
-            : 'z-[65] max-h-[min(380px,calc(100dvh-32px))] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700/90 bg-white dark:bg-[#131C31] shadow-2xl overflow-hidden animate-fade-up'
+            ? 'fixed inset-x-2 bottom-2 z-[86] max-h-[76dvh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141923] shadow-2xl overflow-hidden animate-fade-up pb-safe'
+            : 'z-[86] max-h-[min(390px,calc(100dvh-32px))] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141923] shadow-2xl overflow-hidden animate-fade-up'
         }
       >
-        {/* Mobile Bottom Sheet Drag Handle */}
         {isMobileViewport && (
-          <div className="shrink-0 flex justify-center pt-2 pb-1 bg-slate-50/90 dark:bg-[#0F172A]/90">
-            <div className="h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600" />
+          <div className="shrink-0 flex justify-center pt-2 pb-1 bg-zinc-50 dark:bg-[#0F141D]">
+            <div className="h-1 w-10 rounded-full bg-zinc-300 dark:bg-zinc-600" />
           </div>
         )}
 
-        {/* Header */}
-        <div className="shrink-0 flex items-start justify-between gap-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0F172A]/90 px-4 py-3">
+        <div className="shrink-0 flex items-start justify-between gap-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#0F141D] px-4 py-3">
           <div className="min-w-0 space-y-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="rounded-md border border-indigo-200 dark:border-indigo-400/35 bg-indigo-50 dark:bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-200">
+              <span className="rounded-md border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/40 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">
                 {POS_VI_BADGE[displayPos] || displayPos}
               </span>
               {wLookup.source === 'phrase' ? (
-                <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-200">
-                  <Sparkles className="h-2.5 w-2.5" />
+                <span className="inline-flex items-center gap-1 rounded-md border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/35 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:text-amber-300">
+                  <BookOpen className="h-2.5 w-2.5" />
                   Cụm từ · {wLookup.phraseEntry?.cefr}
                 </span>
               ) : wLookup.source === 'internal' ? (
-                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/35 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
                   <BookOpen className="h-2.5 w-2.5" />
                   Kho từ chính
                 </span>
               ) : wLookup.source === 'relation' ? (
-                <span className="inline-flex items-center gap-1 rounded-md border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 dark:text-sky-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
                   <BookOpen className="h-2.5 w-2.5" />
                   Kho từ mở rộng
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-md border border-cyan-200 dark:border-cyan-500/30 bg-cyan-50 dark:bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-bold text-cyan-700 dark:text-cyan-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300">
                   <Globe className="h-2.5 w-2.5" />
                   Tra cứu nhanh
                 </span>
               )}
               {isLemmatizedMatch && (
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
                   ({wLookup.selectedRaw} → {displayWord})
                 </span>
               )}
             </div>
 
-            <h4 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white break-words leading-tight">
+            <h4 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50 break-words leading-tight">
               {displayWord}
             </h4>
 
-            {/* Audio Buttons US / UK */}
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
               <button
                 type="button"
                 onClick={() =>
                   playWordAudio(displayWord, { accent: 'en-US', audioUrl: audioUrlUS })
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-cyan-200 dark:border-cyan-500/35 bg-cyan-50 dark:bg-slate-800/90 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 px-2 py-1 text-[11px] font-bold text-cyan-800 dark:text-cyan-200 transition active:scale-95"
+                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-400 px-2 py-1 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 transition"
                 title="Nghe phát âm giọng Mỹ (US)"
               >
-                <Volume2 className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                <Volume2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                 <span>US</span>
                 {displayIpaUS && (
-                  <span className="font-mono font-normal text-slate-600 dark:text-slate-300">
+                  <span className="font-mono font-normal text-zinc-500 dark:text-zinc-400">
                     {displayIpaUS}
                   </span>
                 )}
@@ -1143,13 +1743,13 @@ export const TextSelectionLookup: React.FC = () => {
                 onClick={() =>
                   playWordAudio(displayWord, { accent: 'en-GB', audioUrl: audioUrlUK })
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-amber-200 dark:border-amber-500/35 bg-amber-50 dark:bg-slate-800/90 hover:bg-amber-100 dark:hover:bg-amber-500/20 px-2 py-1 text-[11px] font-bold text-amber-800 dark:text-amber-200 transition active:scale-95"
+                className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-400 px-2 py-1 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 transition"
                 title="Nghe phát âm giọng Anh (UK)"
               >
-                <Volume2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                <Volume2 className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
                 <span>UK</span>
                 {displayIpaUK && displayIpaUK !== displayIpaUS && (
-                  <span className="font-mono font-normal text-slate-600 dark:text-slate-300">
+                  <span className="font-mono font-normal text-zinc-500 dark:text-zinc-400">
                     {displayIpaUK}
                   </span>
                 )}
@@ -1161,23 +1761,23 @@ export const TextSelectionLookup: React.FC = () => {
             type="button"
             onClick={closeLookup}
             aria-label="Đóng tra từ nhanh"
-            className="flex h-9 w-9 md:h-7 md:w-7 shrink-0 items-center justify-center rounded-xl md:rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white transition"
+            className="flex h-8 w-8 md:h-7 md:w-7 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white transition"
           >
             <X className="h-4 w-4 md:h-3.5 md:w-3.5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-2.5 text-xs">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-2.5 text-xs">
           {wLookup.contextPhrase && (
-            <div className="rounded-xl border border-amber-300 dark:border-amber-400/50 bg-amber-50/90 dark:bg-amber-950/35 px-3 py-2 space-y-1.5">
+            <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/25 px-3 py-2 space-y-1.5">
               <div className="flex items-start gap-1.5">
                 <Lightbulb className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-extrabold text-amber-900 dark:text-amber-200 leading-snug">
-                    Trong câu nằm trong cụm: <span className="underline">&ldquo;{wLookup.contextPhrase.entry.phrase}&rdquo;</span>
+                  <p className="text-[11px] font-bold text-amber-900 dark:text-amber-200 leading-snug">
+                    Trong câu nằm trong cụm:{' '}
+                    <span className="underline">&ldquo;{wLookup.contextPhrase.entry.phrase}&rdquo;</span>
                   </p>
-                  <p className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 mt-0.5 leading-snug">
+                  <p className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mt-0.5 leading-snug">
                     → {wLookup.contextPhrase.entry.meanings[0]?.meaningVi}
                   </p>
                 </div>
@@ -1194,56 +1794,57 @@ export const TextSelectionLookup: React.FC = () => {
                   });
                   closeLookup();
                 }}
-                className="inline-flex items-center gap-1 rounded-lg bg-amber-600 hover:bg-amber-700 px-2.5 py-1 text-[10px] font-extrabold text-white transition"
+                className="inline-flex items-center gap-1 rounded-lg bg-amber-600 hover:bg-amber-700 px-2.5 py-1 text-[10px] font-semibold text-white dark:text-white transition"
               >
                 <span>Xem &amp; lưu cụm từ</span>
                 <ArrowRight className="h-3 w-3" />
               </button>
             </div>
           )}
+
           {wLookup.loading && !displayMeaning ? (
-            <div className="flex items-center gap-2 py-3 text-slate-600 dark:text-slate-300 font-medium">
-              <Loader2 className="h-4 w-4 animate-spin text-indigo-500 dark:text-indigo-400" />
+            <div className="flex items-center gap-2 py-3 text-zinc-600 dark:text-zinc-300 font-medium">
+              <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" />
               <span>Đang tra nghĩa &amp; phiên âm...</span>
             </div>
           ) : (
             <>
-              <div className="rounded-xl border border-indigo-200/80 dark:border-slate-700/80 bg-indigo-50/70 dark:bg-[#1E293B]/75 px-3 py-2.5 space-y-1">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0D1117] px-3 py-2.5 space-y-1">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
                   Nghĩa tiếng Việt
                 </p>
-                <p className="text-sm font-extrabold text-slate-900 dark:text-sky-200 leading-snug">
+                <p className="text-sm font-bold text-zinc-950 dark:text-zinc-50 leading-snug">
                   {displayMeaning || 'Đang cập nhật nghĩa...'}
                 </p>
                 {displayDefEn && (
-                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed pt-0.5">
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed pt-0.5">
                     {displayDefEn}
                   </p>
                 )}
                 {displayDefVi && (
-                  <p className="text-[11px] italic text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-[11px] italic text-zinc-500 dark:text-zinc-400 leading-relaxed">
                     {displayDefVi}
                   </p>
                 )}
               </div>
 
               {displayExampleEn ? (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 px-3 py-2 space-y-0.5">
+                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1117] px-3 py-2 space-y-0.5">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <p className="text-xs font-medium text-zinc-800 dark:text-zinc-100 leading-relaxed">
                       &ldquo;{displayExampleEn}&rdquo;
                     </p>
                     <button
                       type="button"
                       onClick={() => speakText(displayExampleEn, { accent: 'en-US', rate: 0.96 })}
-                      className="shrink-0 rounded p-1 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-300"
+                      className="shrink-0 rounded p-1 text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400"
                       title="Nghe câu ví dụ"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                   {displayExampleVi && (
-                    <p className="text-[11px] italic text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-[11px] italic text-zinc-500 dark:text-zinc-400 leading-relaxed">
                       {displayExampleVi}
                     </p>
                   )}
@@ -1253,7 +1854,7 @@ export const TextSelectionLookup: React.FC = () => {
                   type="button"
                   disabled={aiGenerating}
                   onClick={handleGenerateAiExample}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-500/35 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 px-3 py-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-200 transition disabled:opacity-50"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100/70 dark:hover:bg-blue-950/50 px-3 py-1.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300 transition disabled:opacity-50"
                 >
                   {aiGenerating ? (
                     <>
@@ -1272,26 +1873,25 @@ export const TextSelectionLookup: React.FC = () => {
           )}
         </div>
 
-        {/* Footer Actions */}
-        <div className="shrink-0 flex items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0F172A]/90 px-3.5 py-2.5">
+        <div className="shrink-0 flex items-center justify-between gap-2 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#0F141D] px-3.5 py-2.5">
           <button
             type="button"
             onClick={handleSave}
             disabled={saved}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition active:scale-[0.98] ${
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition active:scale-[0.98] ${
               saved
-                ? 'border border-emerald-300 dark:border-emerald-500/45 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 cursor-default'
-                : 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:brightness-110 text-white shadow-sm'
+                ? 'border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-700 dark:text-emerald-300 cursor-default'
+                : 'bg-blue-600 hover:bg-blue-700 text-white dark:text-white'
             }`}
           >
             {saved ? (
               <>
-                <Check className="h-3.5 w-3.5 stroke-[3]" />
+                <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                 <span>Đã lưu</span>
               </>
             ) : (
               <>
-                <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
+                <BookmarkPlus className="h-3.5 w-3.5" />
                 <span>Lưu vào Từ vựng của tôi</span>
               </>
             )}
@@ -1301,17 +1901,34 @@ export const TextSelectionLookup: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenFullModal}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 transition shrink-0"
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition shrink-0"
               title="Mở chi tiết đầy đủ (Word Family, Đồng nghĩa, Trái nghĩa)"
             >
-              <span>Xem đầy đủ</span>
+              <span>Chi tiết</span>
               <ExternalLink className="h-3 w-3" />
             </button>
           )}
         </div>
       </div>
     );
+
+    if (isMobileViewport) {
+      return (
+        <div
+          data-selection-lookup="true"
+          className="fixed inset-0 z-[85] bg-zinc-950/45 backdrop-blur-[1px] overscroll-none"
+          onClick={closeLookup}
+        >
+          <div onClick={(e) => e.stopPropagation()}>{content}</div>
+        </div>
+      );
+    }
+
+    return content;
   };
+
+  const actionBarNode =
+    pendingSelection && !lookup && !noteDraft ? renderActionBar(pendingSelection) : null;
 
   const popupNode = lookup
     ? lookup.mode === 'translate'
@@ -1319,9 +1936,26 @@ export const TextSelectionLookup: React.FC = () => {
       : renderWordPopup(lookup)
     : null;
 
+  const noteModalNode = noteDraft ? renderQuickNoteModal(noteDraft) : null;
+
+  const toastNode = toastMsg ? (
+    <div
+      data-selection-toast="true"
+      role="status"
+      aria-live="polite"
+      className="fixed left-1/2 bottom-20 sm:bottom-6 z-[95] -translate-x-1/2 inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-900 dark:bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-white dark:text-zinc-900 shadow-lg animate-fade-up whitespace-nowrap"
+    >
+      <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600 shrink-0" />
+      <span>{toastMsg}</span>
+    </div>
+  ) : null;
+
   return (
     <>
+      {actionBarNode && createPortal(actionBarNode, document.body)}
       {popupNode && createPortal(popupNode, document.body)}
+      {noteModalNode && createPortal(noteModalNode, document.body)}
+      {toastNode && createPortal(toastNode, document.body)}
       <VocabQuickDetailModal
         target={fullModalTarget}
         onClose={() => setFullModalTarget(null)}

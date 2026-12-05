@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import DOMPurify from 'dompurify';
 import { X } from 'lucide-react';
 import { MarkdownContent } from './MarkdownContent';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface CommunityRichContentProps {
   content: string;
@@ -78,6 +79,7 @@ export const CommunityRichContent: React.FC<CommunityRichContentProps> = ({
   className = '',
 }) => {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  useBodyScrollLock(Boolean(lightboxSrc));
 
   const isHtml = useMemo(() => {
     if (format === 'html') return true;
@@ -114,7 +116,7 @@ export const CommunityRichContent: React.FC<CommunityRichContentProps> = ({
             aria-modal="true"
             aria-label="Xem ảnh phóng to"
             onClick={() => setLightboxSrc(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-zinc-950/85 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-zinc-950/85 backdrop-blur-sm p-4 overscroll-none"
           >
             <button
               type="button"

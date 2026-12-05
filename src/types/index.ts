@@ -122,6 +122,12 @@ export interface WordProgress {
   permanentlyMastered?: boolean;
 }
 
+export interface VocabDeckResumeEntry {
+  lastStudiedTopicId: string;
+  lastTab?: string;
+  updatedAt: number;
+}
+
 export type NoteTargetType = 'vocab' | 'reading' | 'listening';
 
 export interface UserNote {
@@ -661,6 +667,8 @@ export interface ToeicExamHistoryItem {
   readingScore: number | null;
   totalScore: number | null;
   partBreakdown: { part: ToeicPartNumber; correct: number; total: number }[];
+  /** Map of questionId -> selected option key (e.g. 'A' | 'B' | 'C' | 'D'). Optional for backward compatibility with older records. */
+  answers?: Record<string, string>;
 }
 
 // ================= AI WRITING STUDIO TYPES =================

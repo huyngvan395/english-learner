@@ -13,6 +13,7 @@ import {
   saveGeminiModel,
   testGeminiConnection,
 } from '../../utils/geminiWritingService';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface GeminiSettingsModalProps {
   open: boolean;
@@ -30,6 +31,7 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
   const [selectedModel, setSelectedModel] = useState<GeminiModelId>(currentModel);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
+  useBodyScrollLock(open);
 
   if (!open) return null;
 
@@ -52,7 +54,7 @@ export const GeminiSettingsModal: React.FC<GeminiSettingsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/65 dark:bg-slate-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/65 dark:bg-slate-950/80 backdrop-blur-sm overscroll-none"
       onClick={onClose}
     >
       <div

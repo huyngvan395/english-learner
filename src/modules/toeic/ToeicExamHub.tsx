@@ -36,6 +36,7 @@ import {
 import { ToeicExamLaunchConfig, ToeicTestRunner } from './ToeicTestRunner';
 import { ToeicDrillRunner } from './ToeicDrillRunner';
 import { WrongNotebookView } from './WrongNotebookView';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 type HubTab = 'tests' | 'drills' | 'history';
 type YearFilterKey =
@@ -141,6 +142,7 @@ export const ToeicExamHub: React.FC = () => {
 
   // Test Launch Config Modal
   const [configModalTest, setConfigModalTest] = useState<ToeicTestMeta | null>(null);
+  useBodyScrollLock(Boolean(configModalTest));
   const [launchMode, setLaunchMode] = useState<'full' | 'mini' | 'custom'>('full');
   const [customParts, setCustomParts] = useState<ToeicPartNumber[]>([1, 2, 3, 4, 5, 6, 7]);
   const [customMinutes, setCustomMinutes] = useState<number>(30);
@@ -816,7 +818,7 @@ export const ToeicExamHub: React.FC = () => {
         <div
           data-config-modal-backdrop="true"
           onClick={() => setConfigModalTest(null)}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4 overscroll-none"
         >
           <div
             role="dialog"
@@ -847,7 +849,7 @@ export const ToeicExamHub: React.FC = () => {
             </div>
 
             {/* Body */}
-            <div className="p-5 overflow-y-auto space-y-5">
+            <div className="p-5 overflow-y-auto overscroll-contain touch-pan-y space-y-5">
               {/* Mode Selection */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {[

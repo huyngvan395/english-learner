@@ -30,6 +30,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { BrandLogo } from './BrandLogo';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -93,14 +94,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (!collapsed) setTooltip(null);
   }, [collapsed]);
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [mobileOpen]);
+  useBodyScrollLock(mobileOpen);
 
   const displayName =
     userProfile?.full_name ||
@@ -336,7 +330,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ))}
           </nav>
         ) : (
-          <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-3 space-y-4">
+          <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y px-3 py-3 space-y-4">
             {navGroups.map((group) => (
               <div key={group.id} className="space-y-0.5">
                 <p className="px-2.5 pb-1 text-[11px] font-semibold text-zinc-400 dark:text-zinc-500">
@@ -472,10 +466,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile Slide-Over Drawer */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex bg-zinc-950/55 backdrop-blur-[2px]"
+          data-mobile-sidebar-backdrop="true"
+          className="lg:hidden fixed inset-0 z-50 flex bg-zinc-950/55 backdrop-blur-[2px] overscroll-none"
           onClick={onCloseMobile}
         >
-          <div className="w-64 max-w-[82vw] h-full" onClick={(e) => e.stopPropagation()}>
+          <div className="w-64 max-w-[82vw] h-full overscroll-contain" onClick={(e) => e.stopPropagation()}>
             {renderContent(true)}
           </div>
         </div>

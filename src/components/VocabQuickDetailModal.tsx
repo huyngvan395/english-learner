@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SearchIndexEntry, VocabExample, VocabWord } from '../types';
 import { useApp } from '../context/AppContext';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import {
   getCachedRelationDetail,
   loadFullWord,
@@ -117,6 +118,7 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
   // Internal navigation fallback when parent does not provide onSelectAnotherWord
   const [internalOverride, setInternalOverride] = useState<QuickWordTarget | null>(null);
   const effectiveTarget = internalOverride || target;
+  useBodyScrollLock(Boolean(effectiveTarget));
 
   const [fullWord, setFullWord] = useState<VocabWord | null>(null);
   const [relationDetail, setRelationDetail] = useState<RelationDetailEntry | null>(null);
@@ -336,7 +338,7 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
 
     const phraseModal = (
       <div
-        className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4 animate-fade-up"
+        className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4 animate-fade-up overscroll-none"
         onClick={(e) => {
           e.stopPropagation();
           onClose();
@@ -722,7 +724,7 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4 animate-fade-up"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4 animate-fade-up overscroll-none"
       onClick={(e) => {
         e.stopPropagation();
         onClose();

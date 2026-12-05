@@ -17,6 +17,7 @@ import {
   VideoDetailItem,
   VideoPracticeMode,
   VideoProgressRecord,
+  VocabDeckResumeEntry,
   VocabExample,
   VocabWord,
   WordPOS,
@@ -44,6 +45,7 @@ import {
 
 const STORAGE_KEYS = {
   PROGRESS: 'tmh_vocab_progress_v1',
+  VOCAB_DECK_RESUME: 'tmh_vocab_deck_resume_v1',
   CUSTOM_WORDS: 'tmh_custom_words_v1',
   NOTES: 'tmh_user_notes_v1',
   ATTEMPTS: 'tmh_attempt_history_v1',
@@ -98,6 +100,7 @@ const SRS_INTERVALS: Record<MasteryStatus, number> = {
 
 interface AppContextValue {
   vocabProgress: Record<string, WordProgress>;
+  vocabDeckResume: Record<string, VocabDeckResumeEntry>;
   customWords: VocabWord[];
   searchIndex: SearchIndexEntry[];
   searchIndexLoading: boolean;
@@ -137,6 +140,7 @@ interface AppContextValue {
   isWritingVocabSaved: (wordText: string) => boolean;
   isWordSaved: (wordId: string) => boolean;
   getDeckStats: (deckId: string) => { studiedCount: number; masteredCount: number };
+  recordDeckResume: (deckId: string, topicId: string, tab?: string) => void;
 
   upsertNote: (params: {
     targetType: NoteTargetType;
@@ -191,6 +195,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [vocabProgress, setVocabProgress] = useState<Record<string, WordProgress>>(() =>
     safeLoad(STORAGE_KEYS.PROGRESS, {})
+  );
+  const [vocabDeckResume, setVocabDeckResume] = useState<Record<string, VocabDeckResumeEntry>>(() =>
+    safeLoad(STORAGE_KEYS.VOCAB_DECK_RESUME, {})
   );
   const [customWords, setCustomWords] = useState<VocabWord[]>(() =>
     safeLoad(STORAGE_KEYS.CUSTOM_WORDS, [])
@@ -278,6 +285,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(vocabProgress));
   }, [vocabProgress]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.VOCAB_DECK_RESUME, JSON.stringify(vocabDeckResume));
+    } catch {
+      // Ignore storage quota overflow
+    }
+  }, [vocabDeckResume]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.CUSTOM_WORDS, JSON.stringify(customWords));
@@ -381,6 +396,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const buildCurrentSnapshot = useCallback((): LearningProgressSnapshot => {
     return {
       vocabProgress,
+      vocabDeckResume,
       customWords,
       notes,
       attempts,
@@ -400,6 +416,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [
     vocabProgress,
+    vocabDeckResume,
     customWords,
     notes,
     attempts,
@@ -422,6 +439,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const applySnapshotToState = useCallback((snap: LearningProgressSnapshot) => {
     hydratingRef.current = true;
     setVocabProgress(snap.vocabProgress);
+    setVocabDeckResume(snap.vocabDeckResume || {});
     setCustomWords(snap.customWords);
     setNotes(snap.notes);
     setAttempts(snap.attempts);
@@ -527,6 +545,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [
     vocabProgress,
+    vocabDeckResume,
     customWords,
     notes,
     attempts,
@@ -1347,10 +1366,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     []
   );
 
+  const recordDeckResume = useCallback((deckId: string, topicId: string, tab?: string) => {
+    if (!deckId || !topicId) return;
+    setVocabDeckResume((prev) => {
+      const existing = prev[deckId];
+      if (
+        existing &&
+        existing.lastStudiedTopicId === topicId &&
+        (tab === undefined || existing.lastTab === tab)
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        [deckId]: {
+          lastStudiedTopicId: topicId,
+          lastTab: tab ?? existing?.lastTab,
+          updatedAt: Date.now(),
+        },
+      };
+    });
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
         vocabProgress,
+        vocabDeckResume,
         customWords,
         searchIndex,
         searchIndexLoading,
@@ -1378,6 +1420,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isWritingVocabSaved,
         isWordSaved,
         getDeckStats,
+        recordDeckResume,
         upsertNote,
         deleteNote,
         getNoteByTarget,

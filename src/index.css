@@ -840,3 +840,11 @@ html.light .community-prose mark {
   height: 0;
   pointer-events: none;
 }
+
+/* Global scroll containment inside modals, drawers and sheets */
+[role="dialog"] .overflow-y-auto,
+[data-selection-lookup="true"] .overflow-y-auto {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}

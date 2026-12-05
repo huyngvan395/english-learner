@@ -6,6 +6,7 @@ import {
   extractYouTubeId,
   parseSubtitleInput,
 } from '../../utils/videoLoader';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface AddCustomVideoModalProps {
   open: boolean;
@@ -41,6 +42,7 @@ export const AddCustomVideoModal: React.FC<AddCustomVideoModalProps> = ({
   const [subtitleText, setSubtitleText] = useState('');
   const [fetchingMeta, setFetchingMeta] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useBodyScrollLock(open);
 
   const ytId = extractYouTubeId(urlInput);
 
@@ -120,7 +122,7 @@ export const AddCustomVideoModal: React.FC<AddCustomVideoModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-4 overscroll-none"
       onClick={onClose}
     >
       <div

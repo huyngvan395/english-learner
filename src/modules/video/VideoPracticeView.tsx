@@ -852,11 +852,18 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
     return map;
   }, [activeMode, sentences, phrases]);
 
+  const isMobileOrTouchDevice = () =>
+    typeof window !== 'undefined' &&
+    (window.innerWidth < 768 ||
+      (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches));
+
   const handleLookupDictationWord = (
     rawToken: string,
     tokenIdx?: number,
     sentenceOverride?: VideoSentence | null
   ) => {
+    // On mobile/touch devices, disable single-tap word popup so learners can scroll or drag-select freely
+    if (isMobileOrTouchDevice()) return;
     const cleaned = cleanLookupWord(rawToken);
     if (!cleaned) return;
     const sent = sentenceOverride || currentSentence;
@@ -1687,22 +1694,21 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                           mp.keyTokenIndices.includes(wIdx)
                         );
                         return (
-                          <button
+                          <span
                             key={wIdx}
-                            type="button"
                             onClick={() => {
                               if (window.getSelection()?.toString().trim()) return;
                               handleLookupDictationWord(tok, wIdx);
                             }}
-                            title="Bấm để tra nghĩa chi tiết & lưu SRS"
-                            className={`rounded-md px-0.5 text-left transition cursor-pointer hover:bg-indigo-100 dark:hover:bg-indigo-500/25 ${
+                            title="Bôi đen để dịch hoặc bấm trên máy tính để tra từ"
+                            className={`select-text rounded-md px-0.5 text-left transition md:cursor-pointer md:hover:bg-indigo-100 dark:md:hover:bg-indigo-500/25 ${
                               inPhrase
-                                ? 'underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-amber-700 dark:hover:text-amber-300'
-                                : 'hover:text-indigo-700 dark:hover:text-cyan-300'
+                                ? 'underline decoration-amber-400 decoration-2 underline-offset-4 md:hover:text-amber-700 dark:md:hover:text-amber-300'
+                                : 'md:hover:text-indigo-700 dark:md:hover:text-cyan-300'
                             }`}
                           >
                             {tok}
-                          </button>
+                          </span>
                         );
                       })}
                   </div>
@@ -2318,21 +2324,14 @@ export const VideoPracticeView: React.FC<VideoPracticeViewProps> = ({ videoId })
                                   return (
                                     <span
                                       key={wIdx}
-                                      role="button"
-                                      tabIndex={0}
                                       onClick={(e) => {
                                         if (window.getSelection()?.toString().trim()) return;
+                                        if (isMobileOrTouchDevice()) return;
                                         e.stopPropagation();
                                         handleLookupDictationWord(tok, wIdx, s);
                                       }}
-                                      onKeyDown={(e) => {
-                                        if (e.key === 'Enter') {
-                                          e.stopPropagation();
-                                          handleLookupDictationWord(tok, wIdx, s);
-                                        }
-                                      }}
-                                      title="Chạm từ để tra nghĩa chi tiết"
-                                      className={`rounded px-0.5 transition hover:bg-indigo-200/70 dark:hover:bg-indigo-500/30 ${
+                                      title="Bôi đen để dịch hoặc bấm trên máy tính để tra từ"
+                                      className={`select-text rounded px-0.5 transition md:hover:bg-indigo-200/70 dark:md:hover:bg-indigo-500/30 ${
                                         inPhrase
                                           ? 'underline decoration-amber-500 decoration-2 underline-offset-4'
                                           : ''

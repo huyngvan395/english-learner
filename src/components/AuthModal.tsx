@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { AuthModalTab, useAuth } from '../context/AuthContext';
 import { BrandLogo } from './BrandLogo';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 const GoogleIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -46,6 +47,8 @@ export const AuthModal: React.FC = () => {
     signInWithGoogle,
     resetPassword,
   } = useAuth();
+
+  useBodyScrollLock(authModalOpen);
 
   const [tab, setTab] = useState<AuthModalTab>(authModalTab);
   const [fullName, setFullName] = useState('');
@@ -152,11 +155,11 @@ export const AuthModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm overscroll-none"
       onClick={closeAuthModal}
     >
       <div
-        className="relative w-full max-w-md max-h-[90dvh] flex flex-col rounded-3xl border border-slate-700/80 bg-[#0F172A] shadow-2xl overflow-hidden"
+        className="relative w-full max-w-md max-h-[90dvh] flex flex-col rounded-3xl border border-slate-700/80 bg-[#0F172A] shadow-2xl overflow-hidden overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}

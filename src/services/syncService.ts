@@ -10,6 +10,7 @@ import {
   UserProfileStats,
   VideoDetailItem,
   VideoProgressRecord,
+  VocabDeckResumeEntry,
   VocabWord,
   WordProgress,
   WritingSubmissionRecord,
@@ -39,6 +40,7 @@ export const PROGRESS_STORAGE_KEYS = {
   IELTS_HISTORY: 'tmh_ielts_history_v1',
   WRITING_HISTORY: 'tmh_writing_history_v1',
   WRITING_DRAFTS: 'tmh_writing_drafts_v1',
+  VOCAB_DECK_RESUME: 'tmh_vocab_deck_resume_v1',
   UPDATED_AT: 'tmh_progress_updated_at_v1',
 } as const;
 
@@ -54,6 +56,7 @@ export interface CloudUserProfile {
 
 export interface LearningProgressSnapshot {
   vocabProgress: Record<string, WordProgress>;
+  vocabDeckResume?: Record<string, VocabDeckResumeEntry>;
   customWords: VocabWord[];
   notes: UserNote[];
   attempts: AttemptRecord[];
@@ -87,6 +90,7 @@ interface UserProgressRow {
     highlights?: Record<string, string[]>;
     grammarProgress?: Record<string, GrammarTopicProgress>;
     ieltsHistory?: IeltsAttemptRecord[];
+    vocabDeckResume?: Record<string, VocabDeckResumeEntry>;
   } | null;
   listening_progress: {
     attempts?: AttemptRecord[];
@@ -112,6 +116,7 @@ export function getTodayDateStr(): string {
 export function createEmptySnapshot(): LearningProgressSnapshot {
   return {
     vocabProgress: {},
+    vocabDeckResume: {},
     customWords: [],
     notes: [],
     attempts: [],
@@ -232,6 +237,11 @@ function rowToSnapshot(row: UserProgressRow): LearningProgressSnapshot {
       row.vocab_srs && typeof row.vocab_srs === 'object'
         ? (row.vocab_srs as Record<string, WordProgress>)
         : {},
+    vocabDeckResume:
+      row.reading_progress?.vocabDeckResume &&
+      typeof row.reading_progress.vocabDeckResume === 'object'
+        ? row.reading_progress.vocabDeckResume
+        : {},
     customWords: Array.isArray(row.saved_words) ? row.saved_words : [],
     notes: Array.isArray(row.user_notes) ? row.user_notes : [],
     attempts: combinedAttempts,
@@ -299,6 +309,7 @@ function snapshotToRow(userId: string, snap: LearningProgressSnapshot): UserProg
       highlights: snap.readingHighlights,
       grammarProgress: snap.grammarProgress,
       ieltsHistory: (snap.ieltsHistory || []).slice(0, 80),
+      vocabDeckResume: snap.vocabDeckResume || {},
     },
     listening_progress: {
       attempts: listeningAttempts.slice(0, 80),
@@ -519,6 +530,17 @@ export function mergeProgressSnapshots(
     }
   }
 
+  // 10b. Vocab deck resume pointers — newer updatedAt per deck wins
+  const vocabDeckResume: Record<string, VocabDeckResumeEntry> = {
+    ...(cloud.vocabDeckResume || {}),
+  };
+  for (const [deckKey, localEntry] of Object.entries(local.vocabDeckResume || {})) {
+    const cloudEntry = vocabDeckResume[deckKey];
+    if (!cloudEntry || (localEntry.updatedAt || 0) >= (cloudEntry.updatedAt || 0)) {
+      vocabDeckResume[deckKey] = localEntry;
+    }
+  }
+
   // 11. Stats — preserve highest XP/streak & latest active date
   const latestDate =
     (local.profile.lastActiveDate || '') >= (cloud.profile.lastActiveDate || '')
@@ -544,6 +566,7 @@ export function mergeProgressSnapshots(
 
   return {
     vocabProgress,
+    vocabDeckResume,
     customWords,
     notes,
     attempts,

@@ -17,6 +17,7 @@ import {
   isIeltsAnswerCorrect,
 } from '../../utils/ieltsScoring';
 import { QuickNoteBox } from '../../components/QuickNoteBox';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface IeltsExplanationModalProps {
   question: IeltsQuestion;
@@ -42,6 +43,8 @@ export const IeltsExplanationModal: React.FC<IeltsExplanationModalProps> = ({
   const exp = question.explanation;
   const hasEvidence = Boolean(onLocateEvidence && exp?.evidenceId);
 
+  useBodyScrollLock(open);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -64,7 +67,7 @@ export const IeltsExplanationModal: React.FC<IeltsExplanationModalProps> = ({
   const portal = open
     ? createPortal(
         <div
-          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-sm p-0 sm:p-4 animate-fade-up"
+          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-sm p-0 sm:p-4 animate-fade-up overscroll-none"
           onClick={() => setOpen(false)}
         >
             <div

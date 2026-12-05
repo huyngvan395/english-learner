@@ -14,6 +14,7 @@ import {
 import { createCommunityPost, updateCommunityPost } from '../../services/communityService';
 import { CommunityRichEditor } from './CommunityRichEditor';
 import { PostAttachmentCard } from './PostAttachmentCard';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 const DRAFT_STORAGE_KEY = 'tmh_community_rich_draft_v1';
 
@@ -103,6 +104,7 @@ export const PostComposerModal: React.FC<PostComposerModalProps> = ({
 }) => {
   const { user, openAuthModal } = useAuth();
   const { examHistory } = useApp();
+  useBodyScrollLock(open);
 
   const isEditMode = Boolean(editingPost);
 
@@ -354,7 +356,7 @@ export const PostComposerModal: React.FC<PostComposerModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-0 sm:p-4 overscroll-none"
       onClick={onClose}
     >
       <div

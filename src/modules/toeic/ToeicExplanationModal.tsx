@@ -5,6 +5,7 @@ import {
   BookmarkPlus,
   BookOpen,
   CheckCircle2,
+  Languages,
   MapPin,
   MessageSquare,
   Volume2,
@@ -38,6 +39,19 @@ import { SmartAudioPlayer } from '../../components/SmartAudioPlayer';
 import { SegmentAudioPlayer, stopAllSegmentAudioPlayers } from './SegmentAudioPlayer';
 import { QuestionDiscussionPanel } from '../community/QuestionDiscussionPanel';
 import { fetchQuestionDiscussions } from '../../services/communityService';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+
+const BILINGUAL_STORAGE_KEY = 'tmh_toeic_bilingual_v1';
+
+function readInitialBilingualPref(): boolean {
+  try {
+    const saved = localStorage.getItem(BILINGUAL_STORAGE_KEY);
+    if (saved === '0' || saved === 'false') return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
 
 export type ToeicExplanationTarget =
   | {
@@ -101,8 +115,23 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
   const { saveListeningVocab, isWordSaved } = useApp();
   const [activeTab, setActiveTab] = useState<'explanation' | 'discussion'>('explanation');
   const [discussionCount, setDiscussionCount] = useState<number>(0);
+  const [showBilingual, setShowBilingual] = useState<boolean>(readInitialBilingualPref);
 
   const resolvedTestId = testId || 'toeic-practice';
+
+  const toggleBilingual = () => {
+    setShowBilingual((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(BILINGUAL_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  useBodyScrollLock(Boolean(target));
 
   useEffect(() => {
     if (!target) return;
@@ -116,11 +145,9 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
     };
   }, [target, resolvedTestId]);
 
-  // Close on Esc & lock body scroll while open
+  // Close on Esc while open
   useEffect(() => {
     if (!target) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -132,7 +159,6 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown, true);
       stopAllSegmentAudioPlayers();
     };
@@ -306,9 +332,14 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                       <p className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed">
                         {line.en}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        {line.vi}
-                      </p>
+                      {showBilingual && line.vi && (
+                        <p
+                          data-bilingual-vi="true"
+                          className="text-xs italic text-slate-500 dark:text-slate-400 leading-relaxed"
+                        >
+                          {line.vi}
+                        </p>
+                      )}
                     </div>
                     <Volume2 className="h-4 w-4 shrink-0 text-slate-400 mt-1" />
                   </button>
@@ -515,7 +546,6 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
   ) => {
     const safeProof = explanation?.proof;
     const safeClassification = explanation?.classification;
-    const safeTranslation = explanation?.translation;
     const safeWrongAnalysis = explanation?.wrongOptionsAnalysis;
     const safeTakeaways = explanation?.keyTakeaways;
     const safeParaphrases = Array.isArray(safeTakeaways?.paraphrases)
@@ -557,37 +587,10 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
           )}
         </section>
 
-        {/* 2. Bilingual translation */}
-        <section className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-4">
-          <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            2. Dịch nghĩa tiếng Việt
-          </h4>
-          {safeTranslation?.questionVi && (
-            <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-              {safeTranslation.questionVi}
-            </p>
-          )}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            {OPT4.map((k) => (
-              <div
-                key={k}
-                className={`rounded-lg border px-3 py-2 ${
-                  k === correctAnswer
-                    ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/25 text-emerald-800 dark:text-emerald-200 font-medium'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                <span className="font-bold mr-1.5">({k})</span>
-                {safeTranslation?.optionsVi?.[k] || '—'}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Proof & Evidence */}
+        {/* 2. Proof & Evidence */}
         <section className="space-y-2.5 border-t border-slate-200 dark:border-slate-800 pt-4">
           <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            3. Chứng minh đáp án đúng
+            2. Chứng minh đáp án đúng
           </h4>
           <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
             {safeProof?.explanation || '—'}
@@ -688,39 +691,44 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
           )}
         </section>
 
-        {/* 4. Wrong Options Analysis */}
-        <section className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-4">
-          <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            4. Phân tích loại trừ A / B / C / D
-          </h4>
-          <ul className="space-y-1.5 text-sm">
-            {OPT4.map((k) => {
-              const right = k === correctAnswer;
-              return (
-                <li key={k} className="flex items-start gap-2.5">
-                  <span
-                    className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-xs font-bold ${
-                      right
-                        ? 'bg-emerald-600 text-white dark:text-white'
-                        : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    {k}
-                  </span>
-                  <span
-                    className={
-                      right
-                        ? 'font-medium text-emerald-700 dark:text-emerald-300'
-                        : 'text-slate-700 dark:text-slate-300'
-                    }
-                  >
-                    {safeWrongAnalysis?.[k] || '—'}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        {/* 3. Wrong Options Analysis (only show when at least one option has real analysis) */}
+        {OPT4.some((k) => {
+          const val = safeWrongAnalysis?.[k]?.trim();
+          return Boolean(val && val !== '—' && val !== '-');
+        }) && (
+          <section className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-4">
+            <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              3. Phân tích loại trừ A / B / C / D
+            </h4>
+            <ul className="space-y-1.5 text-sm">
+              {OPT4.map((k) => {
+                const right = k === correctAnswer;
+                return (
+                  <li key={k} className="flex items-start gap-2.5">
+                    <span
+                      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-xs font-bold ${
+                        right
+                          ? 'bg-emerald-600 text-white dark:text-white'
+                          : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {k}
+                    </span>
+                    <span
+                      className={
+                        right
+                          ? 'font-medium text-emerald-700 dark:text-emerald-300'
+                          : 'text-slate-700 dark:text-slate-300'
+                      }
+                    >
+                      {safeWrongAnalysis?.[k] || '—'}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {/* 5. Formula, Common Trap & Paraphrases */}
         {(explanation.applyRule ||
@@ -729,7 +737,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
           safeParaphrases.length > 0) && (
           <section className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4">
             <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              5. Ghi nhớ &amp; Paraphrase
+              4. Ghi nhớ &amp; Paraphrase
             </h4>
             {explanation.applyRule && (
               <p className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0D1117] px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100">
@@ -817,7 +825,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
   return createPortal(
     <div
       data-explanation-modal-backdrop="true"
-      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4 overscroll-none"
       onClick={handleClose}
     >
       <div
@@ -854,14 +862,44 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Đóng giải thích chi tiết"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showBilingual}
+              data-bilingual-toggle="true"
+              onClick={toggleBilingual}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                showBilingual
+                  ? 'border-blue-200 dark:border-blue-700/80 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+              title="Bật hoặc tắt hiển thị dịch nghĩa tiếng Việt song ngữ"
+            >
+              <Languages className="h-3.5 w-3.5" />
+              <span className="hidden xs:inline sm:inline">Dịch song ngữ</span>
+              <span
+                className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
+                  showBilingual ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'
+                }`}
+              >
+                <span
+                  className={`h-3 w-3 rounded-full bg-white transition-transform ${
+                    showBilingual ? 'translate-x-3' : 'translate-x-0'
+                  }`}
+                />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Đóng giải thích chi tiết"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Segmented Tab Bar: Transcript & Giải thích | Thảo luận */}
@@ -893,7 +931,7 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto px-5 py-5 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y px-5 py-5 space-y-5">
           {activeTab === 'discussion' ? (
             <QuestionDiscussionPanel
               testId={resolvedTestId}
@@ -940,9 +978,14 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                         </span>
                         <div className="min-w-0">
                           <p className="font-medium leading-snug">{target.item.options[k].en}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            {target.item.options[k].vi}
-                          </p>
+                          {showBilingual && target.item.options[k].vi && (
+                            <p
+                              data-bilingual-vi="true"
+                              className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                            >
+                              {target.item.options[k].vi}
+                            </p>
+                          )}
                         </div>
                       </div>
                     );
@@ -974,9 +1017,14 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                   <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {target.item.questionLine.en}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                    {target.item.questionLine.vi}
-                  </p>
+                  {showBilingual && target.item.questionLine.vi && (
+                    <p
+                      data-bilingual-vi="true"
+                      className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                    >
+                      {target.item.questionLine.vi}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   {OPT3.map((k) => {
@@ -1000,9 +1048,14 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                         </span>
                         <div className="min-w-0">
                           <p className="font-medium leading-snug">{target.item.options[k].en}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            {target.item.options[k].vi}
-                          </p>
+                          {showBilingual && target.item.options[k].vi && (
+                            <p
+                              data-bilingual-vi="true"
+                              className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                            >
+                              {target.item.options[k].vi}
+                            </p>
+                          )}
                         </div>
                       </div>
                     );
@@ -1031,8 +1084,11 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                   <p className="text-base font-bold text-slate-900 dark:text-slate-100">
                     {target.question.prompt}
                   </p>
-                  {target.question.promptVi && (
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                  {showBilingual && target.question.promptVi && (
+                    <p
+                      data-bilingual-vi="true"
+                      className="text-xs italic text-slate-500 dark:text-slate-400 mt-1 leading-snug"
+                    >
                       {target.question.promptVi}
                     </p>
                   )}
@@ -1061,9 +1117,14 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                           <p className="font-medium leading-snug">
                             {target.question.options[k].en}
                           </p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            {target.question.options[k].vi}
-                          </p>
+                          {showBilingual && target.question.options[k].vi && (
+                            <p
+                              data-bilingual-vi="true"
+                              className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                            >
+                              {target.question.options[k].vi}
+                            </p>
+                          )}
                         </div>
                       </div>
                     );
@@ -1088,49 +1149,24 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
           {target.kind === 'part5' && (
             <>
               <div className="space-y-3">
-                <p className="text-base font-bold text-slate-900 dark:text-slate-100 leading-relaxed">
-                  {target.item.sentence}
-                </p>
+                <div className="space-y-1">
+                  <p className="text-base font-bold text-slate-900 dark:text-slate-100 leading-relaxed">
+                    {target.item.sentence}
+                  </p>
+                  {showBilingual && target.item.explanation?.translation?.questionVi && (
+                    <p
+                      data-bilingual-vi="true"
+                      className="text-xs sm:text-[13px] italic text-slate-500 dark:text-slate-400 leading-snug"
+                    >
+                      {target.item.explanation.translation.questionVi}
+                    </p>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {OPT4.map((k) => {
                     const isRight = k === target.item.correctAnswer;
                     const isChosen = target.selected === k;
-                    return (
-                      <div
-                        key={k}
-                        className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-sm ${renderOptionRowClass(
-                          isRight,
-                          isChosen
-                        )}`}
-                      >
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${renderOptionBadge(
-                            isRight,
-                            isChosen
-                          )}`}
-                        >
-                          {k}
-                        </span>
-                        <span className="font-medium">{target.item.options[k]}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-              {renderReadingDetails(target.item.explanation)}
-            </>
-          )}
-
-          {target.kind === 'part6' && (
-            <>
-              <div className="space-y-2">
-                <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  {target.passage.title} · Chỗ trống [{target.question.blankNumber}]
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {OPT4.map((k) => {
-                    const isRight = k === target.question.correctAnswer;
-                    const isChosen = target.selected === k;
+                    const optVi = target.item.explanation?.translation?.optionsVi?.[k]?.trim();
                     return (
                       <div
                         key={k}
@@ -1147,7 +1183,74 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                         >
                           {k}
                         </span>
-                        <span className="font-medium">{target.question.options[k]}</span>
+                        <div className="min-w-0">
+                          <p className="font-medium leading-snug">{target.item.options[k]}</p>
+                          {showBilingual && optVi && optVi !== '—' && (
+                            <p
+                              data-bilingual-vi="true"
+                              className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                            >
+                              {optVi}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              {renderReadingDetails(target.item.explanation)}
+            </>
+          )}
+
+          {target.kind === 'part6' && (
+            <>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    {target.passage.title} · Chỗ trống [{target.question.blankNumber}]
+                  </p>
+                  {showBilingual && target.question.explanation?.translation?.questionVi && (
+                    <p
+                      data-bilingual-vi="true"
+                      className="text-xs sm:text-[13px] italic text-slate-500 dark:text-slate-400 leading-snug"
+                    >
+                      {target.question.explanation.translation.questionVi}
+                    </p>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {OPT4.map((k) => {
+                    const isRight = k === target.question.correctAnswer;
+                    const isChosen = target.selected === k;
+                    const optVi = target.question.explanation?.translation?.optionsVi?.[k]?.trim();
+                    return (
+                      <div
+                        key={k}
+                        className={`flex items-start gap-2.5 rounded-xl border px-3 py-2 text-sm ${renderOptionRowClass(
+                          isRight,
+                          isChosen
+                        )}`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${renderOptionBadge(
+                            isRight,
+                            isChosen
+                          )}`}
+                        >
+                          {k}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-medium leading-snug">{target.question.options[k]}</p>
+                          {showBilingual && optVi && optVi !== '—' && (
+                            <p
+                              data-bilingual-vi="true"
+                              className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                            >
+                              {optVi}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     );
                   })}
@@ -1160,13 +1263,24 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
           {target.kind === 'part7' && (
             <>
               <div className="space-y-3">
-                <p className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                  {target.question.prompt}
-                </p>
+                <div className="space-y-1">
+                  <p className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                    {target.question.prompt}
+                  </p>
+                  {showBilingual && target.question.explanation?.translation?.questionVi && (
+                    <p
+                      data-bilingual-vi="true"
+                      className="text-xs sm:text-[13px] italic text-slate-500 dark:text-slate-400 leading-snug"
+                    >
+                      {target.question.explanation.translation.questionVi}
+                    </p>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {OPT4.map((k) => {
                     const isRight = k === target.question.correctAnswer;
                     const isChosen = target.selected === k;
+                    const optVi = target.question.explanation?.translation?.optionsVi?.[k]?.trim();
                     return (
                       <div
                         key={k}
@@ -1183,7 +1297,17 @@ export const ToeicExplanationModal: React.FC<ToeicExplanationModalProps> = ({
                         >
                           {k}
                         </span>
-                        <span className="font-medium">{target.question.options[k]}</span>
+                        <div className="min-w-0">
+                          <p className="font-medium leading-snug">{target.question.options[k]}</p>
+                          {showBilingual && optVi && optVi !== '—' && (
+                            <p
+                              data-bilingual-vi="true"
+                              className="text-xs italic text-slate-500 dark:text-slate-400 mt-0.5 leading-snug"
+                            >
+                              {optVi}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     );
                   })}
