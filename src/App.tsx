@@ -5,6 +5,9 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SettingsProvider } from './context/SettingsContext';
 import { AppProvider } from './context/AppContext';
+import { GamificationProvider } from './context/GamificationContext';
+import { RewardToastStack } from './components/GamificationStatusWidgets';
+import { QuestsRewardsPage } from './modules/gamification/QuestsRewardsPage';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { AuthModal } from './components/AuthModal';
@@ -301,6 +304,22 @@ const AppShell: React.FC = () => {
                 }
               />
               <Route
+                path="/quests"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Nhiệm vụ & Phần thưởng">
+                    <QuestsRewardsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/inventory"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Túi vật phẩm">
+                    <QuestsRewardsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
                 path="/invite/:handle"
                 element={
                   <ErrorBoundary resetKey={pathname} sectionName="Lời mời kết bạn">
@@ -336,6 +355,7 @@ const AppShell: React.FC = () => {
       </div>
       <AuthModal />
       <TextSelectionLookup />
+      <RewardToastStack />
     </div>
   );
 };
@@ -347,7 +367,9 @@ export const App: React.FC = () => {
         <AuthProvider>
           <SettingsProvider>
             <AppProvider>
-              <AppShell />
+              <GamificationProvider>
+                <AppShell />
+              </GamificationProvider>
             </AppProvider>
           </SettingsProvider>
         </AuthProvider>

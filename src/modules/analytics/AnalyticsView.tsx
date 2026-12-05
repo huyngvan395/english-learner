@@ -3,18 +3,23 @@ import {
   AlertCircle,
   Award,
   BookOpen,
-  Flame,
   History,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useGamification } from '../../context/GamificationContext';
+import {
+  DiamondIcon,
+  getStreakTierLabel,
+  StreakFlameIcon,
+} from '../../components/GamificationStatusWidgets';
 import { TOTAL_VOCAB_COUNT } from '../../data/vocabDecksMeta';
 
 const TOEIC_PARTS = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'];
 
 export const AnalyticsView: React.FC = () => {
   const { vocabProgress, attempts, profile, setDailyGoal } = useApp();
+  const { diamonds, levelInfo } = useGamification();
 
   const vocabStats = useMemo(() => {
     const total = TOTAL_VOCAB_COUNT;
@@ -140,31 +145,35 @@ export const AnalyticsView: React.FC = () => {
         <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Chuỗi ngày học</span>
-            <Flame className="h-4 w-4 text-zinc-400" />
+            <StreakFlameIcon streak={profile.streak} className="h-4 w-4" />
           </div>
           <p className="mt-2 text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
             {profile.streak} ngày
           </p>
           <p className="mt-2 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-            Hôm nay: {profile.todayWordsStudied}/{profile.dailyGoal} từ
+            {getStreakTierLabel(profile.streak)} · {profile.todayWordsStudied}/{profile.dailyGoal} từ
           </p>
         </div>
 
         <div className="rounded-xl border border-[var(--border)] bg-[var(--g-surface)] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Điểm kinh nghiệm</span>
-            <Sparkles className="h-4 w-4 text-zinc-400" />
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Cấp độ &amp; Kim cương
+            </span>
+            <span className="inline-flex items-center rounded-md bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
+              Lv.{levelInfo.level}
+            </span>
           </div>
           <p className="mt-2 text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
             {profile.xp.toLocaleString('vi-VN')} XP
           </p>
-          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-            {profile.xp >= 500
-              ? 'Cấp độ nâng cao'
-              : profile.xp >= 200
-              ? 'Đang tăng tốc'
-              : 'Mới bắt đầu'}
-          </p>
+          <div className="mt-2 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+            <span>{levelInfo.title}</span>
+            <span className="inline-flex items-center gap-1 font-bold text-sky-600 dark:text-sky-400">
+              <DiamondIcon className="h-3.5 w-3.5" />
+              {diamonds.toLocaleString('vi-VN')}
+            </span>
+          </div>
         </div>
       </div>
 

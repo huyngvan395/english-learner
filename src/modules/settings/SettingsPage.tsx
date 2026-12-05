@@ -50,9 +50,11 @@ import {
   exportMyLearningDataJson,
   fetchAccountProfileDetails,
   fetchBlockedUsers,
+  getLocalBioHtml,
   getLocalInviteCode,
   getNextUsernameChangeDate,
   regenerateInviteCode,
+  saveProfileBio,
   signOutOtherDevices,
   unblockUser,
   updateDisplayName,
@@ -60,6 +62,11 @@ import {
   uploadAndSaveAvatar,
   USERNAME_REGEX,
 } from '../../services/settingsService';
+import {
+  RichBioEditor,
+  sanitizeBioHtml,
+  stripBioHtmlToPlain,
+} from '../../components/RichBioEditor';
 
 const ANCHOR_TABS = [
   { id: 'ho-so', label: 'Hồ sơ', icon: User },
@@ -123,6 +130,8 @@ export const SettingsPage: React.FC = () => {
   const [accountDetails, setAccountDetails] = useState<AccountProfileDetails | null>(null);
   const [displayNameInput, setDisplayNameInput] = useState('');
   const [savingName, setSavingName] = useState(false);
+  const [bioHtmlInput, setBioHtmlInput] = useState<string>(() => getLocalBioHtml(null));
+  const [savingBio, setSavingBio] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   const [usernameInput, setUsernameInput] = useState('');
@@ -162,6 +171,7 @@ export const SettingsPage: React.FC = () => {
     if (!uid) {
       setAccountDetails(null);
       setDisplayNameInput('');
+      setBioHtmlInput(getLocalBioHtml(null));
       setUsernameInput('');
       setInviteCode('');
       setBlockedUsers([]);
@@ -175,12 +185,18 @@ export const SettingsPage: React.FC = () => {
       user.email?.split('@')[0] ||
       'Học viên';
     setDisplayNameInput(fallbackName);
+    setBioHtmlInput(getLocalBioHtml(uid));
     setInviteCode(getLocalInviteCode(uid));
 
     void fetchAccountProfileDetails(uid).then((details) => {
       if (!active || !details) return;
       setAccountDetails(details);
       setDisplayNameInput(details.display_name || fallbackName);
+      if (details.bio_html) {
+        setBioHtmlInput(details.bio_html);
+      } else if (details.bio) {
+        setBioHtmlInput(`<p>${details.bio}</p>`);
+      }
       setUsernameInput(details.username || '');
       if (details.invite_code) setInviteCode(details.invite_code);
     });
@@ -549,6 +565,60 @@ export const SettingsPage: React.FC = () => {
               </button>
             </div>
           </form>
+
+          {/* Rich Bio Editor (Color + Highlight + Links + Interest Tags) */}
+          <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <span className="block text-xs font-semibold text-[var(--ink-2)]">
+                  Giới thiệu bản thân (Bio đa sắc)
+                </span>
+                <p className="text-[11px] text-[var(--ink-muted)]">
+                  Hỗ trợ màu chữ, highlight, danh sách, liên kết GitHub/Blog hiển thị trên hồ sơ công khai.
+                </p>
+              </div>
+              <Link
+                to={`/profile/${user?.id || 'me'}`}
+                className="shrink-0 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                Xem hồ sơ
+              </Link>
+            </div>
+
+            <RichBioEditor value={bioHtmlInput} onChange={setBioHtmlInput} />
+
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                data-save-bio-btn="true"
+                disabled={savingBio}
+                onClick={async () => {
+                  setSavingBio(true);
+                  const cleanHtml = sanitizeBioHtml(bioHtmlInput);
+                  const plainText = stripBioHtmlToPlain(cleanHtml);
+                  const res = await saveProfileBio(user?.id, {
+                    bioHtml: cleanHtml,
+                    bioPlain: plainText,
+                  });
+                  setSavingBio(false);
+                  if (res.ok) {
+                    showNotice(
+                      'ok',
+                      res.syncedCloud
+                        ? 'Đã lưu lời giới thiệu lên hồ sơ công khai.'
+                        : 'Đã lưu lời giới thiệu trên trình duyệt (đăng nhập để đồng bộ lên đám mây).'
+                    );
+                  } else {
+                    showNotice('err', res.error || 'Không thể lưu lời giới thiệu.');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white dark:text-white transition"
+              >
+                {savingBio ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                <span>Lưu giới thiệu</span>
+              </button>
+            </div>
+          </div>
         </section>
 
         {/* ==================== 2. BẠN BÈ (#ban-be) ==================== */}

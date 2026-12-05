@@ -29,6 +29,11 @@ import {
 import { loadVocabSearchIndex } from '../utils/vocabLoader';
 import { loadPhrases, PhraseEntry } from '../utils/phraseMatcher';
 import { playSave, playSuccess } from '../lib/soundEffects';
+import {
+  consumeStreakFreezeHintIfAvailable,
+  emitGamificationEvent,
+  isXpBoost2xActiveNow,
+} from '../lib/gamificationEvents';
 import { useAuth } from './AuthContext';
 import {
   clearLocalLearningProgress,
@@ -247,9 +252,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const today = getTodayStr();
     if (saved.lastActiveDate !== today) {
       const yesterday = getYesterdayStr();
+      const keptByFreeze =
+        saved.lastActiveDate !== yesterday && saved.streak > 1
+          ? consumeStreakFreezeHintIfAvailable()
+          : false;
       return {
         ...saved,
-        streak: saved.lastActiveDate === yesterday ? saved.streak + 1 : 1,
+        streak:
+          saved.lastActiveDate === yesterday
+            ? saved.streak + 1
+            : keptByFreeze
+            ? saved.streak
+            : 1,
         todayWordsStudied: 0,
         lastActiveDate: today,
       };
@@ -635,11 +649,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const touchActivity = (xpGain: number, wordsIncrement = 0) => {
     const today = getTodayStr();
+    const boosted = xpGain > 0 && isXpBoost2xActiveNow();
+    const finalXp = boosted ? xpGain * 2 : xpGain;
     setProfile((prev) => {
       const sameDay = prev.lastActiveDate === today;
       return {
         ...prev,
-        xp: prev.xp + xpGain,
+        xp: prev.xp + finalXp,
         todayWordsStudied: sameDay
           ? prev.todayWordsStudied + wordsIncrement
           : wordsIncrement,
@@ -647,6 +663,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lastActiveDate: today,
       };
     });
+    if (finalXp > 0) {
+      emitGamificationEvent({ type: 'xp_gained', amount: finalXp, boosted });
+    }
   };
 
   const markWordStatus = (wordId: string, status: MasteryStatus, deckId?: string) => {
@@ -669,6 +688,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const xpGain = status === 'mastered' ? 10 : status === 'vague' ? 5 : 3;
     touchActivity(xpGain, 1);
+    emitGamificationEvent({
+      type: 'vocab_studied',
+      wordId,
+      isNewOrMastered: status === 'mastered',
+    });
   };
 
   const rateWordSrs = (wordId: string, rating: SrsRating, deckId?: string) => {
@@ -732,6 +756,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       permanent: 15,
     };
     touchActivity(xpMap[rating], 1);
+    emitGamificationEvent({
+      type: 'vocab_studied',
+      wordId,
+      isNewOrMastered: rating === 'good' || rating === 'easy' || rating === 'permanent',
+    });
   };
 
   const toggleSaveWord = (wordId: string, deckId?: string) => {
@@ -1075,6 +1104,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       timestamp: Date.now(),
     };
     setExamHistory((prev) => [rec, ...prev].slice(0, 60));
+    const totalQuestions = Math.max(1, (item.listeningTotal || 0) + (item.readingTotal || 0));
+    const answeredCount = item.answers ? Object.keys(item.answers).length : totalQuestions;
+    const ratio = answeredCount / totalQuestions;
+    if (item.mode === 'full' || totalQuestions >= 100) {
+      emitGamificationEvent({
+        type: 'full_test_completed',
+        testId: item.testId,
+        completionRatio: ratio,
+      });
+    }
+    const correctTotal = (item.listeningCorrect || 0) + (item.readingCorrect || 0);
+    if (correctTotal > 0) {
+      emitGamificationEvent({
+        type: 'question_correct',
+        questionKey: `exam:${rec.id}`,
+        count: correctTotal,
+      });
+    }
   };
 
   const saveWritingSubmission = (
@@ -1138,6 +1185,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updatedAt: Date.now(),
       },
     }));
+    if (isCorrect) {
+      emitGamificationEvent({ type: 'question_correct', questionKey: `reading:${questionId}`, count: 1 });
+    }
   };
 
   const recordListeningResult = (questionId: string, selectedAnswer: string, isCorrect: boolean) => {
@@ -1149,6 +1199,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updatedAt: Date.now(),
       },
     }));
+    if (isCorrect) {
+      emitGamificationEvent({ type: 'question_correct', questionKey: `listening:${questionId}`, count: 1 });
+    }
   };
 
   const markGrammarTheoryRead = useCallback((topicId: string, totalQuestions = 12) => {
@@ -1201,6 +1254,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         };
       });
       touchActivity(Math.max(10, score * 3), Math.min(4, Math.ceil(score / 3)));
+      if (score > 0) {
+        emitGamificationEvent({
+          type: 'question_correct',
+          questionKey: `grammar:${topicId}:${Date.now()}`,
+          count: score,
+        });
+      }
     },
     []
   );

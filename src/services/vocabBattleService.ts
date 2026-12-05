@@ -4,6 +4,36 @@ import { hashRoomPasswordSha256 } from './communityPhase2Service';
 
 export type BattleDeckFilter = 'all' | 'oxford-a1-b1' | 'oxford-b2-c1' | 'toeic';
 
+export type BattleMode = 'multiple_choice' | 'typing' | 'word_rain';
+
+export interface BattleModeOption {
+  id: BattleMode;
+  label: string;
+  shortLabel: string;
+  desc: string;
+}
+
+export const BATTLE_MODE_OPTIONS: BattleModeOption[] = [
+  {
+    id: 'multiple_choice',
+    label: 'Trắc nghiệm phản xạ',
+    shortLabel: 'Trắc nghiệm',
+    desc: 'Chọn nhanh nghĩa / từ đúng trong 4 phương án, tính điểm tốc độ.',
+  },
+  {
+    id: 'typing',
+    label: 'Gõ từ chủ động 1vs1',
+    shortLabel: 'Gõ từ 1vs1',
+    desc: 'Xem nghĩa Việt, IPA & ô chữ cái — đua tốc độ gõ + Combo x1.2 / x1.5.',
+  },
+  {
+    id: 'word_rain',
+    label: 'Cơn mưa từ vựng 1vs1',
+    shortLabel: 'Mưa từ vựng',
+    desc: 'Gõ bắn hạ từ đang rơi đồng bộ 60fps — bảo vệ 5 tim trước đối thủ.',
+  },
+];
+
 export interface VocabBattleQuestion {
   id: string;
   wordId: string;
@@ -11,11 +41,14 @@ export interface VocabBattleQuestion {
   word: string;
   pos: string;
   ipa: string;
+  ipaUK?: string;
   meaningVi: string;
   direction: 'en_to_vi' | 'vi_to_en';
   prompt: string;
   options: string[];
   correctIndex: number;
+  rainSpawnMs?: number;
+  rainLanePct?: number;
 }
 
 export interface VocabBattleRoom {
@@ -25,6 +58,7 @@ export interface VocabBattleRoom {
   host_name: string;
   guest_id: string | null;
   guest_name: string | null;
+  battle_mode: BattleMode;
   deck_filter: BattleDeckFilter;
   question_count: 10 | 15 | 20;
   seconds_per_question: 10 | 15;
@@ -74,6 +108,7 @@ const PREVIEW_WAITING_ROOMS: VocabBattleRoom[] = [
     host_name: 'Nguyễn Minh Anh',
     guest_id: null,
     guest_name: null,
+    battle_mode: 'multiple_choice',
     deck_filter: 'toeic',
     question_count: 10,
     seconds_per_question: 10,
@@ -86,11 +121,12 @@ const PREVIEW_WAITING_ROOMS: VocabBattleRoom[] = [
   },
   {
     id: 'preview-battle-2',
-    room_code: 'OXF500',
+    room_code: 'TYPE85',
     host_id: 'preview-thao-vy',
     host_name: 'Lê Thảo Vy',
     guest_id: null,
     guest_name: null,
+    battle_mode: 'typing',
     deck_filter: 'oxford-b2-c1',
     question_count: 15,
     seconds_per_question: 15,
@@ -99,6 +135,24 @@ const PREVIEW_WAITING_ROOMS: VocabBattleRoom[] = [
     questions: [],
     winner_id: null,
     created_at: new Date(Date.now() - 320_000).toISOString(),
+    is_bot_match: true,
+  },
+  {
+    id: 'preview-battle-3',
+    room_code: 'RAIN99',
+    host_id: 'preview-hoang-nam',
+    host_name: 'Trần Hoàng Nam',
+    guest_id: null,
+    guest_name: null,
+    battle_mode: 'word_rain',
+    deck_filter: 'oxford-a1-b1',
+    question_count: 15,
+    seconds_per_question: 10,
+    is_private: false,
+    status: 'waiting',
+    questions: [],
+    winner_id: null,
+    created_at: new Date(Date.now() - 120_000).toISOString(),
     is_bot_match: true,
   },
 ];
@@ -147,13 +201,21 @@ function filterWordsByDeck(entries: SearchIndexEntry[], filter: BattleDeckFilter
 export function generateBattleQuestions(
   searchIndex: SearchIndexEntry[],
   deckFilter: BattleDeckFilter,
-  count: 10 | 15 | 20
+  count: 10 | 15 | 20,
+  battleMode: BattleMode = 'multiple_choice'
 ): VocabBattleQuestion[] {
-  const pool = filterWordsByDeck(
+  const rawPool = filterWordsByDeck(
     searchIndex.length >= 20 ? searchIndex : FALLBACK_BATTLE_WORDS,
     deckFilter
   );
-  const safePool = pool.length >= 10 ? pool : FALLBACK_BATTLE_WORDS;
+  // For typing / word_rain, prefer clean single English words (3-12 chars) for crisp gameplay
+  const typingSafe =
+    battleMode === 'multiple_choice'
+      ? rawPool
+      : rawPool.filter((e) => /^[a-zA-Z]{3,12}$/.test(e.word.trim()));
+
+  const safePool = typingSafe.length >= 16 ? typingSafe : FALLBACK_BATTLE_WORDS;
+  const targetCount = battleMode === 'word_rain' ? 32 : count;
 
   // Deduplicate by lowercase word
   const uniqueMap = new Map<string, SearchIndexEntry>();
@@ -162,15 +224,25 @@ export function generateBattleQuestions(
     if (!uniqueMap.has(k)) {
       uniqueMap.set(k, row);
     }
-    if (uniqueMap.size >= Math.max(count * 4, 80)) break;
+    if (uniqueMap.size >= Math.max(targetCount * 3, 90)) break;
   }
 
   const candidates = Array.from(uniqueMap.values());
-  const selected = candidates.slice(0, Math.min(count, candidates.length));
+  const selected = candidates.slice(0, Math.min(targetCount, candidates.length));
+
+  // Synchronized Word Rain schedule (both players receive identical spawn timings & lanes)
+  const lanes = [14, 32, 50, 68, 84];
+  let rainCursorMs = 350;
 
   return selected.map((target, idx) => {
-    const direction: 'en_to_vi' | 'vi_to_en' = idx % 2 === 0 ? 'en_to_vi' : 'vi_to_en';
-    const cleanMeaning = target.meaningVi.replace(/^\[[^\]]+\]\s*/, '').trim();
+    const direction: 'en_to_vi' | 'vi_to_en' =
+      battleMode === 'multiple_choice' ? (idx % 2 === 0 ? 'en_to_vi' : 'vi_to_en') : 'vi_to_en';
+    const cleanMeaning = target.meaningVi
+      .replace(/^\[[^\]]+\]\s*/, '')
+      .split(/[;,]/)
+      .slice(0, 2)
+      .join(', ')
+      .trim();
 
     const distractors = shuffleArray(
       candidates.filter((c) => c.word.toLowerCase() !== target.word.toLowerCase())
@@ -186,6 +258,11 @@ export function generateBattleQuestions(
     const rawOptions = shuffleArray([correctValue, ...distractors]);
     const correctIndex = rawOptions.indexOf(correctValue);
 
+    const spawnMs = rainCursorMs;
+    // Accelerating wave cadence from 2500ms down to 1350ms
+    rainCursorMs += Math.max(1350, 2500 - idx * 45);
+    const lanePct = lanes[(idx * 2 + (idx % 3)) % lanes.length];
+
     return {
       id: `bq-${idx + 1}-${target.id}`,
       wordId: target.id,
@@ -193,11 +270,14 @@ export function generateBattleQuestions(
       word: target.word.trim(),
       pos: target.partOfSpeech || 'n',
       ipa: target.ipaUS && target.ipaUS !== '/.../' ? target.ipaUS : '',
-      meaningVi: cleanMeaning,
+      ipaUK: target.ipaUS && target.ipaUS !== '/.../' ? target.ipaUS : '',
+      meaningVi: cleanMeaning || target.meaningVi.trim(),
       direction,
-      prompt: direction === 'en_to_vi' ? target.word.trim() : cleanMeaning,
+      prompt: direction === 'en_to_vi' ? target.word.trim() : cleanMeaning || target.meaningVi.trim(),
       options: rawOptions,
       correctIndex: Math.max(0, correctIndex),
+      rainSpawnMs: battleMode === 'word_rain' ? spawnMs : undefined,
+      rainLanePct: battleMode === 'word_rain' ? lanePct : undefined,
     };
   });
 }
@@ -218,11 +298,17 @@ export async function isBattleSchemaReady(): Promise<boolean> {
 }
 
 const PUBLIC_BATTLE_COLUMNS =
+  'id, room_code, host_id, host_name, guest_id, guest_name, battle_mode, deck_filter, question_count, seconds_per_question, is_private, status, questions, winner_id, created_at';
+
+const LEGACY_BATTLE_COLUMNS =
   'id, room_code, host_id, host_name, guest_id, guest_name, deck_filter, question_count, seconds_per_question, is_private, status, questions, winner_id, created_at';
 
-function mapBattleRoomRow(r: Record<string, unknown>): VocabBattleRoom {
+function mapBattleRoomRow(r: Record<string, unknown>, fallbackMode: BattleMode = 'multiple_choice'): VocabBattleRoom {
   const qCnt = Number(r.question_count);
   const sec = Number(r.seconds_per_question);
+  const rawMode = String(r.battle_mode || fallbackMode);
+  const battleMode: BattleMode =
+    rawMode === 'typing' || rawMode === 'word_rain' ? rawMode : 'multiple_choice';
   return {
     id: String(r.id),
     room_code: String(r.room_code || ''),
@@ -230,6 +316,7 @@ function mapBattleRoomRow(r: Record<string, unknown>): VocabBattleRoom {
     host_name: String(r.host_name || 'Đấu thủ 1'),
     guest_id: typeof r.guest_id === 'string' ? r.guest_id : null,
     guest_name: typeof r.guest_name === 'string' ? r.guest_name : null,
+    battle_mode: battleMode,
     deck_filter: (['all', 'oxford-a1-b1', 'oxford-b2-c1', 'toeic'].includes(String(r.deck_filter))
       ? String(r.deck_filter)
       : 'all') as BattleDeckFilter,
@@ -254,18 +341,32 @@ export async function fetchOpenBattleRooms(): Promise<{
     return { rooms: PREVIEW_WAITING_ROOMS, isPreviewMode: true };
   }
 
-  const { data, error } = await supabase
+  const primary = await supabase
     .from('vocab_battle_rooms')
     .select(PUBLIC_BATTLE_COLUMNS)
     .eq('status', 'waiting')
     .order('created_at', { ascending: false })
     .limit(20);
 
-  if (error || !data) {
+  if (!primary.error && primary.data) {
+    return {
+      rooms: (primary.data as unknown as Record<string, unknown>[]).map((r) => mapBattleRoomRow(r)),
+      isPreviewMode: false,
+    };
+  }
+
+  const legacy = await supabase
+    .from('vocab_battle_rooms')
+    .select(LEGACY_BATTLE_COLUMNS)
+    .eq('status', 'waiting')
+    .order('created_at', { ascending: false })
+    .limit(20);
+
+  if (legacy.error || !legacy.data) {
     return { rooms: [], isPreviewMode: false };
   }
   return {
-    rooms: (data as unknown as Record<string, unknown>[]).map(mapBattleRoomRow),
+    rooms: (legacy.data as unknown as Record<string, unknown>[]).map((r) => mapBattleRoomRow(r)),
     isPreviewMode: false,
   };
 }
@@ -273,6 +374,7 @@ export async function fetchOpenBattleRooms(): Promise<{
 export async function createCustomBattleRoom(params: {
   hostId: string;
   hostName: string;
+  battleMode: BattleMode;
   deckFilter: BattleDeckFilter;
   questionCount: 10 | 15 | 20;
   secondsPerQuestion: 10 | 15;
@@ -291,6 +393,7 @@ export async function createCustomBattleRoom(params: {
         host_name: params.hostName,
         guest_id: 'bot-opponent',
         guest_name: 'Đối thủ Luyện tập',
+        battle_mode: params.battleMode,
         deck_filter: params.deckFilter,
         question_count: params.questionCount,
         seconds_per_question: params.secondsPerQuestion,
@@ -309,33 +412,48 @@ export async function createCustomBattleRoom(params: {
       ? await hashRoomPasswordSha256(params.password.trim())
       : null;
 
-  const { data, error } = await supabase
+  const basePayload = {
+    room_code: generateRoomCode(),
+    host_id: params.hostId,
+    host_name: params.hostName,
+    deck_filter: params.deckFilter,
+    question_count: params.questionCount,
+    seconds_per_question: params.secondsPerQuestion,
+    is_private: params.isPrivate,
+    password_hash: passwordHash,
+    status: 'waiting',
+    questions: params.questions,
+  };
+
+  const primary = await supabase
     .from('vocab_battle_rooms')
-    .insert({
-      room_code: generateRoomCode(),
-      host_id: params.hostId,
-      host_name: params.hostName,
-      deck_filter: params.deckFilter,
-      question_count: params.questionCount,
-      seconds_per_question: params.secondsPerQuestion,
-      is_private: params.isPrivate,
-      password_hash: passwordHash,
-      status: 'waiting',
-      questions: params.questions,
-    })
+    .insert({ ...basePayload, battle_mode: params.battleMode })
     .select(PUBLIC_BATTLE_COLUMNS)
     .single();
 
-  if (error || !data) {
-    return { room: null, error: error?.message || 'Không thể tạo phòng thi đấu 1vs1.' };
+  if (!primary.error && primary.data) {
+    return { room: mapBattleRoomRow(primary.data as unknown as Record<string, unknown>, params.battleMode) };
   }
 
-  return { room: mapBattleRoomRow(data as unknown as Record<string, unknown>) };
+  const fallback = await supabase
+    .from('vocab_battle_rooms')
+    .insert(basePayload)
+    .select(LEGACY_BATTLE_COLUMNS)
+    .single();
+
+  if (fallback.error || !fallback.data) {
+    return { room: null, error: fallback.error?.message || 'Không thể tạo phòng thi đấu 1vs1.' };
+  }
+
+  return {
+    room: mapBattleRoomRow(fallback.data as unknown as Record<string, unknown>, params.battleMode),
+  };
 }
 
 export async function findOrCreateQuickMatch(params: {
   userId: string;
   displayName: string;
+  battleMode: BattleMode;
   deckFilter: BattleDeckFilter;
   questionCount: 10 | 15 | 20;
   secondsPerQuestion: 10 | 15;
@@ -355,6 +473,7 @@ export async function findOrCreateQuickMatch(params: {
         host_name: params.displayName,
         guest_id: 'bot-opponent',
         guest_name: 'Đối thủ ngẫu nhiên',
+        battle_mode: params.battleMode,
         deck_filter: params.deckFilter,
         question_count: params.questionCount,
         seconds_per_question: params.secondsPerQuestion,
@@ -368,13 +487,14 @@ export async function findOrCreateQuickMatch(params: {
     };
   }
 
-  // Call atomic RPC to avoid race conditions between concurrent players
+  // Call atomic RPC (passes p_battle_mode if migrated, gracefully falls back)
   const rpcRes = await supabase.rpc('find_or_create_vocab_match', {
     p_deck_filter: params.deckFilter,
     p_question_count: params.questionCount,
     p_seconds_per_question: params.secondsPerQuestion,
     p_questions: params.questions,
     p_display_name: params.displayName,
+    p_battle_mode: params.battleMode,
   });
 
   if (!rpcRes.error && rpcRes.data) {
@@ -386,7 +506,10 @@ export async function findOrCreateQuickMatch(params: {
         .eq('id', payload.room_id)
         .single();
       if (roomRow) {
-        const mapped = mapBattleRoomRow(roomRow as unknown as Record<string, unknown>);
+        const mapped = mapBattleRoomRow(
+          roomRow as unknown as Record<string, unknown>,
+          params.battleMode
+        );
         return {
           status: payload.matched || mapped.status === 'playing' ? 'matched' : 'waiting',
           room: mapped,
@@ -395,7 +518,7 @@ export async function findOrCreateQuickMatch(params: {
     }
   }
 
-  // Fallback if RPC not created yet: create a live waiting room or bot match
+  // Fallback if RPC not upgraded yet: instant practice opponent in the chosen battleMode
   return {
     status: 'bot_fallback',
     room: {
@@ -405,6 +528,7 @@ export async function findOrCreateQuickMatch(params: {
       host_name: params.displayName,
       guest_id: 'bot-opponent',
       guest_name: 'Đối thủ ngẫu nhiên',
+      battle_mode: params.battleMode,
       deck_filter: params.deckFilter,
       question_count: params.questionCount,
       seconds_per_question: params.secondsPerQuestion,

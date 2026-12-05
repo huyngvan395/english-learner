@@ -38,9 +38,15 @@ export interface CommunityUserProfile {
   display_name: string;
   avatar_url: string | null;
   bio: string;
+  bio_html?: string | null;
   target_goal: string;
   streak_days: number;
   xp: number;
+  diamonds?: number;
+  level?: number;
+  weekly_xp?: number;
+  monthly_xp?: number;
+  rank_badge?: string | null;
   tests_completed: number;
   is_public: boolean;
   created_at: string;

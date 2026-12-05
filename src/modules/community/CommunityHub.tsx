@@ -1,12 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Flame,
   Info,
   Loader2,
   PenSquare,
   Search,
-  Trophy,
   UserCheck,
   UserPlus,
   Users,
@@ -23,14 +21,15 @@ import {
 import {
   fetchFeedPosts,
   fetchStudyBuddies,
-  fetchWeeklyLeaderboard,
   syncCurrentUserCommunityProfile,
   toggleFollowUser,
 } from '../../services/communityService';
 import { CommunityAvatar } from './CommunityAvatar';
 import { CommunityPostCard } from './CommunityPostCard';
 import { CommunitySubNav } from './CommunitySubNav';
+import { LeaderboardPanel } from './LeaderboardPanel';
 import { PostComposerModal } from './PostComposerModal';
+import { StreakFlameIcon } from '../../components/GamificationStatusWidgets';
 
 const FILTER_TABS: { id: CommunityFilterTab; label: string }[] = [
   { id: 'all', label: 'Tất cả' },
@@ -51,7 +50,7 @@ export const CommunityHub: React.FC = () => {
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
 
-  const [leaderboard, setLeaderboard] = useState<CommunityUserProfile[]>([]);
+  const [rankMap, setRankMap] = useState<Map<string, number>>(() => new Map());
   const [buddies, setBuddies] = useState<CommunityUserProfile[]>([]);
   const [loadingSidebar, setLoadingSidebar] = useState(true);
 
@@ -100,12 +99,8 @@ export const CommunityHub: React.FC = () => {
     const loadSideData = async () => {
       setLoadingSidebar(true);
       const targetGoal = userProfile?.target_score ? `TOEIC ${userProfile.target_score}+` : null;
-      const [lb, bd] = await Promise.all([
-        fetchWeeklyLeaderboard(7),
-        fetchStudyBuddies({ viewerId: user?.id, targetGoal, limit: 5 }),
-      ]);
+      const bd = await fetchStudyBuddies({ viewerId: user?.id, targetGoal, limit: 5 });
       if (!active) return;
-      setLeaderboard(lb);
       setBuddies(bd);
       setLoadingSidebar(false);
     };
@@ -309,6 +304,7 @@ export const CommunityHub: React.FC = () => {
                 <CommunityPostCard
                   key={post.id}
                   post={post}
+                  authorRank={rankMap.get(post.author_id)}
                   isPreviewMode={isPreviewMode}
                   onEditPost={(target) => {
                     setEditingPost(target);
@@ -328,65 +324,8 @@ export const CommunityHub: React.FC = () => {
 
         {/* Sticky Right Rail: Leaderboard + Study Buddies */}
         <aside className="lg:col-span-4 lg:sticky lg:top-20 space-y-5 min-w-0">
-          {/* Weekly Leaderboard */}
-          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-4 sm:p-5 space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                  Bảng xếp hạng tuần
-                </h2>
-              </div>
-              <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                Theo XP
-              </span>
-            </div>
-
-            {loadingSidebar ? (
-              <div className="py-6 flex justify-center">
-                <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
-              </div>
-            ) : leaderboard.length === 0 ? (
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Chưa có dữ liệu xếp hạng.</p>
-            ) : (
-              <ol className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
-                {leaderboard.map((member, idx) => (
-                  <li key={member.id} className="py-2.5 first:pt-0 last:pb-0">
-                    <Link
-                      to={`/profile/${member.id}`}
-                      className="flex items-center gap-2.5 group"
-                    >
-                      <span
-                        className={`w-5 text-center text-xs font-bold tabular-nums shrink-0 ${
-                          idx === 0
-                            ? 'text-blue-600 dark:text-blue-400'
-                            : 'text-zinc-400 dark:text-zinc-500'
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-                      <CommunityAvatar
-                        name={member.display_name}
-                        avatarUrl={member.avatar_url}
-                        size="sm"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition">
-                          {member.display_name}
-                        </p>
-                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
-                          {member.tests_completed} đề · {member.streak_days} ngày streak
-                        </p>
-                      </div>
-                      <span className="shrink-0 text-xs font-bold tabular-nums text-zinc-800 dark:text-zinc-200">
-                        {member.xp.toLocaleString('vi-VN')} XP
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
+          {/* Weekly & Monthly Leaderboard + Top 1-10 Rewards */}
+          <LeaderboardPanel onRankMapLoaded={setRankMap} />
 
           {/* Study Buddies */}
           <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-4 sm:p-5 space-y-3.5">
@@ -431,7 +370,7 @@ export const CommunityHub: React.FC = () => {
                           <span>{buddy.target_goal}</span>
                           <span>·</span>
                           <span className="inline-flex items-center gap-0.5 tabular-nums">
-                            <Flame className="h-3 w-3 text-zinc-400" />
+                            <StreakFlameIcon streak={buddy.streak_days} className="h-3 w-3" />
                             {buddy.streak_days}d
                           </span>
                         </p>

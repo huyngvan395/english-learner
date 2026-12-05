@@ -1850,3 +1850,282 @@ begin
     end loop;
   end if;
 end $$;
+
+
+-- ============================================================================
+-- 14. GAMIFICATION ĐỢT 1: BIO ĐA SẮC, KIM CƯƠNG, NHIỆM VỤ, TÚI ĐỒ,
+--     ĐẤU 1VS1 (GÕ TỪ + CƠN MƯA TỪ VỰNG) & THƯỞNG BXH TUẦN / THÁNG
+--     (An toàn chạy lại nhiều lần — chạy mục 14 trong Supabase SQL Editor)
+-- ============================================================================
+
+-- 14.1. Mở rộng USER_PROFILES (Bio HTML đa sắc, Kim cương, Level, XP Boost, BXH Tuần/Tháng)
+alter table public.user_profiles
+  add column if not exists bio_html text;
+
+alter table public.user_profiles
+  add column if not exists diamonds integer not null default 120;
+
+alter table public.user_profiles
+  add column if not exists level integer not null default 1;
+
+alter table public.user_profiles
+  add column if not exists active_xp_boost_until timestamptz;
+
+alter table public.user_profiles
+  add column if not exists weekly_xp integer not null default 0;
+
+alter table public.user_profiles
+  add column if not exists monthly_xp integer not null default 0;
+
+alter table public.user_profiles
+  add column if not exists rank_badge text;
+
+create index if not exists idx_user_profiles_weekly_xp
+  on public.user_profiles (weekly_xp desc, xp desc);
+
+create index if not exists idx_user_profiles_monthly_xp
+  on public.user_profiles (monthly_xp desc, xp desc);
+
+-- 14.2. Mở rộng VOCAB_BATTLE_ROOMS & QUEUE hỗ trợ 3 chế độ đấu (multiple_choice | typing | word_rain)
+alter table public.vocab_battle_rooms
+  add column if not exists battle_mode text not null default 'multiple_choice';
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint where conname = 'chk_vocab_battle_mode'
+  ) then
+    alter table public.vocab_battle_rooms
+      add constraint chk_vocab_battle_mode
+      check (battle_mode in ('multiple_choice', 'typing', 'word_rain'));
+  end if;
+end $$;
+
+alter table public.vocab_battle_queue
+  add column if not exists battle_mode text not null default 'multiple_choice';
+
+-- Cập nhật RPC ghép trận nhanh có phân tách theo chế độ đấu (battle_mode)
+create or replace function public.find_or_create_vocab_match(
+  p_deck_filter text,
+  p_question_count integer,
+  p_seconds_per_question integer,
+  p_questions jsonb,
+  p_display_name text,
+  p_battle_mode text default 'multiple_choice'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_mode text := case when p_battle_mode in ('multiple_choice', 'typing', 'word_rain') then p_battle_mode else 'multiple_choice' end;
+  v_deck text := case when p_deck_filter in ('all', 'oxford-a1-b1', 'oxford-b2-c1', 'toeic') then p_deck_filter else 'all' end;
+  v_queue_row record;
+  v_new_room_id uuid;
+  v_room_code text;
+begin
+  if v_me is null then
+    raise exception 'Authentication required';
+  end if;
+
+  delete from public.vocab_battle_queue where user_id = v_me;
+
+  select q.id, q.user_id, q.room_id
+  into v_queue_row
+  from public.vocab_battle_queue q
+  join public.vocab_battle_rooms r on r.id = q.room_id
+  where q.user_id <> v_me
+    and q.battle_mode = v_mode
+    and (q.deck_filter = v_deck or v_deck = 'all' or q.deck_filter = 'all')
+    and r.status = 'waiting'
+    and r.is_private = false
+    and r.guest_id is null
+  order by q.created_at asc
+  for update skip locked
+  limit 1;
+
+  if found then
+    update public.vocab_battle_rooms
+    set guest_id = v_me,
+        guest_name = coalesce(nullif(trim(p_display_name), ''), 'Đấu thủ 2'),
+        status = 'playing'
+    where id = v_queue_row.room_id
+      and guest_id is null;
+
+    delete from public.vocab_battle_queue where id = v_queue_row.id;
+
+    return jsonb_build_object('matched', true, 'room_id', v_queue_row.room_id);
+  end if;
+
+  v_room_code := upper(substr(md5(random()::text || clock_timestamp()::text), 1, 6));
+
+  insert into public.vocab_battle_rooms (
+    room_code,
+    host_id,
+    host_name,
+    battle_mode,
+    deck_filter,
+    question_count,
+    seconds_per_question,
+    is_private,
+    status,
+    questions
+  )
+  values (
+    v_room_code,
+    v_me,
+    coalesce(nullif(trim(p_display_name), ''), 'Đấu thủ 1'),
+    v_mode,
+    v_deck,
+    case when p_question_count in (10, 15, 20) then p_question_count else 10 end,
+    case when p_seconds_per_question in (10, 15) then p_seconds_per_question else 10 end,
+    false,
+    'waiting',
+    coalesce(p_questions, '[]'::jsonb)
+  )
+  returning id into v_new_room_id;
+
+  insert into public.vocab_battle_queue (user_id, display_name, deck_filter, battle_mode, room_id)
+  values (
+    v_me,
+    coalesce(nullif(trim(p_display_name), ''), 'Đấu thủ 1'),
+    v_deck,
+    v_mode,
+    v_new_room_id
+  );
+
+  return jsonb_build_object('matched', false, 'room_id', v_new_room_id);
+end;
+$$;
+
+grant execute on function public.find_or_create_vocab_match(text, integer, integer, jsonb, text, text) to authenticated;
+
+-- 14.3. Bảng DIAMOND_TRANSACTIONS (Lịch sử thu chi Kim cương minh bạch)
+create table if not exists public.diamond_transactions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  source text not null,
+  amount integer not null,
+  description text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_diamond_tx_user_created
+  on public.diamond_transactions (user_id, created_at desc);
+
+alter table public.diamond_transactions enable row level security;
+
+drop policy if exists "diamond_tx_select_own" on public.diamond_transactions;
+create policy "diamond_tx_select_own"
+  on public.diamond_transactions for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "diamond_tx_insert_own" on public.diamond_transactions;
+create policy "diamond_tx_insert_own"
+  on public.diamond_transactions for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+-- 14.4. Bảng USER_QUESTS (Tiến độ & nhận thưởng nhiệm vụ Ngày / Tuần / Tháng)
+create table if not exists public.user_quests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  quest_id text not null,
+  period text not null check (period in ('daily', 'weekly', 'monthly')),
+  period_key text not null,
+  progress integer not null default 0,
+  claimed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  unique (user_id, quest_id, period_key)
+);
+
+create index if not exists idx_user_quests_user_period
+  on public.user_quests (user_id, period, period_key);
+
+alter table public.user_quests enable row level security;
+
+drop policy if exists "user_quests_select_own" on public.user_quests;
+create policy "user_quests_select_own"
+  on public.user_quests for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "user_quests_upsert_own" on public.user_quests;
+create policy "user_quests_upsert_own"
+  on public.user_quests for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+drop policy if exists "user_quests_update_own" on public.user_quests;
+create policy "user_quests_update_own"
+  on public.user_quests for update
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- 14.5. Bảng USER_INVENTORY (Kho thẻ vật phẩm: streak_freeze, xp_boost_2x, rain_shield, battle_hint)
+create table if not exists public.user_inventory (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  item_id text not null check (item_id in ('streak_freeze', 'xp_boost_2x', 'rain_shield', 'battle_hint')),
+  quantity integer not null default 0 check (quantity >= 0),
+  updated_at timestamptz not null default now(),
+  unique (user_id, item_id)
+);
+
+create index if not exists idx_user_inventory_user
+  on public.user_inventory (user_id);
+
+alter table public.user_inventory enable row level security;
+
+drop policy if exists "user_inventory_select_own" on public.user_inventory;
+create policy "user_inventory_select_own"
+  on public.user_inventory for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "user_inventory_insert_own" on public.user_inventory;
+create policy "user_inventory_insert_own"
+  on public.user_inventory for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+drop policy if exists "user_inventory_update_own" on public.user_inventory;
+create policy "user_inventory_update_own"
+  on public.user_inventory for update
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- 14.6. Bảng LEADERBOARD_REWARDS (Ghi nhận thưởng BXH Tuần & Tháng Top 1–10)
+create table if not exists public.leaderboard_rewards (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  period text not null check (period in ('weekly', 'monthly')),
+  period_key text not null,
+  rank_position integer not null check (rank_position between 1 and 10),
+  diamonds_awarded integer not null default 0,
+  badge_code text not null default 'top10',
+  claimed_at timestamptz not null default now(),
+  unique (user_id, period, period_key)
+);
+
+create index if not exists idx_leaderboard_rewards_user
+  on public.leaderboard_rewards (user_id, claimed_at desc);
+
+alter table public.leaderboard_rewards enable row level security;
+
+drop policy if exists "leaderboard_rewards_select_own" on public.leaderboard_rewards;
+create policy "leaderboard_rewards_select_own"
+  on public.leaderboard_rewards for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "leaderboard_rewards_insert_own" on public.leaderboard_rewards;
+create policy "leaderboard_rewards_insert_own"
+  on public.leaderboard_rewards for insert
+  to authenticated
+  with check (auth.uid() = user_id);

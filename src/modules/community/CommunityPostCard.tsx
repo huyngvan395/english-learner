@@ -32,9 +32,11 @@ import { CommunityAvatar } from './CommunityAvatar';
 import { CommunityRichContent } from './CommunityRichContent';
 import { MarkdownContent } from './MarkdownContent';
 import { PostAttachmentCard } from './PostAttachmentCard';
+import { RankBadge } from '../../components/RankBadge';
 
 interface CommunityPostCardProps {
   post: CommunityPost;
+  authorRank?: number | null;
   isPreviewMode?: boolean;
   onEditPost?: (post: CommunityPost) => void;
   onPostUpdated?: (updated: CommunityPost) => void;
@@ -43,6 +45,7 @@ interface CommunityPostCardProps {
 
 export const CommunityPostCard: React.FC<CommunityPostCardProps> = ({
   post,
+  authorRank,
   isPreviewMode = false,
   onEditPost,
   onPostUpdated,
@@ -302,6 +305,7 @@ export const CommunityPostCard: React.FC<CommunityPostCardProps> = ({
                 >
                   {post.author?.display_name || 'Học viên TOEIC'}
                 </Link>
+                <RankBadge rank={authorRank} badgeCode={post.author?.rank_badge} compact />
                 {post.author?.target_goal && (
                   <span className="inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-1.5 py-0.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
                     {post.author.target_goal}

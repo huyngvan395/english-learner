@@ -35,13 +35,14 @@ import { QuickWordTarget, VocabQuickDetailModal } from './VocabQuickDetailModal'
 import { PhraseEntry, searchPhrases } from '../utils/phraseMatcher';
 import { NotificationBell } from '../modules/community/NotificationBell';
 import { MessagesTopbarButton } from '../modules/community/MessagesTopbarButton';
+import { TopbarGamificationCluster } from './GamificationStatusWidgets';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
-  const { searchIndex, phrases, profile } = useApp();
+  const { searchIndex, phrases } = useApp();
   const { isDark, toggleTheme } = useTheme();
   const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
   const [soundVolume, setSoundVolumeState] = useState<number>(() => getSoundVolume());
@@ -329,20 +330,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             </div>
           </div>
 
-          {/* Right: Quiet neutral progress readout + Sound + Theme */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div
-              className="hidden md:flex items-center gap-2.5 text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400 pr-2 border-r border-[var(--border)]"
-              title="Tiến độ học tập"
-            >
-              <span>{profile.streak} ngày</span>
-              <span className="text-zinc-300 dark:text-zinc-700">·</span>
-              <span>{profile.xp.toLocaleString('vi-VN')} XP</span>
-              <span className="text-zinc-300 dark:text-zinc-700">·</span>
-              <span>
-                {profile.todayWordsStudied}/{profile.dailyGoal} từ
-              </span>
-            </div>
+          {/* Right: Live Gamification Status (Flame Streak, Level/XP, Diamonds) + Sound + Theme */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <TopbarGamificationCluster />
 
             <button
               type="button"

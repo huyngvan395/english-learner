@@ -7,11 +7,31 @@ export interface AccountProfileDetails {
   id: string;
   display_name: string;
   avatar_url: string | null;
+  bio?: string | null;
+  bio_html?: string | null;
   username: string | null;
   username_updated_at: string | null;
   invite_code: string | null;
   target_goal: string | null;
   hide_from_leaderboard: boolean;
+}
+
+const LOCAL_BIO_KEY_PREFIX = 'tmh_profile_bio_html_v1_';
+
+export function getLocalBioHtml(userId?: string | null): string {
+  try {
+    return localStorage.getItem(`${LOCAL_BIO_KEY_PREFIX}${userId || 'guest'}`) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setLocalBioHtml(userId: string | null | undefined, html: string): void {
+  try {
+    localStorage.setItem(`${LOCAL_BIO_KEY_PREFIX}${userId || 'guest'}`, html);
+  } catch {
+    // Ignore storage quota
+  }
 }
 
 export interface BlockedUserRow {
@@ -104,7 +124,7 @@ export async function fetchAccountProfileDetails(
     const { data, error } = await supabase
       .from('user_profiles')
       .select(
-        'id, display_name, avatar_url, username, username_updated_at, invite_code, target_goal, hide_from_leaderboard'
+        'id, display_name, avatar_url, bio, bio_html, username, username_updated_at, invite_code, target_goal, hide_from_leaderboard'
       )
       .eq('id', userId)
       .maybeSingle();
@@ -113,7 +133,7 @@ export async function fetchAccountProfileDetails(
       // Fallback if new columns haven't been migrated yet
       const fallback = await supabase
         .from('user_profiles')
-        .select('id, display_name, avatar_url, target_goal')
+        .select('id, display_name, avatar_url, bio, target_goal')
         .eq('id', userId)
         .maybeSingle();
       if (!fallback.data) return null;
@@ -121,6 +141,8 @@ export async function fetchAccountProfileDetails(
         id: fallback.data.id,
         display_name: fallback.data.display_name || 'Học viên',
         avatar_url: fallback.data.avatar_url || null,
+        bio: fallback.data.bio || '',
+        bio_html: getLocalBioHtml(userId) || null,
         username: null,
         username_updated_at: null,
         invite_code: getLocalInviteCode(userId),
@@ -133,6 +155,8 @@ export async function fetchAccountProfileDetails(
       id: data.id,
       display_name: data.display_name || 'Học viên',
       avatar_url: data.avatar_url || null,
+      bio: data.bio || '',
+      bio_html: data.bio_html || getLocalBioHtml(userId) || null,
       username: data.username || null,
       username_updated_at: data.username_updated_at || null,
       invite_code: data.invite_code || getLocalInviteCode(userId),
@@ -210,6 +234,47 @@ export async function updateDisplayName(
     supabase.auth.updateUser({ data: { full_name: trimmed } }),
   ]);
   return { ok: true };
+}
+
+export async function saveProfileBio(
+  userId: string | null | undefined,
+  params: { bioHtml: string; bioPlain: string }
+): Promise<{ ok: boolean; syncedCloud: boolean; error?: string }> {
+  const cleanHtml = params.bioHtml.trim();
+  const cleanPlain = params.bioPlain.trim();
+  setLocalBioHtml(userId, cleanHtml);
+
+  if (!supabase || !userId) {
+    return { ok: true, syncedCloud: false };
+  }
+
+  try {
+    const primary = await supabase
+      .from('user_profiles')
+      .update({
+        bio: cleanPlain,
+        bio_html: cleanHtml,
+      })
+      .eq('id', userId);
+
+    if (!primary.error) {
+      return { ok: true, syncedCloud: true };
+    }
+
+    // Fallback when bio_html column is not migrated yet: persist plain bio cleanly
+    const fallback = await supabase
+      .from('user_profiles')
+      .update({ bio: cleanPlain })
+      .eq('id', userId);
+
+    return {
+      ok: !fallback.error,
+      syncedCloud: !fallback.error,
+      error: fallback.error ? fallback.error.message : undefined,
+    };
+  } catch {
+    return { ok: true, syncedCloud: false };
+  }
 }
 
 export function getNextUsernameChangeDate(updatedAt: string | null): Date | null {

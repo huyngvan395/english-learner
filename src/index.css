@@ -859,3 +859,69 @@ html[data-motion="reduced"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* Gamification Streak Flame Flicker & Reward Toast */
+@keyframes flameOuterFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.04, 0.97) rotate(-1.6deg);
+  }
+  65% {
+    transform: scale(0.98, 1.05) rotate(1.4deg);
+  }
+}
+
+@keyframes flameMidFlicker {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  45% {
+    transform: scale(0.95, 1.06) translateY(-0.4px);
+  }
+  80% {
+    transform: scale(1.04, 0.96) translateY(0.2px);
+  }
+}
+
+@keyframes flameCorePulse {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-flame-outer {
+  transform-origin: 50% 85%;
+  animation: flameOuterFlicker 1.9s ease-in-out infinite;
+}
+
+.animate-flame-mid {
+  transform-origin: 50% 85%;
+  animation: flameMidFlicker 1.45s ease-in-out infinite;
+}
+
+.animate-flame-core {
+  transform-origin: 50% 85%;
+  animation: flameCorePulse 1.15s ease-in-out infinite;
+}
+
+@keyframes rewardToastFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-reward-toast {
+  animation: rewardToastFloatIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

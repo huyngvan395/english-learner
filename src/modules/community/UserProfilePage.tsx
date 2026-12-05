@@ -6,7 +6,6 @@ import {
   Check,
   Edit3,
   FileText,
-  Flame,
   Loader2,
   MessageCircle,
   Target,
@@ -30,6 +29,18 @@ import {
 } from '../../services/communityService';
 import { CommunityAvatar } from './CommunityAvatar';
 import { CommunityPostCard } from './CommunityPostCard';
+import {
+  RichBioEditor,
+  sanitizeBioHtml,
+  stripBioHtmlToPlain,
+} from '../../components/RichBioEditor';
+import {
+  DiamondIcon,
+  StreakFlameIcon,
+} from '../../components/GamificationStatusWidgets';
+import { RankBadge } from '../../components/RankBadge';
+import { calculateLevelInfo } from '../../types/gamification';
+import { getLocalBioHtml, saveProfileBio } from '../../services/settingsService';
 
 export const UserProfilePage: React.FC = () => {
   const { userId } = useParams<{ userId: string }>();
@@ -48,13 +59,15 @@ export const UserProfilePage: React.FC = () => {
   // Edit own profile state
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState('');
-  const [editBio, setEditBio] = useState('');
+  const [editBioHtml, setEditBioHtml] = useState('');
   const [editGoal, setEditGoal] = useState('TOEIC 750+');
   const [editPublic, setEditPublic] = useState(true);
   const [savingProfile, setSavingProfile] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const isOwnProfile = Boolean(user && userId && user.id === userId);
+  const isOwnProfile = Boolean(
+    userId === 'me' || (user && userId && user.id === userId)
+  );
 
   const loadProfile = useCallback(async () => {
     if (!userId) return;
@@ -63,8 +76,14 @@ export const UserProfilePage: React.FC = () => {
     setProfile(res.profile);
     setIsPreviewMode(res.isPreviewMode);
     if (res.profile) {
+      const localOwnBio = isOwnProfile ? getLocalBioHtml(user?.id) : '';
+      const resolvedHtml = res.profile.bio_html || localOwnBio || '';
+      setProfile({
+        ...res.profile,
+        bio_html: resolvedHtml || res.profile.bio_html,
+      });
       setEditName(res.profile.display_name);
-      setEditBio(res.profile.bio || '');
+      setEditBioHtml(resolvedHtml || (res.profile.bio ? `<p>${res.profile.bio}</p>` : ''));
       setEditGoal(res.profile.target_goal || 'TOEIC 750+');
       setEditPublic(res.profile.is_public !== false);
     }
@@ -139,13 +158,36 @@ export const UserProfilePage: React.FC = () => {
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user || !isOwnProfile) return;
+    if (!isOwnProfile) return;
     setSavingProfile(true);
     setSaveError(null);
 
+    const cleanHtml = sanitizeBioHtml(editBioHtml);
+    const plainBio = stripBioHtmlToPlain(cleanHtml);
+    await saveProfileBio(user?.id, { bioHtml: cleanHtml, bioPlain: plainBio });
+
+    if (!user) {
+      setProfile((prev) =>
+        prev
+          ? {
+              ...prev,
+              display_name: editName.trim() || prev.display_name,
+              bio: plainBio,
+              bio_html: cleanHtml,
+              target_goal: editGoal,
+              is_public: editPublic,
+            }
+          : prev
+      );
+      setSavingProfile(false);
+      setEditing(false);
+      return;
+    }
+
     const res = await updateUserProfile(user.id, {
       display_name: editName,
-      bio: editBio,
+      bio: plainBio,
+      bio_html: cleanHtml,
       target_goal: editGoal,
       is_public: editPublic,
     });
@@ -158,6 +200,7 @@ export const UserProfilePage: React.FC = () => {
 
     setProfile((prev) => ({
       ...res.profile!,
+      bio_html: cleanHtml,
       followers_count: prev?.followers_count ?? 0,
       following_count: prev?.following_count ?? 0,
     }));
@@ -220,15 +263,27 @@ export const UserProfilePage: React.FC = () => {
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
                   {profile.display_name}
                 </h1>
+                <RankBadge badgeCode={profile.rank_badge} />
+                <span className="inline-flex items-center rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+                  Lv.{profile.level || calculateLevelInfo(profile.xp).level}
+                </span>
                 <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
                   <Target className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                   {profile.target_goal}
                 </span>
               </div>
 
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
-                {profile.bio || 'Chưa có lời giới thiệu. Đang tập trung ôn luyện mỗi ngày.'}
-              </p>
+              {profile.bio_html && stripBioHtmlToPlain(profile.bio_html).length > 0 ? (
+                <div
+                  data-profile-rich-bio="true"
+                  className="community-prose text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-xl"
+                  dangerouslySetInnerHTML={{ __html: sanitizeBioHtml(profile.bio_html) }}
+                />
+              ) : (
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+                  {profile.bio || 'Chưa có lời giới thiệu. Đang tập trung ôn luyện mỗi ngày.'}
+                </p>
+              )}
 
               <div className="flex items-center gap-4 pt-1 text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
                 <span>
@@ -362,18 +417,11 @@ export const UserProfilePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                Giới thiệu ngắn
+                Giới thiệu bản thân (Bio đa sắc)
               </label>
-              <textarea
-                rows={3}
-                maxLength={280}
-                value={editBio}
-                onChange={(e) => setEditBio(e.target.value)}
-                placeholder="Chia sẻ lịch học, mục tiêu hoặc điểm mạnh/yếu hiện tại của bạn..."
-                className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#111318] px-3 py-2 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 focus:border-blue-500 focus:outline-none resize-none"
-              />
+              <RichBioEditor value={editBioHtml} onChange={setEditBioHtml} />
             </div>
 
             <label className="inline-flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
@@ -415,15 +463,25 @@ export const UserProfilePage: React.FC = () => {
         )}
 
         {/* Study Stats Strip */}
-        <div className="grid grid-cols-3 gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
           <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#0D1016] px-3.5 py-3">
             <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-              <Flame className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
+              <StreakFlameIcon streak={profile.streak_days} className="h-4 w-4" />
               <span>Chuỗi ngày học</span>
             </div>
             <p className="mt-1 text-xl sm:text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
               {profile.streak_days}{' '}
               <span className="text-xs font-medium text-zinc-500">ngày</span>
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-[#0D1016] px-3.5 py-3">
+            <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <DiamondIcon className="h-3.5 w-3.5" />
+              <span>Kim cương</span>
+            </div>
+            <p className="mt-1 text-xl sm:text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
+              {(profile.diamonds ?? 120).toLocaleString('vi-VN')}
             </p>
           </div>
 

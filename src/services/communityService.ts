@@ -310,9 +310,15 @@ function normalizeProfile(raw: unknown): CommunityUserProfile | undefined {
     display_name: String(obj.display_name || 'Học viên TOEIC'),
     avatar_url: typeof obj.avatar_url === 'string' ? obj.avatar_url : null,
     bio: typeof obj.bio === 'string' ? obj.bio : '',
+    bio_html: typeof obj.bio_html === 'string' ? obj.bio_html : null,
     target_goal: typeof obj.target_goal === 'string' ? obj.target_goal : 'TOEIC 750+',
     streak_days: Number(obj.streak_days || 0),
     xp: Number(obj.xp || 0),
+    diamonds: typeof obj.diamonds === 'number' ? obj.diamonds : undefined,
+    level: typeof obj.level === 'number' ? obj.level : undefined,
+    weekly_xp: typeof obj.weekly_xp === 'number' ? obj.weekly_xp : undefined,
+    monthly_xp: typeof obj.monthly_xp === 'number' ? obj.monthly_xp : undefined,
+    rank_badge: typeof obj.rank_badge === 'string' ? obj.rank_badge : null,
     tests_completed: Number(obj.tests_completed || 0),
     is_public: obj.is_public !== false,
     created_at: String(obj.created_at || new Date().toISOString()),
@@ -402,23 +408,32 @@ export async function fetchUserProfile(
   viewerId?: string | null
 ): Promise<{ profile: CommunityUserProfile | null; isPreviewMode: boolean }> {
   const ready = await isCommunitySchemaReady();
+  const isLocalMe = userId === 'me' || userId === 'guest';
   if (!ready || !supabase || !isUuid(userId)) {
+    const localBioHtml = (() => {
+      try {
+        return localStorage.getItem(`tmh_profile_bio_html_v1_${viewerId || 'guest'}`) || null;
+      } catch {
+        return null;
+      }
+    })();
     const found =
-      PREVIEW_PROFILES.find((p) => p.id === userId) ||
-      (viewerId && userId === viewerId
+      (!isLocalMe ? PREVIEW_PROFILES.find((p) => p.id === userId) : null) ||
+      (isLocalMe || (viewerId && userId === viewerId)
         ? {
-            id: viewerId,
-            display_name: 'Học viên TOEIC',
+            id: viewerId || 'me',
+            display_name: 'Học viên English Mastery',
             avatar_url: null,
-            bio: 'Đang ôn luyện TOEIC mỗi ngày.',
+            bio: 'Đang ôn luyện mỗi ngày để bứt phá mục tiêu tiếng Anh.',
+            bio_html: localBioHtml,
             target_goal: 'TOEIC 750+',
-            streak_days: 1,
-            xp: 0,
-            tests_completed: 0,
+            streak_days: 7,
+            xp: 1250,
+            tests_completed: 3,
             is_public: true,
             created_at: new Date().toISOString(),
-            followers_count: 0,
-            following_count: 0,
+            followers_count: 12,
+            following_count: 8,
             is_following: false,
           }
         : PREVIEW_PROFILES[0]);
@@ -464,6 +479,7 @@ export async function updateUserProfile(
   patch: {
     display_name: string;
     bio: string;
+    bio_html?: string;
     target_goal: string;
     is_public: boolean;
   }
@@ -476,17 +492,34 @@ export async function updateUserProfile(
     };
   }
 
-  const { data, error } = await supabase
+  const updatePayload: Record<string, unknown> = {
+    display_name: patch.display_name.trim() || 'Học viên TOEIC',
+    bio: patch.bio.trim(),
+    target_goal: patch.target_goal.trim() || 'TOEIC 750+',
+    is_public: patch.is_public,
+  };
+  if (typeof patch.bio_html === 'string') {
+    updatePayload.bio_html = patch.bio_html;
+  }
+
+  let { data, error } = await supabase
     .from('user_profiles')
-    .update({
-      display_name: patch.display_name.trim() || 'Học viên TOEIC',
-      bio: patch.bio.trim(),
-      target_goal: patch.target_goal.trim() || 'TOEIC 750+',
-      is_public: patch.is_public,
-    })
+    .update(updatePayload)
     .eq('id', userId)
     .select('*')
     .single();
+
+  if (error && error.message.includes('bio_html')) {
+    delete updatePayload.bio_html;
+    const retry = await supabase
+      .from('user_profiles')
+      .update(updatePayload)
+      .eq('id', userId)
+      .select('*')
+      .single();
+    data = retry.data;
+    error = retry.error;
+  }
 
   if (error) {
     return { profile: null, error: error.message };
@@ -1106,12 +1139,48 @@ export async function toggleFollowUser(params: {
 // LEADERBOARD & STUDY BUDDIES
 // ============================================================================
 export async function fetchWeeklyLeaderboard(limit = 7): Promise<CommunityUserProfile[]> {
+  return fetchLeaderboardByPeriod('weekly', limit);
+}
+
+export async function fetchLeaderboardByPeriod(
+  period: 'weekly' | 'monthly',
+  limit = 10
+): Promise<CommunityUserProfile[]> {
   const ready = await isCommunitySchemaReady();
   if (!ready || !supabase) {
-    return [...PREVIEW_PROFILES].sort((a, b) => b.xp - a.xp).slice(0, limit);
+    return [...PREVIEW_PROFILES]
+      .map((p, idx) => ({
+        ...p,
+        weekly_xp: p.xp,
+        monthly_xp: Math.round(p.xp * (1.28 + (idx % 3) * 0.14)),
+        rank_badge: idx === 0 ? 'top1' : idx <= 2 ? 'top2_3' : idx <= 4 ? 'top4_5' : 'top6_10',
+      }))
+      .sort((a, b) =>
+        period === 'monthly'
+          ? (b.monthly_xp || 0) - (a.monthly_xp || 0)
+          : (b.weekly_xp || 0) - (a.weekly_xp || 0)
+      )
+      .slice(0, limit);
   }
 
-  const { data, error } = await supabase
+  const orderCol = period === 'monthly' ? 'monthly_xp' : 'weekly_xp';
+  const primary = await supabase
+    .from('user_profiles')
+    .select('*')
+    .eq('is_public', true)
+    .order(orderCol, { ascending: false })
+    .order('xp', { ascending: false })
+    .limit(limit + 10);
+
+  if (!primary.error && primary.data) {
+    return primary.data
+      .filter((r) => !(r as { hide_from_leaderboard?: boolean }).hide_from_leaderboard)
+      .map((r) => normalizeProfile(r))
+      .filter((p): p is CommunityUserProfile => Boolean(p))
+      .slice(0, limit);
+  }
+
+  const fallback = await supabase
     .from('user_profiles')
     .select('*')
     .eq('is_public', true)
@@ -1119,8 +1188,8 @@ export async function fetchWeeklyLeaderboard(limit = 7): Promise<CommunityUserPr
     .order('tests_completed', { ascending: false })
     .limit(limit + 10);
 
-  if (error || !data) return [];
-  return data
+  if (fallback.error || !fallback.data) return [];
+  return fallback.data
     .filter((r) => !(r as { hide_from_leaderboard?: boolean }).hide_from_leaderboard)
     .map((r) => normalizeProfile(r))
     .filter((p): p is CommunityUserProfile => Boolean(p))
