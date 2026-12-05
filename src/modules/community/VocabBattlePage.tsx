@@ -39,6 +39,8 @@ import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { CommunitySubNav } from './CommunitySubNav';
 import { DiamondIcon } from '../../components/GamificationStatusWidgets';
 import { RankBadge } from '../../components/RankBadge';
+import { Avatar3DStage } from '../avatar3d/Avatar3DStage';
+import { UserAvatarConfig } from '../../types/avatar3d';
 import { WordRainBattleView, WordRainFinishPayload } from './WordRainBattleView';
 import {
   BATTLE_DECK_OPTIONS,
@@ -77,7 +79,7 @@ export const VocabBattlePage: React.FC = () => {
   const { user, userProfile, openAuthModal } = useAuth();
   const { searchIndex, saveRelatedVocab, isVocabTextSaved, addXp } = useApp();
   const { prefs } = useSettings();
-  const { inventory, consumeBattleItem, recordBattleCompletion } = useGamification();
+  const { inventory, avatarConfig: myAvatarConfig, consumeBattleItem, recordBattleCompletion } = useGamification();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Lobby state
@@ -113,6 +115,24 @@ export const VocabBattlePage: React.FC = () => {
 
   // Active Battle state
   const [activeRoom, setActiveRoom] = useState<VocabBattleRoom | null>(null);
+  const opponentAvatarConfig = useMemo<UserAvatarConfig>(
+    () => ({
+      character:
+        activeRoom?.battle_mode === 'word_rain'
+          ? 'astro_bot'
+          : activeRoom?.battle_mode === 'typing'
+          ? 'crystal_fox'
+          : 'scholar_owl',
+      hat: activeRoom?.battle_mode === 'word_rain' ? 'hat_halo' : 'hat_headphones',
+      glasses: activeRoom?.battle_mode === 'typing' ? 'glasses_cyber' : 'glasses_round',
+      companion_orbit: 'orbit_star',
+      pedestal: 'pedestal_crystal',
+      skin: activeRoom?.battle_mode === 'word_rain' ? 'skin_galaxy' : 'skin_sunset',
+      frame: 'frame_cobalt',
+      title: 'title_none',
+    }),
+    [activeRoom?.battle_mode]
+  );
   const [phase, setPhase] = useState<'lobby' | 'waiting' | 'countdown' | 'playing' | 'summary'>('lobby');
   const [countdownVal, setCountdownVal] = useState(3);
   const [qIndex, setQIndex] = useState(0);
@@ -1081,16 +1101,37 @@ export const VocabBattlePage: React.FC = () => {
 
       {/* ==================== PHASE 3: COUNTDOWN 3-2-1 ==================== */}
       {phase === 'countdown' && activeRoom && (
-        <div className="mx-auto max-w-md rounded-2xl border border-[var(--border)] bg-[var(--g-surface)] p-10 text-center space-y-4">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--g-surface)] p-6 sm:p-8 text-center space-y-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-            Trận đấu 1vs1 chuẩn bị bắt đầu
+            Trận đấu 1vs1 chuẩn bị bắt đầu · {modeMeta(activeRoom.battle_mode).label}
           </p>
-          <p className="text-6xl font-black tabular-nums text-[var(--ink)]">
-            {countdownVal > 0 ? countdownVal : 'GO'}
-          </p>
-          <p className="text-sm font-semibold text-[var(--ink-2)]">
-            {displayName} vs {opponent.displayName}
-          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
+            <div className="sm:col-span-5 space-y-1.5">
+              <Avatar3DStage
+                config={myAvatarConfig}
+                heightClass="h-40"
+                compact
+                interactive={false}
+                label={displayName === 'Bạn' ? 'Bạn' : `${displayName} (Bạn)`}
+              />
+            </div>
+            <div className="sm:col-span-1 flex flex-col items-center justify-center">
+              <p className="text-5xl font-black tabular-nums text-[var(--ink)]">
+                {countdownVal > 0 ? countdownVal : 'GO'}
+              </p>
+              <span className="text-[11px] font-bold text-[var(--ink-muted)]">VS</span>
+            </div>
+            <div className="sm:col-span-5 space-y-1.5">
+              <Avatar3DStage
+                config={opponentAvatarConfig}
+                heightClass="h-40"
+                compact
+                interactive={false}
+                label={opponent.displayName}
+              />
+            </div>
+          </div>
         </div>
       )}
 
@@ -1427,25 +1468,43 @@ export const VocabBattlePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-left">
-              <div className="rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/50 dark:bg-blue-950/20 p-4 space-y-1">
-                <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">
-                  {displayName === 'Bạn' ? 'Bạn' : `${displayName} (Bạn)`}
-                </p>
-                <p className="text-2xl font-bold tabular-nums text-[var(--ink)]">{myScore} điểm</p>
-                <p className="text-xs tabular-nums text-[var(--ink-muted)]">
-                  Đúng {myCorrect}/{activeRoom.questions.length} câu (
-                  {Math.round((myCorrect / Math.max(1, activeRoom.questions.length)) * 100)}%)
-                </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+              <div className="rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/50 dark:bg-blue-950/20 p-4 space-y-3">
+                <Avatar3DStage
+                  config={myAvatarConfig}
+                  heightClass="h-40"
+                  compact
+                  autoCelebrateOnMount={outcome === 'win' || outcome === 'draw'}
+                  label={outcome === 'win' ? 'Chiến thắng!' : undefined}
+                />
+                <div className="space-y-0.5">
+                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">
+                    {displayName === 'Bạn' ? 'Bạn' : `${displayName} (Bạn)`}
+                  </p>
+                  <p className="text-2xl font-bold tabular-nums text-[var(--ink)]">{myScore} điểm</p>
+                  <p className="text-xs tabular-nums text-[var(--ink-muted)]">
+                    Đúng {myCorrect}/{activeRoom.questions.length} câu (
+                    {Math.round((myCorrect / Math.max(1, activeRoom.questions.length)) * 100)}%)
+                  </p>
+                </div>
               </div>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--g-main)] p-4 space-y-1">
-                <p className="text-xs font-semibold text-[var(--ink-2)]">{opponent.displayName}</p>
-                <p className="text-2xl font-bold tabular-nums text-[var(--ink)]">
-                  {opponent.score} điểm
-                </p>
-                <p className="text-xs tabular-nums text-[var(--ink-muted)]">
-                  Đúng {opponent.correctCount}/{activeRoom.questions.length} câu
-                </p>
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--g-main)] p-4 space-y-3">
+                <Avatar3DStage
+                  config={opponentAvatarConfig}
+                  heightClass="h-40"
+                  compact
+                  autoCelebrateOnMount={outcome === 'lose'}
+                  label={outcome === 'lose' ? 'Chiến thắng!' : undefined}
+                />
+                <div className="space-y-0.5">
+                  <p className="text-xs font-semibold text-[var(--ink-2)]">{opponent.displayName}</p>
+                  <p className="text-2xl font-bold tabular-nums text-[var(--ink)]">
+                    {opponent.score} điểm
+                  </p>
+                  <p className="text-xs tabular-nums text-[var(--ink-muted)]">
+                    Đúng {opponent.correctCount}/{activeRoom.questions.length} câu
+                  </p>
+                </div>
               </div>
             </div>
 

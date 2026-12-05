@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
@@ -8,6 +8,8 @@ import { AppProvider } from './context/AppContext';
 import { GamificationProvider } from './context/GamificationContext';
 import { RewardToastStack } from './components/GamificationStatusWidgets';
 import { QuestsRewardsPage } from './modules/gamification/QuestsRewardsPage';
+
+const Shop3DPage = React.lazy(() => import('./modules/shop/Shop3DPage'));
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { AuthModal } from './components/AuthModal';
@@ -316,6 +318,23 @@ const AppShell: React.FC = () => {
                 element={
                   <ErrorBoundary resetKey={pathname} sectionName="Túi vật phẩm">
                     <QuestsRewardsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/shop"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Cửa hàng & Phòng 3D">
+                    <Suspense
+                      fallback={
+                        <div className="flex min-h-[40dvh] items-center justify-center gap-2 text-xs text-[var(--ink-muted)]">
+                          <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+                          <span>Đang tải Cửa hàng 3D...</span>
+                        </div>
+                      }
+                    >
+                      <Shop3DPage />
+                    </Suspense>
                   </ErrorBoundary>
                 }
               />

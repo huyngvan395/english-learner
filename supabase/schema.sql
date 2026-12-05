@@ -2129,3 +2129,287 @@ create policy "leaderboard_rewards_insert_own"
   on public.leaderboard_rewards for insert
   to authenticated
   with check (auth.uid() = user_id);
+
+
+-- ============================================================================
+-- 15. GAMIFICATION ĐỢT 2: CỬA HÀNG VẬT PHẨM 3D, NHÂN VẬT 3D & RƯƠNG BÍ ẨN
+--     (An toàn chạy lại nhiều lần — chạy mục 15 trong Supabase SQL Editor)
+-- ============================================================================
+
+-- 15.1. Danh mục vật phẩm Cửa hàng 3D (SHOP_ITEMS)
+create table if not exists public.shop_items (
+  id text primary key,
+  slot text not null check (
+    slot in ('character', 'hat', 'glasses', 'companion_orbit', 'pedestal', 'skin', 'frame', 'title')
+  ),
+  name text not null,
+  rarity text not null check (rarity in ('common', 'rare', 'epic', 'legendary')),
+  price_diamonds integer not null default 0 check (price_diamonds >= 0),
+  unlock_level integer,
+  is_default_free boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.shop_items enable row level security;
+
+drop policy if exists "shop_items_public_read" on public.shop_items;
+create policy "shop_items_public_read"
+  on public.shop_items for select
+  to anon, authenticated
+  using (true);
+
+-- Seed danh mục chuẩn (idempotent upsert)
+insert into public.shop_items (id, slot, name, rarity, price_diamonds, unlock_level, is_default_free)
+values
+  ('scholar_owl', 'character', 'Cú Học Giả (Scholar Owl)', 'common', 0, null, true),
+  ('crystal_fox', 'character', 'Cáo Tinh Thể (Crystal Fox)', 'epic', 180, 5, false),
+  ('astro_bot', 'character', 'Phi Hành Gia Tri Thức (Astro Bot)', 'legendary', 260, 10, false),
+  ('hat_none', 'hat', 'Không đội mũ', 'common', 0, null, true),
+  ('hat_grad_cap', 'hat', 'Mũ Tốt Nghiệp', 'common', 60, null, false),
+  ('hat_headphones', 'hat', 'Tai Nghe Studio', 'rare', 95, null, false),
+  ('hat_wizard', 'hat', 'Mũ Phù Thủy Tri Thức', 'epic', 150, null, false),
+  ('hat_halo', 'hat', 'Vòng Hào Quang', 'epic', 210, null, false),
+  ('hat_royal_crown', 'hat', 'Vương Miện Hoàng Kim', 'legendary', 360, null, false),
+  ('glasses_none', 'glasses', 'Không đeo kính', 'common', 0, null, true),
+  ('glasses_round', 'glasses', 'Kính Tri Thức Gọng Tròn', 'common', 50, null, false),
+  ('glasses_monocle', 'glasses', 'Kính Một Mắt Cổ Điển', 'rare', 110, null, false),
+  ('glasses_cyber', 'glasses', 'Kính Râm Cyberpunk', 'epic', 175, null, false),
+  ('orbit_none', 'companion_orbit', 'Không gắn vệ tinh', 'common', 0, null, true),
+  ('orbit_book', 'companion_orbit', 'Sách Phép Bay Lơ Lửng', 'rare', 90, null, false),
+  ('orbit_planet', 'companion_orbit', 'Quả Cầu Hành Tinh Mini', 'rare', 140, null, false),
+  ('orbit_star', 'companion_orbit', 'Sao Kim Cương Xoay Quanh', 'epic', 220, null, false),
+  ('orbit_trophy', 'companion_orbit', 'Cúp Vàng TOEIC', 'legendary', 340, null, false),
+  ('pedestal_wood', 'pedestal', 'Bệ Gỗ Học Thuật', 'common', 0, null, true),
+  ('pedestal_crystal', 'pedestal', 'Đế Pha Lê Xanh', 'rare', 100, null, false),
+  ('pedestal_cloud', 'pedestal', 'Bệ Mây Lơ Lửng', 'epic', 160, null, false),
+  ('pedestal_rune', 'pedestal', 'Vòng Ma Pháp Phát Sáng', 'legendary', 280, null, false),
+  ('skin_cobalt', 'skin', 'Xanh Cobalt', 'common', 0, null, true),
+  ('skin_emerald', 'skin', 'Ngọc Lục Bảo', 'common', 75, null, false),
+  ('skin_sunset', 'skin', 'Hoàng Hôn', 'rare', 120, null, false),
+  ('skin_galaxy', 'skin', 'Ngân Hà', 'epic', 195, null, false),
+  ('skin_platinum', 'skin', 'Bạch Kim', 'legendary', 310, null, false),
+  ('frame_none', 'frame', 'Khung mặc định', 'common', 0, null, true),
+  ('frame_cobalt', 'frame', 'Khung Viền Cobalt', 'common', 60, null, false),
+  ('frame_emerald', 'frame', 'Khung Ngọc Lục Bảo', 'rare', 90, null, false),
+  ('frame_gold', 'frame', 'Khung Hào Quang Vàng', 'epic', 180, null, false),
+  ('frame_prism', 'frame', 'Khung Lăng Kính Huyền Thoại', 'legendary', 280, null, false),
+  ('title_none', 'title', 'Không gắn danh hiệu', 'common', 0, null, true),
+  ('title_scholar', 'title', 'Học giả Chuyên cần', 'common', 50, null, false),
+  ('title_speedster', 'title', 'Tia Chớp Từ Vựng', 'rare', 110, null, false),
+  ('title_toeic_master', 'title', 'Chinh phục TOEIC 900+', 'epic', 190, null, false),
+  ('title_legend', 'title', 'Huyền thoại Ngôn ngữ', 'legendary', 300, null, false)
+on conflict (id) do update
+set slot = excluded.slot,
+    name = excluded.name,
+    rarity = excluded.rarity,
+    price_diamonds = excluded.price_diamonds,
+    unlock_level = excluded.unlock_level,
+    is_default_free = excluded.is_default_free;
+
+-- 15.2. Tủ đồ vật phẩm đã sở hữu của học viên (USER_COSMETICS)
+create table if not exists public.user_cosmetics (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  item_id text not null references public.shop_items (id) on delete cascade,
+  acquired_at timestamptz not null default now(),
+  unique (user_id, item_id)
+);
+
+create index if not exists idx_user_cosmetics_user
+  on public.user_cosmetics (user_id);
+
+alter table public.user_cosmetics enable row level security;
+
+drop policy if exists "user_cosmetics_select_own" on public.user_cosmetics;
+create policy "user_cosmetics_select_own"
+  on public.user_cosmetics for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "user_cosmetics_insert_own" on public.user_cosmetics;
+create policy "user_cosmetics_insert_own"
+  on public.user_cosmetics for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+-- 15.3. Cấu hình Nhân vật 3D công khai của học viên (USER_AVATAR_CONFIG)
+create table if not exists public.user_avatar_config (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  config jsonb not null default '{
+    "character": "scholar_owl",
+    "hat": "hat_none",
+    "glasses": "glasses_none",
+    "companion_orbit": "orbit_none",
+    "pedestal": "pedestal_wood",
+    "skin": "skin_cobalt",
+    "frame": "frame_none",
+    "title": "title_none"
+  }'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.user_avatar_config enable row level security;
+
+drop policy if exists "user_avatar_config_public_read" on public.user_avatar_config;
+create policy "user_avatar_config_public_read"
+  on public.user_avatar_config for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "user_avatar_config_upsert_own" on public.user_avatar_config;
+create policy "user_avatar_config_upsert_own"
+  on public.user_avatar_config for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+drop policy if exists "user_avatar_config_update_own" on public.user_avatar_config;
+create policy "user_avatar_config_update_own"
+  on public.user_avatar_config for update
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- 15.4. RPC nguyên tử mua vật phẩm 3D (trừ kim cương phía DB, chống mua âm tiền)
+create or replace function public.purchase_shop_item(
+  p_item_id text,
+  p_price_diamonds integer default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_item record;
+  v_price integer;
+  v_balance integer;
+begin
+  if v_me is null then
+    raise exception 'Authentication required';
+  end if;
+
+  select * into v_item from public.shop_items where id = p_item_id;
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'Vật phẩm không tồn tại');
+  end if;
+
+  if exists (
+    select 1 from public.user_cosmetics where user_id = v_me and item_id = p_item_id
+  ) then
+    return jsonb_build_object('ok', true, 'already_owned', true);
+  end if;
+
+  v_price := greatest(0, coalesce(v_item.price_diamonds, p_price_diamonds, 0));
+
+  select diamonds into v_balance
+  from public.user_profiles
+  where id = v_me
+  for update;
+
+  if v_balance is null then
+    return jsonb_build_object('ok', false, 'error', 'Chưa tìm thấy hồ sơ người dùng');
+  end if;
+
+  if v_balance < v_price then
+    return jsonb_build_object('ok', false, 'error', 'Không đủ Kim cương');
+  end if;
+
+  update public.user_profiles
+  set diamonds = diamonds - v_price
+  where id = v_me;
+
+  insert into public.user_cosmetics (user_id, item_id)
+  values (v_me, p_item_id)
+  on conflict (user_id, item_id) do nothing;
+
+  if v_price > 0 then
+    insert into public.diamond_transactions (user_id, source, amount, description)
+    values (v_me, 'shop_purchase', -v_price, 'Mua trang bị 3D: ' || v_item.name);
+  end if;
+
+  return jsonb_build_object(
+    'ok', true,
+    'item_id', p_item_id,
+    'new_balance', v_balance - v_price
+  );
+end;
+$$;
+
+grant execute on function public.purchase_shop_item(text, integer) to authenticated;
+
+-- 15.5. RPC nguyên tử mở Rương Bí Ẩn (trừ giá rương, hoàn 50% nếu trùng)
+create or replace function public.open_mystery_crate(
+  p_crate_id text,
+  p_cost_diamonds integer,
+  p_rolled_item_id text,
+  p_refund_diamonds integer default 0
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_item record;
+  v_balance integer;
+  v_cost integer := greatest(0, coalesce(p_cost_diamonds, 0));
+  v_is_dup boolean := false;
+  v_refund integer := 0;
+begin
+  if v_me is null then
+    raise exception 'Authentication required';
+  end if;
+
+  select * into v_item from public.shop_items where id = p_rolled_item_id;
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'Vật phẩm thưởng không hợp lệ');
+  end if;
+
+  select diamonds into v_balance
+  from public.user_profiles
+  where id = v_me
+  for update;
+
+  if v_balance is null or v_balance < v_cost then
+    return jsonb_build_object('ok', false, 'error', 'Không đủ Kim cương để mở rương');
+  end if;
+
+  select exists (
+    select 1 from public.user_cosmetics where user_id = v_me and item_id = p_rolled_item_id
+  ) into v_is_dup;
+
+  if v_is_dup then
+    v_refund := greatest(0, round(v_item.price_diamonds * 0.5)::integer);
+  else
+    insert into public.user_cosmetics (user_id, item_id)
+    values (v_me, p_rolled_item_id)
+    on conflict (user_id, item_id) do nothing;
+  end if;
+
+  update public.user_profiles
+  set diamonds = greatest(0, diamonds - v_cost + v_refund)
+  where id = v_me;
+
+  if v_cost > 0 then
+    insert into public.diamond_transactions (user_id, source, amount, description)
+    values (v_me, 'shop_purchase', -v_cost, 'Mở Rương Bí Ẩn: ' || p_crate_id);
+  end if;
+
+  if v_refund > 0 then
+    insert into public.diamond_transactions (user_id, source, amount, description)
+    values (v_me, 'quest_claim', v_refund, 'Hoàn 50% Kim cương trùng vật phẩm: ' || v_item.name);
+  end if;
+
+  return jsonb_build_object(
+    'ok', true,
+    'item_id', p_rolled_item_id,
+    'is_duplicate', v_is_dup,
+    'refund_diamonds', v_refund,
+    'new_balance', greatest(0, v_balance - v_cost + v_refund)
+  );
+end;
+$$;
+
+grant execute on function public.open_mystery_crate(text, integer, text, integer) to authenticated;

@@ -27,13 +27,15 @@
     "@tiptap/pm": "^3.35.1",
     "@tiptap/react": "^3.35.1",
     "@tiptap/starter-kit": "^3.35.1",
+    "@types/three": "^0.187.0",
     "agora-rtc-sdk-ng": "^4.24.10",
     "agora-token": "^2.0.7",
     "dompurify": "^3.5.1",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/dompurify": "^3.0.5",

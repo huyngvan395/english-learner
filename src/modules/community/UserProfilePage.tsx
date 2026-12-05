@@ -2,12 +2,14 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  Award,
   Bookmark,
   Check,
   Edit3,
   FileText,
   Loader2,
   MessageCircle,
+  Sparkles,
   Target,
   Trophy,
   UserCheck,
@@ -15,6 +17,14 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useGamification } from '../../context/GamificationContext';
+import { Avatar3DStage } from '../avatar3d/Avatar3DStage';
+import {
+  DEFAULT_AVATAR_CONFIG,
+  getCosmeticById,
+  UserAvatarConfig,
+} from '../../types/avatar3d';
+import { fetchUserAvatarConfig } from '../../services/shop3dService';
 import {
   CommunityPost,
   CommunityUserProfile,
@@ -45,9 +55,11 @@ import { getLocalBioHtml, saveProfileBio } from '../../services/settingsService'
 export const UserProfilePage: React.FC = () => {
   const { userId } = useParams<{ userId: string }>();
   const { user, openAuthModal } = useAuth();
+  const { avatarConfig: myAvatarConfig } = useGamification();
   const navigate = useNavigate();
 
   const [profile, setProfile] = useState<CommunityUserProfile | null>(null);
+  const [profileAvatar, setProfileAvatar] = useState<UserAvatarConfig>(DEFAULT_AVATAR_CONFIG);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -72,8 +84,12 @@ export const UserProfilePage: React.FC = () => {
   const loadProfile = useCallback(async () => {
     if (!userId) return;
     setLoading(true);
-    const res = await fetchUserProfile(userId, user?.id);
+    const [res, loadedAvatar] = await Promise.all([
+      fetchUserProfile(userId, user?.id),
+      fetchUserAvatarConfig(userId, user?.id),
+    ]);
     setProfile(res.profile);
+    setProfileAvatar(isOwnProfile ? myAvatarConfig : loadedAvatar);
     setIsPreviewMode(res.isPreviewMode);
     if (res.profile) {
       const localOwnBio = isOwnProfile ? getLocalBioHtml(user?.id) : '';
@@ -93,6 +109,12 @@ export const UserProfilePage: React.FC = () => {
   useEffect(() => {
     void loadProfile();
   }, [loadProfile]);
+
+  useEffect(() => {
+    if (isOwnProfile) {
+      setProfileAvatar(myAvatarConfig);
+    }
+  }, [isOwnProfile, myAvatarConfig]);
 
   useEffect(() => {
     if (!userId) return;
@@ -249,108 +271,140 @@ export const UserProfilePage: React.FC = () => {
         </Link>
       </div>
 
-      {/* Profile Header Card */}
+      {/* Profile Header + 3D Avatar Showcase */}
       <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="flex items-start gap-4 min-w-0">
-            <CommunityAvatar
-              name={profile.display_name}
-              avatarUrl={profile.avatar_url}
-              size="lg"
-            />
-            <div className="min-w-0 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
-                  {profile.display_name}
-                </h1>
-                <RankBadge badgeCode={profile.rank_badge} />
-                <span className="inline-flex items-center rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
-                  Lv.{profile.level || calculateLevelInfo(profile.xp).level}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                  <Target className="h-3 w-3 text-blue-600 dark:text-blue-400" />
-                  {profile.target_goal}
-                </span>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Left: Identity, Rich Bio, Actions */}
+          <div className="lg:col-span-7 space-y-4 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="flex items-start gap-4 min-w-0">
+                <div className={`rounded-full shrink-0 ${getCosmeticById(profileAvatar.frame)?.frameClass || ''}`}>
+                  <CommunityAvatar
+                    name={profile.display_name}
+                    avatarUrl={profile.avatar_url}
+                    size="lg"
+                  />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
+                      {profile.display_name}
+                    </h1>
+                    <RankBadge badgeCode={profile.rank_badge} />
+                    <span className="inline-flex items-center rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+                      Lv.{profile.level || calculateLevelInfo(profile.xp).level}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                      <Target className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+                      {profile.target_goal}
+                    </span>
+                  </div>
 
-              {profile.bio_html && stripBioHtmlToPlain(profile.bio_html).length > 0 ? (
-                <div
-                  data-profile-rich-bio="true"
-                  className="community-prose text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-xl"
-                  dangerouslySetInnerHTML={{ __html: sanitizeBioHtml(profile.bio_html) }}
-                />
+                  {getCosmeticById(profileAvatar.title)?.titleText && (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/35 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                      <Award className="h-3 w-3" />
+                      {getCosmeticById(profileAvatar.title)?.titleText}
+                    </span>
+                  )}
+
+                  {profile.bio_html && stripBioHtmlToPlain(profile.bio_html).length > 0 ? (
+                    <div
+                      data-profile-rich-bio="true"
+                      className="community-prose text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-xl"
+                      dangerouslySetInnerHTML={{ __html: sanitizeBioHtml(profile.bio_html) }}
+                    />
+                  ) : (
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+                      {profile.bio || 'Chưa có lời giới thiệu. Đang tập trung ôn luyện mỗi ngày.'}
+                    </p>
+                  )}
+
+                  <div className="flex items-center gap-4 pt-1 text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                    <span>
+                      <b className="text-zinc-900 dark:text-zinc-100">
+                        {profile.followers_count ?? 0}
+                      </b>{' '}
+                      người theo dõi
+                    </span>
+                    <span>
+                      <b className="text-zinc-900 dark:text-zinc-100">
+                        {profile.following_count ?? 0}
+                      </b>{' '}
+                      đang theo dõi
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {isOwnProfile ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setEditing((v) => !v)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-600 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
+                  >
+                    <Edit3 className="h-3.5 w-3.5" />
+                    {editing ? 'Đóng chỉnh sửa' : 'Chỉnh sửa hồ sơ'}
+                  </button>
+                  <Link
+                    to="/shop"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white dark:text-white transition"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Tùy biến nhân vật 3D
+                  </Link>
+                </>
               ) : (
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
-                  {profile.bio || 'Chưa có lời giới thiệu. Đang tập trung ôn luyện mỗi ngày.'}
-                </p>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!user) {
+                        openAuthModal('signin');
+                        return;
+                      }
+                      navigate(`/messages?to=${profile.id}`);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
+                  >
+                    <MessageCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    Nhắn tin
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleToggleFollow()}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      profile.is_following
+                        ? 'border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                        : 'bg-blue-600 hover:bg-blue-700 text-white'
+                    }`}
+                  >
+                    {profile.is_following ? (
+                      <>
+                        <UserCheck className="h-4 w-4" />
+                        Đang theo dõi
+                      </>
+                    ) : (
+                      <>
+                        <UserPlus className="h-4 w-4" />
+                        Theo dõi
+                      </>
+                    )}
+                  </button>
+                </>
               )}
-
-              <div className="flex items-center gap-4 pt-1 text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
-                <span>
-                  <b className="text-zinc-900 dark:text-zinc-100">
-                    {profile.followers_count ?? 0}
-                  </b>{' '}
-                  người theo dõi
-                </span>
-                <span>
-                  <b className="text-zinc-900 dark:text-zinc-100">
-                    {profile.following_count ?? 0}
-                  </b>{' '}
-                  đang theo dõi
-                </span>
-              </div>
             </div>
           </div>
 
-          <div className="shrink-0 flex items-center gap-2">
-            {isOwnProfile ? (
-              <button
-                type="button"
-                onClick={() => setEditing((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-600 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
-              >
-                <Edit3 className="h-3.5 w-3.5" />
-                {editing ? 'Đóng chỉnh sửa' : 'Chỉnh sửa hồ sơ'}
-              </button>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!user) {
-                      openAuthModal('signin');
-                      return;
-                    }
-                    navigate(`/messages?to=${profile.id}`);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition"
-                >
-                  <MessageCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                  Nhắn tin
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleToggleFollow()}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                    profile.is_following
-                      ? 'border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                      : 'bg-blue-600 hover:bg-blue-700 text-white'
-                  }`}
-                >
-                  {profile.is_following ? (
-                    <>
-                      <UserCheck className="h-4 w-4" />
-                      Đang theo dõi
-                    </>
-                  ) : (
-                    <>
-                      <UserPlus className="h-4 w-4" />
-                      Theo dõi
-                    </>
-                  )}
-                </button>
-              </>
-            )}
+          {/* Right: Interactive 360° 3D Character Stage */}
+          <div className="lg:col-span-5" data-profile-3d-stage="true">
+            <Avatar3DStage
+              config={profileAvatar}
+              heightClass="h-60 sm:h-64"
+              label={getCosmeticById(profileAvatar.character)?.name}
+            />
           </div>
         </div>
 

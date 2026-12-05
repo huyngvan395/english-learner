@@ -24,6 +24,27 @@ import {
   QuestPeriod,
   RewardToastItem,
 } from '../types/gamification';
+import {
+  CrateOpenResult,
+  DEFAULT_AVATAR_CONFIG,
+  DEFAULT_OWNED_COSMETIC_IDS,
+  getCosmeticById,
+  MYSTERY_CRATES,
+  MysteryCrateId,
+  SHOP_COSMETIC_ITEMS,
+  UserAvatarConfig,
+} from '../types/avatar3d';
+import {
+  fetchOwnedCosmeticsFromCloud,
+  fetchUserAvatarConfig,
+  getLocalAvatarConfig,
+  getLocalOwnedCosmetics,
+  persistAvatarConfig,
+  rollMysteryCrateItem,
+  setLocalOwnedCosmetics,
+  syncCloudOpenCrate,
+  syncCloudPurchaseCosmetic,
+} from '../services/shop3dService';
 
 const STORAGE_KEY = 'tmh_gamification_state_v1';
 
@@ -49,6 +70,7 @@ interface DailyCapState {
 interface StoredGamificationState {
   diamonds: number;
   inventory: Record<InventoryItemId, number>;
+  crateInventory: Record<MysteryCrateId, number>;
   activeXpBoostUntil: number | null;
   transactions: DiamondTransaction[];
   dailyCaps: DailyCapState;
@@ -104,19 +126,24 @@ function createFreshDailyCaps(dateKey: string): DailyCapState {
 function createInitialState(streakDays = 1): StoredGamificationState {
   const today = getTodayKey();
   return {
-    diamonds: 120,
+    diamonds: 220,
     inventory: {
       streak_freeze: 1,
       xp_boost_2x: 1,
       rain_shield: 1,
       battle_hint: 2,
     },
+    crateInventory: {
+      crate_scholar: 1,
+      crate_epic: 0,
+      crate_legendary: 0,
+    },
     activeXpBoostUntil: getActiveXpBoostUntil(),
     transactions: [
       {
         id: 'tx-welcome',
         source: 'streak_daily',
-        amount: 120,
+        amount: 220,
         description: 'Quà khởi đầu học viên & duy trì chuỗi học tập',
         created_at: new Date().toISOString(),
       },
@@ -159,12 +186,17 @@ function normalizeStateForNow(raw: StoredGamificationState, streakDays: number):
       : null;
 
   return {
-    diamonds: Number.isFinite(raw.diamonds) ? Math.max(0, Math.floor(raw.diamonds)) : 120,
+    diamonds: Number.isFinite(raw.diamonds) ? Math.max(0, Math.floor(raw.diamonds)) : 220,
     inventory: {
       streak_freeze: Math.max(0, Number(raw.inventory?.streak_freeze ?? 1)),
       xp_boost_2x: Math.max(0, Number(raw.inventory?.xp_boost_2x ?? 1)),
       rain_shield: Math.max(0, Number(raw.inventory?.rain_shield ?? 1)),
       battle_hint: Math.max(0, Number(raw.inventory?.battle_hint ?? 2)),
+    },
+    crateInventory: {
+      crate_scholar: Math.max(0, Number(raw.crateInventory?.crate_scholar ?? 1)),
+      crate_epic: Math.max(0, Number(raw.crateInventory?.crate_epic ?? 0)),
+      crate_legendary: Math.max(0, Number(raw.crateInventory?.crate_legendary ?? 0)),
     },
     activeXpBoostUntil: activeBoost,
     transactions: Array.isArray(raw.transactions) ? raw.transactions.slice(0, 80) : [],
@@ -201,6 +233,9 @@ interface GamificationContextValue {
   diamonds: number;
   levelInfo: LevelInfo;
   inventory: Record<InventoryItemId, number>;
+  crateInventory: Record<MysteryCrateId, number>;
+  ownedCosmetics: string[];
+  avatarConfig: UserAvatarConfig;
   activeXpBoostUntil: number | null;
   xpBoostRemainingSec: number;
   transactions: DiamondTransaction[];
@@ -210,6 +245,14 @@ interface GamificationContextValue {
   getQuestsForPeriod: (period: QuestPeriod) => QuestViewItem[];
   claimQuest: (questId: string) => { ok: boolean; message: string };
   buyInventoryItem: (itemId: InventoryItemId) => { ok: boolean; message: string };
+  purchaseCosmetic: (itemId: string) => { ok: boolean; message: string };
+  openMysteryCrate: (
+    crateId: MysteryCrateId,
+    useOwnedCrate?: boolean
+  ) => { ok: boolean; message: string; result?: CrateOpenResult };
+  saveUserAvatarConfig: (
+    nextConfig: UserAvatarConfig
+  ) => Promise<{ ok: boolean; syncedCloud: boolean; message: string }>;
   activateXpBoost: () => { ok: boolean; message: string };
   consumeBattleItem: (itemId: 'rain_shield' | 'battle_hint') => boolean;
   recordBattleCompletion: (params: { won: boolean; modeLabel?: string }) => {
@@ -250,12 +293,50 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [state, setState] = useState<StoredGamificationState>(() =>
     loadLocalGamification(profile.streak)
   );
+  const [ownedCosmeticsRaw, setOwnedCosmeticsRaw] = useState<string[]>(() =>
+    getLocalOwnedCosmetics()
+  );
+  const [avatarConfig, setAvatarConfig] = useState<UserAvatarConfig>(() =>
+    getLocalAvatarConfig(user?.id)
+  );
   const [toasts, setToasts] = useState<RewardToastItem[]>([]);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const toastTimersRef = useRef<number[]>([]);
   const suppressNextXpToastRef = useRef(false);
 
   const levelInfo = useMemo(() => calculateLevelInfo(profile.xp), [profile.xp]);
+
+  // Auto-include level-unlocked characters (e.g., Crystal Fox at Lv.5, Astro Bot at Lv.10)
+  const ownedCosmetics = useMemo(() => {
+    const set = new Set<string>([...DEFAULT_OWNED_COSMETIC_IDS, ...ownedCosmeticsRaw]);
+    for (const item of SHOP_COSMETIC_ITEMS) {
+      if (item.unlockLevel && levelInfo.level >= item.unlockLevel) {
+        set.add(item.id);
+      }
+    }
+    return Array.from(set);
+  }, [ownedCosmeticsRaw, levelInfo.level]);
+
+  // Hydrate avatar config & owned cosmetics from cloud on sign-in
+  useEffect(() => {
+    let active = true;
+    const uid = user?.id;
+    if (!uid) {
+      setAvatarConfig(getLocalAvatarConfig(null));
+      return;
+    }
+    void Promise.all([
+      fetchUserAvatarConfig(uid, uid),
+      fetchOwnedCosmeticsFromCloud(uid),
+    ]).then(([cfg, owned]) => {
+      if (!active) return;
+      setAvatarConfig(cfg || DEFAULT_AVATAR_CONFIG);
+      setOwnedCosmeticsRaw(owned);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
 
   const xpBoostRemainingSec = useMemo(() => {
     if (!state.activeXpBoostUntil) return 0;
@@ -871,6 +952,189 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     [state.diamonds, state.inventory, state.activeXpBoostUntil, pushToast, syncCloudTransaction, syncCloudInventory]
   );
 
+  const purchaseCosmetic = useCallback(
+    (itemId: string): { ok: boolean; message: string } => {
+      const item = getCosmeticById(itemId);
+      if (!item) return { ok: false, message: 'Vật phẩm không tồn tại.' };
+      if (ownedCosmetics.includes(item.id)) {
+        return { ok: false, message: 'Bạn đã sở hữu vật phẩm này rồi.' };
+      }
+      if (state.diamonds < item.priceDiamonds) {
+        return {
+          ok: false,
+          message: `Cần ${item.priceDiamonds} Kim cương để sở hữu ${item.name}.`,
+        };
+      }
+
+      const nextDiamonds = state.diamonds - item.priceDiamonds;
+      const tx: DiamondTransaction = {
+        id: `tx-cosmetic-${item.id}-${Date.now()}`,
+        source: 'shop_purchase',
+        amount: -item.priceDiamonds,
+        description: `Mua trang bị 3D: ${item.name}`,
+        created_at: new Date().toISOString(),
+      };
+
+      const nextOwned = Array.from(new Set([...ownedCosmeticsRaw, item.id]));
+      setOwnedCosmeticsRaw(nextOwned);
+      setLocalOwnedCosmetics(nextOwned);
+      setState((prev) => ({
+        ...prev,
+        diamonds: Math.max(0, prev.diamonds - item.priceDiamonds),
+        transactions: [tx, ...prev.transactions].slice(0, 80),
+      }));
+
+      playComplete();
+      pushToast({
+        itemLabel: item.name,
+        message: 'Đã mở khóa trong Tủ đồ 3D!',
+      });
+      void syncCloudTransaction(tx, nextDiamonds, state.activeXpBoostUntil);
+      void syncCloudPurchaseCosmetic(user?.id, item.id, item.priceDiamonds);
+      return { ok: true, message: `Đã mua thành công "${item.name}"!` };
+    },
+    [
+      ownedCosmetics,
+      ownedCosmeticsRaw,
+      state.diamonds,
+      state.activeXpBoostUntil,
+      pushToast,
+      syncCloudTransaction,
+      user?.id,
+    ]
+  );
+
+  const openMysteryCrate = useCallback(
+    (
+      crateId: MysteryCrateId,
+      useOwnedCrate = false
+    ): { ok: boolean; message: string; result?: CrateOpenResult } => {
+      const crate = MYSTERY_CRATES.find((c) => c.id === crateId);
+      if (!crate) return { ok: false, message: 'Không tìm thấy rương.' };
+
+      const ownedQty = state.crateInventory[crateId] || 0;
+      const shouldConsumeOwned = useOwnedCrate && ownedQty > 0;
+      const cost = shouldConsumeOwned ? 0 : crate.priceDiamonds;
+
+      if (cost > 0 && state.diamonds < cost) {
+        return {
+          ok: false,
+          message: `Cần ${crate.priceDiamonds} Kim cương để mở ${crate.name}.`,
+        };
+      }
+
+      const rolled = rollMysteryCrateItem(crateId);
+      const isDuplicate = ownedCosmetics.includes(rolled.id);
+      const refundDiamonds = isDuplicate ? Math.round(rolled.priceDiamonds * 0.5) : 0;
+      const nextDiamonds = Math.max(0, state.diamonds - cost + refundDiamonds);
+
+      const txs: DiamondTransaction[] = [];
+      if (cost > 0) {
+        txs.push({
+          id: `tx-crate-buy-${crateId}-${Date.now()}`,
+          source: 'shop_purchase',
+          amount: -cost,
+          description: `Mở ${crate.name}`,
+          created_at: new Date().toISOString(),
+        });
+      }
+      if (refundDiamonds > 0) {
+        txs.push({
+          id: `tx-crate-refund-${rolled.id}-${Date.now() + 1}`,
+          source: 'quest_claim',
+          amount: refundDiamonds,
+          description: `Hoàn 50% Kim cương trùng vật phẩm: ${rolled.name}`,
+          created_at: new Date().toISOString(),
+        });
+      }
+
+      if (!isDuplicate) {
+        const nextOwned = Array.from(new Set([...ownedCosmeticsRaw, rolled.id]));
+        setOwnedCosmeticsRaw(nextOwned);
+        setLocalOwnedCosmetics(nextOwned);
+      }
+
+      setState((prev) => ({
+        ...prev,
+        diamonds: Math.max(0, prev.diamonds - cost + refundDiamonds),
+        crateInventory: shouldConsumeOwned
+          ? { ...prev.crateInventory, [crateId]: Math.max(0, (prev.crateInventory[crateId] || 0) - 1) }
+          : prev.crateInventory,
+        transactions: [...txs, ...prev.transactions].slice(0, 80),
+      }));
+
+      playComplete();
+      pushToast({
+        diamonds: refundDiamonds > 0 ? refundDiamonds : undefined,
+        itemLabel: rolled.name,
+        message: isDuplicate ? 'Vật phẩm trùng — Hoàn 50% Kim cương' : `Mở từ ${crate.name}`,
+      });
+
+      for (const tx of txs) {
+        void syncCloudTransaction(tx, nextDiamonds, state.activeXpBoostUntil);
+      }
+      void syncCloudOpenCrate({
+        userId: user?.id,
+        crateId,
+        costDiamonds: cost,
+        rolledItemId: rolled.id,
+        refundDiamonds,
+      });
+
+      return {
+        ok: true,
+        message: isDuplicate
+          ? `Quay trúng "${rolled.name}" (đã có) — Hoàn lại +${refundDiamonds} Kim cương!`
+          : `Chúc mừng! Bạn mở được "${rolled.name}"!`,
+        result: {
+          crateId,
+          item: rolled,
+          isDuplicate,
+          refundDiamonds,
+        },
+      };
+    },
+    [
+      state.crateInventory,
+      state.diamonds,
+      state.activeXpBoostUntil,
+      ownedCosmetics,
+      ownedCosmeticsRaw,
+      pushToast,
+      syncCloudTransaction,
+      user?.id,
+    ]
+  );
+
+  const saveUserAvatarConfig = useCallback(
+    async (
+      nextConfig: UserAvatarConfig
+    ): Promise<{ ok: boolean; syncedCloud: boolean; message: string }> => {
+      setAvatarConfig(nextConfig);
+      const res = await persistAvatarConfig(user?.id, nextConfig);
+      if (res.ok) {
+        playSave();
+        pushToast({
+          itemLabel: 'Đã lưu diện mạo 3D',
+          message: res.syncedCloud ? 'Đồng bộ lên Hồ sơ công khai' : 'Lưu cục bộ trên thiết bị',
+        });
+        return {
+          ok: true,
+          syncedCloud: res.syncedCloud,
+          message: res.syncedCloud
+            ? 'Đã lưu và đồng bộ diện mạo nhân vật 3D lên Hồ sơ!'
+            : 'Đã lưu diện mạo nhân vật 3D (đăng nhập để đồng bộ lên đám mây).',
+        };
+      }
+      return {
+        ok: false,
+        syncedCloud: false,
+        message: res.error || 'Không thể lưu diện mạo 3D lúc này.',
+      };
+    },
+    [user?.id, pushToast]
+  );
+
   const activateXpBoost = useCallback((): { ok: boolean; message: string } => {
     if ((state.inventory.xp_boost_2x || 0) <= 0) {
       return { ok: false, message: 'Bạn chưa có Thẻ Nhân Đôi XP trong túi đồ.' };
@@ -1033,6 +1297,13 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         ...prev,
         diamonds: prev.diamonds + diamondsEarned,
         inventory: nextInv,
+        crateInventory: {
+          ...prev.crateInventory,
+          crate_legendary:
+            prev.crateInventory.crate_legendary + (params.rank === 1 ? 1 : 0),
+          crate_epic:
+            prev.crateInventory.crate_epic + (params.rank >= 2 && params.rank <= 3 ? 1 : 0),
+        },
         transactions: [tx, ...prev.transactions].slice(0, 80),
         claimedLeaderboardPeriods: [...prev.claimedLeaderboardPeriods, params.periodKey],
       }));
@@ -1077,6 +1348,9 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       diamonds: state.diamonds,
       levelInfo,
       inventory: state.inventory,
+      crateInventory: state.crateInventory,
+      ownedCosmetics,
+      avatarConfig,
       activeXpBoostUntil: state.activeXpBoostUntil,
       xpBoostRemainingSec,
       transactions: state.transactions,
@@ -1086,6 +1360,9 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       getQuestsForPeriod,
       claimQuest,
       buyInventoryItem,
+      purchaseCosmetic,
+      openMysteryCrate,
+      saveUserAvatarConfig,
       activateXpBoost,
       consumeBattleItem,
       recordBattleCompletion,
@@ -1097,6 +1374,9 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     [
       state.diamonds,
       state.inventory,
+      state.crateInventory,
+      ownedCosmetics,
+      avatarConfig,
       state.activeXpBoostUntil,
       state.transactions,
       state.dailyCaps,
@@ -1107,6 +1387,9 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       getQuestsForPeriod,
       claimQuest,
       buyInventoryItem,
+      purchaseCosmetic,
+      openMysteryCrate,
+      saveUserAvatarConfig,
       activateXpBoost,
       consumeBattleItem,
       recordBattleCompletion,
