@@ -225,10 +225,15 @@ export interface StudyGroupMember {
   profile?: CommunityUserProfile;
 }
 
+export type StudyRoomType = 'study' | 'speaking';
+
 export interface StudyRoom {
   id: string;
   name: string;
   topic: string;
+  room_type: StudyRoomType;
+  is_private: boolean;
+  max_participants: number;
   pomodoro_minutes: 25 | 50;
   break_minutes: 5 | 10;
   is_active: boolean;

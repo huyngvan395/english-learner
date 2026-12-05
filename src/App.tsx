@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from
 import { Loader2 } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { SettingsProvider } from './context/SettingsContext';
 import { AppProvider } from './context/AppContext';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
@@ -31,6 +32,9 @@ import { StudyGroupsPage } from './modules/community/StudyGroupsPage';
 import { StudyGroupDetailPage } from './modules/community/StudyGroupDetailPage';
 import { StudyRoomsPage } from './modules/community/StudyRoomsPage';
 import { DirectMessagesPage } from './modules/community/DirectMessagesPage';
+import { VocabBattlePage } from './modules/community/VocabBattlePage';
+import { SettingsPage } from './modules/settings/SettingsPage';
+import { InviteLandingPage } from './modules/settings/InviteLandingPage';
 
 /**
  * Safe root redirect: preserves Supabase OAuth callback tokens (#access_token=... or ?code=...)
@@ -117,7 +121,11 @@ const AppShell: React.FC = () => {
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div
+        className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-200 ${
+          sidebarCollapsed ? 'lg:pl-16' : 'lg:pl-60'
+        }`}
+      >
         <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
 
         <main className="flex-1 w-full max-w-[1440px] mx-auto min-w-0 px-4 pt-5 pb-10 sm:px-6 lg:px-8">
@@ -263,8 +271,40 @@ const AppShell: React.FC = () => {
               <Route
                 path="/community/rooms"
                 element={
-                  <ErrorBoundary resetKey={pathname} sectionName="Phòng tự học Pomodoro">
+                  <ErrorBoundary resetKey={pathname} sectionName="Phòng tự học & Luyện nói">
                     <StudyRoomsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/community/battle"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Đấu trường Từ vựng 1vs1">
+                    <VocabBattlePage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/vocab-battle"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Đấu trường Từ vựng 1vs1">
+                    <VocabBattlePage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/settings"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Cài đặt">
+                    <SettingsPage />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/invite/:handle"
+                element={
+                  <ErrorBoundary resetKey={pathname} sectionName="Lời mời kết bạn">
+                    <InviteLandingPage />
                   </ErrorBoundary>
                 }
               />
@@ -305,9 +345,11 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <ThemeProvider>
         <AuthProvider>
-          <AppProvider>
-            <AppShell />
-          </AppProvider>
+          <SettingsProvider>
+            <AppProvider>
+              <AppShell />
+            </AppProvider>
+          </SettingsProvider>
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

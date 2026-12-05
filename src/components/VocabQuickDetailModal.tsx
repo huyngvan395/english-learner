@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SearchIndexEntry, VocabExample, VocabWord } from '../types';
 import { useApp } from '../context/AppContext';
+import { useSettings } from '../context/SettingsContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import {
   getCachedRelationDetail,
@@ -114,6 +115,8 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
   onSelectAnotherWord,
 }) => {
   const { searchIndex, customWords, phrases, saveRelatedVocab, isVocabTextSaved } = useApp();
+  const { prefs } = useSettings();
+  const preferUk = prefs.englishAccent === 'en-GB';
 
   // Internal navigation fallback when parent does not provide onSelectAnotherWord
   const [internalOverride, setInternalOverride] = useState<QuickWordTarget | null>(null);
@@ -788,47 +791,40 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
               )}
             </div>
 
-            {/* Pronunciation Buttons (US & UK) */}
+            {/* Pronunciation Buttons (Ordered by Default Accent Preference) */}
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <button
-                type="button"
-                onClick={() =>
-                  playWordAudio(displayWord, {
-                    accent: 'en-US',
-                    audioUrl: audioUrlUS,
-                  })
-                }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-200 dark:border-cyan-500/35 bg-cyan-50 dark:bg-slate-800/90 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 px-3 py-1.5 text-xs font-bold text-cyan-800 dark:text-cyan-200 transition active:scale-95"
-                title="Nghe phát âm giọng Mỹ (US)"
-              >
-                <Volume2 className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
-                <span>US</span>
-                {displayIpaUS && (
-                  <span className="font-mono font-normal text-slate-600 dark:text-slate-300">
-                    {displayIpaUS}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  playWordAudio(displayWord, {
-                    accent: 'en-GB',
-                    audioUrl: audioUrlUK,
-                  })
-                }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 dark:border-amber-500/35 bg-amber-50 dark:bg-slate-800/90 hover:bg-amber-100 dark:hover:bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-200 transition active:scale-95"
-                title="Nghe phát âm giọng Anh (UK)"
-              >
-                <Volume2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-                <span>UK</span>
-                {displayIpaUK && (
-                  <span className="font-mono font-normal text-slate-600 dark:text-slate-300">
-                    {displayIpaUK}
-                  </span>
-                )}
-              </button>
+              {(preferUk ? (['en-GB', 'en-US'] as const) : (['en-US', 'en-GB'] as const)).map((acc) => {
+                const isUk = acc === 'en-GB';
+                const ipa = isUk ? displayIpaUK : displayIpaUS;
+                const url = isUk ? audioUrlUK : audioUrlUS;
+                const isPrimary = (isUk && preferUk) || (!isUk && !preferUk);
+                return (
+                  <button
+                    key={acc}
+                    type="button"
+                    onClick={() =>
+                      playWordAudio(displayWord, {
+                        accent: acc,
+                        audioUrl: url,
+                      })
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                      isPrimary
+                        ? 'border-blue-300 dark:border-blue-500/50 bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-200 hover:bg-blue-100 dark:hover:bg-blue-900/50'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                    }`}
+                    title={isUk ? 'Nghe phát âm giọng Anh (UK)' : 'Nghe phát âm giọng Mỹ (US)'}
+                  >
+                    <Volume2 className={`h-3.5 w-3.5 ${isPrimary ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}`} />
+                    <span>{isUk ? 'UK' : 'US'}</span>
+                    {ipa && (
+                      <span className="font-mono font-normal text-slate-600 dark:text-slate-300">
+                        {ipa}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -989,30 +985,47 @@ export const VocabQuickDetailModal: React.FC<VocabQuickDetailModalProps> = ({
                           </div>
                         )}
 
-                      {/* Enriched numbered senses from dictionaryapi.dev */}
+                      {/* Enriched numbered senses from dictionaryapi.dev with per-sense Vietnamese */}
                       {visibleSenses.length > 0 && (
-                        <ol className="space-y-2 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">
+                        <ol className="space-y-2.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70">
                           {visibleSenses.map((sense, sIdx) => (
                             <li key={sIdx} className="space-y-1">
                               <div className="flex items-start gap-2">
                                 <span className="mt-0.5 flex h-4.5 w-4.5 min-w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-extrabold text-slate-700 dark:text-slate-200">
                                   {sIdx + 1}
                                 </span>
-                                <p className="text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 leading-relaxed">
-                                  {sense.definitionEn}
-                                </p>
+                                <div className="min-w-0 flex-1 space-y-0.5">
+                                  <p className="text-xs sm:text-[13px] font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
+                                    {sense.definitionEn}
+                                  </p>
+                                  {sense.definitionVi && (
+                                    <p
+                                      data-sense-vi="true"
+                                      className="text-xs text-blue-700 dark:text-sky-300/95 leading-relaxed"
+                                    >
+                                      {sense.definitionVi}
+                                    </p>
+                                  )}
+                                </div>
                               </div>
                               {sense.exampleEn && (
-                                <div className="ml-6 flex items-start justify-between gap-2 text-[11px] italic text-slate-600 dark:text-slate-400">
-                                  <span>&ldquo;{sense.exampleEn}&rdquo;</span>
-                                  <button
-                                    type="button"
-                                    onClick={() => speakText(sense.exampleEn!, { accent: 'en-US', rate: 0.96 })}
-                                    className="shrink-0 text-slate-400 hover:text-indigo-500 dark:hover:text-cyan-300"
-                                    title="Nghe ví dụ"
-                                  >
-                                    <Volume2 className="h-3.5 w-3.5" />
-                                  </button>
+                                <div className="ml-6 space-y-0.5 rounded-lg border border-slate-200/70 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 px-2.5 py-1.5">
+                                  <div className="flex items-start justify-between gap-2 text-[11px] italic text-slate-700 dark:text-slate-300">
+                                    <span>&ldquo;{sense.exampleEn}&rdquo;</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => speakText(sense.exampleEn!, { rate: 0.96 })}
+                                      className="shrink-0 text-slate-400 hover:text-blue-600 dark:hover:text-sky-300"
+                                      title="Nghe ví dụ"
+                                    >
+                                      <Volume2 className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                  {sense.exampleVi && (
+                                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                                      {sense.exampleVi}
+                                    </p>
+                                  )}
                                 </div>
                               )}
                               {sense.synonyms.length > 0 && (

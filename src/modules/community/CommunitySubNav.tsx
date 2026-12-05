@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Layers, MessageCircle, Newspaper, Timer } from 'lucide-react';
+import { Layers, MessageCircle, Newspaper, Swords, Timer } from 'lucide-react';
 
 export const CommunitySubNav: React.FC = () => {
   const { pathname } = useLocation();
@@ -20,9 +20,15 @@ export const CommunitySubNav: React.FC = () => {
     },
     {
       to: '/community/rooms',
-      label: 'Phòng tự học',
+      label: 'Phòng học & Nói',
       icon: Timer,
       active: pathname.startsWith('/community/rooms'),
+    },
+    {
+      to: '/community/battle',
+      label: 'Đấu 1vs1',
+      icon: Swords,
+      active: pathname.startsWith('/community/battle') || pathname.startsWith('/vocab-battle'),
     },
     {
       to: '/messages',

@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { MasteryStatus, VocabWord } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { AccentType, playWordAudio, speakText } from '../../utils/speech';
+import { AccentType, getDefaultAccent, playWordAudio, speakText } from '../../utils/speech';
 import { playCorrect, playFlip, playSuccess, playWrong } from '../../lib/soundEffects';
 import { QuickNoteBox } from '../../components/QuickNoteBox';
 import { VocabExtensionBlock } from '../../components/VocabExtensionBlock';
@@ -68,7 +68,7 @@ export const FlashcardMode: React.FC<FlashcardModeProps> = ({ words, deckTitle }
     return 0;
   });
   const [flipped, setFlipped] = useState(false);
-  const [accent, setAccent] = useState<AccentType>('en-US');
+  const [accent, setAccent] = useState<AccentType>(() => getDefaultAccent());
   const [speed, setSpeed] = useState<number>(1.0);
   const [requeueToast, setRequeueToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);

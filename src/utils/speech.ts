@@ -3,6 +3,33 @@
 
 export type AccentType = 'en-US' | 'en-GB' | 'en-AU';
 
+const DEFAULT_ACCENT_STORAGE_KEY = 'tmh_english_accent_v1';
+let globalDefaultAccent: 'en-US' | 'en-GB' = (() => {
+  if (typeof window === 'undefined') return 'en-US';
+  try {
+    const saved = window.localStorage.getItem(DEFAULT_ACCENT_STORAGE_KEY);
+    if (saved === 'en-GB' || saved === 'en-US') return saved;
+  } catch {
+    // Ignore
+  }
+  return 'en-US';
+})();
+
+export function getDefaultAccent(): 'en-US' | 'en-GB' {
+  return globalDefaultAccent;
+}
+
+export function setDefaultAccent(next: 'en-US' | 'en-GB'): void {
+  globalDefaultAccent = next;
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(DEFAULT_ACCENT_STORAGE_KEY, next);
+    } catch {
+      // Ignore
+    }
+  }
+}
+
 export interface SpeakOptions {
   accent?: AccentType;
   rate?: number;
@@ -83,7 +110,7 @@ export function speakText(text: string, options: SpeakOptions = {}): void {
   }
   stopSpeaking();
   const utterance = new SpeechSynthesisUtterance(text);
-  const accent = options.accent || 'en-US';
+  const accent = options.accent || globalDefaultAccent;
   utterance.lang = accent;
   utterance.rate = options.rate ?? 1.0;
 

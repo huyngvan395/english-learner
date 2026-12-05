@@ -5,9 +5,12 @@ import {
   ArrowLeft,
   Check,
   Clock,
+  Globe,
   Info,
   Loader2,
+  Lock,
   MessageSquare,
+  Mic,
   PanelRightClose,
   PanelRightOpen,
   Pause,
@@ -30,16 +33,20 @@ import {
   RoomPresenceParticipant,
   StudyRoom,
   StudyRoomMessage,
+  StudyRoomType,
 } from '../../types/community';
 import {
   createStudyRoom,
   fetchStudyRoomMessages,
   fetchStudyRooms,
   sendStudyRoomMessage,
+  verifyStudyRoomPassword,
 } from '../../services/communityPhase2Service';
 import { CommunityAvatar } from './CommunityAvatar';
 import { CommunitySubNav } from './CommunitySubNav';
+import { SpeakingRoomView } from './SpeakingRoomView';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { useSettings } from '../../context/SettingsContext';
 
 function formatClock(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
@@ -94,19 +101,32 @@ const PREVIEW_PARTICIPANTS: RoomPresenceParticipant[] = [
 
 export const StudyRoomsPage: React.FC = () => {
   const { user, userProfile, openAuthModal } = useAuth();
+  const { prefs } = useSettings();
 
   const [rooms, setRooms] = useState<StudyRoom[]>([]);
   const [loadingRooms, setLoadingRooms] = useState(true);
   const [isPreviewMode, setIsPreviewMode] = useState(false);
+  const [roomFilter, setRoomFilter] = useState<'all' | StudyRoomType>('all');
 
   const [activeRoom, setActiveRoom] = useState<StudyRoom | null>(null);
+  const [verifiedRoomPassword, setVerifiedRoomPassword] = useState('');
   const [roomOnlineCounts, setRoomOnlineCounts] = useState<Record<string, number>>({});
+
+  // Private room password prompt modal
+  const [passwordModalRoom, setPasswordModalRoom] = useState<StudyRoom | null>(null);
+  const [passwordInput, setPasswordInput] = useState('');
+  const [verifyingPassword, setVerifyingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
 
   // Create room modal
   const [createOpen, setCreateOpen] = useState(false);
-  useBodyScrollLock(createOpen);
+  useBodyScrollLock(createOpen || Boolean(passwordModalRoom));
   const [newName, setNewName] = useState('');
   const [newTopic, setNewTopic] = useState('');
+  const [newRoomType, setNewRoomType] = useState<StudyRoomType>('study');
+  const [newIsPrivate, setNewIsPrivate] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [newMaxParticipants, setNewMaxParticipants] = useState<number>(5);
   const [newCadence, setNewCadence] = useState<'25-5' | '50-10'>('25-5');
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
@@ -250,7 +270,7 @@ export const StudyRoomsPage: React.FC = () => {
         }
       )
       .subscribe(async (status) => {
-        if (status === 'SUBSCRIBED') {
+        if (status === 'SUBSCRIBED' && !prefs.hideOnlineStatus) {
           await roomChannel.track({
             user_id: user?.id || clientKey,
             display_name: viewerName,
@@ -263,7 +283,7 @@ export const StudyRoomsPage: React.FC = () => {
       });
 
     lobbyChannel.subscribe(async (status) => {
-      if (status === 'SUBSCRIBED') {
+      if (status === 'SUBSCRIBED' && !prefs.hideOnlineStatus) {
         await lobbyChannel.track({ room_id: activeRoom.id });
       }
     });
@@ -287,7 +307,7 @@ export const StudyRoomsPage: React.FC = () => {
       );
       return;
     }
-    if (channelRef.current) {
+    if (channelRef.current && !prefs.hideOnlineStatus) {
       void channelRef.current.track({
         user_id: user?.id || 'guest',
         display_name: viewerName,
@@ -297,7 +317,7 @@ export const StudyRoomsPage: React.FC = () => {
         joined_at: new Date().toISOString(),
       } satisfies RoomPresenceParticipant);
     }
-  }, [activeSessionGoal, activeRoom, isPreviewMode, user?.id, viewerName, userProfile?.avatar_url, viewerGoal]);
+  }, [activeSessionGoal, activeRoom, isPreviewMode, user?.id, viewerName, userProfile?.avatar_url, viewerGoal, prefs.hideOnlineStatus]);
 
   // Local countdown tick derived from synchronized timerState
   useEffect(() => {
@@ -438,12 +458,27 @@ export const StudyRoomsPage: React.FC = () => {
       setCreateError('Tên phòng cần ít nhất 3 ký tự.');
       return;
     }
+    if (newIsPrivate && newPassword.trim().length < 3) {
+      setCreateError('Mật khẩu phòng riêng tư cần ít nhất 3 ký tự.');
+      return;
+    }
+    const clampedMax =
+      newRoomType === 'speaking' ? Math.max(2, Math.min(5, newMaxParticipants)) : 50;
+
     setCreating(true);
     setCreateError(null);
     const [pomo, brk] = newCadence === '50-10' ? ([50, 10] as const) : ([25, 5] as const);
     const res = await createStudyRoom({
       name: newName,
-      topic: newTopic || `Phiên tập trung ${pomo}/${brk} phút`,
+      topic:
+        newTopic ||
+        (newRoomType === 'speaking'
+          ? 'Luyện nói tiếng Anh trực tiếp cùng nhóm nhỏ'
+          : `Phiên tập trung ${pomo}/${brk} phút`),
+      roomType: newRoomType,
+      isPrivate: newIsPrivate,
+      password: newIsPrivate ? newPassword.trim() : undefined,
+      maxParticipants: clampedMax,
       pomodoroMinutes: pomo,
       breakMinutes: brk,
       creatorId: user.id,
@@ -454,11 +489,53 @@ export const StudyRoomsPage: React.FC = () => {
       return;
     }
     setRooms((prev) => [...prev, res.room!]);
+    const createdPass = newIsPrivate ? newPassword.trim() : '';
     setCreateOpen(false);
     setNewName('');
     setNewTopic('');
+    setNewPassword('');
+    setNewIsPrivate(false);
+    setVerifiedRoomPassword(createdPass);
     setActiveRoom(res.room);
   };
+
+  const handleRequestEnterRoom = (room: StudyRoom, liveOnline: number) => {
+    if (room.room_type === 'speaking' && liveOnline >= Math.min(5, room.max_participants || 5)) {
+      return;
+    }
+    if (room.is_private) {
+      setPasswordModalRoom(room);
+      setPasswordInput('');
+      setPasswordError(null);
+      return;
+    }
+    setVerifiedRoomPassword('');
+    setActiveRoom(room);
+  };
+
+  const handleSubmitRoomPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!passwordModalRoom) return;
+    setVerifyingPassword(true);
+    setPasswordError(null);
+    const res = await verifyStudyRoomPassword(passwordModalRoom.id, passwordInput);
+    setVerifyingPassword(false);
+    if (!res.ok) {
+      setPasswordError(res.error || 'Mật khẩu không chính xác.');
+      return;
+    }
+    const targetRoom = passwordModalRoom;
+    const pass = passwordInput.trim();
+    setPasswordModalRoom(null);
+    setPasswordInput('');
+    setVerifiedRoomPassword(pass);
+    setActiveRoom(targetRoom);
+  };
+
+  const filteredRooms = useMemo(() => {
+    if (roomFilter === 'all') return rooms;
+    return rooms.filter((r) => r.room_type === roomFilter);
+  }, [rooms, roomFilter]);
 
   const progressPct = useMemo(() => {
     if (!activeRoom) return 0;
@@ -475,20 +552,18 @@ export const StudyRoomsPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-[26px] font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              Phòng tự học Pomodoro
+              Phòng tự học &amp; Luyện nói
             </h1>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Học tập trung đồng bộ đồng hồ cùng cộng đồng, đặt mục tiêu phiên rõ ràng và giữ kỷ luật.
+              Học Pomodoro đồng bộ cùng cộng đồng hoặc luyện nói tiếng Anh trực tiếp qua Mic/Camera (tối đa 5 người).
             </p>
           </div>
           {!activeRoom && (
             <button
               type="button"
+              data-open-create-room="true"
               onClick={() => {
-                if (!user) {
-                  openAuthModal('signin');
-                  return;
-                }
+                setCreateError(null);
                 setCreateOpen(true);
               }}
               className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
@@ -514,8 +589,17 @@ export const StudyRoomsPage: React.FC = () => {
         </div>
       )}
 
-      {/* ACTIVE ROOM VIEW */}
-      {activeRoom ? (
+      {/* ACTIVE ROOM VIEW (Speaking Agora RTC OR Pomodoro Study) */}
+      {activeRoom && activeRoom.room_type === 'speaking' ? (
+        <SpeakingRoomView
+          room={activeRoom}
+          roomPassword={verifiedRoomPassword}
+          onLeave={() => {
+            setActiveRoom(null);
+            setVerifiedRoomPassword('');
+          }}
+        />
+      ) : activeRoom ? (
         <div className="space-y-5">
           {/* Top Room Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] px-4 py-3">
@@ -795,55 +879,192 @@ export const StudyRoomsPage: React.FC = () => {
         </div>
       ) : (
         /* ROOM LOBBY GRID */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {rooms.map((room) => {
-            const liveOnline = isPreviewMode
-              ? room.online_count || 1
-              : roomOnlineCounts[room.id] || 0;
-            return (
-              <div
-                key={room.id}
-                className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-5 flex flex-col justify-between gap-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition"
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'all' as const, label: `Tất cả (${rooms.length})` },
+                {
+                  id: 'study' as const,
+                  label: `Phòng tự học (${rooms.filter((r) => r.room_type === 'study').length})`,
+                },
+                {
+                  id: 'speaking' as const,
+                  label: `Phòng luyện nói (${rooms.filter((r) => r.room_type === 'speaking').length})`,
+                },
+              ]
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setRoomFilter(f.id)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  roomFilter === f.id
+                    ? 'bg-blue-600 text-white dark:text-white'
+                    : 'border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700'
+                }`}
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">
-                      <Clock className="h-3 w-3 text-blue-600 dark:text-blue-400" />
-                      {room.pomodoro_minutes}p học · {room.break_minutes}p nghỉ
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
-                      <span
-                        className={`h-2 w-2 rounded-full ${
-                          liveOnline > 0 ? 'bg-emerald-500' : 'bg-zinc-400'
-                        }`}
-                      />
-                      {liveOnline} đang học
-                    </span>
-                  </div>
+                {f.label}
+              </button>
+            ))}
+          </div>
 
-                  <div>
-                    <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-                      {room.name}
-                    </h2>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      {room.topic}
-                    </p>
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredRooms.map((room) => {
+              const liveOnline = isPreviewMode
+                ? room.online_count || 1
+                : roomOnlineCounts[room.id] || 0;
+              const isSpeaking = room.room_type === 'speaking';
+              const speakingCap = Math.min(5, room.max_participants || 5);
+              const isFull = isSpeaking && liveOnline >= speakingCap;
 
-                <button
-                  type="button"
-                  onClick={() => setActiveRoom(room)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition"
+              return (
+                <div
+                  key={room.id}
+                  data-room-card-type={room.room_type}
+                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] p-5 flex flex-col justify-between gap-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition"
                 >
-                  <Timer className="h-4 w-4" />
-                  Vào phòng học
-                </button>
-              </div>
-            );
-          })}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {isSpeaking ? (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                            <Mic className="h-3 w-3" />
+                            Luyện nói · Tối đa {speakingCap}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">
+                            <Clock className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+                            {room.pomodoro_minutes}p · {room.break_minutes}p
+                          </span>
+                        )}
+                        {room.is_private && (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/35 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                            <Lock className="h-3 w-3" />
+                            Riêng tư
+                          </span>
+                        )}
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
+                        <span
+                          className={`h-2 w-2 rounded-full ${
+                            isFull
+                              ? 'bg-rose-500'
+                              : liveOnline > 0
+                              ? 'bg-emerald-500'
+                              : 'bg-zinc-400'
+                          }`}
+                        />
+                        {isSpeaking ? `${liveOnline}/${speakingCap} người` : `${liveOnline} đang học`}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                        {room.name}
+                      </h2>
+                      <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        {room.topic}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={isFull}
+                    data-join-room-btn={room.id}
+                    onClick={() => handleRequestEnterRoom(room, liveOnline)}
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-400 dark:disabled:bg-zinc-700 disabled:cursor-not-allowed px-4 py-2.5 text-xs font-semibold text-white transition"
+                  >
+                    {room.is_private ? (
+                      <Lock className="h-3.5 w-3.5" />
+                    ) : isSpeaking ? (
+                      <Mic className="h-4 w-4" />
+                    ) : (
+                      <Timer className="h-4 w-4" />
+                    )}
+                    <span>
+                      {isFull
+                        ? `Phòng đã đầy (${speakingCap}/${speakingCap})`
+                        : isSpeaking
+                        ? 'Vào phòng luyện nói'
+                        : 'Vào phòng học'}
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
+
+      {/* Private Room Password Modal */}
+      {passwordModalRoom &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[75] flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4 overscroll-none"
+            onClick={() => setPasswordModalRoom(null)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Nhập mật khẩu phòng riêng tư"
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] shadow-2xl overflow-hidden"
+            >
+              <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Lock className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                    Phòng riêng tư
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPasswordModalRoom(null)}
+                  className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <form onSubmit={handleSubmitRoomPassword} className="p-5 space-y-4">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Nhập mật khẩu để vào phòng <b className="text-zinc-900 dark:text-zinc-100">{passwordModalRoom.name}</b>.
+                </p>
+                <input
+                  type="password"
+                  autoFocus
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="Nhập mật khẩu phòng..."
+                  className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1016] px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:border-blue-500 focus:outline-none"
+                />
+                {passwordError && (
+                  <p className="text-xs text-rose-600 dark:text-rose-400">{passwordError}</p>
+                )}
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPasswordModalRoom(null)}
+                    className="rounded-lg border border-zinc-200 dark:border-zinc-700 px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={verifyingPassword || !passwordInput.trim()}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    {verifyingPassword && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                    Xác nhận
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Create Room Modal */}
       {createOpen &&
@@ -855,13 +1076,14 @@ export const StudyRoomsPage: React.FC = () => {
             <div
               role="dialog"
               aria-modal="true"
-              aria-label="Tạo phòng tự học mới"
+              aria-label="Tạo phòng mới"
+              data-create-room-modal="true"
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] shadow-2xl overflow-hidden"
+              className="w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111318] shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
+              <div className="shrink-0 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
                 <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                  Tạo phòng tự học mới
+                  Tạo phòng học / luyện nói mới
                 </h3>
                 <button
                   type="button"
@@ -871,7 +1093,51 @@ export const StudyRoomsPage: React.FC = () => {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <form onSubmit={handleCreateRoom} className="p-5 space-y-4">
+              <form onSubmit={handleCreateRoom} className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 space-y-4">
+                {/* Room Type Selection */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    Loại phòng
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      data-room-type-option="study"
+                      onClick={() => setNewRoomType('study')}
+                      className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                        newRoomType === 'study'
+                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-bold">
+                        <Timer className="h-3.5 w-3.5" />
+                        Phòng học
+                      </div>
+                      <p className="mt-0.5 text-[11px] opacity-75">Pomodoro + Chat</p>
+                    </button>
+                    <button
+                      type="button"
+                      data-room-type-option="speaking"
+                      onClick={() => {
+                        setNewRoomType('speaking');
+                        setNewMaxParticipants(5);
+                      }}
+                      className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                        newRoomType === 'speaking'
+                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-bold">
+                        <Mic className="h-3.5 w-3.5" />
+                        Phòng luyện nói
+                      </div>
+                      <p className="mt-0.5 text-[11px] opacity-75">Mic/Cam · Tối đa 5 người</p>
+                    </button>
+                  </div>
+                </div>
+
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                     Tên phòng
@@ -881,10 +1147,15 @@ export const StudyRoomsPage: React.FC = () => {
                     maxLength={80}
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
-                    placeholder="Ví dụ: Cày Reading Part 7 sáng sớm"
+                    placeholder={
+                      newRoomType === 'speaking'
+                        ? 'Ví dụ: Luyện nói IELTS Part 2 buổi tối'
+                        : 'Ví dụ: Cày Reading Part 7 sáng sớm'
+                    }
                     className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1016] px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
+
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                     Chủ đề / Mô tả ngắn
@@ -894,34 +1165,113 @@ export const StudyRoomsPage: React.FC = () => {
                     maxLength={140}
                     value={newTopic}
                     onChange={(e) => setNewTopic(e.target.value)}
-                    placeholder="Ví dụ: Tập trung không mở điện thoại, chữa đề cuối giờ"
+                    placeholder="Ví dụ: Giao tiếp tiếng Anh 100%, sửa phát âm cùng nhau"
                     className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1016] px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
-                <div className="space-y-1.5">
+
+                {/* Speaking Capacity (Hard-capped at 5) OR Pomodoro Cadence */}
+                {newRoomType === 'speaking' ? (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <label className="font-semibold text-zinc-700 dark:text-zinc-300">
+                        Số người tối đa (giới hạn cứng ≤ 5)
+                      </label>
+                      <span className="font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                        {newMaxParticipants} người
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-2">
+                      {[2, 3, 4, 5].map((cap) => (
+                        <button
+                          key={cap}
+                          type="button"
+                          data-speaking-cap={cap}
+                          onClick={() => setNewMaxParticipants(cap)}
+                          className={`rounded-xl border py-2 text-xs font-semibold tabular-nums transition ${
+                            newMaxParticipants === cap
+                              ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                              : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300'
+                          }`}
+                        >
+                          {cap} người
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      Nhịp Pomodoro
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { id: '25-5' as const, label: '25p học / 5p nghỉ' },
+                        { id: '50-10' as const, label: '50p học / 10p nghỉ' },
+                      ].map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setNewCadence(opt.id)}
+                          className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                            newCadence === opt.id
+                              ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                              : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Privacy Toggle: Public vs Private (with Password) */}
+                <div className="space-y-2 border-t border-zinc-200 dark:border-zinc-800 pt-3">
                   <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                    Nhịp Pomodoro
+                    Quyền truy cập phòng
                   </label>
                   <div className="grid grid-cols-2 gap-2">
-                    {[
-                      { id: '25-5' as const, label: '25p học / 5p nghỉ' },
-                      { id: '50-10' as const, label: '50p học / 10p nghỉ' },
-                    ].map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setNewCadence(opt.id)}
-                        className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                          newCadence === opt.id
-                            ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
-                            : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
+                    <button
+                      type="button"
+                      data-room-privacy="public"
+                      onClick={() => setNewIsPrivate(false)}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                        !newIsPrivate
+                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300'
+                      }`}
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      Công khai
+                    </button>
+                    <button
+                      type="button"
+                      data-room-privacy="private"
+                      onClick={() => setNewIsPrivate(true)}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                        newIsPrivate
+                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300'
+                      }`}
+                    >
+                      <Lock className="h-3.5 w-3.5" />
+                      Riêng tư (Mật khẩu)
+                    </button>
                   </div>
+
+                  {newIsPrivate && (
+                    <input
+                      type="password"
+                      data-room-password-input="true"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="Đặt mật khẩu vào phòng (tối thiểu 3 ký tự)..."
+                      className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1016] px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 focus:border-blue-500 focus:outline-none"
+                    />
+                  )}
                 </div>
+
                 {createError && <p className="text-xs text-rose-600 dark:text-rose-400">{createError}</p>}
                 <div className="flex justify-end gap-2 pt-1">
                   <button

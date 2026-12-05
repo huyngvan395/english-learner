@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { SrsRating, VocabTopic, VocabWord, WordPOS } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { playWordAudio, speakText } from '../../utils/speech';
+import { getDefaultAccent, playWordAudio, speakText } from '../../utils/speech';
 import { playCorrect, playFlip, playKeyTick, playSuccess, playWrong } from '../../lib/soundEffects';
 import { TopicIllustration } from '../../components/TopicIllustration';
 import { QuickNoteBox } from '../../components/QuickNoteBox';
@@ -273,7 +273,7 @@ export const ActiveRecallMode: React.FC<ActiveRecallModeProps> = ({
   }, []);
 
   const schedulePronounce = useCallback(
-    (word: VocabWord, delayMs: number, accent: 'en-US' | 'en-GB' = 'en-US') => {
+    (word: VocabWord, delayMs: number, accent: 'en-US' | 'en-GB' = getDefaultAccent()) => {
       if (speechDelayTimerRef.current) {
         window.clearTimeout(speechDelayTimerRef.current);
       }

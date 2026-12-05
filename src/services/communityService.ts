@@ -1117,12 +1117,14 @@ export async function fetchWeeklyLeaderboard(limit = 7): Promise<CommunityUserPr
     .eq('is_public', true)
     .order('xp', { ascending: false })
     .order('tests_completed', { ascending: false })
-    .limit(limit);
+    .limit(limit + 10);
 
   if (error || !data) return [];
   return data
+    .filter((r) => !(r as { hide_from_leaderboard?: boolean }).hide_from_leaderboard)
     .map((r) => normalizeProfile(r))
-    .filter((p): p is CommunityUserProfile => Boolean(p));
+    .filter((p): p is CommunityUserProfile => Boolean(p))
+    .slice(0, limit);
 }
 
 export async function fetchStudyBuddies(params: {

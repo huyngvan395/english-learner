@@ -23,6 +23,8 @@ import {
   PanelLeftOpen,
   PenTool,
   RefreshCw,
+  Settings,
+  Swords,
   Trophy,
   Users,
   X,
@@ -132,7 +134,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
           label: 'Cộng đồng',
           icon: Users,
           customIsActive: (p) =>
-            p.startsWith('/community') || p.startsWith('/profile/') || p.startsWith('/messages'),
+            (p.startsWith('/community') && !p.startsWith('/community/battle')) ||
+            p.startsWith('/profile/') ||
+            p.startsWith('/messages'),
+        },
+        {
+          to: '/community/battle',
+          label: 'Đấu từ vựng 1vs1',
+          icon: Swords,
+          customIsActive: (p) => p.startsWith('/community/battle') || p.startsWith('/vocab-battle'),
         },
       ],
     },
@@ -320,7 +330,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {isCollapsed ? (
           <nav
             onScroll={hideTooltip}
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden py-3 flex flex-col items-center gap-1"
+            className="flex-1 min-h-0 overflow-y-auto overscroll-contain overflow-x-hidden py-3 flex flex-col items-center gap-1"
           >
             {navGroups.map((group, gIdx) => (
               <React.Fragment key={group.id}>
@@ -350,54 +360,118 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           {!user ? (
             isCollapsed ? (
-              <button
-                type="button"
-                onClick={() => {
-                  hideTooltip();
-                  openAuthModal('signin');
-                }}
-                onMouseEnter={(e) => showTooltipForEl(e.currentTarget, 'Đăng nhập · Đồng bộ')}
-                onMouseLeave={hideTooltip}
-                aria-label="Đăng nhập"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-              >
-                <LogIn className="h-4 w-4" />
-              </button>
+              <div className="flex flex-col items-center gap-1.5">
+                <NavLink
+                  to="/settings"
+                  onClick={() => {
+                    hideTooltip();
+                    onCloseMobile();
+                  }}
+                  onMouseEnter={(e) => showTooltipForEl(e.currentTarget, 'Cài đặt')}
+                  onMouseLeave={hideTooltip}
+                  aria-label="Cài đặt"
+                  className={({ isActive }) =>
+                    `flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+                      isActive
+                        ? 'bg-blue-600/15 text-blue-600 dark:text-blue-400'
+                        : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] hover:text-zinc-900 dark:hover:text-zinc-100'
+                    }`
+                  }
+                >
+                  <Settings className="h-4 w-4" />
+                </NavLink>
+                <button
+                  type="button"
+                  onClick={() => {
+                    hideTooltip();
+                    openAuthModal('signin');
+                  }}
+                  onMouseEnter={(e) => showTooltipForEl(e.currentTarget, 'Đăng nhập · Đồng bộ')}
+                  onMouseLeave={hideTooltip}
+                  aria-label="Đăng nhập"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                >
+                  <LogIn className="h-4 w-4" />
+                </button>
+              </div>
             ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  onCloseMobile();
-                  openAuthModal('signin');
-                }}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] transition-colors"
-              >
-                <Cloud className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
-                <span className="truncate">Đăng nhập · Đồng bộ</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onCloseMobile();
+                    openAuthModal('signin');
+                  }}
+                  className="flex flex-1 min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] transition-colors"
+                >
+                  <Cloud className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <span className="truncate">Đăng nhập · Đồng bộ</span>
+                </button>
+                <NavLink
+                  to="/settings"
+                  onClick={onCloseMobile}
+                  aria-label="Cài đặt"
+                  title="Cài đặt"
+                  data-sidebar-settings-link="true"
+                  className={({ isActive }) =>
+                    `flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      isActive
+                        ? 'border-blue-500/40 bg-blue-600/12 text-blue-600 dark:text-blue-400'
+                        : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] hover:text-zinc-900 dark:hover:text-zinc-100'
+                    }`
+                  }
+                >
+                  <Settings className="h-4 w-4" />
+                </NavLink>
+              </div>
             )
           ) : isCollapsed ? (
-            <button
-              type="button"
-              onClick={() => syncNow()}
-              onMouseEnter={(e) => showTooltipForEl(e.currentTarget, `${displayName} · Đồng bộ`)}
-              onMouseLeave={hideTooltip}
-              aria-label={`${displayName} — Đồng bộ`}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white"
-            >
-              {avatarUrl ? (
-                <img
-                  src={avatarUrl}
-                  alt={displayName}
-                  className="h-full w-full rounded-full object-cover"
-                />
-              ) : (
-                initials
-              )}
-            </button>
+            <div className="flex flex-col items-center gap-1.5">
+              <NavLink
+                to="/settings"
+                onClick={() => {
+                  hideTooltip();
+                  onCloseMobile();
+                }}
+                onMouseEnter={(e) => showTooltipForEl(e.currentTarget, 'Cài đặt')}
+                onMouseLeave={hideTooltip}
+                aria-label="Cài đặt"
+                className={({ isActive }) =>
+                  `flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+                    isActive
+                      ? 'bg-blue-600/15 text-blue-600 dark:text-blue-400'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] hover:text-zinc-900 dark:hover:text-zinc-100'
+                  }`
+                }
+              >
+                <Settings className="h-4 w-4" />
+              </NavLink>
+              <button
+                type="button"
+                onClick={() => syncNow()}
+                onMouseEnter={(e) => showTooltipForEl(e.currentTarget, `${displayName} · Đồng bộ`)}
+                onMouseLeave={hideTooltip}
+                aria-label={`${displayName} — Đồng bộ`}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white"
+              >
+                {avatarUrl ? (
+                  <img
+                    src={avatarUrl}
+                    alt={displayName}
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                ) : (
+                  initials
+                )}
+              </button>
+            </div>
           ) : (
-            <div className="flex items-center justify-between gap-2 px-1.5 py-1">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center justify-between gap-1.5 px-1 py-1">
+              <NavLink
+                to={`/profile/${user.id}`}
+                onClick={onCloseMobile}
+                className="flex items-center gap-2 min-w-0 flex-1 rounded-lg px-1 py-0.5 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] transition-colors"
+              >
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white overflow-hidden">
                   {avatarUrl ? (
                     <img src={avatarUrl} alt={displayName} className="h-full w-full object-cover" />
@@ -417,8 +491,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       : 'Đã đồng bộ'}
                   </p>
                 </div>
-              </div>
-              <div className="flex items-center gap-1 shrink-0">
+              </NavLink>
+              <div className="flex items-center gap-0.5 shrink-0">
+                <NavLink
+                  to="/settings"
+                  onClick={onCloseMobile}
+                  aria-label="Cài đặt"
+                  title="Cài đặt"
+                  data-sidebar-settings-link="true"
+                  className={({ isActive }) =>
+                    `flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+                      isActive
+                        ? 'bg-blue-600/15 text-blue-600 dark:text-blue-400'
+                        : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-[#1A1D24] hover:text-zinc-900 dark:hover:text-zinc-100'
+                    }`
+                  }
+                >
+                  <Settings className="h-3.5 w-3.5" />
+                </NavLink>
                 <button
                   type="button"
                   onClick={() => syncNow()}
@@ -453,10 +543,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {/* Desktop Sticky Sidebar */}
+      {/* Desktop Permanently Fixed Sidebar */}
       <aside
         data-desktop-sidebar="true"
-        className={`hidden lg:block sticky top-0 h-[100dvh] shrink-0 transition-[width] duration-200 ${
+        className={`hidden lg:flex fixed top-0 left-0 z-30 h-[100dvh] flex-col shrink-0 transition-[width] duration-200 ${
           collapsed ? 'w-16' : 'w-60'
         }`}
       >

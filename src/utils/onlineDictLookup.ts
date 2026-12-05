@@ -45,8 +45,8 @@ export interface AggregatedPosGroup {
 }
 
 const VALID_POS = new Set<string>(['n', 'v', 'adj', 'adv', 'phrase']);
-const LOCAL_CACHE_KEY = 'tmh_dict_api_cache_v2';
-const MAX_LOCAL_CACHE_ITEMS = 180;
+const LOCAL_CACHE_KEY = 'tmh_dict_api_cache_v3';
+const MAX_LOCAL_CACHE_ITEMS = 220;
 
 const SESSION_TRANSLATE_CACHE_KEY = 'tmh_quick_translate_session_v1';
 const MAX_SESSION_TRANSLATE_ITEMS = 120;
@@ -394,6 +394,144 @@ export async function translateEnToViFast(text: string): Promise<string> {
   return '';
 }
 
+/**
+ * Batch-translate multiple short English definitions/examples into Vietnamese in 1-2 parallel HTTP calls.
+ * Preserves 1:1 order; automatically falls back to individual fast translation if a separator drifts.
+ */
+export async function batchTranslateEnToVi(texts: string[]): Promise<string[]> {
+  if (texts.length === 0) return [];
+
+  const uniqueMap = new Map<string, number>();
+  const uniqueList: string[] = [];
+  const indexMap = texts.map((raw) => {
+    const clean = raw.trim().replace(/\s+/g, ' ');
+    if (!clean) return -1;
+    const existing = uniqueMap.get(clean);
+    if (existing !== undefined) return existing;
+    const idx = uniqueList.length;
+    uniqueMap.set(clean, idx);
+    uniqueList.push(clean);
+    return idx;
+  });
+
+  if (uniqueList.length === 0) return texts.map(() => '');
+
+  // Pack unique strings into chunks <= 680 chars separated by newline
+  const chunks: { startIdx: number; items: string[] }[] = [];
+  let cur: string[] = [];
+  let curLen = 0;
+  let startIdx = 0;
+
+  for (let i = 0; i < uniqueList.length; i += 1) {
+    const item = uniqueList[i];
+    if (cur.length > 0 && curLen + item.length + 2 > 680) {
+      chunks.push({ startIdx, items: cur });
+      startIdx = i;
+      cur = [item];
+      curLen = item.length;
+    } else {
+      cur.push(item);
+      curLen += item.length + 2;
+    }
+  }
+  if (cur.length > 0) chunks.push({ startIdx, items: cur });
+
+  const translatedUnique = new Array<string>(uniqueList.length).fill('');
+
+  await Promise.all(
+    chunks.map(async (chunk) => {
+      if (chunk.items.length === 1) {
+        const tr = await translateEnToViFast(chunk.items[0]);
+        translatedUnique[chunk.startIdx] = tr;
+        return;
+      }
+
+      const joinedInput = chunk.items.join('\n');
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(
+          joinedInput
+        )}`;
+        const res = await fetchWithTimeout(url, 10000);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.[0])) {
+            const fullVi = data[0]
+              .map((seg: unknown[]) => (typeof seg?.[0] === 'string' ? seg[0] : ''))
+              .join('');
+            const lines = fullVi
+              .split(/\r?\n/)
+              .map((l: string) => l.trim())
+              .filter((l: string) => l.length > 0);
+            if (lines.length === chunk.items.length) {
+              for (let j = 0; j < chunk.items.length; j += 1) {
+                const candidate = lines[j];
+                translatedUnique[chunk.startIdx + j] =
+                  normCmp(candidate) !== normCmp(chunk.items[j]) ? candidate : '';
+              }
+              return;
+            }
+          }
+        }
+      } catch {
+        // Fall through to per-item fallback
+      }
+
+      // Safe per-item fallback (bounded parallelism)
+      const results = await Promise.all(chunk.items.map((item) => translateEnToViFast(item)));
+      for (let j = 0; j < chunk.items.length; j += 1) {
+        translatedUnique[chunk.startIdx + j] = results[j] || '';
+      }
+    })
+  );
+
+  return indexMap.map((idx) => (idx >= 0 ? translatedUnique[idx] || '' : ''));
+}
+
+function hasAllSenseViTranslations(groups?: OnlinePosMeaningGroup[]): boolean {
+  if (!groups || groups.length === 0) return false;
+  for (const g of groups) {
+    for (const s of g.senses) {
+      if (s.definitionEn && !s.definitionVi) return false;
+    }
+  }
+  return true;
+}
+
+export async function enrichMeaningGroupsWithVi(
+  groups: OnlinePosMeaningGroup[]
+): Promise<OnlinePosMeaningGroup[]> {
+  if (!groups.length) return groups;
+
+  const jobs: { groupIdx: number; senseIdx: number; field: 'definitionVi' | 'exampleVi'; text: string }[] = [];
+  groups.forEach((g, gIdx) => {
+    g.senses.forEach((s, sIdx) => {
+      if (s.definitionEn && !s.definitionVi) {
+        jobs.push({ groupIdx: gIdx, senseIdx: sIdx, field: 'definitionVi', text: s.definitionEn });
+      }
+      if (s.exampleEn && !s.exampleVi) {
+        jobs.push({ groupIdx: gIdx, senseIdx: sIdx, field: 'exampleVi', text: s.exampleEn });
+      }
+    });
+  });
+
+  if (jobs.length === 0) return groups;
+
+  const translated = await batchTranslateEnToVi(jobs.map((j) => j.text));
+  const nextGroups: OnlinePosMeaningGroup[] = groups.map((g) => ({
+    ...g,
+    senses: g.senses.map((s) => ({ ...s })),
+  }));
+
+  jobs.forEach((job, idx) => {
+    const vi = translated[idx]?.trim();
+    if (vi && normCmp(vi) !== normCmp(job.text)) {
+      nextGroups[job.groupIdx].senses[job.senseIdx][job.field] = vi;
+    }
+  });
+
+  return nextGroups;
+}
+
 function splitTextForTranslation(text: string, maxChunkLen: number): string[] {
   if (text.length <= maxChunkLen) return [text];
   const chunks: string[] = [];
@@ -540,8 +678,12 @@ export async function fetchOnlineDictDetails(
   const cacheKey = `${cleanTerm.toLowerCase()}|${normalizedPos}`;
   const baseKey = `${cleanTerm.toLowerCase()}|`;
 
-  const cached = detailsCache.get(cacheKey) || (detailsCache.get(baseKey)?.meaningGroups ? detailsCache.get(baseKey) : undefined);
-  if (cached && cached.meaningGroups) return cached;
+  const cached =
+    detailsCache.get(cacheKey) ||
+    (detailsCache.get(baseKey)?.meaningGroups ? detailsCache.get(baseKey) : undefined);
+  if (cached && cached.meaningGroups && hasAllSenseViTranslations(cached.meaningGroups)) {
+    return cached;
+  }
 
   const existing = inFlightRequests.get(cacheKey);
   if (existing) return existing;
@@ -672,13 +814,25 @@ export async function fetchOnlineDictDetails(
       }
     }
 
-    const meaningGroups = Array.from(meaningGroupsMap.values()).filter((g) => g.senses.length > 0);
+    const rawMeaningGroups = Array.from(meaningGroupsMap.values()).filter((g) => g.senses.length > 0);
 
-    // Translate primary English definition & example in parallel
-    const [definitionVi, exampleVi] = await Promise.all([
+    // Batch-translate ALL numbered senses + examples & primary definition/example in parallel
+    const [meaningGroups, definitionVi, exampleVi] = await Promise.all([
+      enrichMeaningGroupsWithVi(rawMeaningGroups),
       definitionEn ? translateEnToViFast(definitionEn) : Promise.resolve(''),
       exampleEn ? translateEnToViFast(exampleEn) : Promise.resolve(''),
     ]);
+
+    // Reuse first matching sense translation if primary definitionVi was empty
+    const firstSense = meaningGroups[0]?.senses?.[0];
+    const resolvedDefVi =
+      (normCmp(definitionVi) !== normCmp(definitionEn) ? definitionVi : '') ||
+      firstSense?.definitionVi ||
+      '';
+    const resolvedExVi =
+      (normCmp(exampleVi) !== normCmp(exampleEn) ? exampleVi : '') ||
+      firstSense?.exampleVi ||
+      '';
 
     const result: OnlineDictDetails = {
       word: cleanTerm,
@@ -687,9 +841,9 @@ export async function fetchOnlineDictDetails(
       ipaUK,
       meaningVi: rawMeaningVi || '',
       definitionEn,
-      definitionVi: normCmp(definitionVi) !== normCmp(definitionEn) ? definitionVi : '',
+      definitionVi: resolvedDefVi,
       exampleEn,
-      exampleVi: normCmp(exampleVi) !== normCmp(exampleEn) ? exampleVi : '',
+      exampleVi: resolvedExVi,
       audioUrlUS,
       audioUrlUK,
       meaningGroups,

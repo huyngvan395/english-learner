@@ -1352,3 +1352,501 @@ begin
     end loop;
   end if;
 end $$;
+
+
+-- ============================================================================
+-- 13. NÂNG CẤP TỔNG HỢP: CÀI ĐẶT, PHÒNG LUYỆN NÓI AGORA (<=5), ĐẤU TỪ VỰNG 1VS1
+--     (An toàn chạy lại nhiều lần — chạy đoạn này trong Supabase SQL Editor)
+-- ============================================================================
+
+-- 13.1. Mở rộng USER_PROFILES + Bảng USER_SETTINGS & USER_BLOCKS
+alter table public.user_profiles
+  add column if not exists username text;
+
+alter table public.user_profiles
+  add column if not exists username_updated_at timestamptz;
+
+alter table public.user_profiles
+  add column if not exists invite_code text;
+
+alter table public.user_profiles
+  add column if not exists hide_from_leaderboard boolean not null default false;
+
+create unique index if not exists uq_user_profiles_username
+  on public.user_profiles (lower(username))
+  where username is not null;
+
+create unique index if not exists uq_user_profiles_invite_code
+  on public.user_profiles (invite_code)
+  where invite_code is not null;
+
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.table_constraints
+    where constraint_schema = 'public'
+      and table_name = 'user_profiles'
+      and constraint_name = 'chk_user_profiles_username_format'
+  ) then
+    alter table public.user_profiles
+      add constraint chk_user_profiles_username_format
+      check (username is null or username ~ '^[a-z0-9._]{3,20}$');
+  end if;
+end $$;
+
+create table if not exists public.user_settings (
+  user_id uuid primary key references public.user_profiles(id) on delete cascade,
+  exam_track text not null default 'toeic' check (exam_track in ('toeic', 'ielts', 'general')),
+  current_level text not null default '550–784',
+  daily_minutes_goal integer not null default 30 check (daily_minutes_goal in (30, 45, 60, 180)),
+  target_goal_label text not null default 'TOEIC 750',
+  english_accent text not null default 'en-US' check (english_accent in ('en-US', 'en-GB')),
+  allow_ai_sharing boolean not null default true,
+  feed_visibility text not null default 'username' check (feed_visibility in ('none', 'anonymous', 'username')),
+  hide_from_leaderboard boolean not null default false,
+  hide_online_status boolean not null default false,
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create table if not exists public.user_blocks (
+  blocker_id uuid not null references public.user_profiles(id) on delete cascade,
+  blocked_id uuid not null references public.user_profiles(id) on delete cascade,
+  created_at timestamptz not null default timezone('utc', now()),
+  primary key (blocker_id, blocked_id),
+  constraint chk_user_blocks_no_self check (blocker_id <> blocked_id)
+);
+
+create index if not exists idx_user_blocks_blocker on public.user_blocks (blocker_id);
+
+alter table public.user_settings enable row level security;
+alter table public.user_blocks enable row level security;
+
+drop policy if exists "user_settings_own_all" on public.user_settings;
+create policy "user_settings_own_all"
+  on public.user_settings
+  for all
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "user_blocks_own_all" on public.user_blocks;
+create policy "user_blocks_own_all"
+  on public.user_blocks
+  for all
+  to authenticated
+  using (auth.uid() = blocker_id)
+  with check (auth.uid() = blocker_id);
+
+grant select, insert, update, delete on public.user_settings to authenticated;
+grant select, insert, delete on public.user_blocks to authenticated;
+
+-- RPC chấp nhận lời mời kết bạn (tự động follow 2 chiều)
+create or replace function public.accept_friend_invite(p_invite_code text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_inviter record;
+begin
+  if v_me is null then
+    return jsonb_build_object('ok', false, 'error', 'Vui lòng đăng nhập.');
+  end if;
+
+  select id, display_name into v_inviter
+  from public.user_profiles
+  where invite_code = trim(p_invite_code)
+  limit 1;
+
+  if v_inviter.id is null then
+    return jsonb_build_object('ok', false, 'error', 'Liên kết mời không tồn tại hoặc đã hết hạn.');
+  end if;
+
+  if v_inviter.id = v_me then
+    return jsonb_build_object('ok', false, 'error', 'Đây là liên kết mời của chính bạn.');
+  end if;
+
+  insert into public.user_follows (follower_id, following_id)
+  values (v_me, v_inviter.id)
+  on conflict do nothing;
+
+  insert into public.user_follows (follower_id, following_id)
+  values (v_inviter.id, v_me)
+  on conflict do nothing;
+
+  return jsonb_build_object(
+    'ok', true,
+    'inviter_id', v_inviter.id,
+    'inviter_name', coalesce(v_inviter.display_name, 'Bạn học')
+  );
+end;
+$$;
+
+grant execute on function public.accept_friend_invite(text) to authenticated;
+
+-- RPC xóa toàn bộ dữ liệu người dùng khi xác nhận Xóa tài khoản
+create or replace function public.delete_my_account_data()
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me uuid := auth.uid();
+begin
+  if v_me is null then
+    raise exception 'Unauthenticated';
+  end if;
+
+  delete from public.user_progress where user_id = v_me;
+  delete from public.user_settings where user_id = v_me;
+  delete from public.user_blocks where blocker_id = v_me or blocked_id = v_me;
+  delete from public.user_profiles where id = v_me;
+  delete from public.profiles where id = v_me;
+  return true;
+end;
+$$;
+
+grant execute on function public.delete_my_account_data() to authenticated;
+
+-- 13.2. Mở rộng STUDY_ROOMS: Phòng Luyện nói (Agora, giới hạn cứng <= 5) & Phòng Riêng tư
+alter table public.study_rooms
+  add column if not exists room_type text not null default 'study';
+
+alter table public.study_rooms
+  add column if not exists is_private boolean not null default false;
+
+alter table public.study_rooms
+  add column if not exists password_hash text;
+
+alter table public.study_rooms
+  add column if not exists max_participants integer not null default 50;
+
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.table_constraints
+    where constraint_schema = 'public'
+      and table_name = 'study_rooms'
+      and constraint_name = 'chk_study_rooms_room_type'
+  ) then
+    alter table public.study_rooms
+      add constraint chk_study_rooms_room_type
+      check (room_type in ('study', 'speaking'));
+  end if;
+
+  if not exists (
+    select 1 from information_schema.table_constraints
+    where constraint_schema = 'public'
+      and table_name = 'study_rooms'
+      and constraint_name = 'chk_study_rooms_speaking_cap'
+  ) then
+    alter table public.study_rooms
+      add constraint chk_study_rooms_speaking_cap
+      check (max_participants >= 2 and (room_type <> 'speaking' or max_participants <= 5));
+  end if;
+end $$;
+
+-- Seed 1 phòng luyện nói công khai mẫu (tối đa 5 người)
+insert into public.study_rooms (name, topic, room_type, is_private, max_participants, pomodoro_minutes, break_minutes, is_active)
+select 'Phòng Luyện nói IELTS & Giao tiếp', 'Thực hành nói tiếng Anh trực tiếp qua Mic/Camera — tối đa 5 người', 'speaking', false, 5, 25, 5, true
+where not exists (
+  select 1 from public.study_rooms where room_type = 'speaking'
+);
+
+-- RPC xác thực mật khẩu phòng phía server DB (không lộ password_hash về client)
+create or replace function public.verify_study_room_password(
+  p_room_id uuid,
+  p_password_hash text
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_room record;
+begin
+  select is_private, password_hash into v_room
+  from public.study_rooms
+  where id = p_room_id and is_active = true
+  limit 1;
+
+  if not found then
+    return false;
+  end if;
+
+  if coalesce(v_room.is_private, false) = false then
+    return true;
+  end if;
+
+  return v_room.password_hash is not null
+    and p_password_hash is not null
+    and v_room.password_hash = trim(p_password_hash);
+end;
+$$;
+
+grant execute on function public.verify_study_room_password(uuid, text) to anon, authenticated;
+
+-- 13.3. ĐẤU TRƯỜNG THI ĐẤU TỪ VỰNG 1VS1 (VOCAB BATTLE ARENA)
+create table if not exists public.vocab_battle_rooms (
+  id uuid primary key default gen_random_uuid(),
+  room_code text not null unique,
+  host_id uuid not null references public.user_profiles(id) on delete cascade,
+  host_name text not null default 'Đấu thủ 1',
+  guest_id uuid references public.user_profiles(id) on delete set null,
+  guest_name text,
+  deck_filter text not null default 'all' check (deck_filter in ('all', 'oxford-a1-b1', 'oxford-b2-c1', 'toeic')),
+  question_count integer not null default 10 check (question_count in (10, 15, 20)),
+  seconds_per_question integer not null default 10 check (seconds_per_question in (10, 15)),
+  is_private boolean not null default false,
+  password_hash text,
+  status text not null default 'waiting' check (status in ('waiting', 'playing', 'finished')),
+  questions jsonb not null default '[]'::jsonb,
+  winner_id uuid references public.user_profiles(id) on delete set null,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_vocab_battle_rooms_status
+  on public.vocab_battle_rooms (status, created_at desc);
+
+create table if not exists public.vocab_battle_queue (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null unique references public.user_profiles(id) on delete cascade,
+  display_name text not null default 'Học viên',
+  deck_filter text not null default 'all' check (deck_filter in ('all', 'oxford-a1-b1', 'oxford-b2-c1', 'toeic')),
+  room_id uuid not null references public.vocab_battle_rooms(id) on delete cascade,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_vocab_battle_queue_deck
+  on public.vocab_battle_queue (deck_filter, created_at asc);
+
+create table if not exists public.vocab_battle_participants (
+  room_id uuid not null references public.vocab_battle_rooms(id) on delete cascade,
+  user_id uuid not null references public.user_profiles(id) on delete cascade,
+  display_name text not null default 'Học viên',
+  score integer not null default 0 check (score >= 0),
+  correct_count integer not null default 0 check (correct_count >= 0),
+  total_questions integer not null default 10 check (total_questions > 0),
+  finished_at timestamptz,
+  primary key (room_id, user_id)
+);
+
+alter table public.vocab_battle_rooms enable row level security;
+alter table public.vocab_battle_queue enable row level security;
+alter table public.vocab_battle_participants enable row level security;
+
+drop policy if exists "vocab_battle_rooms_select_all" on public.vocab_battle_rooms;
+create policy "vocab_battle_rooms_select_all"
+  on public.vocab_battle_rooms
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "vocab_battle_rooms_insert_auth" on public.vocab_battle_rooms;
+create policy "vocab_battle_rooms_insert_auth"
+  on public.vocab_battle_rooms
+  for insert
+  to authenticated
+  with check (auth.uid() = host_id);
+
+drop policy if exists "vocab_battle_rooms_update_participants" on public.vocab_battle_rooms;
+create policy "vocab_battle_rooms_update_participants"
+  on public.vocab_battle_rooms
+  for update
+  to authenticated
+  using (
+    auth.uid() = host_id
+    or auth.uid() = guest_id
+    or (status = 'waiting' and guest_id is null)
+  );
+
+drop policy if exists "vocab_battle_rooms_delete_host" on public.vocab_battle_rooms;
+create policy "vocab_battle_rooms_delete_host"
+  on public.vocab_battle_rooms
+  for delete
+  to authenticated
+  using (auth.uid() = host_id and status = 'waiting');
+
+drop policy if exists "vocab_battle_queue_own" on public.vocab_battle_queue;
+create policy "vocab_battle_queue_own"
+  on public.vocab_battle_queue
+  for all
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "vocab_battle_participants_select_all" on public.vocab_battle_participants;
+create policy "vocab_battle_participants_select_all"
+  on public.vocab_battle_participants
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "vocab_battle_participants_upsert_own" on public.vocab_battle_participants;
+create policy "vocab_battle_participants_upsert_own"
+  on public.vocab_battle_participants
+  for all
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+grant select on public.vocab_battle_rooms to anon, authenticated;
+grant insert, update, delete on public.vocab_battle_rooms to authenticated;
+grant select, insert, delete on public.vocab_battle_queue to authenticated;
+grant select on public.vocab_battle_participants to anon, authenticated;
+grant insert, update on public.vocab_battle_participants to authenticated;
+
+-- RPC kiểm tra mật khẩu phòng đấu 1vs1
+create or replace function public.verify_battle_room_password(
+  p_room_id uuid,
+  p_password_hash text
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_room record;
+begin
+  select is_private, password_hash into v_room
+  from public.vocab_battle_rooms
+  where id = p_room_id
+  limit 1;
+
+  if not found then
+    return false;
+  end if;
+
+  if coalesce(v_room.is_private, false) = false then
+    return true;
+  end if;
+
+  return v_room.password_hash is not null
+    and p_password_hash is not null
+    and v_room.password_hash = trim(p_password_hash);
+end;
+$$;
+
+grant execute on function public.verify_battle_room_password(uuid, text) to anon, authenticated;
+
+-- RPC ghép trận ngẫu nhiên 1vs1 an toàn (FOR UPDATE SKIP LOCKED chống race condition)
+create or replace function public.find_or_create_vocab_match(
+  p_deck_filter text,
+  p_question_count integer,
+  p_seconds_per_question integer,
+  p_questions jsonb,
+  p_display_name text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_waiting record;
+  v_new_room_id uuid;
+  v_code text;
+begin
+  if v_me is null then
+    raise exception 'Unauthenticated';
+  end if;
+
+  -- Dọn hàng đợi cũ quá 3 phút
+  delete from public.vocab_battle_queue
+  where created_at < timezone('utc', now()) - interval '3 minutes'
+     or user_id = v_me;
+
+  -- Tìm 1 đối thủ khác đang chờ cùng bộ từ (khóa dòng an toàn tránh race condition)
+  select q.id as queue_id, q.room_id, q.user_id
+  into v_waiting
+  from public.vocab_battle_queue q
+  join public.vocab_battle_rooms r on r.id = q.room_id
+  where q.deck_filter = p_deck_filter
+    and q.user_id <> v_me
+    and r.status = 'waiting'
+    and r.guest_id is null
+  order by q.created_at asc
+  limit 1
+  for update of q skip locked;
+
+  if v_waiting.room_id is not null then
+    delete from public.vocab_battle_queue where id = v_waiting.queue_id;
+
+    update public.vocab_battle_rooms
+      set guest_id = v_me,
+          guest_name = coalesce(nullif(trim(p_display_name), ''), 'Đối thủ'),
+          status = 'playing'
+      where id = v_waiting.room_id;
+
+    return jsonb_build_object('matched', true, 'room_id', v_waiting.room_id);
+  end if;
+
+  v_code := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
+
+  insert into public.vocab_battle_rooms (
+    room_code,
+    host_id,
+    host_name,
+    deck_filter,
+    question_count,
+    seconds_per_question,
+    is_private,
+    status,
+    questions
+  )
+  values (
+    v_code,
+    v_me,
+    coalesce(nullif(trim(p_display_name), ''), 'Đấu thủ 1'),
+    case when p_deck_filter in ('all', 'oxford-a1-b1', 'oxford-b2-c1', 'toeic') then p_deck_filter else 'all' end,
+    case when p_question_count in (10, 15, 20) then p_question_count else 10 end,
+    case when p_seconds_per_question in (10, 15) then p_seconds_per_question else 10 end,
+    false,
+    'waiting',
+    coalesce(p_questions, '[]'::jsonb)
+  )
+  returning id into v_new_room_id;
+
+  insert into public.vocab_battle_queue (user_id, display_name, deck_filter, room_id)
+  values (
+    v_me,
+    coalesce(nullif(trim(p_display_name), ''), 'Đấu thủ 1'),
+    case when p_deck_filter in ('all', 'oxford-a1-b1', 'oxford-b2-c1', 'toeic') then p_deck_filter else 'all' end,
+    v_new_room_id
+  );
+
+  return jsonb_build_object('matched', false, 'room_id', v_new_room_id);
+end;
+$$;
+
+grant execute on function public.find_or_create_vocab_match(text, integer, integer, jsonb, text) to authenticated;
+
+-- Thêm bảng Battle vào Supabase Realtime publication
+do $$
+declare
+  v_tbl text;
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    foreach v_tbl in array array[
+      'vocab_battle_rooms',
+      'vocab_battle_participants'
+    ]
+    loop
+      if not exists (
+        select 1
+        from pg_publication_tables
+        where pubname = 'supabase_realtime'
+          and schemaname = 'public'
+          and tablename = v_tbl
+      ) then
+        execute format('alter publication supabase_realtime add table public.%I', v_tbl);
+      end if;
+    end loop;
+  end if;
+end $$;

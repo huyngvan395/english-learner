@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Loader2,
   Search,
+  Swords,
 } from 'lucide-react';
 import {
   DECK_CATEGORY_META,
@@ -151,6 +152,15 @@ export const VocabHub: React.FC = () => {
             </span>{' '}
             đã thuộc ({Math.round((totalMastered / Math.max(1, TOTAL_VOCAB_COUNT)) * 100)}%)
           </div>
+          <span className="h-4 w-px bg-[var(--border)] hidden sm:inline-block" />
+          <button
+            type="button"
+            onClick={() => navigate('/community/battle')}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-950/35 hover:bg-blue-100 dark:hover:bg-blue-950/60 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 transition"
+          >
+            <Swords className="h-3.5 w-3.5" />
+            <span>Đấu từ vựng 1vs1</span>
+          </button>
         </div>
       </header>
 

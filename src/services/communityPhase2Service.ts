@@ -8,6 +8,7 @@ import {
   StudyGroupMember,
   StudyRoom,
   StudyRoomMessage,
+  StudyRoomType,
 } from '../types/community';
 
 type SchemaState = 'unknown' | 'ready' | 'missing';
@@ -162,6 +163,9 @@ export const PREVIEW_ROOMS: StudyRoom[] = [
     id: 'preview-room-25-5',
     name: 'Phòng im lặng 25/5',
     topic: 'Tập trung sâu — 25 phút học nghiêm túc, 5 phút thư giãn',
+    room_type: 'study',
+    is_private: false,
+    max_participants: 50,
     pomodoro_minutes: 25,
     break_minutes: 5,
     is_active: true,
@@ -170,9 +174,26 @@ export const PREVIEW_ROOMS: StudyRoom[] = [
     online_count: 3,
   },
   {
+    id: 'preview-room-speaking-1',
+    name: 'Luyện nói IELTS & Giao tiếp',
+    topic: 'Thực hành nói tiếng Anh trực tiếp qua Mic/Camera — tối đa 5 người mỗi phòng',
+    room_type: 'speaking',
+    is_private: false,
+    max_participants: 5,
+    pomodoro_minutes: 25,
+    break_minutes: 5,
+    is_active: true,
+    creator_id: 'preview-thao-vy',
+    created_at: minsAgo(14_500),
+    online_count: 2,
+  },
+  {
     id: 'preview-room-50-10',
     name: 'Cày đề TOEIC 50/10',
     topic: 'Phiên dài 50 phút phù hợp làm Reading hoặc chữa 1 đề ETS hoàn chỉnh',
+    room_type: 'study',
+    is_private: false,
+    max_participants: 50,
     pomodoro_minutes: 50,
     break_minutes: 10,
     is_active: true,
@@ -181,9 +202,12 @@ export const PREVIEW_ROOMS: StudyRoom[] = [
     online_count: 2,
   },
   {
-    id: 'preview-room-vocab',
-    name: 'Ôn từ vựng buổi tối',
-    topic: 'Ôn SRS, luyện nghe chép chính tả và tổng hợp từ mới mỗi ngày',
+    id: 'preview-room-speaking-private',
+    name: 'Nhóm Speaking TOEIC 750+ (Riêng tư)',
+    topic: 'Phòng luyện nói nhóm nhỏ có mật khẩu (mật khẩu thử: 1234)',
+    room_type: 'speaking',
+    is_private: true,
+    max_participants: 5,
     pomodoro_minutes: 25,
     break_minutes: 5,
     is_active: true,
@@ -536,42 +560,106 @@ export async function toggleJoinStudyGroup(params: {
 }
 
 // ============================================================================
-// 2. STUDY ROOMS (POMODORO REALTIME)
+// 2. STUDY ROOMS (POMODORO REALTIME + SPEAKING AGORA RTC + PRIVATE ROOMS)
 // ============================================================================
-export async function fetchStudyRooms(): Promise<{ rooms: StudyRoom[]; isPreviewMode: boolean }> {
-  const ready = await isPhase2SchemaReady();
-  if (!ready || !supabase) {
-    return { rooms: PREVIEW_ROOMS, isPreviewMode: true };
+export async function hashRoomPasswordSha256(plain: string): Promise<string> {
+  const clean = plain.trim();
+  if (!clean) return '';
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const data = new TextEncoder().encode(clean);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
   }
-
-  const { data, error } = await supabase
-    .from('study_rooms')
-    .select('*')
-    .eq('is_active', true)
-    .order('created_at', { ascending: true });
-
-  if (error || !data) {
-    return { rooms: [], isPreviewMode: false };
+  // Fallback for non-secure context
+  let h = 2166136261;
+  for (let i = 0; i < clean.length; i += 1) {
+    h ^= clean.charCodeAt(i);
+    h = Math.imul(h, 16777619);
   }
+  return `fnv_${(h >>> 0).toString(16)}`;
+}
 
-  const rooms: StudyRoom[] = (data as Record<string, unknown>[]).map((r) => ({
+const PUBLIC_ROOM_COLUMNS =
+  'id, name, topic, pomodoro_minutes, break_minutes, is_active, creator_id, created_at, room_type, is_private, max_participants';
+
+function mapStudyRoomRow(r: Record<string, unknown>): StudyRoom {
+  const roomType: StudyRoomType = r.room_type === 'speaking' ? 'speaking' : 'study';
+  const rawMax = Number(r.max_participants);
+  const maxParticipants =
+    roomType === 'speaking'
+      ? Math.max(2, Math.min(5, Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 5))
+      : Number.isFinite(rawMax) && rawMax > 0
+      ? rawMax
+      : 50;
+
+  return {
     id: String(r.id),
     name: String(r.name),
     topic: String(r.topic || ''),
+    room_type: roomType,
+    is_private: Boolean(r.is_private),
+    max_participants: maxParticipants,
     pomodoro_minutes: Number(r.pomodoro_minutes) === 50 ? 50 : 25,
     break_minutes: Number(r.break_minutes) === 10 ? 10 : 5,
     is_active: r.is_active !== false,
     creator_id: typeof r.creator_id === 'string' ? r.creator_id : null,
     created_at: String(r.created_at || new Date().toISOString()),
     online_count: 0,
-  }));
+  };
+}
 
+export async function fetchStudyRooms(): Promise<{ rooms: StudyRoom[]; isPreviewMode: boolean }> {
+  const ready = await isPhase2SchemaReady();
+  if (!ready || !supabase) {
+    return { rooms: PREVIEW_ROOMS, isPreviewMode: true };
+  }
+
+  const primaryRes = await supabase
+    .from('study_rooms')
+    .select(PUBLIC_ROOM_COLUMNS)
+    .eq('is_active', true)
+    .order('created_at', { ascending: true });
+
+  let rawRows: Record<string, unknown>[] | null = primaryRes.error
+    ? null
+    : (primaryRes.data as unknown as Record<string, unknown>[]);
+
+  // Backward compatibility if speaking/private columns haven't been added yet
+  if (primaryRes.error) {
+    const fallbackRes = await supabase
+      .from('study_rooms')
+      .select('id, name, topic, pomodoro_minutes, break_minutes, is_active, creator_id, created_at')
+      .eq('is_active', true)
+      .order('created_at', { ascending: true });
+    if (!fallbackRes.error && fallbackRes.data) {
+      rawRows = fallbackRes.data as unknown as Record<string, unknown>[];
+    }
+  }
+
+  if (!rawRows) {
+    return { rooms: [], isPreviewMode: false };
+  }
+
+  const rooms = rawRows.map(mapStudyRoomRow);
+  // Ensure at least one default Speaking Room is always discoverable even before Phần 13 seed runs
+  if (!rooms.some((r) => r.room_type === 'speaking')) {
+    const defaultSpeaking = PREVIEW_ROOMS.find((r) => r.room_type === 'speaking' && !r.is_private);
+    if (defaultSpeaking) {
+      rooms.push({ ...defaultSpeaking, online_count: 0 });
+    }
+  }
   return { rooms, isPreviewMode: false };
 }
 
 export async function createStudyRoom(params: {
   name: string;
   topic: string;
+  roomType: StudyRoomType;
+  isPrivate: boolean;
+  password?: string;
+  maxParticipants?: number;
   pomodoroMinutes: 25 | 50;
   breakMinutes: 5 | 10;
   creatorId: string;
@@ -580,41 +668,114 @@ export async function createStudyRoom(params: {
   if (!ready || !supabase) {
     return {
       room: null,
-      error: 'Cần chạy file supabase/schema.sql (Giai đoạn 2) để tạo phòng tự học trực tuyến.',
+      error: 'Cần chạy file supabase/schema.sql để tạo phòng trực tuyến.',
     };
   }
 
-  const { data, error } = await supabase
-    .from('study_rooms')
-    .insert({
-      name: params.name.trim(),
-      topic: params.topic.trim(),
-      pomodoro_minutes: params.pomodoroMinutes,
-      break_minutes: params.breakMinutes,
-      creator_id: params.creatorId,
-      is_active: true,
-    })
-    .select('*')
-    .single();
+  const safeMax =
+    params.roomType === 'speaking'
+      ? Math.max(2, Math.min(5, params.maxParticipants ?? 5))
+      : Math.max(2, Math.min(100, params.maxParticipants ?? 50));
 
-  if (error || !data) {
-    return { room: null, error: error?.message || 'Không thể tạo phòng tự học.' };
+  if (params.isPrivate && !(params.password || '').trim()) {
+    return { room: null, error: 'Vui lòng đặt mật khẩu cho phòng riêng tư.' };
   }
 
-  const r = data as Record<string, unknown>;
-  return {
-    room: {
-      id: String(r.id),
-      name: String(r.name),
-      topic: String(r.topic || ''),
-      pomodoro_minutes: Number(r.pomodoro_minutes) === 50 ? 50 : 25,
-      break_minutes: Number(r.break_minutes) === 10 ? 10 : 5,
-      is_active: true,
-      creator_id: params.creatorId,
-      created_at: String(r.created_at || new Date().toISOString()),
-      online_count: 1,
-    },
+  const passwordHash =
+    params.isPrivate && params.password?.trim()
+      ? await hashRoomPasswordSha256(params.password.trim())
+      : null;
+
+  const insertPayload: Record<string, unknown> = {
+    name: params.name.trim(),
+    topic: params.topic.trim(),
+    room_type: params.roomType,
+    is_private: params.isPrivate,
+    password_hash: passwordHash,
+    max_participants: safeMax,
+    pomodoro_minutes: params.pomodoroMinutes,
+    break_minutes: params.breakMinutes,
+    creator_id: params.creatorId,
+    is_active: true,
   };
+
+  const primaryInsert = await supabase
+    .from('study_rooms')
+    .insert(insertPayload)
+    .select(PUBLIC_ROOM_COLUMNS)
+    .single();
+
+  let insertedRow: Record<string, unknown> | null = primaryInsert.error
+    ? null
+    : (primaryInsert.data as unknown as Record<string, unknown>);
+  let insertErrorMsg = primaryInsert.error?.message;
+
+  // Fallback for legacy study_rooms without speaking/private columns
+  if (primaryInsert.error && params.roomType === 'study' && !params.isPrivate) {
+    const fallbackInsert = await supabase
+      .from('study_rooms')
+      .insert({
+        name: params.name.trim(),
+        topic: params.topic.trim(),
+        pomodoro_minutes: params.pomodoroMinutes,
+        break_minutes: params.breakMinutes,
+        creator_id: params.creatorId,
+        is_active: true,
+      })
+      .select('id, name, topic, pomodoro_minutes, break_minutes, is_active, creator_id, created_at')
+      .single();
+    if (!fallbackInsert.error && fallbackInsert.data) {
+      insertedRow = fallbackInsert.data as unknown as Record<string, unknown>;
+      insertErrorMsg = undefined;
+    } else {
+      insertErrorMsg = fallbackInsert.error?.message || insertErrorMsg;
+    }
+  }
+
+  if (!insertedRow) {
+    return {
+      room: null,
+      error:
+        insertErrorMsg ||
+        'Không thể tạo phòng. Nếu là phòng luyện nói hoặc phòng riêng tư, hãy chạy SQL cập nhật mới trên Supabase.',
+    };
+  }
+
+  const mapped = mapStudyRoomRow(insertedRow);
+  return { room: { ...mapped, online_count: 1 } };
+}
+
+export async function verifyStudyRoomPassword(
+  roomId: string,
+  plainPassword: string
+): Promise<{ ok: boolean; error?: string }> {
+  const clean = plainPassword.trim();
+  if (!clean) return { ok: false, error: 'Vui lòng nhập mật khẩu phòng.' };
+
+  if (roomId.startsWith('preview-')) {
+    return clean === '1234'
+      ? { ok: true }
+      : { ok: false, error: 'Mật khẩu không đúng (mật khẩu thử cho phòng mẫu là 1234).' };
+  }
+
+  if (!supabase) return { ok: false, error: 'Chưa kết nối Supabase.' };
+
+  const hash = await hashRoomPasswordSha256(clean);
+  const { data, error } = await supabase.rpc('verify_study_room_password', {
+    p_room_id: roomId,
+    p_password_hash: hash,
+  });
+
+  if (error) {
+    return {
+      ok: false,
+      error: 'Hàm xác thực mật khẩu phòng chưa được kích hoạt trên Supabase. Vui lòng chạy SQL mới.',
+    };
+  }
+
+  return data === true
+    ? { ok: true }
+    : { ok: false, error: 'Mật khẩu phòng không chính xác.' };
 }
 
 export async function fetchStudyRoomMessages(roomId: string): Promise<StudyRoomMessage[]> {

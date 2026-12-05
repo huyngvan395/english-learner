@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { VocabDeck } from '../../types';
 import { useApp } from '../../context/AppContext';
+import { useSettings } from '../../context/SettingsContext';
 import { playWordAudio } from '../../utils/speech';
 import { TopicIllustration } from '../../components/TopicIllustration';
 import { ActiveRecallMode } from './ActiveRecallMode';
@@ -35,6 +36,8 @@ const VALID_TABS: StudyTab[] = ['active-recall', 'flashcard', 'meaning', 'listen
 
 export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopicId, onBack }) => {
   const { vocabProgress, vocabDeckResume, recordDeckResume, toggleSaveWord, isWordSaved } = useApp();
+  const { prefs } = useSettings();
+  const preferUk = prefs.englishAccent === 'en-GB';
   const { deckId: routeDeckId } = useParams<{ deckId?: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -424,7 +427,9 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
                         <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">
                           {w.pos}
                         </span>
-                        <span className="font-mono text-xs text-slate-400">{w.ipaUS}</span>
+                        <span className="font-mono text-xs text-slate-400">
+                          {preferUk ? w.ipaUK || w.ipaUS : w.ipaUS || w.ipaUK}
+                        </span>
                       </div>
                       <p className="mt-1 text-sm font-semibold text-sky-300">{w.meaning}</p>
                     </div>
@@ -432,7 +437,10 @@ export const DeckStudyView: React.FC<DeckStudyViewProps> = ({ deck, initialTopic
                       <button
                         type="button"
                         onClick={() =>
-                          playWordAudio(w.word, { accent: 'en-US', audioUrl: w.audioUrlUS })
+                          playWordAudio(w.word, {
+                            accent: prefs.englishAccent,
+                            audioUrl: preferUk ? w.audioUrlUK || w.audioUrlUS : w.audioUrlUS || w.audioUrlUK,
+                          })
                         }
                         className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-cyan-400 hover:bg-indigo-600 hover:text-white transition"
                       >
